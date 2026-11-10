@@ -73,3 +73,6 @@ data/split_full/
 data/tokenized/
 data/tokenized_comment/
 data/tokenized_full/
+data/split_v2/
+data/tokenized_v2/
+data/training_v2/*/checkpoints/

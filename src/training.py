@@ -208,23 +208,47 @@ def compute_metrics(labels, probs):
 
 
 @torch.no_grad()
-def measure_latency(model, data, input_mode, pad_id, device, n=1000, seed=42):
-    """Rata-rata waktu prediksi per data (ms), batch 1 dan batch 32, data diambil acak dari validasi."""
+def measure_latency(model, data, input_mode, pad_id, device, n=1000, seed=42, repeats=3):
+    """Biaya inferensi pada n data validasi acak. Input sudah dipadding dan ada di GPU (tanpa tokenisasi).
+    Batch 1: setiap data diukur sendiri (sinkronisasi CUDA per data), hasilnya rata-rata, p50, dan p95 (ms).
+    Batch 32: seluruh n data diulang `repeats` kali, hasilnya waktu per data (ms) dan throughput (data/detik),
+    diambil median dari ulangan. Memori inferensi = puncak memori teralokasi saat batch 32 (termasuk bobot model)."""
     model.eval()
     idx_all = np.random.default_rng(seed).choice(len(data), min(n, len(data)), replace=False)
     out = {}
-    for bs in (1, 32):
-        prepared = [make_batch(data, idx_all[i:i + bs], pad_id, device) for i in range(0, len(idx_all), bs)]
-        for b in prepared[:10]:                                   # pemanasan GPU, tidak dihitung
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                logits_of(model, b, input_mode)
+
+    def forward(b):
+        with torch.autocast(device, dtype=torch.bfloat16):
+            logits_of(model, b, input_mode)
+
+    prepared = [make_batch(data, idx_all[i:i + 1], pad_id, device) for i in range(len(idx_all))]
+    for b in prepared[:10]:                                       # pemanasan GPU, tidak dihitung
+        forward(b)
+    times = []
+    for b in prepared:
+        torch.cuda.synchronize()
+        t = time.perf_counter()
+        forward(b)
+        torch.cuda.synchronize()
+        times.append((time.perf_counter() - t) * 1000)
+    out["bs1_mean"], out["bs1_p50"], out["bs1_p95"] = np.mean(times), np.percentile(times, 50), np.percentile(times, 95)
+
+    prepared = [make_batch(data, idx_all[i:i + 32], pad_id, device) for i in range(0, len(idx_all), 32)]
+    for b in prepared[:10]:
+        forward(b)
+    torch.cuda.synchronize()
+    torch.cuda.reset_peak_memory_stats()
+    per_item = []
+    for _ in range(repeats):
         torch.cuda.synchronize()
         t = time.perf_counter()
         for b in prepared:
-            with torch.autocast("cuda", dtype=torch.bfloat16):
-                logits_of(model, b, input_mode)
+            forward(b)
         torch.cuda.synchronize()
-        out[bs] = (time.perf_counter() - t) / len(idx_all) * 1000
+        per_item.append((time.perf_counter() - t) / len(idx_all) * 1000)
+    out["bs32_per_item"] = float(np.median(per_item))
+    out["bs32_throughput"] = 1000 / out["bs32_per_item"]
+    out["peak_mem_infer_gb"] = torch.cuda.max_memory_allocated() / 1e9
     return out
 
 
@@ -267,7 +291,8 @@ def run_experiment(cfg, data_dir, out_dir, train_split="train", train_limit=None
     optimizer = make_optimizer(model, cfg["lr"], cfg["weight_decay"])
     scheduler = make_scheduler(optimizer, total_steps, int(cfg["warmup_ratio"] * total_steps))
 
-    state = {"epoch": 0, "best_score": -1.0, "best_epoch": None, "train_time": 0.0, "peak_mem_gb": 0.0}
+    state = {"epoch": 0, "best_score": -1.0, "best_epoch": None, "train_time": 0.0, "peak_mem_gb": 0.0,
+             "epoch_times": []}
     last_ckpt, best_ckpt = run_dir / "last.pt", run_dir / "best.pt"
     if last_ckpt.exists():
         ck = torch.load(last_ckpt, map_location=device, weights_only=False)
@@ -275,6 +300,7 @@ def run_experiment(cfg, data_dir, out_dir, train_split="train", train_limit=None
         optimizer.load_state_dict(ck["optimizer"])
         scheduler.load_state_dict(ck["scheduler"])
         state = ck["state"]
+        state.setdefault("epoch_times", [])                 # checkpoint versi lama belum punya kunci ini
         print(f"[{rid}] dilanjutkan dari epoch {state['epoch']}")
     for csv in (hist_csv, log_csv):                        # buang catatan dari epoch yang terputus
         if csv.exists():
@@ -320,6 +346,7 @@ def run_experiment(cfg, data_dir, out_dir, train_split="train", train_limit=None
         torch.cuda.synchronize()
         t_train = time.perf_counter() - t0
         state["train_time"] += t_train
+        state["epoch_times"].append(t_train)
         state["peak_mem_gb"] = max(state["peak_mem_gb"], torch.cuda.max_memory_allocated() / 1e9)
 
         t1 = time.perf_counter()
@@ -338,6 +365,11 @@ def run_experiment(cfg, data_dir, out_dir, train_split="train", train_limit=None
         state["epoch"] = epoch
         torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(),
                     "scheduler": scheduler.state_dict(), "state": state}, last_ckpt)
+
+    # state AdamW dilepas dulu, supaya memori inferensi tidak ikut menghitung memori optimizer
+    del optimizer, scheduler
+    gc.collect()
+    torch.cuda.empty_cache()
 
     # model epoch terbaik -> prediksi test (disegel) + latensi
     model.load_state_dict(torch.load(best_ckpt, map_location=device, weights_only=True))
@@ -362,7 +394,10 @@ def run_experiment(cfg, data_dir, out_dir, train_split="train", train_limit=None
         "params_total_m": n_total / 1e6, "params_trainable_m": n_trainable / 1e6,
         "train_min_total": state["train_time"] / 60, "train_min_per_epoch": state["train_time"] / 60 / cfg["epochs"],
         "train_samples_per_sec": len(train) * cfg["epochs"] / state["train_time"],
-        "peak_mem_gb": state["peak_mem_gb"], "latency_bs1_ms": lat[1], "latency_bs32_ms": lat[32],
+        "train_min_to_best": sum(state["epoch_times"][:state["best_epoch"]]) / 60,
+        "peak_mem_gb": state["peak_mem_gb"], "peak_mem_infer_gb": lat["peak_mem_infer_gb"],
+        "latency_bs1_ms": lat["bs1_mean"], "latency_bs1_p50_ms": lat["bs1_p50"], "latency_bs1_p95_ms": lat["bs1_p95"],
+        "latency_bs32_ms": lat["bs32_per_item"], "throughput_bs32": lat["bs32_throughput"],
         "test_pred_min": t_test / 60, "n_train": len(train), "n_val": len(val), "n_test": len(test),
         "batch_size": cfg["batch_size"], "precision_mode": "bf16", "gpu": torch.cuda.get_device_name(),
         "finished_at": datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -372,7 +407,7 @@ def run_experiment(cfg, data_dir, out_dir, train_split="train", train_limit=None
     for f in (last_ckpt, best_ckpt):                       # checkpoint dihapus agar disk tidak penuh
         f.unlink(missing_ok=True)
     run_dir.rmdir()
-    del model, optimizer, scheduler
+    del model
     gc.collect()
     torch.cuda.empty_cache()
     print(f"[{rid}] SELESAI | epoch terbaik {state['best_epoch']} | val {cfg['select_metric']} {state['best_score']:.4f} | "

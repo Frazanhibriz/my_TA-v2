@@ -1,0 +1,7 @@
+Teks,Label,Rata-rata,Median,Std,Min,Maks,% > 60 kata
+Comment,Sarkas,10.33,9.0,7.04,0,276,0.06
+Comment,Bukan sarkas,10.59,8.0,13.13,0,2222,0.21
+Comment,Semua,10.46,9.0,10.53,0,2222,0.14
+Parent comment,Sarkas,24.21,14.0,39.25,1,4198,7.32
+Parent comment,Bukan sarkas,24.56,13.0,43.79,1,3055,7.93
+Parent comment,Semua,24.39,14.0,41.58,1,4198,7.62
