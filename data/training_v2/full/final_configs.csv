@@ -1,0 +1,121 @@
+run_id,model,input,level,level_beku,lr,seed,peran,val_macro_f1_rata2_tuning,epochs,locked_at
+V2_comment_roberta_Tall_lr2e-05_s42,roberta,comment,all,semua layer dilatih,2e-05,42,tuning,78.31,3,2026-11-08 20:44
+V2_comment_roberta_Tall_lr2e-05_s43,roberta,comment,all,semua layer dilatih,2e-05,43,tuning,78.31,3,2026-11-08 20:44
+V2_comment_roberta_Tall_lr2e-05_s44,roberta,comment,all,semua layer dilatih,2e-05,44,tuning,78.31,3,2026-11-08 20:44
+V2_comment_roberta_Tall_lr2e-05_s45,roberta,comment,all,semua layer dilatih,2e-05,45,ulangan,78.31,3,2026-11-08 20:44
+V2_comment_roberta_Tall_lr2e-05_s46,roberta,comment,all,semua layer dilatih,2e-05,46,ulangan,78.31,3,2026-11-08 20:44
+V2_comment_roberta_T6_lr3e-05_s42,roberta,comment,6,6 layer + embedding beku,3e-05,42,tuning,78.21,3,2026-11-08 20:44
+V2_comment_roberta_T6_lr3e-05_s43,roberta,comment,6,6 layer + embedding beku,3e-05,43,tuning,78.21,3,2026-11-08 20:44
+V2_comment_roberta_T6_lr3e-05_s44,roberta,comment,6,6 layer + embedding beku,3e-05,44,tuning,78.21,3,2026-11-08 20:44
+V2_comment_roberta_T6_lr3e-05_s45,roberta,comment,6,6 layer + embedding beku,3e-05,45,ulangan,78.21,3,2026-11-08 20:44
+V2_comment_roberta_T6_lr3e-05_s46,roberta,comment,6,6 layer + embedding beku,3e-05,46,ulangan,78.21,3,2026-11-08 20:44
+V2_comment_roberta_T3_lr3e-05_s42,roberta,comment,3,9 layer + embedding beku,3e-05,42,tuning,77.79,3,2026-11-08 20:44
+V2_comment_roberta_T3_lr3e-05_s43,roberta,comment,3,9 layer + embedding beku,3e-05,43,tuning,77.79,3,2026-11-08 20:44
+V2_comment_roberta_T3_lr3e-05_s44,roberta,comment,3,9 layer + embedding beku,3e-05,44,tuning,77.79,3,2026-11-08 20:44
+V2_comment_roberta_T3_lr3e-05_s45,roberta,comment,3,9 layer + embedding beku,3e-05,45,ulangan,77.79,3,2026-11-08 20:44
+V2_comment_roberta_T3_lr3e-05_s46,roberta,comment,3,9 layer + embedding beku,3e-05,46,ulangan,77.79,3,2026-11-08 20:44
+V2_comment_roberta_T0_lr1e-03_s42,roberta,comment,0,12 layer + embedding beku,0.001,42,tuning,67.42,3,2026-11-08 20:44
+V2_comment_roberta_T0_lr1e-03_s43,roberta,comment,0,12 layer + embedding beku,0.001,43,tuning,67.42,3,2026-11-08 20:44
+V2_comment_roberta_T0_lr1e-03_s44,roberta,comment,0,12 layer + embedding beku,0.001,44,tuning,67.42,3,2026-11-08 20:44
+V2_comment_roberta_T0_lr1e-03_s45,roberta,comment,0,12 layer + embedding beku,0.001,45,ulangan,67.42,3,2026-11-08 20:44
+V2_comment_roberta_T0_lr1e-03_s46,roberta,comment,0,12 layer + embedding beku,0.001,46,ulangan,67.42,3,2026-11-08 20:44
+V2_early_roberta_Tall_lr2e-05_s42,roberta,early,all,semua layer dilatih,2e-05,42,tuning,79.53,3,2026-11-08 20:44
+V2_early_roberta_Tall_lr2e-05_s43,roberta,early,all,semua layer dilatih,2e-05,43,tuning,79.53,3,2026-11-08 20:44
+V2_early_roberta_Tall_lr2e-05_s44,roberta,early,all,semua layer dilatih,2e-05,44,tuning,79.53,3,2026-11-08 20:44
+V2_early_roberta_Tall_lr2e-05_s45,roberta,early,all,semua layer dilatih,2e-05,45,ulangan,79.53,3,2026-11-08 20:44
+V2_early_roberta_Tall_lr2e-05_s46,roberta,early,all,semua layer dilatih,2e-05,46,ulangan,79.53,3,2026-11-08 20:44
+V2_early_roberta_T6_lr3e-05_s42,roberta,early,6,6 layer + embedding beku,3e-05,42,tuning,79.46,3,2026-11-08 20:44
+V2_early_roberta_T6_lr3e-05_s43,roberta,early,6,6 layer + embedding beku,3e-05,43,tuning,79.46,3,2026-11-08 20:44
+V2_early_roberta_T6_lr3e-05_s44,roberta,early,6,6 layer + embedding beku,3e-05,44,tuning,79.46,3,2026-11-08 20:44
+V2_early_roberta_T6_lr3e-05_s45,roberta,early,6,6 layer + embedding beku,3e-05,45,ulangan,79.46,3,2026-11-08 20:44
+V2_early_roberta_T6_lr3e-05_s46,roberta,early,6,6 layer + embedding beku,3e-05,46,ulangan,79.46,3,2026-11-08 20:44
+V2_early_roberta_T3_lr3e-05_s42,roberta,early,3,9 layer + embedding beku,3e-05,42,tuning,78.84,3,2026-11-08 20:44
+V2_early_roberta_T3_lr3e-05_s43,roberta,early,3,9 layer + embedding beku,3e-05,43,tuning,78.84,3,2026-11-08 20:44
+V2_early_roberta_T3_lr3e-05_s44,roberta,early,3,9 layer + embedding beku,3e-05,44,tuning,78.84,3,2026-11-08 20:44
+V2_early_roberta_T3_lr3e-05_s45,roberta,early,3,9 layer + embedding beku,3e-05,45,ulangan,78.84,3,2026-11-08 20:44
+V2_early_roberta_T3_lr3e-05_s46,roberta,early,3,9 layer + embedding beku,3e-05,46,ulangan,78.84,3,2026-11-08 20:44
+V2_early_roberta_T0_lr1e-03_s42,roberta,early,0,12 layer + embedding beku,0.001,42,tuning,65.5,3,2026-11-08 20:44
+V2_early_roberta_T0_lr1e-03_s43,roberta,early,0,12 layer + embedding beku,0.001,43,tuning,65.5,3,2026-11-08 20:44
+V2_early_roberta_T0_lr1e-03_s44,roberta,early,0,12 layer + embedding beku,0.001,44,tuning,65.5,3,2026-11-08 20:44
+V2_early_roberta_T0_lr1e-03_s45,roberta,early,0,12 layer + embedding beku,0.001,45,ulangan,65.5,3,2026-11-08 20:44
+V2_early_roberta_T0_lr1e-03_s46,roberta,early,0,12 layer + embedding beku,0.001,46,ulangan,65.5,3,2026-11-08 20:44
+V2_late_roberta_Tall_lr2e-05_s42,roberta,late,all,semua layer dilatih,2e-05,42,tuning,79.25,3,2026-11-08 20:44
+V2_late_roberta_Tall_lr2e-05_s43,roberta,late,all,semua layer dilatih,2e-05,43,tuning,79.25,3,2026-11-08 20:44
+V2_late_roberta_Tall_lr2e-05_s44,roberta,late,all,semua layer dilatih,2e-05,44,tuning,79.25,3,2026-11-08 20:44
+V2_late_roberta_Tall_lr2e-05_s45,roberta,late,all,semua layer dilatih,2e-05,45,ulangan,79.25,3,2026-11-08 20:44
+V2_late_roberta_Tall_lr2e-05_s46,roberta,late,all,semua layer dilatih,2e-05,46,ulangan,79.25,3,2026-11-08 20:44
+V2_late_roberta_T6_lr2e-05_s42,roberta,late,6,6 layer + embedding beku,2e-05,42,tuning,79.11,3,2026-11-08 20:44
+V2_late_roberta_T6_lr2e-05_s43,roberta,late,6,6 layer + embedding beku,2e-05,43,tuning,79.11,3,2026-11-08 20:44
+V2_late_roberta_T6_lr2e-05_s44,roberta,late,6,6 layer + embedding beku,2e-05,44,tuning,79.11,3,2026-11-08 20:44
+V2_late_roberta_T6_lr2e-05_s45,roberta,late,6,6 layer + embedding beku,2e-05,45,ulangan,79.11,3,2026-11-08 20:44
+V2_late_roberta_T6_lr2e-05_s46,roberta,late,6,6 layer + embedding beku,2e-05,46,ulangan,79.11,3,2026-11-08 20:44
+V2_late_roberta_T3_lr3e-05_s42,roberta,late,3,9 layer + embedding beku,3e-05,42,tuning,78.69,3,2026-11-08 20:44
+V2_late_roberta_T3_lr3e-05_s43,roberta,late,3,9 layer + embedding beku,3e-05,43,tuning,78.69,3,2026-11-08 20:44
+V2_late_roberta_T3_lr3e-05_s44,roberta,late,3,9 layer + embedding beku,3e-05,44,tuning,78.69,3,2026-11-08 20:44
+V2_late_roberta_T3_lr3e-05_s45,roberta,late,3,9 layer + embedding beku,3e-05,45,ulangan,78.69,3,2026-11-08 20:44
+V2_late_roberta_T3_lr3e-05_s46,roberta,late,3,9 layer + embedding beku,3e-05,46,ulangan,78.69,3,2026-11-08 20:44
+V2_late_roberta_T0_lr1e-03_s42,roberta,late,0,12 layer + embedding beku,0.001,42,tuning,67.94,3,2026-11-08 20:44
+V2_late_roberta_T0_lr1e-03_s43,roberta,late,0,12 layer + embedding beku,0.001,43,tuning,67.94,3,2026-11-08 20:44
+V2_late_roberta_T0_lr1e-03_s44,roberta,late,0,12 layer + embedding beku,0.001,44,tuning,67.94,3,2026-11-08 20:44
+V2_late_roberta_T0_lr1e-03_s45,roberta,late,0,12 layer + embedding beku,0.001,45,ulangan,67.94,3,2026-11-08 20:44
+V2_late_roberta_T0_lr1e-03_s46,roberta,late,0,12 layer + embedding beku,0.001,46,ulangan,67.94,3,2026-11-08 20:44
+V2_comment_distilbert_Tall_lr2e-05_s42,distilbert,comment,all,semua layer dilatih,2e-05,42,tuning,76.78,3,2026-11-08 20:44
+V2_comment_distilbert_Tall_lr2e-05_s43,distilbert,comment,all,semua layer dilatih,2e-05,43,tuning,76.78,3,2026-11-08 20:44
+V2_comment_distilbert_Tall_lr2e-05_s44,distilbert,comment,all,semua layer dilatih,2e-05,44,tuning,76.78,3,2026-11-08 20:44
+V2_comment_distilbert_Tall_lr2e-05_s45,distilbert,comment,all,semua layer dilatih,2e-05,45,ulangan,76.78,3,2026-11-08 20:44
+V2_comment_distilbert_Tall_lr2e-05_s46,distilbert,comment,all,semua layer dilatih,2e-05,46,ulangan,76.78,3,2026-11-08 20:44
+V2_comment_distilbert_T6_lr2e-05_s42,distilbert,comment,6,embedding beku,2e-05,42,tuning,76.76,3,2026-11-08 20:44
+V2_comment_distilbert_T6_lr2e-05_s43,distilbert,comment,6,embedding beku,2e-05,43,tuning,76.76,3,2026-11-08 20:44
+V2_comment_distilbert_T6_lr2e-05_s44,distilbert,comment,6,embedding beku,2e-05,44,tuning,76.76,3,2026-11-08 20:44
+V2_comment_distilbert_T6_lr2e-05_s45,distilbert,comment,6,embedding beku,2e-05,45,ulangan,76.76,3,2026-11-08 20:44
+V2_comment_distilbert_T6_lr2e-05_s46,distilbert,comment,6,embedding beku,2e-05,46,ulangan,76.76,3,2026-11-08 20:44
+V2_comment_distilbert_T3_lr3e-05_s42,distilbert,comment,3,3 layer + embedding beku,3e-05,42,tuning,76.34,3,2026-11-08 20:44
+V2_comment_distilbert_T3_lr3e-05_s43,distilbert,comment,3,3 layer + embedding beku,3e-05,43,tuning,76.34,3,2026-11-08 20:44
+V2_comment_distilbert_T3_lr3e-05_s44,distilbert,comment,3,3 layer + embedding beku,3e-05,44,tuning,76.34,3,2026-11-08 20:44
+V2_comment_distilbert_T3_lr3e-05_s45,distilbert,comment,3,3 layer + embedding beku,3e-05,45,ulangan,76.34,3,2026-11-08 20:44
+V2_comment_distilbert_T3_lr3e-05_s46,distilbert,comment,3,3 layer + embedding beku,3e-05,46,ulangan,76.34,3,2026-11-08 20:44
+V2_comment_distilbert_T0_lr1e-03_s42,distilbert,comment,0,6 layer + embedding beku,0.001,42,tuning,68.65,3,2026-11-08 20:44
+V2_comment_distilbert_T0_lr1e-03_s43,distilbert,comment,0,6 layer + embedding beku,0.001,43,tuning,68.65,3,2026-11-08 20:44
+V2_comment_distilbert_T0_lr1e-03_s44,distilbert,comment,0,6 layer + embedding beku,0.001,44,tuning,68.65,3,2026-11-08 20:44
+V2_comment_distilbert_T0_lr1e-03_s45,distilbert,comment,0,6 layer + embedding beku,0.001,45,ulangan,68.65,3,2026-11-08 20:44
+V2_comment_distilbert_T0_lr1e-03_s46,distilbert,comment,0,6 layer + embedding beku,0.001,46,ulangan,68.65,3,2026-11-08 20:44
+V2_early_distilbert_Tall_lr2e-05_s42,distilbert,early,all,semua layer dilatih,2e-05,42,tuning,77.63,3,2026-11-08 20:44
+V2_early_distilbert_Tall_lr2e-05_s43,distilbert,early,all,semua layer dilatih,2e-05,43,tuning,77.63,3,2026-11-08 20:44
+V2_early_distilbert_Tall_lr2e-05_s44,distilbert,early,all,semua layer dilatih,2e-05,44,tuning,77.63,3,2026-11-08 20:44
+V2_early_distilbert_Tall_lr2e-05_s45,distilbert,early,all,semua layer dilatih,2e-05,45,ulangan,77.63,3,2026-11-08 20:44
+V2_early_distilbert_Tall_lr2e-05_s46,distilbert,early,all,semua layer dilatih,2e-05,46,ulangan,77.63,3,2026-11-08 20:44
+V2_early_distilbert_T6_lr2e-05_s42,distilbert,early,6,embedding beku,2e-05,42,tuning,77.59,3,2026-11-08 20:44
+V2_early_distilbert_T6_lr2e-05_s43,distilbert,early,6,embedding beku,2e-05,43,tuning,77.59,3,2026-11-08 20:44
+V2_early_distilbert_T6_lr2e-05_s44,distilbert,early,6,embedding beku,2e-05,44,tuning,77.59,3,2026-11-08 20:44
+V2_early_distilbert_T6_lr2e-05_s45,distilbert,early,6,embedding beku,2e-05,45,ulangan,77.59,3,2026-11-08 20:44
+V2_early_distilbert_T6_lr2e-05_s46,distilbert,early,6,embedding beku,2e-05,46,ulangan,77.59,3,2026-11-08 20:44
+V2_early_distilbert_T3_lr3e-05_s42,distilbert,early,3,3 layer + embedding beku,3e-05,42,tuning,76.94,3,2026-11-08 20:44
+V2_early_distilbert_T3_lr3e-05_s43,distilbert,early,3,3 layer + embedding beku,3e-05,43,tuning,76.94,3,2026-11-08 20:44
+V2_early_distilbert_T3_lr3e-05_s44,distilbert,early,3,3 layer + embedding beku,3e-05,44,tuning,76.94,3,2026-11-08 20:44
+V2_early_distilbert_T3_lr3e-05_s45,distilbert,early,3,3 layer + embedding beku,3e-05,45,ulangan,76.94,3,2026-11-08 20:44
+V2_early_distilbert_T3_lr3e-05_s46,distilbert,early,3,3 layer + embedding beku,3e-05,46,ulangan,76.94,3,2026-11-08 20:44
+V2_early_distilbert_T0_lr1e-03_s42,distilbert,early,0,6 layer + embedding beku,0.001,42,tuning,64.73,3,2026-11-08 20:44
+V2_early_distilbert_T0_lr1e-03_s43,distilbert,early,0,6 layer + embedding beku,0.001,43,tuning,64.73,3,2026-11-08 20:44
+V2_early_distilbert_T0_lr1e-03_s44,distilbert,early,0,6 layer + embedding beku,0.001,44,tuning,64.73,3,2026-11-08 20:44
+V2_early_distilbert_T0_lr1e-03_s45,distilbert,early,0,6 layer + embedding beku,0.001,45,ulangan,64.73,3,2026-11-08 20:44
+V2_early_distilbert_T0_lr1e-03_s46,distilbert,early,0,6 layer + embedding beku,0.001,46,ulangan,64.73,3,2026-11-08 20:44
+V2_late_distilbert_Tall_lr2e-05_s42,distilbert,late,all,semua layer dilatih,2e-05,42,tuning,77.62,3,2026-11-08 20:44
+V2_late_distilbert_Tall_lr2e-05_s43,distilbert,late,all,semua layer dilatih,2e-05,43,tuning,77.62,3,2026-11-08 20:44
+V2_late_distilbert_Tall_lr2e-05_s44,distilbert,late,all,semua layer dilatih,2e-05,44,tuning,77.62,3,2026-11-08 20:44
+V2_late_distilbert_Tall_lr2e-05_s45,distilbert,late,all,semua layer dilatih,2e-05,45,ulangan,77.62,3,2026-11-08 20:44
+V2_late_distilbert_Tall_lr2e-05_s46,distilbert,late,all,semua layer dilatih,2e-05,46,ulangan,77.62,3,2026-11-08 20:44
+V2_late_distilbert_T6_lr2e-05_s42,distilbert,late,6,embedding beku,2e-05,42,tuning,77.59,3,2026-11-08 20:44
+V2_late_distilbert_T6_lr2e-05_s43,distilbert,late,6,embedding beku,2e-05,43,tuning,77.59,3,2026-11-08 20:44
+V2_late_distilbert_T6_lr2e-05_s44,distilbert,late,6,embedding beku,2e-05,44,tuning,77.59,3,2026-11-08 20:44
+V2_late_distilbert_T6_lr2e-05_s45,distilbert,late,6,embedding beku,2e-05,45,ulangan,77.59,3,2026-11-08 20:44
+V2_late_distilbert_T6_lr2e-05_s46,distilbert,late,6,embedding beku,2e-05,46,ulangan,77.59,3,2026-11-08 20:44
+V2_late_distilbert_T3_lr3e-05_s42,distilbert,late,3,3 layer + embedding beku,3e-05,42,tuning,77.27,3,2026-11-08 20:44
+V2_late_distilbert_T3_lr3e-05_s43,distilbert,late,3,3 layer + embedding beku,3e-05,43,tuning,77.27,3,2026-11-08 20:44
+V2_late_distilbert_T3_lr3e-05_s44,distilbert,late,3,3 layer + embedding beku,3e-05,44,tuning,77.27,3,2026-11-08 20:44
+V2_late_distilbert_T3_lr3e-05_s45,distilbert,late,3,3 layer + embedding beku,3e-05,45,ulangan,77.27,3,2026-11-08 20:44
+V2_late_distilbert_T3_lr3e-05_s46,distilbert,late,3,3 layer + embedding beku,3e-05,46,ulangan,77.27,3,2026-11-08 20:44
+V2_late_distilbert_T0_lr1e-04_s42,distilbert,late,0,6 layer + embedding beku,0.0001,42,tuning,68.51,3,2026-11-08 20:44
+V2_late_distilbert_T0_lr1e-04_s43,distilbert,late,0,6 layer + embedding beku,0.0001,43,tuning,68.51,3,2026-11-08 20:44
+V2_late_distilbert_T0_lr1e-04_s44,distilbert,late,0,6 layer + embedding beku,0.0001,44,tuning,68.51,3,2026-11-08 20:44
+V2_late_distilbert_T0_lr1e-04_s45,distilbert,late,0,6 layer + embedding beku,0.0001,45,ulangan,68.51,3,2026-11-08 20:44
+V2_late_distilbert_T0_lr1e-04_s46,distilbert,late,0,6 layer + embedding beku,0.0001,46,ulangan,68.51,3,2026-11-08 20:44

@@ -1,0 +1,7 @@
+{
+  "epochs": 3,
+  "aturan": "4 epoch kalau perkiraan <= 145 jam, selain itu 3 epoch",
+  "perkiraan_jam_3_epoch": 164.5,
+  "perkiraan_jam_4_epoch": 216.7,
+  "diputuskan": "2026-11-04 00:40"
+}
