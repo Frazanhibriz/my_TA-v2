@@ -1,6 +1,6 @@
 # Rencana Analisis Eksperimen Versi 2
 
-Dokumen ini ditulis dan di-commit **sebelum training versi 2 dimulai** (3 November 2026). Isinya adalah aturan pemilihan konfigurasi dan rencana uji statistik. Setiap penyimpangan dari rencana ini akan dilaporkan beserta alasannya.
+Dokumen ini ditulis **sebelum training versi 2 dimulai** (3 November 2026), tetapi baru di-commit pada 10 November 2026 (commit 8acb8adf), setelah training selesai dan sebelum data test dibuka. Konfigurasi final (`final_configs.csv`) di-commit pada 10 November 2026 pukul 14.17 (commit 876afcec), juga sebelum data test dibuka di notebook 09. Isinya adalah aturan pemilihan konfigurasi dan rencana uji statistik. Setiap penyimpangan dari rencana ini akan dilaporkan beserta alasannya.
 
 Notebook terkait: `02_preprocessing.ipynb` (split), `03_tokenization.ipynb` (tokenisasi), `08_training_v2.ipynb` (training, Tabel A, penguncian), dan notebook evaluasi (Tabel B, uji statistik).
 

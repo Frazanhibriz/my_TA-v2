@@ -1,0 +1,81 @@
+kelompok,n,model,level,fusion,kenaikan,seed naik
+Semua data,99973,RoBERTa,semua layer,early,1.3070968,5/5
+Semua data,99973,RoBERTa,semua layer,late,0.9093277,5/5
+Semua data,99973,RoBERTa,6 layer,early,1.4006882,5/5
+Semua data,99973,RoBERTa,6 layer,late,0.88006437,5/5
+Semua data,99973,RoBERTa,3 layer,early,1.2957642,5/5
+Semua data,99973,RoBERTa,3 layer,late,1.019571,5/5
+Semua data,99973,RoBERTa,hanya head,early,-2.0502121,0/5
+Semua data,99973,RoBERTa,hanya head,late,0.34771425,5/5
+Semua data,99973,DistilBERT,semua layer,early,0.8385849,5/5
+Semua data,99973,DistilBERT,semua layer,late,0.80557096,5/5
+Semua data,99973,DistilBERT,6 layer,early,0.8237381,5/5
+Semua data,99973,DistilBERT,6 layer,late,0.85665894,5/5
+Semua data,99973,DistilBERT,3 layer,early,0.70423585,5/5
+Semua data,99973,DistilBERT,3 layer,late,1.0220703,5/5
+Semua data,99973,DistilBERT,hanya head,early,-3.6174438,0/5
+Semua data,99973,DistilBERT,hanya head,late,-0.14585571,0/5
+1–3 kata,12303,RoBERTa,semua layer,early,3.4808898,5/5
+1–3 kata,12303,RoBERTa,semua layer,late,2.7099564,5/5
+1–3 kata,12303,RoBERTa,6 layer,early,3.6248932,5/5
+1–3 kata,12303,RoBERTa,6 layer,late,2.9936187,5/5
+1–3 kata,12303,RoBERTa,3 layer,early,3.536113,5/5
+1–3 kata,12303,RoBERTa,3 layer,late,2.8999603,5/5
+1–3 kata,12303,RoBERTa,hanya head,early,0.8391037,5/5
+1–3 kata,12303,RoBERTa,hanya head,late,2.2868524,5/5
+1–3 kata,12303,DistilBERT,semua layer,early,2.731317,5/5
+1–3 kata,12303,DistilBERT,semua layer,late,2.5519166,5/5
+1–3 kata,12303,DistilBERT,6 layer,early,2.6910477,5/5
+1–3 kata,12303,DistilBERT,6 layer,late,2.8781173,5/5
+1–3 kata,12303,DistilBERT,3 layer,early,2.3867097,5/5
+1–3 kata,12303,DistilBERT,3 layer,late,2.86268,5/5
+1–3 kata,12303,DistilBERT,hanya head,early,0.3253792,4/5
+1–3 kata,12303,DistilBERT,hanya head,late,2.3655791,5/5
+4–10 kata,47050,RoBERTa,semua layer,early,1.2800553,5/5
+4–10 kata,47050,RoBERTa,semua layer,late,0.84963685,5/5
+4–10 kata,47050,RoBERTa,6 layer,early,1.5331542,5/5
+4–10 kata,47050,RoBERTa,6 layer,late,0.9058441,5/5
+4–10 kata,47050,RoBERTa,3 layer,early,1.4281387,5/5
+4–10 kata,47050,RoBERTa,3 layer,late,1.0490692,5/5
+4–10 kata,47050,RoBERTa,hanya head,early,-1.8304596,0/5
+4–10 kata,47050,RoBERTa,hanya head,late,0.48654175,5/5
+4–10 kata,47050,DistilBERT,semua layer,early,0.9332153,5/5
+4–10 kata,47050,DistilBERT,semua layer,late,0.8195114,5/5
+4–10 kata,47050,DistilBERT,6 layer,early,0.89634705,5/5
+4–10 kata,47050,DistilBERT,6 layer,late,0.7917038,5/5
+4–10 kata,47050,DistilBERT,3 layer,early,0.6656006,5/5
+4–10 kata,47050,DistilBERT,3 layer,late,0.936879,5/5
+4–10 kata,47050,DistilBERT,hanya head,early,-3.3054702,0/5
+4–10 kata,47050,DistilBERT,hanya head,late,-0.29851836,0/5
+>10 kata,40620,RoBERTa,semua layer,early,0.8998016,5/5
+>10 kata,40620,RoBERTa,semua layer,late,0.6006729,5/5
+>10 kata,40620,RoBERTa,6 layer,early,0.84777987,5/5
+>10 kata,40620,RoBERTa,6 layer,late,0.42586058,5/5
+>10 kata,40620,RoBERTa,3 layer,early,0.73121643,5/5
+>10 kata,40620,RoBERTa,3 layer,late,0.6459152,5/5
+>10 kata,40620,RoBERTa,hanya head,early,-2.8378997,0/5
+>10 kata,40620,RoBERTa,hanya head,late,0.028422546,3/5
+>10 kata,40620,DistilBERT,semua layer,early,0.38652802,5/5
+>10 kata,40620,DistilBERT,semua layer,late,0.4684128,5/5
+>10 kata,40620,DistilBERT,6 layer,early,0.41642302,5/5
+>10 kata,40620,DistilBERT,6 layer,late,0.5584381,5/5
+>10 kata,40620,DistilBERT,3 layer,early,0.4372055,5/5
+>10 kata,40620,DistilBERT,3 layer,late,0.78885347,5/5
+>10 kata,40620,DistilBERT,hanya head,early,-4.245073,0/5
+>10 kata,40620,DistilBERT,hanya head,late,-0.34082335,0/5
+"Comment berulang, label berbeda",2700,RoBERTa,semua layer,early,5.301638,5/5
+"Comment berulang, label berbeda",2700,RoBERTa,semua layer,late,3.9476402,5/5
+"Comment berulang, label berbeda",2700,RoBERTa,6 layer,early,5.897045,5/5
+"Comment berulang, label berbeda",2700,RoBERTa,6 layer,late,4.0923347,5/5
+"Comment berulang, label berbeda",2700,RoBERTa,3 layer,early,4.6361017,5/5
+"Comment berulang, label berbeda",2700,RoBERTa,3 layer,late,3.9345374,5/5
+"Comment berulang, label berbeda",2700,RoBERTa,hanya head,early,5.234548,5/5
+"Comment berulang, label berbeda",2700,RoBERTa,hanya head,late,3.0937905,5/5
+"Comment berulang, label berbeda",2700,DistilBERT,semua layer,early,3.8776557,5/5
+"Comment berulang, label berbeda",2700,DistilBERT,semua layer,late,3.6147819,5/5
+"Comment berulang, label berbeda",2700,DistilBERT,6 layer,early,3.8223214,5/5
+"Comment berulang, label berbeda",2700,DistilBERT,6 layer,late,3.8778877,5/5
+"Comment berulang, label berbeda",2700,DistilBERT,3 layer,early,3.157685,5/5
+"Comment berulang, label berbeda",2700,DistilBERT,3 layer,late,3.6880271,5/5
+"Comment berulang, label berbeda",2700,DistilBERT,hanya head,early,6.532575,5/5
+"Comment berulang, label berbeda",2700,DistilBERT,hanya head,late,5.9689856,5/5
