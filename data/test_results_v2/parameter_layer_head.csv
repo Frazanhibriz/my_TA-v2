@@ -1,0 +1,3 @@
+model,jumlah layer,ukuran hidden,parameter per layer,parameter head,parameter head late fusion,"head tercatat runs.csv, comment saja (juta)","head tercatat runs.csv, late fusion (juta)",initializer_range
+RoBERTa,12,768,7087872,592130,2361602,0.59213,2.361602,0.02
+DistilBERT,6,768,7087872,592130,2361602,0.59213,2.361602,0.02

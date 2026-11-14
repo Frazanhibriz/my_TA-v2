@@ -1,0 +1,4 @@
+biaya,median CV antarseed (%),maks CV antarseed (%)
+waktu training per epoch,1.424569946567921,3.2390410207895965
+latensi batch 1 (p50),1.1405248207598715,4.0444629189296935
+memori GPU puncak saat training,0.11683295848734974,0.21551515315647932

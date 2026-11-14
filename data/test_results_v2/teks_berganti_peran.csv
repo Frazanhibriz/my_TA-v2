@@ -1,0 +1,5 @@
+pemeriksaan,cara,jumlah,% data uji,median kata,% sarkas
+comment uji = parent comment latih,kunci pembanding,2586,2.5866984085703137,2.0,37.741686001546796
+comment uji = parent comment latih,teks sama persis,1116,1.116301401378372,2.0,33.60215053763441
+parent comment uji = comment latih,kunci pembanding,1336,1.3363608174207036,2.0,44.68562874251497
+parent comment uji = comment latih,teks sama persis,620,0.6201674452102067,2.0,45.483870967741936
