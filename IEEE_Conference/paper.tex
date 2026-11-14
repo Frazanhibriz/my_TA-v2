@@ -6,6 +6,7 @@
 \usepackage[T1]{fontenc} % garis bawah pada URL tersalin dengan benar
 \usepackage{url}
 \usepackage{float}
+\usepackage{array}
 \usepackage{textcomp}
 \usepackage{xcolor}
 \usepackage[indonesian]{babel}
@@ -37,73 +38,62 @@ alamat email}
 
 \maketitle
 
-% === SEMENTARA: hanya BAB III yang ditampilkan. Hapus baris \iffalse dan \fi di bawah untuk menampilkan semua bagian lagi ===
-\iffalse
 \begin{abstract}
-Sarkasme menyatakan maksud yang berlawanan dengan arti harfiahnya sehingga sering salah dibaca oleh sistem analisis sentimen. Penelitian ini menganalisis trade-off antara performa dan efisiensi komputasi RoBERTa dan DistilBERT pada 1.000.864 pasangan comment dan parent comment dari Self-Annotated Reddit Corpus (SARC). Tiga strategi input, yaitu comment saja, early fusion, dan late fusion, dibandingkan beserta pembekuan sebagian layer. Konfigurasi dipilih dengan data validasi dan dikunci sebelum skor uji dihitung, lalu konfigurasi utama dijalankan dengan tiga seed dan diuji dengan paired t-test berkoreksi Holm serta bootstrap berkelompok. Macro-F1 tertinggi sebesar 79,62\% diperoleh RoBERTa dengan early fusion, dan RoBERTa unggul 1,65--2,07 poin atas DistilBERT. DistilBERT mempertahankan 97--98\% macro-F1 RoBERTa dengan waktu training, latensi, dan memori training sekitar setengahnya. Parent comment menaikkan macro-F1 sebesar 0,69--1,10 poin. Pada RoBERTa, early fusion lebih tinggi 0,32 poin dan lebih murah daripada late fusion, sedangkan pada DistilBERT skor keduanya berdekatan. Pembekuan 6 dari 12 layer RoBERTa menurunkan macro-F1 0,24 poin dan memangkas waktu training sekitar 45\%, tetapi tidak menurunkan latensi. Temuan ini berlaku untuk anggaran training tiga epoch pada SARC versi seimbang.
+Sarkasme menyatakan maksud yang berbeda dari makna sebenarnya, sehingga sering salah dibaca oleh sistem analisis sentimen. Di Reddit, sebuah comment kadang baru terasa sarkas setelah parent comment, yaitu komentar yang dibalasnya, ikut dibaca, tetapi pengaruh parent comment dan pembekuan layer terhadap performa dan biaya komputasi masih jarang diukur. Penelitian ini membandingkan RoBERTa dan DistilBERT, model yang lebih ringan, pada 1.000.864 pasangan dari Self-Annotated Reddit Corpus (SARC). Input berupa comment saja, early fusion yang menggabungkan keduanya menjadi satu input, atau late fusion yang membaca keduanya terpisah lalu menggabungkan hasilnya. Pembekuan layer (layer freezing), yaitu menahan sebagian layer agar tidak ikut dilatih, diuji pada empat level, dari tanpa pembekuan sampai hanya lapisan klasifikasi yang dilatih. Ke-24 konfigurasi dilatih dengan lima seed dan diuji dengan paired t-test berkoreksi Holm, bootstrap, dan uji kesetaraan two one-sided tests. Macro-F1 tertinggi, 79,38\%, dicapai RoBERTa dengan early fusion. Melatih 6 layer teratas sudah setara dengan melatih semua layer, parent comment konsisten membantu jika layer model ikut dilatih, dan saat semua layer dilatih, DistilBERT mencapai 97,4--98,0\% macro-F1 RoBERTa dengan biaya sekitar separuhnya. Jadi, membekukan sebagian layer dan memakai model yang lebih ringan dapat menghemat biaya deteksi sarkasme dengan sedikit penurunan performa, setidaknya pada training tiga epoch dan SARC versi seimbang.
 \end{abstract}
 
 \begin{IEEEkeywords}
-DistilBERT, deteksi sarkasme, efisiensi komputasi, parent comment, pembekuan layer, RoBERTa
+Deteksi sarkasme, DistilBERT, efisiensi komputasi, parent comment, pembekuan layer, RoBERTa
 \end{IEEEkeywords}
 
-\fi % SEMENTARA: Bab I ditampilkan
 \section{Pendahuluan}
-Sarkasme didefinisikan sebagai bahasa kiasan yang makna harfiahnya berbeda dari maksud penulisnya, dan deteksi sarkasme sebagai tugas menentukan apakah sebuah comment bersifat sarkas atau tidak \cite{hao2023enhanced}. Balasan ``Wah, cepat sekali'' terdengar memuji, tetapi menjadi sindiran jika yang dibalas adalah keluhan ``Paket saya baru sampai setelah sebulan''. Jika tidak dikenali, sarkasme bisa membuat analisis sentimen salah tafsir \cite{prakash2025sarcasm}, dan deteksinya juga dibutuhkan untuk moderasi konten \cite{dubey2026efficient} serta penanganan perundungan siber \cite{grover2026emoji}, \cite{dhumpati2025sarcasm}. Masalahnya, teks tertulis tidak membawa nada suara maupun ekspresi wajah \cite{jimenez2026bert}. Di Reddit, sebuah comment bisa baru terasa sarkas setelah parent comment yang dibalasnya dibaca, dan Self-Annotated Reddit Corpus (SARC) menyediakan pasangan keduanya dalam jumlah besar \cite{khodak2018sarc}.
+Sarkasme adalah bahasa kiasan yang maksudnya berbeda dari arti harfiahnya, dan deteksi sarkasme bertugas menentukan apakah sebuah comment sarkas atau tidak \cite{hao2023enhanced}. Contohnya, balasan ``Wah, cepat sekali'' terdengar seperti pujian, tetapi menjadi sindiran jika yang dibalas adalah keluhan ``Paket saya baru sampai setelah sebulan''. Sarkasme yang tidak dikenali bisa membuat analisis sentimen salah menafsirkan opini \cite{prakash2025sarcasm}, padahal deteksinya dibutuhkan untuk moderasi konten \cite{dubey2026efficient} dan penanganan perundungan siber \cite{grover2026emoji}, \cite{dhumpati2025sarcasm}. Di Reddit, sebuah comment sering baru terasa sarkas setelah parent comment, yaitu komentar yang dibalasnya, ikut dibaca. Self-Annotated Reddit Corpus (SARC) menyediakan pasangan seperti ini dalam jumlah besar \cite{khodak2018sarc}.
 
-Beberapa studi sudah membandingkan RoBERTa dan DistilBERT pada SARC, tetapi kedua model dipakai bersama ringkasan BART dan metadata, sehingga pengaruh model sulit dipisahkan dari komponen tambahan tersebut \cite{dubey2026efficient}, \cite{dubey2025unpacking}. Cara memasukkan konteks juga berbeda-beda antarstudi. Dubey dkk.\ meringkas parent comment lalu menyambungkannya ke input, Hao dkk.\ \cite{hao2023enhanced} menggabungkan konteks pengguna dan forum pada tingkat representasi, sedangkan Zhang dkk.\ \cite{zhang2025enhancing} tidak menyebut parent comment sama sekali. Shangipour Ataei dkk.\ \cite{ataeii2020transformers} memang pernah membandingkan konteks yang disambung dengan model yang membaca konteks secara terpisah, tetapi model, panjang input, dan jumlah epoch yang dipakai berbeda. Pada studi yang ditinjau, cara-cara tersebut belum dibandingkan pada potongan teks yang sama. Selain memakai model yang lebih kecil, biaya training juga bisa ditekan dengan membekukan sebagian layer \cite{ardakani2024slimfit}, tetapi studi deteksi sarkasme yang ditinjau tidak melaporkan pengaruh jumlah layer yang dibekukan terhadap performa maupun biayanya. Padahal, RoBERTa \cite{liu2019roberta} umumnya akurat tetapi lebih besar, DistilBERT \cite{sanh2019distilbert} lebih ringan, dan sumber daya komputasi sering terbatas \cite{treviso2023efficient}. Karena itu, pilihan model, cara memasukkan konteks, dan jumlah layer yang dilatih perlu dinilai dari sisi performa dan biaya sekaligus.
+Model transformer seperti BERT, RoBERTa, dan DistilBERT sudah dibandingkan untuk deteksi sarkasme \cite{jimenez2026bert}. Pada SARC, RoBERTa dan DistilBERT pernah dibandingkan bersama ringkasan BART dan metadata, sehingga peran model sulit dipisahkan dari komponen tambahan itu \cite{dubey2026efficient}, \cite{dubey2025unpacking}. Shangipour Ataei dkk.\ \cite{ataeii2020transformers} membandingkan konteks yang digabung dengan comment dan konteks yang dibaca terpisah, tetapi model, panjang input, dan jumlah epoch-nya berbeda. Dari sisi biaya, training bisa dihemat dengan membekukan sebagian layer, yaitu menahan bobotnya agar tidak ikut dilatih \cite{ardakani2024slimfit}, tetapi studi deteksi sarkasme yang ditinjau belum melaporkan pengaruhnya terhadap performa maupun biaya. Padahal, RoBERTa \cite{liu2019roberta} umumnya akurat tetapi berat, DistilBERT \cite{sanh2019distilbert} lebih ringan, dan sumber daya komputasi sering terbatas \cite{treviso2023efficient}. Jadi, early fusion dan late fusion belum dibandingkan pada potongan teks yang sama, biayanya belum diukur bersama pembekuan layer, dan pembekuan layer belum dibandingkan dengan distilasi.
 
-Penelitian ini tidak mengusulkan model baru, tetapi mengevaluasi RoBERTa dan DistilBERT secara empiris pada sekitar satu juta pasangan comment dan parent comment dari SARC, dengan prapemrosesan ringan dan tanpa komponen tambahan, untuk menjawab empat pertanyaan berikut.
+Penelitian ini tidak mengusulkan model baru, tetapi mengevaluasi RoBERTa dan DistilBERT secara empiris pada sekitar satu juta pasangan comment dan parent comment dari SARC, dengan prapemrosesan ringan dan tanpa komponen tambahan. Ada empat pertanyaan yang ingin dijawab:
 \begin{enumerate}
 \item Apakah jumlah layer yang dibekukan memengaruhi performa deteksi sarkasme?
 \item Apakah penambahan parent comment sebagai input memengaruhi performa deteksi sarkasme?
 \item Strategi fusion mana, early fusion atau late fusion, yang memberikan performa terbaik?
-\item Bagaimana trade-off antara performa dan biaya komputasi (waktu training, latensi, memori GPU, dan jumlah parameter), dan pada kondisi apa RoBERTa atau DistilBERT lebih sesuai digunakan?
+\item Bagaimana trade-off antara performa dan biaya komputasi, dan kapan RoBERTa atau DistilBERT lebih sesuai digunakan?
 \end{enumerate}
-Pertanyaan keempat penting karena skor yang lebih tinggi belum tentu sepadan dengan biayanya. Jika selisih performanya kecil tetapi biayanya jauh berbeda, model yang lebih ringan bisa menjadi pilihan yang lebih masuk akal. Kontribusi penelitian ini adalah sebagai berikut.
+Kontribusi penelitian ini adalah sebagai berikut.
 \begin{itemize}
-\item Perbandingan terkontrol tanpa comment maupun parent comment yang sama di data latih dan data uji (pembagian data per kelompok, pemilihan learning rate tanpa data uji, lima seed, dan koreksi Holm).
-\item Pembekuan layer yang disetarakan berdasarkan jumlah parameter yang dilatih.
-\item Pengukuran performa dan biaya tiga strategi input dengan potongan teks yang identik.
+\item Perbandingan terkontrol dengan data yang dibagi per kelompok, learning rate yang dipilih tanpa data uji, lima seed per konfigurasi, dan koreksi Holm.
+\item Pembekuan layer yang disamakan menurut jumlah parameter dilatih, sehingga RoBERTa dan DistilBERT bisa dibandingkan langsung.
+\item Pengukuran performa dan biaya tiga strategi input pada potongan teks yang identik.
 \end{itemize}
 
 \section{Penelitian Terkait}
 \label{sec:related}
 
-\subsection{Model, Fusion, dan Pembekuan Layer}
-DistilBERT 40\% lebih kecil dan 60\% lebih cepat saat inferensi daripada BERT, dengan tetap mempertahankan 97\% kemampuan pemahaman bahasanya \cite{sanh2019distilbert}. Parent comment bisa digabung dengan comment sebagai satu input (early fusion), atau keduanya dibaca terpisah lalu representasinya digabung (late fusion), misalnya dengan cara Conneau dkk.\ \cite{conneau2017infersent}. Membekukan sebagian layer dapat digolongkan sebagai fine-tuning selektif, karena hanya sebagian parameter yang dilatih \cite{han2024peft}. SlimFit \cite{ardakani2024slimfit} membekukan hingga 95\% layer dan menurunkan memori GPU rata-rata 2,2 kali dengan penurunan akurasi rata-rata 0,2\%, tetapi tidak dibandingkan dengan model hasil distilasi maupun diuji pada deteksi sarkasme. Jiménez dkk.\ \cite{jimenez2026bert} membandingkan lima model berbasis BERT dengan hyperparameter bawaan dan 1--2 epoch tanpa menguji konteks percakapan. DistilBERT menjadi yang tercepat, sedangkan RoBERTa hampir tidak mengenali kelas sarkas pada iSarcasmEval (F1 kelas sarkas 0\% dan 0,97\%). Penulisnya sendiri menyarankan tuning hyperparameter.
+DistilBERT adalah hasil distilasi BERT, yaitu model kecil yang dilatih untuk meniru model besar. Ukurannya 40\% lebih kecil dan 60\% lebih cepat saat inferensi, dengan tetap mempertahankan 97\% kemampuan BERT \cite{sanh2019distilbert}. Parent comment dapat digabung dengan comment menjadi satu input (early fusion), atau keduanya dibaca terpisah lalu representasinya digabung (late fusion) seperti pada Conneau dkk.\ \cite{conneau2017infersent}. Membekukan sebagian layer termasuk fine-tuning selektif \cite{han2024peft}. SlimFit \cite{ardakani2024slimfit} mampu membekukan hingga 95\% layer dan mengurangi memori GPU rata-rata 2,2 kali dengan penurunan akurasi rata-rata 0,2\%, tetapi tidak dibandingkan dengan model hasil distilasi. Jadi, belum diketahui apakah RoBERTa yang dibekukan sebagian bisa menyaingi DistilBERT.
 
-\subsection{Deteksi Sarkasme pada SARC}
-Hao dkk.\ \cite{hao2023enhanced} menggabungkan representasi comment dari Bi-LSTM dengan representasi pengguna dan forum, dan memperoleh akurasi 0,69 pada SARC Main balanced, tetapi model usulannya tidak berbasis transformer (BERT hanya menjadi pembanding). Dubey dkk.\ \cite{dubey2025unpacking} menyambungkan ringkasan BART dari parent comment dan percakapan sebelumnya dengan comment dan metadata sebagai input RoBERTa atau DistilBERT. Penambahan konteks parent--child menaikkan F1 SARC dari 68,2\% menjadi 75,0\%. Dubey dkk.\ \cite{dubey2026efficient} kemudian membandingkan kedua model dengan cara serupa, dengan waktu training 8,1 jam untuk RoBERTa dan 4,6 jam untuk DistilBERT, tetapi selisih F1 keduanya (2,6 poin) tidak signifikan ($p = 0{,}064$). Angka F1 SARC pada kedua studi juga tidak konsisten antarbagian, yaitu 49\% berbanding 68,2\% sebagai titik awal pada studi pertama, serta 95,6\% dan 93,0\% berbanding 68,7--77,5\% pada studi kedua. Zhang dkk.\ \cite{zhang2025enhancing} memperoleh F1 0,917 dengan BERT dan multi-head attention, lebih tinggi daripada beberapa LLM yang dibandingkan, tetapi tidak menyebut pemakaian parent comment. Pembagian datanya juga kurang konsisten, karena disebut 80/20 untuk training dan validasi, tetapi evaluasinya disebut memakai data uji terpisah.
-
-Ketiga studi berbasis transformer tersebut mengubah teks menjadi huruf kecil dan membuang tanda baca atau karakter khusus, padahal keduanya bisa menjadi petunjuk sarkasme \cite{prakash2025sarcasm}. Dubey dkk.\ \cite{dubey2026efficient} dan Zhang dkk.\ \cite{zhang2025enhancing} juga menyebut data dari halaman Kaggle yang sama dengan penelitian ini berukuran sekitar 1,3 juta comment. Angka itu sebenarnya jumlah comment sarkas pada SARC lengkap \cite{khodak2018sarc}, sedangkan berkas versi seimbangnya berisi 1.010.826 pasangan.
-
-\subsection{Celah dan Posisi Penelitian}
-Jadi, pada studi yang ditinjau, early fusion dan late fusion belum dibandingkan langsung pada potongan teks yang sama, studi yang mengukur biaya belum membandingkan strategi fusion maupun pembekuan layer, dan pembekuan layer belum dibandingkan dengan distilasi. Ketiga celah ini dijawab melalui pertanyaan penelitian dan kontribusi pada Bagian~I.
+Pada SARC, Hao dkk.\ \cite{hao2023enhanced} memakai Bi-LSTM, bukan transformer, dengan konteks pengguna dan forum, dan memperoleh akurasi 0,69 pada SARC Main balanced. Dubey dkk.\ \cite{dubey2025unpacking} memasukkan ringkasan BART dari parent comment dan percakapan sebelumnya, comment, dan metadata ke RoBERTa atau DistilBERT, dan konteks parent--child menaikkan F1 pada SARC dari 68,2\% menjadi 75,0\%. Dubey dkk.\ \cite{dubey2026efficient} juga membandingkan kedua model dengan cara serupa, dan selisih F1 keduanya sebesar 2,6 poin tidak signifikan ($p = 0{,}064$). Zhang dkk.\ \cite{zhang2025enhancing} memperoleh F1 0,917 dengan BERT dan multi-head attention, tetapi tidak menyebut pemakaian parent comment. Ketiga studi transformer ini mengubah teks menjadi huruf kecil dan membuang tanda baca atau karakter khusus, padahal huruf kapital dan tanda baca bisa menjadi petunjuk sarkasme \cite{prakash2025sarcasm}. Dubey dkk.\ \cite{dubey2026efficient} dan Zhang dkk.\ \cite{zhang2025enhancing} juga menyebut berkas Kaggle yang sama berisi sekitar 1,3 juta comment, padahal angka itu adalah jumlah comment sarkas pada SARC lengkap \cite{khodak2018sarc}. Sebaliknya, penelitian ini mempertahankan huruf kapital dan tanda baca tanpa komponen tambahan.
 
 \section{Metode}
-
 \subsection{Pengumpulan Data}
 \label{sec:data}
-Data penelitian ini berasal dari Self-Annotated Reddit Corpus (SARC). Seperti dijelaskan Khodak dkk.\ \cite{khodak2018sarc}, label sarkas di SARC tidak dibuat oleh anotator independen, melainkan oleh penulis comment itu sendiri dengan menambahkan ``/s'' di akhir comment. Tidak semua pengguna Reddit memakai penanda ini, sehingga sebagian label bisa saja salah. Pembuat SARC lalu memeriksa secara manual 500 comment sarkas dan 500 comment bukan sarkas. Hasilnya, ada 1,0\% false positive (``/s'' ternyata bagian dari kalimat, misalnya ``you forgot the /s'') dan 2,0\% false negative (comment jelas sarkas tetapi tidak diberi penanda). Menurut mereka, kesalahan sebesar ini masih tergolong kecil untuk data yang seimbang.
-
-Penelitian ini memakai \texttt{train-\allowbreak balanced-\allowbreak sarcasm.csv}, versi seimbang SARC yang diunggah D.~Ofer ke Kaggle \cite{oferkaggle}. Data ini berisi 1.010.826 pasangan comment dan parent comment, terdiri atas 505.413 sarkas dan 505.413 bukan sarkas. Komposisi tersebut sedikit berubah setelah pembersihan. Dari sepuluh kolom yang ada, hanya comment, parent comment, dan label yang digunakan.
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
-\includegraphics[width=\columnwidth]{fig_statistik_teks}
-\caption{Statistik jumlah kata data mentah per label (505.413 baris per label). Kedua panel memakai skala sumbu yang sama. Nilai maksimum tidak ditampilkan, yaitu 2.222 kata untuk comment dan 4.198 kata untuk parent comment.}
-\label{fig:statistik}
+\includegraphics[width=\columnwidth]{fig_text_length}
+\caption{Rata-rata (mean), median, dan simpangan baku (std) jumlah kata pada data mentah untuk setiap label.}
+\label{fig:panjang}
 \end{figure}
-
-Gambar~\ref{fig:statistik} memperlihatkan bahwa comment jauh lebih pendek daripada parent comment, dengan median 9 kata berbanding 14 kata. Rata-rata dan median panjang comment sarkas juga hampir sama dengan comment bukan sarkas, sehingga panjang comment saja belum cukup untuk membedakan keduanya.
+Data penelitian ini berasal dari SARC. Label sarkasnya dibuat sendiri oleh penulis comment dengan menambahkan penanda ``/s'' di akhir comment, sehingga sebagian label mungkin keliru. Khodak dkk.\ \cite{khodak2018sarc} memeriksa secara manual 500 comment berlabel sarkas dan 500 berlabel bukan sarkas, lalu menemukan 1,0\% false positive dan 2,0\% false negative, yang menurut mereka masih kecil untuk versi seimbang yang juga dipakai di sini. Berkas yang digunakan adalah \texttt{train-\allowbreak balanced-\allowbreak sarcasm.csv} dari Kaggle,\footnote{\url{https://www.kaggle.com/datasets/danofer/sarcasm}, versi 4, diunduh 5 Oktober 2026.} berisi 1.010.826 pasangan comment dan parent comment dengan 505.413 pasangan untuk setiap label. Gambar~\ref{fig:panjang} menunjukkan bahwa comment jauh lebih pendek dan lebih seragam daripada parent comment, dengan median 8--9 berbanding 13--14 kata. Rata-rata dan median kedua label hampir sama, sehingga panjang teks saja tidak cukup untuk membedakan sarkas dan bukan sarkas.
 
 \subsection{Prapemrosesan dan Pembagian Data}
 \label{sec:prapemrosesan}
+Prapemrosesan dibuat seminimal mungkin. Huruf kapital dan tanda baca dipertahankan karena keduanya bisa menjadi petunjuk sarkasme \cite{prakash2025sarcasm}, dan teks tidak melalui stemming maupun lematisasi. Pembersihan hanya mengembalikan kode HTML ke karakter aslinya, mengganti tautan Markdown dengan teksnya, menghapus URL dan tag HTML, serta merapikan spasi.
+
+Setelah itu, baris bermasalah dibuang dalam lima tahap seperti pada Tabel~\ref{tab:data}. Setiap teks diberi kunci pembanding, yaitu salinan huruf kecil tanpa tanda baca dan simbol yang hanya dipakai untuk mencari teks kembar, sehingga ``Yes.'' dan ``yes'' dianggap sama. Pasangan yang muncul lebih dari sekali dengan label berbeda dibuang seluruhnya, sedangkan pasangan kembar berlabel sama disimpan satu saja.
+
 \begin{table}[!htbp]
-\caption{Jumlah Baris yang Dibuang dan Pembagian Data}
+\caption{Jumlah baris yang dibuang dan pembagian data}
 \label{tab:data}
 \centering
+\footnotesize
 \begin{tabular}{lrr}
 \hline
 Tahap & Dibuang & Sisa \\
@@ -113,7 +103,7 @@ Comment kosong & 55 & 1.010.771 \\
 Kosong setelah dibersihkan & 9 & 1.010.762 \\
 Label bertentangan & 142 & 1.010.620 \\
 Pasangan duplikat & 1.157 & 1.009.463 \\
-Sisa penghapusan ``/s'' & 8.599 & 1.000.864 \\
+Artefak ``/s'' & 8.599 & 1.000.864 \\
 \hline
 Bagian data & Pasangan & Sarkas (\%) \\
 \hline
@@ -124,172 +114,177 @@ Uji & 99.973 & 50,39 \\
 \end{tabular}
 \end{table}
 
-Prapemrosesan sengaja dibuat sesedikit mungkin. Karena huruf kapital (misalnya ``GREAT'') dan tanda baca bisa menjadi petunjuk sarkasme (Bagian~\ref{sec:related}), keduanya tidak diubah, dan teks tidak melalui stemming maupun lematisasi. Pembersihan hanya dilakukan pada sisa format web, yaitu entitas HTML didekode dua kali, tautan Markdown diganti teks tautannya, URL dan tag HTML dihapus, lalu spasi dirapikan. Pada data akhir, hanya 2.942 comment (0,29\%) dan 7.282 parent comment (0,73\%) yang berubah.
+Tahap terakhir menangani contoh ``you forgot the /s'' dari Khodak dkk.\ \cite{khodak2018sarc}, yaitu balasan yang hanya mengingatkan bahwa penanda ``/s'' lupa ditulis. Setelah penanda ``/s'' dihapus, balasan seperti ini tersisa sebagai ``You forgot the'' berlabel sarkas dan bisa menjadi petunjuk palsu. Regex menemukan 8.599 comment berpola seperti itu dengan panjang paling banyak delapan kata, dan 99,8\% di antaranya berlabel sarkas. Pencarian sengaja tidak melihat label agar tidak muncul jalan pintas baru, sehingga 19 baris bukan sarkas ikut terbuang, dan pengaruh langkah ini belum diuji. Data akhir berisi 1.000.864 pasangan dengan 49,59\% sarkas.
 
-Baris yang bermasalah kemudian dibuang dalam lima tahap (Tabel~\ref{tab:data}), dimulai dari baris yang comment atau parent comment-nya kosong. Supaya teks yang sama tetapi ditulis sedikit berbeda tetap dikenali, setiap teks diberi kunci pembanding. Kunci ini dibuat dari salinan teks yang diubah ke huruf kecil, lalu semua karakter selain huruf, angka, dan spasi diganti spasi. Contohnya, ``Yes.'' dan ``yes'' sama-sama memiliki kunci ``yes''. Kunci ini tidak dibaca model, dan hanya dipakai untuk mencari duplikat, mengenali sisa ``/s'', dan membentuk kelompok saat data dibagi. Jika satu pasangan comment dan parent comment muncul lebih dari sekali dengan label berbeda, semua salinannya dibuang karena labelnya tidak bisa dipastikan. Jika labelnya sama, hanya satu yang disimpan agar contoh tersebut tidak terhitung berulang kali.
+Data dibagi per kelompok, bukan per baris, karena comment pendek seperti ``Yes.'' membalas banyak parent comment dan satu parent comment bisa dibalas berkali-kali. Baris yang comment atau parent comment-nya sama menurut kunci pembanding digabung menjadi satu kelompok, dan satu kelompok selalu masuk ke bagian data yang sama. Balasan umum seperti ``Yes'' dan ``Thanks!'' menyatukan 36.065 baris menjadi satu kelompok dengan 31,51\% sarkas, yang bisa mengisi lebih dari sepertiga data validasi atau uji. Oleh karena itu, sesuai aturan yang dibuat sebelum pembagian, kelompok yang lebih besar dari 0,5\% data dimasukkan utuh ke data latih, dan hanya kelompok ini yang memenuhinya. Sisa 904.073 kelompok dibagi acak 80/10/10 dengan seed 42 sambil menjaga proporsi label.
 
-Tahap terakhir menangani false positive seperti ``you forgot the /s'' (Bagian~\ref{sec:data}). Karena ``/s'' sudah tidak ada di teks, balasan seperti itu hanya tersisa sebagai ``You forgot the'', tetapi tetap berlabel sarkas. Comment semacam ini dicari dengan pola regex, yaitu comment paling banyak delapan kata yang seluruh isinya mengikuti pola seperti ``you forgot the'', ``you dropped this'', atau ``I think you forgot to add''. Comment yang dilanjutkan kata benda, misalnya ``You forgot the milk'', tidak ikut terambil. Pola ini menemukan 8.599 baris, dan 99,8\% di antaranya berlabel sarkas. Jika tetap dipakai, model bisa menebak label hanya dari potongan kalimat ini tanpa memahami isi comment. Ada 19 baris bukan sarkas yang ikut terbuang, dan pengaruh langkah ini terhadap hasil belum diuji. Pada akhirnya tersisa 1.000.864 pasangan, yaitu 496.362 sarkas (49,59\%) dan 504.502 bukan sarkas (50,41\%).
-
-Data tidak dibagi secara acak per baris, karena comment pendek seperti ``Yes.'' bisa muncul di bawah banyak parent comment, dan satu parent comment bisa dibalas beberapa kali. Jika parent comment yang sama ada di data latih dan data uji, model sudah lebih dulu mengenal konteksnya. Untuk menghindarinya, baris yang memiliki kunci comment atau kunci parent comment yang sama digabung menjadi satu kelompok. Sebagai contoh, jika ``Yes.'' membalas parent A dan B, sementara B juga dibalas ``No.'', ketiga baris tersebut berada dalam satu kelompok, dan satu kelompok selalu masuk ke bagian data yang sama. Ada satu kelompok yang sangat besar, yaitu 36.065 baris dengan 31,51\% sarkas, yang terbentuk dari balasan umum seperti ``Yes'' dan ``Thanks!''. Kelompok ini dimasukkan utuh ke data latih, sehingga proporsi sarkas data latih sedikit lebih rendah. Kelompok sisanya dibagi dengan seed 42 sambil menjaga perbandingan sarkas dan bukan sarkas di setiap bagian, sampai seluruh data terbagi 80/10/10. Hasilnya (Tabel~\ref{tab:data}), tidak ada kunci comment, kunci parent comment, maupun kelompok yang sama di dua bagian data. Satu penulis comment tetap mungkin muncul di lebih dari satu bagian karena pemisahan per penulis tidak dilakukan.
+Setelah pembagian, tidak ada comment, parent comment, maupun kelompok yang sama di dua bagian data. Pemeriksaan ini hanya membandingkan teks pada peran yang sama, sehingga 2.586 comment uji (2,59\%) masih muncul sebagai parent comment di data latih, walaupun tanpa label. Akun penulis juga tidak dijadikan dasar pembagian, sehingga 68.019 akun menulis comment di data latih dan uji.
 
 \subsection{Strategi Input dan Model}
 \label{sec:model}
-Peran parent comment diuji melalui tiga strategi input. Pada strategi comment saja, model hanya menerima comment. Pada early fusion, parent comment dan comment digabung menjadi satu input dengan parent comment di depan, lalu dipisahkan oleh token khusus dari tokenizer masing-masing model, yaitu \texttt{<s>~parent~</s></s>~comment~</s>} untuk RoBERTa dan \texttt{[CLS]~parent~[SEP]~comment~[SEP]} untuk DistilBERT. Karena kedua teks berada dalam satu input, attention dapat langsung menghubungkan kata-kata di antara keduanya. Segment ID tidak digunakan karena RoBERTa dan DistilBERT memang tidak memiliki token type ID \cite{hfdocs}. Pada late fusion, kedua teks dibaca terpisah oleh encoder yang sama, yaitu tumpukan layer transformer model dengan bobot yang sama untuk kedua teks. Keluaran keduanya kemudian digabung mengikuti cara Conneau dkk.\ \cite{conneau2017infersent}:
+Peran parent comment diuji dengan tiga strategi input. Pada comment saja, model hanya membaca comment. Pada early fusion, parent comment dan comment digabung menjadi satu input dengan format pasangan segmen RoBERTa \cite{liu2019roberta}:
+\begin{equation}
+\begin{aligned}
+x_{\mathrm{RoBERTa}} &= \texttt{<s>}\; p \;\texttt{</s></s>}\; c \;\texttt{</s>},\\
+x_{\mathrm{DistilBERT}} &= \texttt{[CLS]}\; p \;\texttt{[SEP]}\; c \;\texttt{[SEP]},
+\end{aligned}
+\label{eq:early}
+\end{equation}
+dengan $p$ dan $c$ adalah token parent comment dan comment. Pada late fusion, encoder yang sama dijalankan terpisah untuk parent comment dan comment, lalu keluarannya digabung dengan cara Conneau dkk.\ \cite{conneau2017infersent}:
 \begin{equation}
 \mathbf{z} = [\,\mathbf{h}_c;\ \mathbf{h}_p;\ |\mathbf{h}_c - \mathbf{h}_p|;\ \mathbf{h}_c \odot \mathbf{h}_p\,]
 \label{eq:late}
 \end{equation}
-Huruf $\mathbf{h}_c$ adalah vektor keluaran encoder pada token pertama comment (\texttt{<s>} atau \texttt{[CLS]}), sedangkan $\mathbf{h}_p$ adalah vektor yang sama untuk parent comment. Setiap vektor berisi 768 angka, sesuai ukuran hidden kedua model. Tanda $;$ menunjukkan vektor yang disambung berurutan, $|\mathbf{h}_c - \mathbf{h}_p|$ adalah selisih mutlak per elemen, dan $\mathbf{h}_c \odot \mathbf{h}_p$ adalah hasil kali per elemen. Conneau dkk.\ menggunakan ketiga operasi ini untuk menangkap hubungan antara dua kalimat. Vektor $\mathbf{z}$ yang dihasilkan berisi $4 \times 768 = 3.072$ angka dan menjadi input head klasifikasi.
+dengan $\mathbf{h}_c$ dan $\mathbf{h}_p$ adalah vektor 768 dimensi dari token pertama comment dan parent comment, dan $\odot$ perkalian per elemen.
 
-Setiap input dibatasi maksimal 256 token. Bila melebihi batas, bagian akhir parent comment yang dipotong lebih dulu. Comment hanya ikut terpotong jika panjangnya sendiri melebihi 251 token pada RoBERTa atau 252 token pada DistilBERT, dan kasus ini paling banyak hanya 0,01\% data. Pemotongan parent ini sama dengan strategi \textit{only\_first} pada pustaka Transformers \cite{wolf2020transformers}, \cite{hfdocs}. Pengecekan pada 20.000 pasangan data latih yang comment-nya tidak terpotong menunjukkan hasil yang sama persis dengan tokenizer bawaan, baik untuk RoBERTa maupun DistilBERT. Secara keseluruhan, pasangan yang terpotong hanya 0,82--1,03\%. Potongan token yang sama dipakai oleh ketiga strategi, termasuk kedua cabang late fusion, sehingga teks yang dibaca model tetap sama antarstrategi.
+Panjang input dibatasi 256 token. Jika lebih panjang, bagian akhir parent comment dipotong lebih dulu, seperti strategi \textit{only\_first} pada Transformers \cite{wolf2020transformers}. Comment terpotong pada kurang dari 0,01\% data, sedangkan pasangan terpotong pada 0,82--0,87\% (RoBERTa) dan 0,96--1,03\% (DistilBERT). Ketiga strategi memakai potongan token yang sama persis, jadi perbedaan hasilnya bukan karena isi teks yang berbeda.
 
-Model yang dibandingkan adalah RoBERTa-base dan DistilBERT-base-cased. RoBERTa memakai konfigurasi BERT-base dengan 12 layer, ukuran hidden 768, dan 12 attention head \cite{liu2019roberta}. DistilBERT memakai arsitektur umum BERT, tetapi jumlah layernya dikurangi setengah \cite{sanh2019distilbert}, sehingga tersisa 6 layer dengan ukuran yang sama. Versi cased dipilih karena model ini membedakan huruf kapital, misalnya ``english'' dan ``English'' \cite{hfdocs}, sehingga huruf kapital yang sudah dipertahankan saat prapemrosesan tetap bisa dimanfaatkan model.
+\begin{table*}[t]
+\caption{Skor data uji setiap konfigurasi, rata-rata lima seed (\%)}
+\renewcommand{\arraystretch}{0.9}
+\label{tab:hasil}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccccccc@{}}
+\hline
+ & & \multicolumn{5}{c}{RoBERTa} & & \multicolumn{5}{c}{DistilBERT} \\
+\cline{3-7} \cline{9-13}
+Input & Layer yang dilatih & Accuracy & Precision & Recall & F1 & Macro-F1 & & Accuracy & Precision & Recall & F1 & Macro-F1 \\
+\hline
+Comment saja & semua & 78,08 & 78,16 & 78,42 & 78,29 & 78,08 $\pm$ 0,03 & & 76,49 & 77,69 & 74,87 & 76,24 & 76,48 $\pm$ 0,06 \\
+ & 6 & 77,95 & 78,55 & 77,37 & 77,95 & 77,95 $\pm$ 0,06 & & 76,46 & 77,70 & 74,78 & 76,20 & 76,46 $\pm$ 0,10 \\
+ & 3 & 77,44 & 78,27 & 76,47 & 77,36 & 77,44 $\pm$ 0,06 & & 76,02 & 77,02 & 74,71 & 75,84 & 76,01 $\pm$ 0,09 \\
+ & 0 (hanya head) & 67,28 & 69,35 & 62,85 & 65,93 & 67,22 $\pm$ 0,05 & & 68,38 & 70,19 & 64,76 & 67,37 & 68,35 $\pm$ 0,06 \\
+\hline
+Early fusion & semua & 79,40 & 78,46 & 81,49 & 79,94 & \textbf{79,38} $\pm$ 0,12 & & 77,32 & 77,97 & 76,68 & 77,31 & \textbf{77,32} $\pm$ 0,13 \\
+ & 6 & 79,35 & 79,32 & 79,85 & 79,58 & 79,35 $\pm$ 0,08 & & 77,28 & 77,52 & 77,36 & 77,44 & 77,28 $\pm$ 0,09 \\
+ & 3 & 78,74 & 78,91 & 78,90 & 78,90 & 78,74 $\pm$ 0,09 & & 76,72 & 77,11 & 76,51 & 76,81 & 76,72 $\pm$ 0,07 \\
+ & 0 (hanya head) & 65,24 & 67,19 & 60,63 & 63,73 & 65,17 $\pm$ 0,11 & & 64,78 & 66,46 & 60,77 & 63,49 & 64,73 $\pm$ 0,04 \\
+\hline
+Late fusion & semua & 78,99 & 78,44 & 80,43 & 79,42 & 78,99 $\pm$ 0,07 & & 77,29 & 77,97 & 76,64 & 77,27 & 77,29 $\pm$ 0,11 \\
+ & 6 & 78,83 & 78,98 & 79,04 & 79,00 & 78,83 $\pm$ 0,05 & & 77,32 & 78,15 & 76,38 & 77,23 & 77,31 $\pm$ 0,10 \\
+ & 3 & 78,46 & 78,79 & 78,35 & 78,57 & 78,46 $\pm$ 0,04 & & 77,04 & 77,62 & 76,49 & 77,05 & 77,04 $\pm$ 0,04 \\
+ & 0 (hanya head) & 67,60 & 69,02 & 64,84 & 66,84 & 67,57 $\pm$ 0,04 & & 68,22 & 69,67 & 65,42 & 67,48 & 68,20 $\pm$ 0,03 \\
+\hline
+\end{tabular*}
+\end{table*}
 
-Head klasifikasi adalah lapisan teratas model yang mengubah vektor dari encoder menjadi skor untuk kelas sarkas dan bukan sarkas. Strategi comment saja dan early fusion memakai head bawaan masing-masing model \cite{hfdocs}. Head RoBERTa terdiri atas dropout 0,1, linear $768 \rightarrow 768$, $\tanh$, dropout 0,1, dan linear $768 \rightarrow 2$, sedangkan head DistilBERT terdiri atas linear $768 \rightarrow 768$, ReLU, dropout 0,2, dan linear $768 \rightarrow 2$. Late fusion memakai susunan yang sama. Perbedaannya hanya pada layer linear pertama yang menerima $\mathbf{z}$, sehingga ukurannya menjadi $3.072 \rightarrow 768$. Karena keluarannya tetap 768, layer-layer berikutnya tidak perlu diubah. Bobot head late fusion diinisialisasi secara acak dari distribusi normal dengan simpangan baku 0,02, sedangkan biasnya diisi nol.
+Model yang dibandingkan adalah RoBERTa-base dengan 12 layer \cite{liu2019roberta} dan DistilBERT-base-cased dengan 6 layer \cite{sanh2019distilbert}, keduanya dengan ukuran hidden 768. Versi cased dipilih agar huruf kapital tetap terbaca oleh model. Comment saja dan early fusion memakai head klasifikasi bawaan pustaka Transformers, yaitu linear--$\tanh$--linear pada RoBERTa dan linear--ReLU--linear pada DistilBERT. Late fusion memakai head yang sama, kecuali layer linear pertamanya menerima $\mathbf{z}$ berukuran 3.072 sehingga parameternya bertambah 1,77 juta. Bobot head diacak dari distribusi normal ($\sigma = 0{,}02$).
 
-Pembekuan layer diatur berdasarkan jumlah layer teratas yang masih dilatih, yaitu semua, 6, 3, atau 0 (hanya head). Satu layer RoBERTa dan satu layer DistilBERT sama-sama berisi 7,09 juta parameter. Akibatnya, pada level 6, 3, dan 0, jumlah parameter yang dilatih di kedua model sama, yaitu 43,12, 21,86, dan 0,59 juta, ditambah 1,77 juta pada late fusion karena headnya lebih besar. Pada level semua, seluruh parameter termasuk embedding ikut dilatih, dengan total 124,65 juta pada RoBERTa dan 65,78 juta pada DistilBERT. Pada level 6, 3, dan 0, embedding dan layer di bawah layer yang dilatih dibekukan, sementara head tetap dilatih. Khusus DistilBERT, level 6 berarti seluruh layer transformer tetap dilatih dan hanya embedding yang dibekukan.
+Pembekuan diatur dari jumlah layer teratas yang tetap dilatih, yaitu semua, 6, 3, atau 0 (hanya head). Pada level 6, 3, dan 0, embedding dan layer di bawahnya dibekukan, sedangkan head tetap dilatih. Satu layer pada kedua model berisi 7.087.872 parameter, sedangkan head bawaan kedua model hanya berisi $(768 \times 768 + 768) + (768 \times 2 + 2) = 592.130$ parameter, atau 2.361.602 pada late fusion. Angka ini sama dengan jumlah parameter dilatih yang tercatat saat training. Karena itu, jumlah parameter yang dilatih pada level 6, 3, dan 0 sama untuk kedua model, yaitu 43,12, 21,86, dan 0,59 juta. DistilBERT hanya memiliki 6 layer, sehingga level 6 pada DistilBERT hanya membekukan embedding.
 
 \subsection{Skenario dan Pengaturan Training}
 \label{sec:training}
+Kombinasi dua model, tiga strategi input, dan empat level pembekuan menghasilkan 24 konfigurasi. Semua konfigurasi dilatih dengan pengaturan pada Tabel~\ref{tab:training}. Training dibatasi 3 epoch karena keterbatasan waktu komputasi, dan model yang diuji diambil dari epoch dengan macro-F1 validasi tertinggi.
+
 \begin{table}[!htbp]
-\caption{Pengaturan Training}
+\caption{Pengaturan training dan perangkat}
 \label{tab:training}
 \centering
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lp{0.6\columnwidth}}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll@{}}
 \hline
 Pengaturan & Nilai \\
 \hline
-Batch & 32 \\
-Optimizer & AdamW, weight decay 0,01 (kecuali bias dan LayerNorm) \\
-Jadwal learning rate & naik linear pada 10\% langkah awal, lalu turun linear ke nol \\
-Learning rate & level semua, 6, 3: $2 \times 10^{-5}$ dan $3 \times 10^{-5}$; level 0: $10^{-4}$ dan $10^{-3}$ \\
-Gradient clipping & 1,0 \\
-Loss dan presisi & cross-entropy; presisi campuran BF16 \\
-Epoch maksimal & 4 (atau 3, lihat teks) \\
-Pemilihan epoch & macro-F1 validasi tertinggi (semua epoch tetap dijalankan) \\
+Epoch dan batch & 3 dan 32 \\
+Optimizer & AdamW, weight decay 0,01 \\
+Jadwal learning rate & warm-up linear 10\%, lalu turun linear \\
+Kandidat learning rate & $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ (level semua, 6, 3) \\
+ & $10^{-4}$ dan $10^{-3}$ (level 0) \\
+Loss, presisi, clipping & cross-entropy, BF16, 1,0 \\
+\hline
+CPU dan RAM & Intel Core i7-10700, 32 GB \\
+GPU & NVIDIA GeForce RTX 5070 Ti, 16 GB \\
+Sistem operasi & Windows 11 Pro 25H2 \\
+Pustaka & Python 3.11.18, PyTorch 2.11.0 (CUDA 12.8), \\
+ & Transformers 5.17.0 \\
 \hline
 \end{tabular}
 \end{table}
 
-Kombinasi dua model, tiga strategi input, dan empat level pembekuan menghasilkan 24 konfigurasi. Seluruh konfigurasi dilatih dengan pengaturan pada Tabel~\ref{tab:training} di satu GPU NVIDIA GeForce RTX 5070 Ti, sehingga biaya komputasinya dapat dibandingkan.
+Learning rate dipilih dari dua kandidat untuk setiap konfigurasi. Kandidat untuk level semua, 6, dan 3 mengikuti rentang yang dipakai Liu dkk.\ \cite{liu2019roberta} saat fine-tuning RoBERTa pada GLUE. Level 0 berbeda karena yang dilatih hanya head berbobot awal acak, yaitu 0,5--3,5\% parameter model. Metode yang melatih porsi sekecil ini umumnya memakai learning rate lebih besar: BitFit (0,08\% parameter) memakai $10^{-4}$--$10^{-3}$ karena learning rate kecil sangat lambat konvergen \cite{benzaken2022bitfit}, dan LoRA pada RoBERTa-base (0,3 dari 125 juta parameter, 0,24\%) memakai $4 \times 10^{-4}$--$5 \times 10^{-4}$, atau 13--25 kali kandidat level lain di penelitian ini \cite{hu2022lora}. Karena itu, kandidat level 0 adalah $10^{-4}$ dan $10^{-3}$. Selain nilai learning rate, data, seed, epoch, jumlah kandidat, dan aturan pemilihan sama untuk semua konfigurasi. Cara ini umum: BitFit dibandingkan dengan fine-tuning penuh pada learning rate masing-masing \cite{benzaken2022bitfit}, dan Ulmer dkk.\ \cite{ulmer2022deep} menyarankan hyperparameter setiap algoritma ditetapkan dari pencarian dulu, lalu seed divariasikan.
 
-Kandidat learning rate $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ diambil dari rentang yang dipakai Liu dkk.\ \cite{liu2019roberta} saat melakukan fine-tuning RoBERTa pada GLUE. Untuk level 0, kandidatnya dibuat lebih besar karena yang dilatih hanya head yang berukuran kecil. Jumlah epoch maksimal diturunkan menjadi 3 apabila uji coba singkat sebelum training menunjukkan bahwa seluruh training akan memakan lebih dari 145 jam.
+Hasil fine-tuning bisa berbeda hanya karena seed, yaitu angka acak yang menentukan bobot awal dan urutan data \cite{ulmer2022deep}. Karena itu, training dibagi menjadi dua fase. Pada fase pertama, setiap konfigurasi dilatih dengan kedua kandidat learning rate dan seed 42, 43, dan 44 (144 run), lalu kandidat dengan rata-rata macro-F1 validasi tertinggi dipilih, mirip cara Liu dkk.\ \cite{liu2019roberta} memilih hyperparameter dari data validasi. Fase kedua melatih ulang learning rate terpilih dengan seed 45 dan 46 (48 run) yang tidak ikut memilih, sehingga setiap konfigurasi dinilai dari lima run (120 run). Prediksi data uji setiap run langsung disimpan, tetapi skornya baru dihitung setelah pilihan learning rate dan rencana analisis dikunci. Dengan begitu, learning rate dan epoch hanya dipilih dari data validasi, dan data uji tidak memengaruhi pilihan apa pun.
 
-Hasil fine-tuning dapat berbeda hanya karena perbedaan seed \cite{ulmer2022deep}. Karena itu, setiap konfigurasi dan kandidat learning rate dilatih dengan tiga seed, sehingga ada 144 kali training. Pada setiap konfigurasi, learning rate dengan rata-rata macro-F1 validasi tertinggi dari ketiga seed (42, 43, dan 44) dipilih sebagai learning rate akhir. Konfigurasi dengan learning rate terpilih itu lalu dilatih lagi menggunakan dua seed tambahan (45 dan 46). Kedua seed ini tidak terlibat dalam pemilihan learning rate, sehingga skornya tidak ikut terangkat oleh pemilihan tersebut. Dengan menggabungkan kelima seed, setiap konfigurasi memiliki lima hasil, atau 120 hasil akhir dari total 192 kali training. Skor data uji baru dihitung setelah learning rate seluruh konfigurasi ditetapkan.
+\begin{table*}[t]
+\caption{Hasil uji hipotesis pada data uji (lima seed)}
+\label{tab:uji}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{1.3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccl@{}}
+\hline
+Hipotesis & Yang dibandingkan (level) & Uji & \shortstack{Kebetulan?\\($p$ t-test)} & \shortstack{Selalu searah?\\($p$ Wilcoxon)} & \shortstack{Kisaran selisih\\(CI 95\%)} & \shortstack{Setara?\\($p$ TOST)} & Kesimpulan \\
+\hline
+H1 & Semua layer vs hanya head & 6 & $<$0,001 & 0,031 & [7,85; 14,53] & 1,000 & Semua layer lebih tinggi pada 6 dari 6 uji \\
+pembekuan & Semua layer vs 3 layer & 6 & $<$0,001--0,039 & 0,031 & [0,12; 0,78] & 0,077--1,000 & Semua layer lebih tinggi pada 6 dari 6 uji \\
+ & Semua layer vs 6 layer & 6 & 0,027--0,888 & 0,031--0,500 & [$-$0,10; 0,30] & $<$0,001--0,019 & Setara pada 6 dari 6 uji \\
+ & Keempat level (Friedman) & 6 & 0,011 & tidak berlaku & tidak berlaku & tidak berlaku & Level berpengaruh pada 6 dari 6 uji \\
+\hline
+H2 & Ada vs tanpa parent (semua/6/3) & 12 & $<$0,001 & 0,031 & [0,55; 1,55] & 1,000 & Parent lebih tinggi pada 12 dari 12 uji \\
+parent & Ada vs tanpa parent (0) & 4 & \shortstack{naik: $<$0,001--1,000\\turun: $<$0,001--1,000} & \shortstack{naik: 0,031--1,000\\turun: 0,031--1,000} & [$-$3,96; 0,52] & 0,004--1,000 & Parent lebih tinggi 1, lebih rendah 2, setara 1 \\
+\hline
+H3 & Early vs late (semua/6/3) & 6 & $<$0,001--1,000 & 0,063--1,000 & [$-$0,44; 0,66] & 0,004--1,000 & Early lebih tinggi 3, late lebih tinggi 1, setara 2 \\
+fusion & Late vs early (0) & 2 & $<$0,001 & 0,063 & [2,15; 3,75] & 1,000 & Late lebih tinggi pada 2 dari 2 uji \\
+\hline
+H4 & RoBERTa vs DistilBERT (semua/6/3) & 9 & $<$0,001 & 0,063 & [1,25; 2,24] & 1,000 & RoBERTa lebih tinggi pada 9 dari 9 uji \\
+model & RoBERTa vs DistilBERT (0) & 3 & $\le$0,001 & 0,063 & [$-$1,41; 0,71] & 1,000 & DistilBERT lebih tinggi 2, RoBERTa lebih tinggi 1 \\
+\hline
+\end{tabular*}
+\end{table*}
 
 \subsection{Evaluasi dan Analisis Statistik}
 \label{sec:evaluasi}
-Performa model diukur pada data uji menggunakan accuracy, precision, recall, F1 kelas sarkas, dan macro-F1. Macro-F1 dijadikan metrik utama agar kelas sarkas dan bukan sarkas sama-sama diperhitungkan. Sebuah comment diprediksi sarkas jika probabilitas sarkas dari model minimal 0,5.
+Performa diukur pada data uji dengan accuracy, precision, recall, dan F1 kelas sarkas, serta macro-F1 sebagai metrik utama, yaitu rata-rata F1 kelas sarkas dan bukan sarkas sehingga kedua kelas sama penting. Sebuah comment ditebak sarkas jika probabilitas sarkasnya minimal 0,5, dan batas ini tidak diubah. Biaya diukur dari waktu training per epoch tanpa validasi, memori GPU puncak saat training dan saat inferensi dengan batch 32, latensi, dan jumlah parameter. Latensi adalah median waktu memproses 1.000 data validasi satu per satu dengan BF16, tanpa tokenisasi. Angka biaya adalah rata-rata lima seed. Karena variasinya antarseed kecil (median 1,4\% untuk waktu training dan 1,1\% latensi), biaya tidak diuji statistik.
 
-Biaya komputasi dilihat dari waktu training, memori GPU puncak saat training dan inferensi, latensi, throughput, serta jumlah parameter. Latensi adalah waktu untuk memproses satu data, sedangkan throughput adalah jumlah data yang selesai diproses per detik dengan batch 32. Keduanya diukur pada 1.000 data validasi acak dan dimulai saat input sudah berada di GPU, sehingga waktu tokenisasi tidak ikut dihitung. Setiap angka biaya dilaporkan sebagai rata-rata lima seed.
+Keempat pertanyaan penelitian diuji melalui empat hipotesis: H1, melatih semua layer menghasilkan macro-F1 lebih tinggi daripada membekukan sebagian layer; H2, parent comment menaikkan macro-F1; H3, macro-F1 early fusion dan late fusion berbeda; dan H4, macro-F1 RoBERTa dan DistilBERT berbeda. H1 dan H2 diuji satu arah, sedangkan H3 dan H4 diuji dua arah. H0 setiap uji adalah tidak ada perbedaan. H4 diuji pada level 6, 3, dan 0 karena parameter dilatihnya sama.
 
-Perbandingan antarkonfigurasi mengacu pada Dror dkk.\ \cite{dror2020significance}. Selisih macro-F1 dua konfigurasi diuji dengan paired t-test yang didukung uji Wilcoxon signed-rank, dengan pasangan berasal dari seed yang sama ($n = 5$). Pembekuan layer dan parent comment diuji satu arah, yaitu apakah fine-tuning penuh lebih tinggi daripada model yang dibekukan dan apakah input dengan parent comment lebih tinggi daripada comment saja, sedangkan perbandingan early fusion dengan late fusion serta RoBERTa dengan DistilBERT diuji dua arah. Pengaruh keempat level pembekuan secara keseluruhan juga diuji dengan Friedman test dan Kendall's $W$. Karena hasil juga bisa dipengaruhi oleh data uji yang kebetulan terpilih, selisih tersebut diperiksa lagi dengan bootstrap 1.000 kali pada data uji. Sampel bootstrap diambil per kelompok yang sama dengan kelompok pada pembagian data, lalu dihitung selang kepercayaan (CI) 95\%. Nilai $p$ dikoreksi dengan metode Holm secara terpisah untuk setiap pertanyaan penelitian dan setiap jenis uji. Suatu konfigurasi baru dianggap lebih baik apabila nilai $p$ setelah koreksi kurang dari 0,05 dan CI-nya tidak mencakup nol. Dua konfigurasi dianggap setara apabila selisihnya terbukti berada dalam batas $\pm 0{,}5$ poin macro-F1 menurut TOST (dua uji t satu arah) \cite{lakens2017equivalence}, juga dengan nilai $p$ setelah koreksi kurang dari 0,05. Batas ini ditetapkan sebelum skor uji dihitung. Selain kedua kondisi tersebut, hasilnya dianggap belum bisa disimpulkan. Jika early fusion dan late fusion setara, strategi dengan waktu training dan latensi lebih rendah dianggap terbaik.
+Pemilihan uji mengacu pada panduan Dror dkk.\ \cite{dror2018hitchhiker}. Bahan uji adalah macro-F1 data uji per seed, dan dua konfigurasi dipasangkan berdasarkan seed yang sama ($n = 5$). Uji utama adalah paired t-test dengan koreksi Holm untuk setiap hipotesis, agar peluang hasil signifikan karena kebetulan tidak membesar. Uji Wilcoxon signed-rank hanya menjadi pendukung karena dengan lima pasangan nilai $p$ terkecilnya 0,031 (satu arah) dan 0,063 (dua arah). Keempat level pembekuan juga diuji sekaligus dengan Friedman test dan Kendall's $W$, ditambah dua uji pelengkap: arah turun untuk parent comment pada level 0 dan kedua model pada level semua.
 
-\iffalse % SEMENTARA
+Hasil t-test dicek ulang dengan bootstrap 1.000 kali pada data uji. Sampel diambil per kelompok yang sama dengan pembagian data, lalu selisih rata-rata macro-F1 kelima seed dipakai untuk menyusun selang kepercayaan (CI) 95\%, yaitu rentang yang kemungkinan besar memuat selisih sebenarnya. Konfigurasi A dinyatakan lebih baik daripada B jika $p$ t-test setelah koreksi Holm di bawah 0,05 dan CI-nya tidak mencakup nol. Keduanya dinyatakan setara jika uji TOST \cite{lakens2017equivalence} menunjukkan selisihnya berada dalam $\pm 0{,}5$ poin macro-F1, juga dengan $p$ setelah koreksi Holm di bawah 0,05. Batas ini ditetapkan sebelum skor uji dihitung. Satu perbandingan bisa memenuhi keduanya jika selisihnya nyata tetapi kurang dari 0,5 poin, sedangkan hasil lainnya dianggap belum dapat disimpulkan. Jika early dan late fusion setara, strategi yang waktu training dan latensinya lebih rendah dianggap lebih layak. Dalam rencana awal, TOST hanya dipakai pada pembekuan layer dan pasangan fusion yang tidak berbeda. TOST pada perbandingan lain dan kedua uji pelengkap ditambahkan setelah skor uji dihitung, jadi hanya bersifat pelengkap.
+
 \section{Hasil dan Analisis}
+\label{sec:hasil}
 
-\begin{table*}[t]
-\caption{Skor Data Uji dan Biaya Komputasi Konfigurasi Utama}
-\label{tab:main}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{llccccccccc}
-\hline
- & & \multicolumn{5}{c}{Skor data uji (\%)} & Training & \multicolumn{2}{c}{Inferensi (ms/item)} & Memori \\
-Input & Model & Accuracy & Precision & Recall & F1 & Macro-F1 & (menit/epoch) & bs 1 & bs 32 & (GB) \\
-\hline
-Comment saja & DistilBERT & 76,88 $\pm$ 0,08 & 76,94 $\pm$ 0,65 & 75,80 $\pm$ 1,17 & 76,36 $\pm$ 0,29 & 76,87 $\pm$ 0,08 & 8,56 & 4,19 & 0,15 & 2,63 \\
- & RoBERTa & 78,53 $\pm$ 0,07 & 78,33 $\pm$ 0,36 & 77,99 $\pm$ 0,46 & 78,16 $\pm$ 0,05 & 78,52 $\pm$ 0,06 & 16,61 & 8,42 & 0,31 & 5,09 \\
-Early fusion & DistilBERT & 77,58 $\pm$ 0,06 & 78,14 $\pm$ 1,11 & 75,70 $\pm$ 2,03 & 76,88 $\pm$ 0,53 & 77,55 $\pm$ 0,09 & 9,93 & 4,23 & 0,32 & 2,64 \\
- & RoBERTa & \textbf{79,63} $\pm$ 0,05 & \textbf{79,37} $\pm$ 1,31 & \textbf{79,32} $\pm$ 2,22 & \textbf{79,32} $\pm$ 0,48 & \textbf{79,62} $\pm$ 0,06 & 19,03 & 8,41 & 0,61 & 5,11 \\
-Late fusion & DistilBERT & 77,60 $\pm$ 0,02 & 77,62 $\pm$ 0,07 & 76,61 $\pm$ 0,07 & 77,12 $\pm$ 0,02 & 77,59 $\pm$ 0,02 & 14,92 & 7,20 & 0,42 & 4,29 \\
- & RoBERTa & 79,30 $\pm$ 0,02 & 78,82 $\pm$ 0,21 & 79,29 $\pm$ 0,39 & 79,06 $\pm$ 0,09 & 79,30 $\pm$ 0,02 & 28,82 & 15,06 & 0,83 & 8,38 \\
-\hline
-\multicolumn{11}{p{0.97\textwidth}}{Early dan late fusion memakai comment + parent comment. Skor adalah rata-rata $\pm$ simpangan baku dari seed 42, 43, dan 44, dan biaya dirata-ratakan dari run yang sama. Precision, recall, dan F1 dihitung untuk kelas sarkas. bs 1: latensi permintaan tunggal; bs 32: waktu rata-rata per item dalam batch 32. Memori adalah puncak memori training teralokasi. Jumlah parameter: 124,6 juta (RoBERTa) dan 65,8 juta (DistilBERT) untuk comment saja dan early fusion; 127,0 juta dan 67,6 juta untuk late fusion.}
-\end{tabular}
-\end{table*}
+\subsection{Gambaran Umum}
+\label{sec:gambaran}
+Pada Tabel~\ref{tab:hasil}, rata-rata macro-F1 tertinggi dicapai early fusion dengan semua layer dilatih, yaitu 79,38 pada RoBERTa dan 77,32 pada DistilBERT, sedangkan skor terendah muncul pada level 0. Simpangan baku antarseed (angka setelah tanda $\pm$) hanya 0,03--0,13 poin, sehingga selisih kecil pun dapat terdeteksi. Skor uji seed 42--44 yang ikut memilih learning rate rata-rata hanya 0,003 poin lebih tinggi daripada seed 45--46 yang tidak ikut memilih ($p = 0{,}84$), sehingga pemilihan ini tampaknya tidak membuat skor uji terlalu optimis.
 
-\begin{table}[t]
-\caption{Hasil Uji Hipotesis pada Data Uji}
-\label{tab:uji}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{lcrcccc}
-\hline
-$H_1$ & $n$ & $\Delta$ & CI 95\% & $p_{\mathrm{Holm}}$ & $p_W$ & McN. \\
-\hline
-\multicolumn{7}{l}{\textit{Performa: RoBERTa $>$ DistilBERT}} \\
-Gabungan 3 input & 9 & 1,81 & [1,65; 1,97] & $<$0,001 & 0,002 & ya \\
-\hline
-\multicolumn{7}{l}{\textit{Pembekuan layer: fine-tuning penuh $>$ dibekukan sebagian}} \\
-RoBERTa, 6 layer & 3 & 0,24 & [$-$0,02; 0,49] & 0,028 & -- & tidak \\
-RoBERTa, 9 layer & 3 & 1,00 & [0,81; 1,18] & 0,002 & -- & -- \\
-DistilBERT, 3 layer & 3 & 1,47 & [1,28; 1,66] & 0,002 & -- & -- \\
-\hline
-\multicolumn{7}{l}{\textit{Parent comment: comment + parent $>$ comment saja}} \\
-Early, RoBERTa & 3 & 1,10 & [0,83; 1,37] & 0,004 & -- & ya \\
-Early, DistilBERT & 3 & 0,69 & [0,65; 0,72] & $<$0,001 & -- & ya \\
-Late, RoBERTa & 3 & 0,78 & [0,60; 0,96] & 0,004 & -- & ya \\
-Late, DistilBERT & 3 & 0,72 & [0,53; 0,92] & 0,004 & -- & ya \\
-Early, gabungan & 6 & 0,89 & [0,64; 1,14] & $<$0,001 & 0,016 & -- \\
-Late, gabungan & 6 & 0,75 & [0,67; 0,83] & $<$0,001 & 0,016 & -- \\
-Tiga input (Friedman) & 6 & \multicolumn{2}{c}{$W = 0{,}78$} & 0,009 & -- & -- \\
-\hline
-\multicolumn{7}{l}{\textit{Strategi fusion: early fusion $>$ late fusion}} \\
-RoBERTa & 3 & 0,32 & [0,15; 0,49] & 0,023 & -- & ya \\
-DistilBERT & 3 & $-$0,04 & [$-$0,26; 0,19] & 0,725 & -- & tidak \\
-Gabungan & 6 & 0,14 & [$-$0,08; 0,36] & 0,158 & 0,109 & -- \\
-\hline
-\multicolumn{7}{l}{\textit{Biaya: RoBERTa $>$ DistilBERT (gabungan 3 input)}} \\
-Training (menit/epoch) & 9 & 10,35 & [8,27; 12,43] & $<$0,001 & 0,002 & -- \\
-Latensi bs 1 (ms) & 9 & 5,42 & [4,01; 6,82] & $<$0,001 & 0,002 & -- \\
-Memori training (GB) & 9 & 3,01 & [2,38; 3,64] & $<$0,001 & 0,002 & -- \\
-\hline
-\multicolumn{7}{p{0.95\columnwidth}}{$n$: jumlah pasangan atau blok; $\Delta$: rata-rata selisih A $-$ B (poin macro-F1 atau satuan biaya), dihitung sebelum pembulatan; CI 95\%: dua arah; $p_{\mathrm{Holm}}$: paired t-test satu arah atau Friedman setelah koreksi Holm per kelompok pertanyaan; $p_W$: Wilcoxon satu arah tanpa koreksi; McN.: pola benar-salah berbeda menurut McNemar berkoreksi Holm pada ketiga seed (--: tidak diuji). Selisih biaya tidak berdistribusi normal (Shapiro-Wilk $p \le 0{,}006$).}
-\end{tabular}
-\end{table}
+Setiap baris Tabel~\ref{tab:uji} mewakili beberapa uji, misalnya enam kombinasi model dan input, sehingga angkanya berupa rentang dan kolom Kesimpulan menghitung hasilnya. Semua nilai $p$ sudah dikoreksi Holm, kecuali Wilcoxon. Nilai $p$ t-test di bawah 0,05 berarti selisihnya kecil kemungkinan hanya kebetulan, kisaran selisih yang seluruhnya di atas nol berarti A lebih tinggi, dan $p$ TOST di bawah 0,05 berarti selisihnya kurang dari 0,5 poin sehingga keduanya setara.
 
-
-\subsection{Performa Keseluruhan}
-Seperti terlihat pada Tabel~\ref{tab:main}, nilai tertinggi di semua metrik diperoleh RoBERTa dengan early fusion (macro-F1 79,62\%). RoBERTa mengungguli DistilBERT sebesar 1,65--2,07 poin pada ketiga input dan di kesembilan pasangan seed dan input ($p_{\mathrm{Holm}} \le 0{,}002$ per input; Tabel~\ref{tab:uji}). Selisih ini kecil secara absolut tetapi konsisten. Simpangan baku macro-F1 maksimal 0,09 poin, dan selisih validasi dan uji hanya $-0{,}07$ hingga 0,26 poin. Friedman test tidak menemukan perbedaan antarseed ($p = 0{,}311$; permutasi 0,430), tetapi ini tidak membuktikan bahwa seed tidak berpengaruh. Learning rate berpengaruh pada skor validasi ($p_{\mathrm{Holm}} = 0{,}004$, $W = 0{,}74$), dan $5 \times 10^{-5}$ selalu terendah.
 
 \subsection{Pengaruh Pembekuan Layer}
-Gambar~\ref{fig:frozen} menunjukkan bahwa pembekuan 6 dari 12 layer RoBERTa menurunkan macro-F1 dari 79,62\% menjadi 79,38\%. Penurunan 0,24 poin ini terjadi di ketiga seed dan signifikan menurut paired t-test satu arah ($p_{\mathrm{Holm}} = 0{,}028$, batas bawah CI 95\% satu arah 0,07). Namun, CI dua arahnya mencakup nol dan McNemar tidak signifikan di ketiga seed, sehingga buktinya lemah dan besarnya kecil. Waktu training turun dari 19,03 menjadi 10,51 menit per epoch (45\%) dan memori training dari 5,11 menjadi 2,70 GB (47\%), sejalan dengan temuan SlimFit \cite{ardakani2024slimfit}. Dengan 9 layer beku, RoBERTa masih mencapai 78,62\%, atau 1,07 poin di atas DistilBERT penuh ($p_{\mathrm{Holm}} < 0{,}001$), dengan waktu training lebih singkat (7,49 berbanding 9,93 menit) dan memori lebih kecil (1,67 berbanding 2,64 GB). Pembekuan 3 dari 6 layer DistilBERT menurunkan macro-F1 sebesar 1,47 poin, dan pembekuan seluruh layer membuat kedua model jatuh ke kisaran 65\% (satu seed, deskriptif). Jadi, pada pengaturan ini jumlah layer yang dibekukan berpengaruh terhadap performa secara tidak linear. Pengaruh tersebut juga mencakup pembekuan embedding dan pilihan learning rate, sehingga tidak dapat diatribusikan semata-mata pada jumlah layer.
+\label{sec:pembekuan}
+H1 diterima untuk level 3 dan 0. Melatih semua layer menghasilkan macro-F1 lebih tinggi daripada level 3 pada keenam uji (selisih 0,25--0,64 poin) dan daripada level 0 (selisih 8,13--14,21 poin). Friedman test menunjukkan level pembekuan berpengaruh pada keenam kombinasi model dan input ($p_{\mathrm{Holm}} = 0{,}011$, Kendall's $W$ 0,90--1,00). Pada level 6, H1 hanya didukung 2 dari 6 uji, dan keenamnya setara karena selisihnya $-0{,}03$ sampai 0,16 poin. Artinya, membekukan sampai level 6 praktis tidak menurunkan performa, sedangkan penurunan nyata baru ada di level 3 dan 0.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.92\columnwidth]{fig_layer_dibekukan}
-\caption{Macro-F1 data uji menurut jumlah layer yang dibekukan pada early fusion. Angka di bawah sumbu menunjukkan waktu training per epoch. Batang abu-abu adalah model yang seluruh layernya dibekukan (satu seed); batang lain adalah rata-rata tiga seed.}
-\label{fig:frozen}
-\end{figure}
-
-Pembekuan tidak menurunkan biaya inferensi karena semua layer tetap dijalankan. Latensi batch 1 di semua tingkat pembekuan berkisar 7,80--8,41 ms pada RoBERTa dan 3,91--4,23 ms pada DistilBERT, dan selisih fine-tuning penuh terhadap 6 layer beku (RoBERTa) maupun 3 layer beku (DistilBERT) tidak signifikan ($p_{\mathrm{Holm}} = 0{,}079$). Learning rate yang tidak dicari ulang juga membatasi perbandingan: pada seed 42, DistilBERT dengan 3 layer beku mencapai macro-F1 validasi 76,74\% dengan learning rate $2 \times 10^{-5}$, di atas 76,11\% pada learning rate yang dipakai. Jadi, penurunan DistilBERT yang lebih besar belum tentu berarti model hasil distilasi lebih sensitif.
+Pembekuan menghemat biaya training. Pada RoBERTa, level 6 memangkas waktu training 35--40\% dan memorinya 47--48\%, sedangkan level 3 memangkas 48--55\% dan 67--70\%. Pada DistilBERT, level 6 hanya membekukan embedding sehingga hematnya kecil, sedangkan level 3 menghemat waktu 34--40\% dan memori 46--48\%. Latensi hampir sama (selisih maksimal sekitar 10\%) karena semua layer tetap dijalankan.
 
 \subsection{Kontribusi Parent Comment}
 \label{sec:parent}
-Friedman test menunjukkan perbedaan macro-F1 di antara ketiga input ($p = 0{,}009$; permutasi 0,006; $W = 0{,}78$). Seperti terlihat pada Tabel~\ref{tab:main}, parent comment menaikkan macro-F1 kedua model, yaitu 1,10 dan 0,69 poin dengan early fusion serta 0,78 dan 0,72 poin dengan late fusion pada RoBERTa dan DistilBERT. Keempat kenaikan signifikan menurut paired t-test dan McNemar. Kenaikan ini tidak berasal dari parent comment yang berulang: pada 97.613 baris uji yang parent comment-nya tidak muncul di data latih, kenaikan early fusion tetap 1,07 poin (RoBERTa) dan 0,65 poin (DistilBERT).
-
-Analisis subkelompok eksploratif tanpa koreksi uji majemuk menunjukkan bahwa manfaat parent comment tidak merata. Kelompok berkeyakinan rendah adalah comment uji dengan rata-rata probabilitas 0,4--0,6 dari model comment saja RoBERTa pada tiga seed. Pada 10.737 comment ini, early fusion menaikkan macro-F1 RoBERTa sebesar 8,18 poin, sedangkan pada comment lainnya hanya 0,25 poin. Kelompok ini dipilih dari kelemahan baseline pada data uji yang sama, sehingga mengukur ketidakpastian model, bukan ambiguitas linguistik. Kenaikan juga lebih besar pada comment 1--3 kata (2,59 poin) daripada lebih dari 10 kata (0,71 poin), dan mencapai 2,73 poin pada 5.886 comment yang muncul dengan label berbeda, misalnya ``;)'' yang hanya sarkas pada 6 dari 68 kemunculannya. Meski begitu, parent comment memperbaiki rata-rata 6.236 prediksi RoBERTa per seed sekaligus merusak 5.119 prediksi lain. Kenaikan rata-rata ini jauh lebih kecil daripada 6,8--7,1 poin yang dilaporkan Dubey dkk.\ \cite{dubey2025unpacking}, \cite{dubey2026efficient}, yang memakai data dan prapemrosesan berbeda.
+H2 diterima selama encoder ikut dilatih. Kedua belas perbandingan pada level semua, 6, dan 3 naik, yaitu 0,70--1,40 poin untuk early fusion dan 0,81--1,02 poin untuk late fusion. Pada level 0, RoBERTa late fusion masih naik 0,35 poin dan DistilBERT late fusion setara dengan comment saja, tetapi uji pelengkap menunjukkan early fusion justru menurunkan macro-F1 2,05 poin pada RoBERTa dan 3,62 poin pada DistilBERT. Kenaikan saat encoder dilatih ini jauh lebih kecil daripada kenaikan F1 7,1 dan 6,8 poin pada SARC dari Dubey dkk.\ \cite{dubey2026efficient}, \cite{dubey2025unpacking} dengan metrik dan pengaturan berbeda.
 
 \subsection{Early Fusion dan Late Fusion}
-Pada RoBERTa, early fusion unggul 0,32 poin atas late fusion ($p_{\mathrm{Holm}} = 0{,}023$) dan juga signifikan menurut McNemar. Pada DistilBERT, skor keduanya berdekatan (77,55\% dan 77,59\%), tetapi tidak ditemukan bukti bahwa early fusion lebih tinggi ($p_{\mathrm{Holm}} = 0{,}725$). Hasil ini tidak membuktikan kesetaraan karena tidak ada batas ekuivalensi yang diuji. Late fusion merupakan konfigurasi termahal, dengan waktu training sekitar 1,5 kali, memori 1,62--1,64 kali, dan latensi batch 1 sebesar 1,70--1,79 kali early fusion. Early fusion memungkinkan token comment memperhatikan frasa tertentu di parent comment di setiap layer, sedangkan late fusion meringkas setiap teks menjadi satu vektor, tetapi penjelasan ini belum diuji langsung. Kedua strategi juga berbeda jumlah lintasan encoder dan ukuran head, sehingga yang dibandingkan adalah dua rancangan secara utuh, bukan mekanisme fusion secara terisolasi. Dengan demikian, early fusion merupakan strategi terbaik di antara dua rancangan yang diuji: lebih akurat pada RoBERTa, tidak lebih buruk secara signifikan pada DistilBERT, dan jauh lebih murah.
+\label{sec:fusion}
+H3 hanya diterima pada sebagian konfigurasi. Pada RoBERTa dengan encoder yang ikut dilatih, early fusion lebih baik daripada late fusion pada ketiga level dengan selisih 0,28--0,52 poin. Pada DistilBERT level semua dan 6, kedua strategi setara dengan selisih 0,03 poin, sehingga early fusion dipilih karena lebih murah. Late fusion lebih baik pada DistilBERT level 3 dan pada level 0 kedua model, tetapi selisih kedua strategi pada level 3 kurang dari 0,5 poin sehingga juga setara. Jadi, early fusion lebih layak pada lima dari delapan konfigurasi.
 
-\subsection{Efisiensi Komputasi dan Trade-off}
-Parameter RoBERTa 1,9 kali lebih banyak, dan biayanya sekitar dua kali DistilBERT: waktu training 1,92--1,94 kali, memori training 1,93--1,96 kali, dan latensi batch 1 sebesar 1,99--2,09 kali. Arah selisih biaya sama pada kesembilan pasangan ($p_W = 0{,}002$), tetapi karena selisihnya tidak normal, CI t-test biaya hanya indikatif. Rasio waktu training ini sejalan dengan 1,76 kali yang dilaporkan Dubey dkk.\ \cite{dubey2026efficient}. Early fusion hanya menambah waktu training 1,15--1,16 kali dibanding comment saja, dengan latensi batch 1 dan memori hampir tetap, meskipun waktu per item pada batch 32 naik 1,97 kali (RoBERTa) dan 2,13 kali (DistilBERT). Pembekuan layer menghemat biaya training, sedangkan DistilBERT menghemat biaya training dan inferensi. Kesesuaian kedua model untuk sistem produksi belum diuji karena pengukuran dilakukan pada satu GPU tanpa tokenisasi dan beban kerja nyata, dan memori yang dilaporkan adalah memori training.
+Late fusion juga lebih mahal karena encoder dijalankan dua kali. Waktu training per epoch-nya 1,63--1,94 kali early fusion, latensinya 1,75--2,07 kali, dan memori training-nya sampai 1,67 kali, padahal parameternya hanya bertambah 2--3\%. Yang dibandingkan adalah dua rancangan utuh, sehingga keunggulannya belum bisa dikaitkan dengan satu penyebab.
 
-\subsection{Interpretasi Statistik dan Keterbatasan}
-Nilai $p$ per konfigurasi berasal dari tiga seed sehingga hanya mencerminkan keacakan training. Ketidakpastian dari sampel uji diperiksa dengan bootstrap berkelompok: CI 95\% semua perbandingan pada Tabel~\ref{tab:uji} tidak mencakup nol, termasuk pembekuan 6 layer RoBERTa ([0,09; 0,38]), kecuali early dan late fusion DistilBERT ([$-$0,17; 0,10]). Hasil yang berbeda antara uji satu arah dan CI dua arah dibaca sebagai bukti lemah. Keterbatasan lainnya adalah sebagai berikut. Pertama, training dibatasi tiga epoch dan 24 dari 29 run final mencapai skor validasi terbaik pada epoch terakhir. Kenaikan macro-F1 validasi menyusut dari 0,91 poin (epoch 1 ke 2) menjadi 0,28 poin (epoch 2 ke 3) dan loss validasi naik pada 21 run, tetapi konvergensi belum terbukti. Kedua, learning rate dipilih dari seed 42 saja. Pada seed 43 dan 44, urutan dua kandidat teratas terbalik pada 3 dari 4 konfigurasi yang dapat diperiksa, meskipun selisih validasinya paling besar 0,12 poin. Model beku juga memakai learning rate fine-tuning penuh, dan model beku penuh hanya memakai satu seed. Ketiga, hanya satu dataset seimbang yang dipakai. Proporsi sarkas pada data nyata umumnya berbeda sehingga precision dan ambang 0,5 dapat berubah, dan label ``/s'' membuat comment sarkas tanpa penanda tercatat bukan sarkas \cite{khodak2018sarc}. Keempat, pembagian data tidak memakai identitas thread atau author, dan pengaruh filter ``/s'' belum diuji dengan ablation. Terakhir, large language model tidak disertakan.
+\subsection{Trade-off Performa dan Biaya}
+\label{sec:tradeoff}
+H4 diterima. Dengan parameter dilatih yang sama, RoBERTa lebih baik daripada DistilBERT pada level 6 dan 3 untuk ketiga input, sedangkan pada level 0 DistilBERT lebih baik pada comment saja dan late fusion. Uji pelengkap pada level semua juga menunjukkan RoBERTa lebih baik dengan selisih 1,60--2,06 poin. Meski begitu, DistilBERT mencapai 97,4--98,0\% macro-F1 RoBERTa, mirip angka 97\% dari Sanh dkk.\ \cite{sanh2019distilbert} terhadap BERT. Di sisi biaya, pada level semua, waktu dan memori training RoBERTa 1,93--1,96 kali DistilBERT, latensinya 1,97--2,04 kali, dan parameternya 1,88--1,89 kali.
+
+\subsection{Keterbatasan}
+\label{sec:keterbatasan}
+Training dibatasi tiga epoch, dan 91 dari 120 run mencapai macro-F1 validasi terbaik di epoch terakhir. Pada level 0, skor validasi masih naik 0,43--2,59 poin dari epoch 2 ke 3, dan kandidat learning rate terbesar terpilih pada 11 dari 12 konfigurasi level 3 dan 0. Saat dicoba setelah data uji dibuka, $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memberi macro-F1 validasi level 0 yang 0,66--1,59 poin lebih rendah. Skor kedua level ini mungkin sebagian tertekan oleh anggaran training dan kandidat learning rate yang hanya dua. RoBERTa dengan encoder dilatih masih naik 0,14--0,37 poin, sedangkan DistilBERT berubah $-0{,}34$ sampai 0,26 poin, jadi selisih kedua model bisa berubah jika training diperpanjang. Variasi hanya berasal dari seed dan sampel data uji. Batas setara 0,5 poin dipilih sendiri, bukan standar baku. Hasil ini hanya berlaku untuk SARC versi seimbang; pada proporsi sarkas lebih kecil, precision dan ambang 0,5 bisa berubah. Pengaruh akun penulis yang sama dan teks yang berganti peran antarbagian data belum diuji. Biaya diukur pada satu GPU, jadi bisa berbeda di perangkat lain.
 
 \section{Kesimpulan}
-Pada anggaran training tiga epoch, jumlah layer yang dibekukan berpengaruh terhadap performa secara tidak linear: separuh layer RoBERTa dapat dibekukan dengan penurunan 0,24 poin untuk menghemat sekitar 45\% waktu training, tetapi pembekuan tidak mengurangi latensi. Parent comment menaikkan macro-F1 kedua model sebesar 0,69--1,10 poin. Early fusion merupakan rancangan terbaik yang diuji karena lebih tinggi daripada late fusion pada RoBERTa, berdekatan pada DistilBERT, dan jauh lebih murah. RoBERTa unggul sekitar dua poin dengan biaya kira-kira dua kali DistilBERT, sehingga RoBERTa sesuai bila akurasi diutamakan dan DistilBERT bila latensi atau memori terbatas. Penelitian selanjutnya dapat memperpanjang training, memilih learning rate dari beberapa seed, membagi data berdasarkan thread, dan mengukur biaya pada skenario deployment.
+\label{sec:kesimpulan}
+Dengan training tiga epoch, pembekuan layer memengaruhi performa, tetapi melatih 6 layer teratas setara dengan melatih semua layer. Parent comment menaikkan macro-F1 0,70--1,40 poin saat encoder dilatih, tetapi early fusion justru menurunkannya jika hanya head dilatih. Early fusion lebih baik atau setara dengan late fusion pada lima dari delapan konfigurasi dan lebih murah. RoBERTa lebih akurat pada level semua, 6, dan 3, sedangkan saat semua layer dilatih, DistilBERT mencapai 97,4--98,0\% macro-F1 RoBERTa dengan biaya sekitar separuhnya. RoBERTa early fusion level 6 cocok jika akurasi diutamakan, sedangkan DistilBERT early fusion cocok untuk sumber daya terbatas. Penelitian lanjutan dapat menambah epoch, seed, dan memakai proporsi kelas alami.
 
-% Menyeimbangkan dua kolom daftar pustaka di halaman terakhir (mekanisme bawaan IEEEtran)
-\IEEEtriggeratref{10}
-\fi % SEMENTARA
-
+% Daftar pustaka mengalir apa adanya: kolom kiri diisi sampai bawah dulu, baru pindah ke kolom kanan
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 

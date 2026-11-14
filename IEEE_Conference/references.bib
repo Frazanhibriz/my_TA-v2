@@ -1,5 +1,8 @@
 @IEEEtranBSTCTL{IEEEexample:BSTcontrol,
-  CTLdash_repeated_names = "no"
+  CTLdash_repeated_names = "no",
+  CTLuse_forced_etal = "yes",
+  CTLmax_names_forced_etal = "6",
+  CTLnames_show_etal = "1"
 }
 
 @article{dhumpati2025sarcasm,
@@ -117,14 +120,13 @@
   year = {2019}
 }
 
-@book{dror2020significance,
-  author = {Dror, Rotem and Peled-Cohen, Lotem and Shlomov, Segev and Reichart, Roi},
-  title = {Statistical Significance Testing for Natural Language Processing},
-  series = {Synthesis Lectures on Human Language Technologies},
-  publisher = {Springer},
-  address = {Cham, Switzerland},
-  year = {2020},
-  doi = {10.1007/978-3-031-02174-9}
+@inproceedings{dror2018hitchhiker,
+  author = {Dror, Rotem and Baumer, Gili and Shlomov, Segev and Reichart, Roi},
+  title = {The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing},
+  booktitle = {Proc. 56th Annu. Meeting Assoc. Comput. Linguist. (ACL)},
+  pages = {1383--1392},
+  year = {2018},
+  doi = {10.18653/v1/P18-1128}
 }
 
 @article{lakens2017equivalence,
@@ -182,13 +184,6 @@
   year = {2022}
 }
 
-@misc{oferkaggle,
-  author = {Ofer, Dan},
-  title = {Sarcasm on {Reddit}},
-  howpublished = {Kaggle},
-  url = {https://www.kaggle.com/datasets/danofer/sarcasm}
-}
-
 @inproceedings{wolf2020transformers,
   author = {Wolf, Thomas and others},
   title = {Transformers: State-of-the-Art Natural Language Processing},
@@ -199,9 +194,30 @@
   doi = {10.18653/v1/2020.emnlp-demos.6}
 }
 
-@misc{hfdocs,
-  author = {{Hugging Face}},
-  title = {{Transformers} documentation},
-  howpublished = {Model card \texttt{distilbert-base-cased}: \url{https://huggingface.co/distilbert/distilbert-base-cased}},
-  url = {https://huggingface.co/docs/transformers}
+
+@inproceedings{benzaken2022bitfit,
+  author = {Ben Zaken, Elad and Goldberg, Yoav and Ravfogel, Shauli},
+  title = {{BitFit}: Simple Parameter-efficient Fine-tuning for Transformer-based Masked Language-models},
+  booktitle = {Proc. 60th Annu. Meeting Assoc. Comput. Linguist. (ACL)},
+  month = may,
+  year = {2022},
+  pages = {1--9},
+  doi = {10.18653/v1/2022.acl-short.1}
+}
+
+@inproceedings{he2021effectiveness,
+  author = {He, Ruidan and Liu, Linlin and Ye, Hai and Tan, Qingyu and Ding, Bosheng and Cheng, Liying and Low, Jiawei and Bing, Lidong and Si, Luo},
+  title = {On the Effectiveness of Adapter-based Tuning for Pretrained Language Model Adaptation},
+  booktitle = {Proc. 59th Annu. Meeting Assoc. Comput. Linguist. (ACL-IJCNLP)},
+  month = aug,
+  year = {2021},
+  pages = {2208--2222},
+  doi = {10.18653/v1/2021.acl-long.172}
+}
+
+@inproceedings{hu2022lora,
+  author = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  booktitle = {Proc. Int. Conf. Learn. Represent. (ICLR)},
+  year = {2022}
 }
