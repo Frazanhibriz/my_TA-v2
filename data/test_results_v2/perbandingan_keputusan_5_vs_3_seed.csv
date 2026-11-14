@@ -1,0 +1,52 @@
+RQ,A,B,selisih 5 seed,selisih 3 seed,p t Holm 5 seed,p t Holm 3 seed,keputusan 5 seed,keputusan 3 seed
+RQ1,RoBERTa | Comment saja | semua layer,RoBERTa | Comment saja | 6 layer,0.1260531394298056,0.16726654419413478,0.03919308110609148,0.06816629065905436,"semua layer lebih baik; selisih < 0,5 poin (setara)",tidak dapat disimpulkan
+RQ1,RoBERTa | Comment saja | semua layer,RoBERTa | Comment saja | 3 layer,0.6334385810450783,0.6453892053852996,7.3598662375519e-05,0.022814938615678897,semua layer lebih baik,semua layer lebih baik
+RQ1,RoBERTa | Comment saja | semua layer,RoBERTa | Comment saja | hanya head,10.853508100584941,10.881337524761335,3.524152970286822e-09,0.00010819633526590092,semua layer lebih baik,semua layer lebih baik
+RQ1,RoBERTa | Early fusion | semua layer,RoBERTa | Early fusion | 6 layer,0.0324673608659964,0.07129361019845248,0.8878677666034609,0.38290638807459026,setara,tidak dapat disimpulkan
+RQ1,RoBERTa | Early fusion | semua layer,RoBERTa | Early fusion | 3 layer,0.6447771717344807,0.6890868129527945,0.0016250789397905584,0.04189397702356614,semua layer lebih baik,semua layer lebih baik
+RQ1,RoBERTa | Early fusion | semua layer,RoBERTa | Early fusion | hanya head,14.210817539376066,14.218973744527963,8.399624543190011e-08,0.00030308340542537854,semua layer lebih baik,semua layer lebih baik
+RQ1,RoBERTa | Late fusion | semua layer,RoBERTa | Late fusion | 6 layer,0.15532458418671807,0.1253474017966217,0.026526681215973565,0.0785933628362292,"semua layer lebih baik; selisih < 0,5 poin (setara)",setara
+RQ1,RoBERTa | Late fusion | semua layer,RoBERTa | Late fusion | 3 layer,0.5231991106540477,0.47188478865413214,0.0005356674942740994,0.011559596691263411,semua layer lebih baik,semua layer lebih baik
+RQ1,RoBERTa | Late fusion | semua layer,RoBERTa | Late fusion | hanya head,11.415124124782428,11.34933904421483,1.4462468341836939e-08,3.4382333271550355e-05,semua layer lebih baik,semua layer lebih baik
+RQ1,DistilBERT | Comment saja | semua layer,DistilBERT | Comment saja | 6 layer,0.023016706351231164,0.04949952883655347,0.8878677666034609,0.38290638807459026,setara,setara
+RQ1,DistilBERT | Comment saja | semua layer,DistilBERT | Comment saja | 3 layer,0.4656719208479984,0.5001417892465744,0.0020217823440448926,0.05042827220817409,semua layer lebih baik,tidak dapat disimpulkan
+RQ1,DistilBERT | Comment saja | semua layer,DistilBERT | Comment saja | hanya head,8.128922878280903,8.133206141134844,3.0072891649304404e-08,1.4325337701696345e-05,semua layer lebih baik,semua layer lebih baik
+RQ1,DistilBERT | Early fusion | semua layer,DistilBERT | Early fusion | 6 layer,0.037861252355750705,0.00019426473309636094,0.8878677666034609,0.4991498688265267,setara,tidak dapat disimpulkan
+RQ1,DistilBERT | Early fusion | semua layer,DistilBERT | Early fusion | 3 layer,0.6000229333171347,0.5908399540069619,0.0006622222539537563,0.039905441506432396,semua layer lebih baik,semua layer lebih baik
+RQ1,DistilBERT | Early fusion | semua layer,DistilBERT | Early fusion | hanya head,12.584948700114177,12.606289380911605,5.474762990086389e-08,0.0005964176212754222,semua layer lebih baik,semua layer lebih baik
+RQ1,DistilBERT | Late fusion | semua layer,DistilBERT | Late fusion | 6 layer,-0.028068283783539982,0.074153972289551,0.8878677666034609,0.05734757193543889,setara,setara
+RQ1,DistilBERT | Late fusion | semua layer,DistilBERT | Late fusion | 3 layer,0.24917581747975817,0.33447779216308976,0.03919308110609148,0.05877289764734793,semua layer lebih baik,tidak dapat disimpulkan
+RQ1,DistilBERT | Late fusion | semua layer,DistilBERT | Late fusion | hanya head,9.080350356727362,9.158256269614137,8.399624543190011e-08,0.00032379462758315506,semua layer lebih baik,semua layer lebih baik
+RQ2,RoBERTa | Early fusion | semua layer,RoBERTa | Comment saja | semua layer,1.3070987336147226,1.3303767707635263,0.00013074353551991336,0.015310939917271055,dengan parent lebih baik,dengan parent lebih baik
+RQ2,RoBERTa | Late fusion | semua layer,RoBERTa | Comment saja | semua layer,0.9093317845656713,0.8558176367268923,0.00013074353551991336,0.006349277533090228,dengan parent lebih baik,dengan parent lebih baik
+RQ2,RoBERTa | Early fusion | 6 layer,RoBERTa | Comment saja | 6 layer,1.4006845121785318,1.4263497047592086,3.81529793833459e-06,0.0035680040056283464,dengan parent lebih baik,dengan parent lebih baik
+RQ2,RoBERTa | Late fusion | 6 layer,RoBERTa | Comment saja | 6 layer,0.8800603398087589,0.8977367791244054,2.088917169373336e-05,0.008087011052564354,dengan parent lebih baik,dengan parent lebih baik
+RQ2,RoBERTa | Early fusion | 3 layer,RoBERTa | Comment saja | 3 layer,1.2957601429253203,1.2866791631960315,0.00013074353551991336,0.02591857288921093,dengan parent lebih baik,dengan parent lebih baik
+RQ2,RoBERTa | Late fusion | 3 layer,RoBERTa | Comment saja | 3 layer,1.019571254956702,1.0293220534580598,4.3501388997900497e-05,0.013776078779661395,dengan parent lebih baik,dengan parent lebih baik
+RQ2,RoBERTa | Early fusion | hanya head,RoBERTa | Comment saja | hanya head,-2.050210705176403,-2.007259449003101,1.0,1.0,tidak dapat disimpulkan,tidak dapat disimpulkan
+RQ2,RoBERTa | Late fusion | hanya head,RoBERTa | Comment saja | hanya head,0.3477157603681832,0.38781611727339776,0.0008927298102452741,0.02591857288921093,dengan parent lebih baik,dengan parent lebih baik
+RQ2,DistilBERT | Early fusion | semua layer,DistilBERT | Comment saja | semua layer,0.8385839341577735,0.8533120428256543,0.0006906079866988221,0.04097903945005202,dengan parent lebih baik,dengan parent lebih baik
+RQ2,DistilBERT | Late fusion | semua layer,DistilBERT | Comment saja | semua layer,0.8055728315597577,0.8709130146030901,0.0006135884184422808,0.02591857288921093,dengan parent lebih baik,dengan parent lebih baik
+RQ2,DistilBERT | Early fusion | 6 layer,DistilBERT | Comment saja | 6 layer,0.823739388153254,0.9026173069291114,0.0006585032971290846,0.015017595877616665,dengan parent lebih baik,dengan parent lebih baik
+RQ2,DistilBERT | Late fusion | 6 layer,DistilBERT | Comment saja | 6 layer,0.8566578216945289,0.8462585711500926,0.0006906079866988221,0.023866199390423067,dengan parent lebih baik,dengan parent lebih baik
+RQ2,DistilBERT | Early fusion | 3 layer,DistilBERT | Comment saja | 3 layer,0.7042329216886373,0.7626138780652667,0.0006906079866988221,0.02591857288921093,dengan parent lebih baik,dengan parent lebih baik
+RQ2,DistilBERT | Late fusion | 3 layer,DistilBERT | Comment saja | 3 layer,1.0220689349279979,1.0365770116865747,4.3501388997900497e-05,0.015017595877616665,dengan parent lebih baik,dengan parent lebih baik
+RQ2,DistilBERT | Early fusion | hanya head,DistilBERT | Comment saja | hanya head,-3.6174418876754997,-3.619771196951106,1.0,1.0,tidak dapat disimpulkan,tidak dapat disimpulkan
+RQ2,DistilBERT | Late fusion | hanya head,DistilBERT | Comment saja | hanya head,-0.1458546468867013,-0.1541371138762031,1.0,1.0,tidak dapat disimpulkan,tidak dapat disimpulkan
+RQ3,RoBERTa | Early fusion | semua layer,RoBERTa | Late fusion | semua layer,0.3977669490490513,0.47455913403663413,0.009343262808780296,0.05517190852077082,early lebih baik,tidak dapat disimpulkan
+RQ3,RoBERTa | Early fusion | 6 layer,RoBERTa | Late fusion | 6 layer,0.520624172369773,0.5286129256348033,0.00011486980444870586,0.030640513762795217,early lebih baik,early lebih baik
+RQ3,RoBERTa | Early fusion | 3 layer,RoBERTa | Late fusion | 3 layer,0.27618888796861824,0.2573571097379717,0.016575415494782173,0.26316700948545235,early lebih baik,tidak dapat disimpulkan
+RQ3,RoBERTa | Early fusion | hanya head,RoBERTa | Late fusion | hanya head,-2.397926465544586,-2.3950755662764984,4.395468969163089e-06,0.0004420409021152299,late lebih baik,late lebih baik
+RQ3,DistilBERT | Early fusion | semua layer,DistilBERT | Late fusion | semua layer,0.033011102598015894,-0.01760097177743584,1.0,0.8433365001682112,setara,tidak dapat disimpulkan
+RQ3,DistilBERT | Early fusion | 6 layer,DistilBERT | Late fusion | 6 layer,-0.03291843354127479,0.05635873577901881,1.0,0.26316700948545235,setara,setara
+RQ3,DistilBERT | Early fusion | 3 layer,DistilBERT | Late fusion | 3 layer,-0.31783601323936067,-0.273963133621308,0.006701368256845039,0.13320299122683998,late lebih baik,tidak dapat disimpulkan
+RQ3,DistilBERT | Early fusion | hanya head,DistilBERT | Late fusion | hanya head,-3.4715872407887987,-3.465634083074903,2.100209376471649e-07,0.0015222565219699651,late lebih baik,late lebih baik
+RQ4,RoBERTa | Comment saja | 6 layer,DistilBERT | Comment saja | 6 layer,1.493306147772671,1.4882926172809572,4.343358405190396e-06,0.0005621441863675058,RoBERTa lebih baik,RoBERTa lebih baik
+RQ4,RoBERTa | Comment saja | 3 layer,DistilBERT | Comment saja | 3 layer,1.4285759206541655,1.4608122164998132,2.02822220939602e-06,0.00043900535290909086,RoBERTa lebih baik,RoBERTa lebih baik
+RQ4,RoBERTa | Comment saja | hanya head,DistilBERT | Comment saja | hanya head,-1.128242641452792,-1.1420717509879523,1.2500366630100903e-05,0.007548639455646003,DistilBERT lebih baik,DistilBERT lebih baik
+RQ4,RoBERTa | Early fusion | 6 layer,DistilBERT | Early fusion | 6 layer,2.070251271797949,2.0120250151110546,4.460967670105554e-06,0.0016922854770115878,RoBERTa lebih baik,RoBERTa lebih baik
+RQ4,RoBERTa | Early fusion | 3 layer,DistilBERT | Early fusion | 3 layer,2.0201031418908486,1.984877501630578,2.02822220939602e-06,0.0015700068977463526,RoBERTa lebih baik,RoBERTa lebih baik
+RQ4,RoBERTa | Early fusion | hanya head,DistilBERT | Early fusion | hanya head,0.43898854104630514,0.470439996960053,0.0010681972391623224,0.007548639455646003,RoBERTa lebih baik,RoBERTa lebih baik
+RQ4,RoBERTa | Late fusion | 6 layer,DistilBERT | Late fusion | 6 layer,1.5167086658869011,1.53977082525527,2.1551567471360445e-06,0.0008680401446339506,RoBERTa lebih baik,RoBERTa lebih baik
+RQ4,RoBERTa | Late fusion | 3 layer,DistilBERT | Late fusion | 3 layer,1.4260782406828696,1.4535572582712983,1.5062185231278787e-06,0.00020991061986733615,RoBERTa lebih baik,RoBERTa lebih baik
+RQ4,RoBERTa | Late fusion | hanya head,DistilBERT | Late fusion | hanya head,-0.6346722341979074,-0.6001185198383515,4.6132151843159084e-05,0.007548639455646003,DistilBERT lebih baik,DistilBERT lebih baik
