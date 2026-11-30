@@ -1,0 +1,613 @@
+%% Persiapan sidang TA: kemungkinan pertanyaan dan jawaban (dokumen pribadi, bukan bagian buku)
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[bahasa]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor,array,longtable,enumitem,url,needspace}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,bookmarks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=2em
+\definecolor{biru}{HTML}{1F4E79}
+\definecolor{merah}{HTML}{A61C1C}
+
+% ---- \tanya[rawan]{pertanyaan} ... isi: \inti \jelas \akui \bukti
+\newcounter{soal}[section]
+\renewcommand{\thesoal}{\thesection-\arabic{soal}}
+\renewcommand{\thesection}{\arabic{section}}
+\newcommand{\subbab}[2]{\needspace{14\baselineskip}\bigskip\phantomsection\renewcommand{\thesection}{#1}\setcounter{soal}{0}%
+  \addcontentsline{toc}{section}{#1\quad #2}{\Large\bfseries\color{biru}#1\quad #2\par}\medskip}
+\newtcolorbox{kotak}[2]{enhanced,colback=white,colframe=#1,colbacktitle=#1,
+  fonttitle=\bfseries\raggedright,title={#2},boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before skip=8pt,after skip=8pt}
+\newenvironment{tanya}[1]{\refstepcounter{soal}\phantomsection
+  \addcontentsline{toc}{subsection}{\thesoal\quad #1}\begin{kotak}{biru}{\thesoal.\ \ #1}}{\end{kotak}}
+\newenvironment{tanyarawan}[1]{\refstepcounter{soal}\phantomsection
+  \addcontentsline{toc}{subsection}{\thesoal\quad #1 \textcolor{merah}{[rawan]}}\begin{kotak}{merah}{\thesoal.\ \ #1\ {\normalfont\small[rawan]}}}{\end{kotak}}
+\newcommand{\bagian}[2]{\par\smallskip{\bfseries\color{#1}#2}\ \ }
+\newcommand{\inti}{\bagian{biru}{Jawaban singkat.}}
+\newcommand{\jelas}{\bagian{biru}{Penjelasan.}}
+\newcommand{\akui}{\bagian{merah}{Batas yang diakui.}}
+\newcommand{\bukti}{\bagian{gray}{Bukti.}\small}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{biru} Persiapan Sidang Tugas Akhir\par}\medskip
+Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputasi RoBERTa dan DistilBERT untuk Deteksi Sarkasme\par
+\end{center}
+
+\textbf{Cara memakai.} Ucapkan \emph{jawaban singkat} dulu. Lanjutkan dengan \emph{penjelasan} jika penguji meminta. Jangan membantah isi \emph{batas yang diakui}, karena memang itu keterbatasan penelitian. Tunjukkan \emph{bukti} jika diminta. Kotak merah adalah pertanyaan yang paling rawan. Pertanyaan ditambah setiap kali satu subbab selesai ditulis.
+
+{\setcounter{tocdepth}{2}\renewcommand{\contentsname}{Daftar Pertanyaan}\tableofcontents}
+
+\clearpage
+\subbab{3.1}{Gambaran Umum Sistem}
+
+\begin{tanyarawan}{Data uji disebut ``disegel''. Apa buktinya?}
+\inti Yang disegel adalah skornya. Skor data uji baru dihitung setelah learning rate setiap konfigurasi dikunci dan di-commit.
+
+\jelas Prediksi data uji disimpan otomatis di akhir setiap training, tetapi tidak dihitung skornya. Learning rate dipilih dari macro-F1 validasi. Notebook evaluasi dibuat berhenti jika berkas konfigurasi final belum di-commit atau sudah berubah.
+
+\akui Rencana analisis ditulis 3 November 2026 sebelum training, tetapi baru di-commit 10 November setelah training selesai. Yang bisa ditunjukkan lewat git adalah urutan rencana (pukul 13.25), konfigurasi terkunci (pukul 14.17), lalu hasil evaluasi.
+
+\bukti Commit 8acb8adf dan 876afcec, \path{experiments/RENCANA_ANALISIS.md}, \path{data/training_v2/full/final_configs.csv}, notebook 09.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Sebelumnya ada eksperimen awal yang skor ujinya sudah dilihat. Apakah hasil akhir terpengaruh?}
+\inti Modelnya tidak, dan skornya hampir tidak berubah saat data yang pernah dipakai dikeluarkan. Rancangannya memang disusun setelah melihat hasil awal, dan itu ditulis di buku.
+
+\jelas Eksperimen awal diganti karena data hanya dikelompokkan menurut comment, sehingga 4.501 dari 101.129 baris uji (4,45\%) punya parent comment yang juga ada di data latih. Saat 10.071 pasangan yang pernah menjadi data uji awal dikeluarkan, skor 24 konfigurasi berubah $-0{,}05$ sampai $+0{,}07$ poin, urutannya sama, dan arah ke-51 perbandingan tidak berubah.
+
+\akui Uji statistiknya tidak diulang seluruhnya, hanya rata-rata dan arah selisihnya. Rancangan tetap disusun setelah melihat hasil awal.
+
+\bukti Subbab 3.5.3, \path{rancangan_pengujian.ipynb} bagian 8, commit a7f7e168 dan c27ab04e.
+\end{tanyarawan}
+
+\begin{tanyarawan}{DistilBERT adalah hasil distilasi BERT, bukan RoBERTa. Mengapa tidak memakai DistilRoBERTa?}
+\inti Yang dibandingkan adalah dua model siap pakai, satu besar dan satu ringkas, bukan efek distilasinya.
+
+\jelas Penelitian ini menjawab pilihan praktis: seberapa besar performa yang hilang dan biaya yang dihemat jika memakai DistilBERT sebagai pengganti RoBERTa. Dari jumlah parameter, RoBERTa berisi sekitar 124,6 juta dan DistilBERT 65,8 juta.
+
+\akui Selisih skor tidak bisa disebut akibat ukuran atau distilasi saja, karena tokenizer dan proses pralatih kedua model juga berbeda. DistilRoBERTa tidak diuji dan bisa menjadi penelitian lanjutan.
+
+\bukti Kolom \path{params_total_m} pada \path{data/training_v2/full/runs.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa memakai lima seed, dan seed mana yang terbaik?}
+\inti Seed bukan faktor yang diteliti, jadi tidak dicari yang terbaik. Lima seed dipakai karena skor bisa berubah hanya karena proses acak.
+
+\jelas Lima seed juga dipakai Dubey dkk.\ (2026) untuk deteksi sarkasme dengan paired t-test, Ben Zaken dkk.\ (2022), dan Liu dkk.\ (2019). Yang dilaporkan rata-rata dan simpangan bakunya.
+
+\akui Lima seed tergolong sedikit. Uji Wilcoxon dua arah dengan lima pasangan paling kecil menghasilkan $p=0{,}0625$, sehingga hanya pendukung.
+
+\bukti Dubey dkk.\ hlm.\ 5, Ben Zaken dkk.\ hlm.\ 8, \path{skor_test_per_run.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Seed 42--44 ikut memilih learning rate, lalu ikut dilaporkan. Bukankah skornya jadi terlalu optimis?}
+\inti Kekhawatiran itu sudah diperiksa, dan pada data uji selisihnya hanya 0,003 poin macro-F1.
+
+\jelas Seed 45 dan 46 tidak ikut memilih learning rate. Rata-rata selisih seed 42--44 terhadap seed 45--46 adalah 0,003 poin ($p=0{,}841$), dan seed 42--44 lebih tinggi hanya pada 10 dari 24 konfigurasi.
+
+\akui Nilai $p$ yang besar tidak membuktikan keduanya persis sama.
+
+\bukti \path{data/test_results_v2/cek_bias_seed.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Learning rate setiap konfigurasi berbeda. Apakah perbandingannya adil?}
+\inti Yang disamakan adalah jumlah kandidat, seed, dan cara memilihnya. Arah kesimpulan juga sudah diperiksa dengan learning rate yang sama.
+
+\jelas Pada data validasi, jika semua memakai $2\times10^{-5}$, arah selisih sama pada 36 dari 36 perbandingan di level semua, 6, dan 3. Jika semua memakai $3\times10^{-5}$, 29 dari 36. Liu dkk.\ juga memilih pengaturan terbaik per tugas dari median lima seed.
+
+\akui Dengan $3\times10^{-5}$ yang berbalik adalah semua layer dengan level 6 (6 perbandingan) dan satu perbandingan early dengan late. Jadi perbandingan semua layer dengan level 6 bergantung pada learning rate. Selisihnya paling besar 0,2 poin.
+
+\bukti Subbab 3.5.2, \path{rancangan_pengujian.ipynb} bagian 7, Liu dkk.\ hlm.\ 12.
+\end{tanyarawan}
+
+\begin{tanyarawan}{DistilBERT hanya punya 6 layer. Apa beda ``semua layer'' dengan ``level 6''?}
+\inti Bedanya ada di embedding. Pada level 6 embedding dibekukan, sedangkan pada semua layer embedding ikut dilatih.
+
+\jelas Level menyatakan jumlah layer teratas yang dilatih, yaitu semua, 6, 3, dan 0. Head selalu dilatih. Untuk DistilBERT, level 6 berarti keenam layer dilatih tetapi embedding beku.
+
+\bukti Rencana analisis bagian 3, kolom \path{params_trainable_m} pada \path{runs.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Ada 144 + 48 = 192 run. Mengapa yang dianalisis hanya 120?}
+\inti Karena hanya run dengan learning rate terpilih yang dipakai.
+
+\jelas Fase 1 berisi $24\times2\times3=144$ run untuk memilih learning rate. Setengahnya, yaitu 72 run, memakai learning rate terpilih. Ditambah 48 run fase 2 ($24\times2$ seed baru), totalnya 120 run, yaitu 24 konfigurasi dengan 5 seed.
+
+\bukti \path{data/training_v2/full/runs.csv} dan \path{final_configs.csv}.
+\end{tanya}
+
+%==============================================================
+\subbab{3.2}{Dataset SARC dan Eksplorasi Data}
+
+\begin{tanyarawan}{Data uji disegel, tetapi eksplorasi memakai seluruh data. Bukankah bertentangan?}
+\inti Eksplorasi memang memakai seluruh data, dan hal itu ditulis di buku. Yang disegel adalah skor model pada data uji.
+
+\jelas Temuan eksplorasi tidak dijadikan fitur model. Learning rate dan epoch dipilih hanya dari data validasi.
+
+\akui Temuannya ikut menjadi pertimbangan rancangan, misalnya prapemrosesan yang ringan.
+
+\bukti Paragraf pembuka subbab 3.2, notebook 01 (commit b73805dd).
+\end{tanyarawan}
+
+\subbab{3.2.1}{Sumber dan Kualitas Data}
+
+\begin{tanyarawan}{Labelnya otomatis dari tanda ``/s''. Mengapa kesalahannya disebut kecil?}
+\inti Karena datanya seimbang. Dari 1.000 comment seimbang, perkiraan label kelirunya hanya sekitar 15.
+
+\jelas Khodak dkk.\ memeriksa 500 comment per label: 1,0\% label sarkas dan 2,0\% label bukan sarkas keliru. Pada 500 sarkas dan 500 bukan sarkas, itu berarti 5 dan 10 comment. Pada proporsi asli (0,25\% sarkas), 1.000 comment hanya berisi 2,5 sarkas berlabel, sedangkan yang terlewat sekitar 20. Karena itu mereka menyebutnya kecil hanya untuk data seimbang.
+
+\akui Persentase itu dari sampel SARC. Label berkas Kaggle tidak diperiksa manual lagi.
+
+\bukti Khodak dkk., bagian 4.1: \emph{``In the balanced setting this is still a fairly small amount of noise''}. Tabel 3.2.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apakah tanda ``/s'' masih tersisa dan membocorkan jawaban?}
+\inti Tanda ``/s'' sendiri sudah tidak ada. Yang tersisa adalah sedikit kalimat terpotong, dan pengaruhnya pada data uji sudah diperiksa.
+
+\jelas Pada data latih, validasi, dan uji, jumlah ``/s'' adalah nol. Sisa yang ada berupa kalimat seperti ``you forgot the'', yaitu 318 baris data uji (0,32\%), dan 97,17\% di antaranya berlabel sarkas. Setelah baris itu dikeluarkan dari data uji, 63 dari 64 keputusan uji tetap sama.
+
+\akui Baris tersebut dikenali dengan aturan pola, jadi jumlahnya perkiraan. Di data latih ada 2.984 baris (0,37\%) dan pengaruhnya saat training belum diuji karena memerlukan training ulang.
+
+\bukti \path{cek_penanda_s_per_split.csv}, \path{sisa_penanda_s_per_split.csv}, \path{uji_tanpa_sisa_s.csv}, notebook 09 bagian 21.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Data dibuat seimbang, padahal di dunia nyata sarkasme jarang. Apa gunanya?}
+\inti Tujuannya membandingkan model dan konfigurasi pada kondisi yang sama, bukan memperkirakan performa di Reddit.
+
+\jelas Dengan jumlah kelas yang hampir sama (49,59\% sarkas setelah dibersihkan), perbedaan antarkonfigurasi lebih mudah dibaca. Ukuran utamanya macro-F1, sehingga kedua kelas berbobot sama.
+
+\akui Khodak dkk.\ mencatat proporsi sarkas hanya 0,25\%. Skor di buku tidak boleh dianggap skor pada proporsi alami. Ini masuk saran penelitian lanjutan.
+
+\bukti Khodak dkk., bagian 4.1. Buku subbab 3.2.1.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Di Tabel 3.1, score bernilai 2 tetapi ups dan downs sama-sama $-1$. Mengapa tidak cocok?}
+\inti Betul, tidak cocok. Kolom \texttt{ups} dan \texttt{downs} tidak bisa diandalkan, jadi tidak dipakai.
+
+\jelas Jumlah upvote tidak mungkin negatif, tetapi \texttt{ups} bernilai $-1$ di 168.045 baris dan di bawah $-1$ di 41.127 baris. Model hanya membaca teks.
+
+\akui Arti nilai negatif itu tidak diketahui dari sumber yang dirujuk.
+
+\bukti Tabel 3.3, \path{data/processed/tables/pemeriksaan_tambahan_buku.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa memilih SARC?}
+\inti Karena datanya besar dan setiap comment punya parent comment, yang dibutuhkan untuk RQ2 dan RQ3.
+
+\jelas Berkasnya berisi 1.010.826 pasangan comment dan parent comment, dengan 505.413 baris untuk setiap label.
+
+\akui Hanya satu dataset, dari Reddit, berbahasa Inggris, tahun 2009--2016. Hasilnya belum tentu sama di media sosial, masa, atau bahasa lain.
+
+\bukti Notebook 01 bagian 4.7, \path{statistik_data_mentah.csv}.
+\end{tanya}
+
+\begin{tanya}{Mengapa author, subreddit, dan skor tidak dipakai sebagai input?}
+\inti Penelitian ini ingin melihat seberapa jauh sarkasme dikenali dari teks saja.
+
+\jelas Jika metadata ikut masuk, pengaruh parent comment sulit dipisahkan dari pengaruh metadata.
+
+\akui Kemungkinan metadata menaikkan skor tidak diuji.
+\end{tanya}
+
+\begin{tanya}{Mengapa jumlah duplikat di Tabel 3.3 berbeda dengan jumlah yang dibuang di Tabel 3.9?}
+\inti Karena aturan pencocokannya berbeda. Tabel 3.3 membandingkan teks yang persis sama, sedangkan pembersihan memakai kunci pembanding.
+
+\jelas Dengan teks persis sama ada 809 pasangan berulang dan 7 pasangan bertentangan. Dengan kunci pembanding, ``Yes you can!'' dan ``YES YOU CAN!'' dianggap sama, sehingga dibuang 142 baris bertentangan dan 1.157 pasangan kembar.
+
+\bukti \path{eda_audit.csv}, \path{data/split_v2/preprocessing_log.csv}, Tabel 3.8.
+\end{tanya}
+
+\begin{tanya}{Mengapa hanya satu parent comment, bukan seluruh percakapan?}
+\inti Berkas Kaggle yang dipakai hanya menyediakan satu parent comment untuk setiap baris.
+
+\akui Pengaruh percakapan yang lebih panjang tidak diuji.
+\end{tanya}
+
+\begin{tanya}{Apakah satu parent bisa punya balasan sarkas dan bukan sarkas?}
+\inti Bisa, dan parent yang sama tetap dijaga di split yang sama.
+
+\jelas Khodak dkk.\ menyusun tugas seimbang dengan mengambil satu balasan sarkas dan satu balasan bukan sarkas dari kumpulan balasan percakapan yang sama. Pemeriksaan parent yang sama antar-split bernilai 0.
+
+\bukti Khodak dkk., bagian 5.1.1. Notebook 02.
+\end{tanya}
+
+\subbab{3.2.2}{Karakteristik Teks}
+
+\begin{tanya}{Comment sangat pendek berbeda (18,6\% dan 11,7\%). Bukankah panjang teks itu petunjuk?}
+\inti Ada perbedaan sebaran, tetapi belum cukup untuk membedakan kedua kelas.
+
+\jelas Rata-rata jumlah kata comment sarkas 10,33 dan bukan sarkas 10,59, dengan median 9 dan 8. Comment 1--3 kata tetap ada di kedua kelas.
+
+\bukti Tabel 3.4, Gambar 3.2, notebook 01 bagian 4.7.
+\end{tanya}
+
+\begin{tanya}{Subreddit politik lebih banyak berisi sarkasme. Apakah model hanya menghafal topik?}
+\inti Nama subreddit tidak diberikan kepada model.
+
+\akui Topik masih bisa terbaca dari isi teks, dan seberapa besar model bergantung pada topik belum diuji.
+\end{tanya}
+
+\begin{tanya}{Ada spam seperti ``JERRY JERRY''. Mengapa tidak dibuang?}
+\inti Yang banyak adalah pengulangan katanya, bukan jumlah comment-nya.
+
+\jelas Pengulangan ``jerry'' (1.342 kali), ``iphone'' (1.111 kali), dan ``pasta'' (909 kali) masing-masing berasal dari satu comment. Pada Tabel 3.5 setiap comment dihitung satu kali, sehingga tidak terpengaruh.
+
+\akui Tidak ada filter khusus spam, dan pengaruhnya pada model tidak diuji.
+
+\bukti \path{gambar_buku.ipynb} bagian 10, \path{pemeriksaan_tambahan_buku.csv}.
+\end{tanya}
+
+\begin{tanyarawan}{Kata ``obviously'' hampir 90\% sarkas. Bukankah kata saja sudah cukup?}
+\inti Kata itu petunjuk kuat, tetapi hanya ada di 1,85\% comment sarkas. Sebagian besar comment sarkas tidak memuatnya.
+
+\jelas Kata yang lebih sering, seperti ``yeah'', ada di 6,48\% comment sarkas dan 1,73\% bukan sarkas. Dari yang memuatnya, 78,63\% sarkas, jadi masih banyak yang bukan.
+
+\akui Model berbasis kata sebagai pembanding tidak dibuat, jadi skornya tidak diketahui.
+
+\bukti Tabel 3.5, \path{data/processed/tables/kata_penanda.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Hari posting dihitung memakai zona waktu apa?}
+\inti UTC, dari kolom \texttt{created\_utc}, bukan waktu setempat penulis comment.
+
+\jelas Karena itu hasil per hari hanya gambaran, dan tidak dipakai sebagai input model.
+\end{tanya}
+
+\subbab{3.2.3}{Hubungan Comment dan Parent Comment}
+
+\begin{tanya}{Apa bukti bahwa ciri sederhana tidak cukup?}
+\inti Setiap ciri menunjukkan perbedaan, tetapi semuanya kecil atau hanya berlaku untuk sedikit comment.
+
+\jelas Kotak sentimen tertinggi berisi 58,3\% sarkas (tanpa pola sekitar 50\%). Median selisih sentimen 0,419 dan 0,380. Subreddit dengan persentase tertinggi 63,8\%.
+
+\akui Ciri-ciri itu tidak digabung menjadi sebuah model, jadi kemampuan gabungannya tidak diuji.
+
+\bukti Gambar 3.2--3.7, \path{gambar_buku.ipynb}.
+\end{tanya}
+
+\begin{tanya}{Kalau polanya selemah itu, mengapa parent comment tetap dipakai?}
+\inti Justru karena eksplorasi tidak bisa menjawabnya, pengaruh parent comment diuji langsung lewat eksperimen.
+
+\jelas Eksplorasi hanya melihat ciri sederhana seperti panjang dan sentimen, sedangkan model membaca teks lengkapnya. Hasil pengujiannya ada pada RQ2.
+\end{tanya}
+
+\begin{tanyarawan}{Apakah VADER cocok untuk teks sarkas, dan dari mana batas 0,05?}
+\inti VADER dipakai untuk menggambarkan nada kalimat di eksplorasi, tidak masuk ke model. Batas 0,05 berasal dari README resminya.
+
+\jelas README menyebut \emph{typical threshold values}: positif $\geq 0{,}05$, negatif $\leq -0{,}05$. Skornya juga ditunjukkan langsung di Tabel 3.6. VADER menilai kata, bukan maksud: ``You're super smart'' mendapat 0,7650 padahal berlabel sarkas.
+
+\akui Skornya tidak dicocokkan dengan penilaian manusia pada data ini.
+
+\bukti Hutto dan Gilbert (2014), README VADER, \path{vader_contoh.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Korelasi 0,240 dan 0,148, apakah perbedaannya nyata?}
+\inti Ya, selang kepercayaan 95\%-nya tidak bertumpang tindih. Tetapi keduanya korelasi yang lemah.
+
+\jelas Panjang: bukan sarkas 0,240 (0,238--0,243), sarkas 0,148 (0,145--0,151). Sentimen: 0,106 (0,103--0,109) dan 0,058 (0,055--0,061). Dihitung dari seluruh data bersih.
+
+\akui Bootstrap mengambil ulang per baris, jadi belum memperhitungkan baris yang berbagi parent comment. Dengan data sebesar ini, perbedaan kecil pun mudah terlihat nyata.
+
+\bukti Gambar 3.6, \path{hubungan_comment_parent.csv}.
+\end{tanya}
+
+\begin{tanya}{Di notebook 01 ada sampel 25.000 per label. Mengapa buku memakai angka lain?}
+\inti Buku memakai seluruh 1.000.864 pasangan bersih agar tidak bergantung pada sampel.
+
+\jelas Sampel notebook 01 diulang di \path{gambar_buku.ipynb} dan menghasilkan angka yang sama (59,0\% dan 41,1\%). Pada seluruh data hasilnya 58,3\% dan 41,8\%, jadi polanya sama.
+
+\bukti \path{gambar_buku.ipynb} bagian 6.
+\end{tanya}
+
+\begin{tanyarawan}{Mengapa huruf kapital dan tanda baca dipertahankan, padahal Prakash sendiri memakai lowercase?}
+\inti Dari Prakash hanya diambil pernyataan tentang ciri sarkasme, bukan cara prapemrosesannya.
+
+\jelas Prakash menyebut jumlah tanda seru, tanda tanya, dan kata yang seluruhnya kapital sebagai ciri yang terkait dengan sarkasme. Agar ciri itu tetap bisa dibaca, pembersihan dibuat ringan. DistilBERT yang dipakai juga versi cased, yang membedakan huruf besar dan kecil.
+
+\akui Di paper yang sama, lowercase dan penghapusan karakter khusus disebut sebagai prapemrosesan. Manfaat mempertahankan kapital dan tanda baca tidak diuji terpisah di penelitian ini.
+
+\bukti Prakash (2025), hlm.\ 4.
+\end{tanyarawan}
+
+%==============================================================
+\subbab{3.3.1}{Prapemrosesan Data}
+
+\begin{tanyarawan}{Mengapa sisa ``/s'' baru ditemukan setelah training? Mengapa tidak dilatih ulang?}
+\inti Pola pencarian awal hanya menangkap kalimat dengan \textit{forgot}, \textit{dropped}, dan \textit{missed}. Bentuk lain seperti ``Needs the'' baru ditemukan setelah training selesai.
+
+\jelas Sisanya 0,32--0,37\% di setiap bagian data. Khodak dkk.\ juga menyebut ada label keliru yang tidak bisa dihilangkan dengan aturan sederhana. Pengaruhnya pada skor uji sudah diperiksa, dan 63 dari 64 keputusan uji tetap sama.
+
+\akui Training ulang memerlukan seluruh konfigurasi dijalankan lagi, jadi pengaruhnya saat training belum diuji.
+
+\bukti \path{sisa_penanda_s_per_split.csv}, \path{uji_tanpa_sisa_s.csv}, Khodak dkk.\ bagian 4.3.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa baris yang cocok pola ``/s'' dibuang tanpa melihat label?}
+\inti Karena jika hanya yang sarkas dibuang, sisanya selalu bukan sarkas dan menjadi petunjuk palsu baru.
+
+\jelas Dari 8.599 baris, 8.580 (99,78\%) berlabel sarkas.
+
+\akui Akibatnya 19 baris bukan sarkas ikut terbuang, dan sebagian adalah kalimat biasa. Ketepatan polanya belum diperiksa manual pada sampel yang lebih besar.
+
+\bukti Notebook 02 bagian 6.1.
+\end{tanya}
+
+\begin{tanya}{Khodak menyebut comment yang diakhiri ``/s'' dan mereka periksa memang sarkas. Mengapa di sini dianggap bermasalah?}
+\inti Yang dibuang adalah kalimat yang sudah kehilangan ``/s''-nya, sehingga tinggal potongan yang membocorkan label.
+
+\jelas Balasan ``you forgot the /s'' juga diakhiri ``/s'', sehingga masuk kelas sarkas. Di data mentah ada 1.911 comment persis ``you forgot the'' dan semuanya berlabel sarkas. Khodak sendiri memberi contoh kalimat itu sebagai pemakaian ``/s'' yang bukan penanda sarkasme.
+
+\bukti Notebook 02 bagian 6.1, Khodak dkk.\ bagian 4.
+\end{tanya}
+
+\begin{tanya}{Di notebook 01 jumlah URL 125 dan parent berkode HTML 7.208, tetapi di buku 99 dan 7.209. Mengapa?}
+\inti Buku memakai hitungan notebook 02, yaitu pola yang benar-benar dipakai saat pembersihan.
+
+\jelas URL: pola notebook 01 ikut mencocokkan kata seperti ``Awww...'' karena memuat \texttt{www.}. HTML: notebook 01 melewati baris yang comment-nya kosong, dan satu di antaranya punya parent comment berkode HTML (\texttt{beautiful \&amp; wonderfully}).
+
+\bukti \path{gambar_buku.ipynb} bagian 10, \path{pemeriksaan_tambahan_buku.csv}.
+\end{tanya}
+
+\begin{tanyarawan}{Bagaimana persisnya kunci pembanding, dan apa kelemahannya?}
+\inti Tiga langkah: huruf kecil, simbol diganti spasi, spasi dirapikan. Dua baris kembar jika kunci comment dan kunci parent comment-nya sama.
+
+\jelas Teks yang hanya berisi simbol memakai teksnya sendiri, sehingga ``:)'' dan ``?'' tetap dibedakan. Kunci hanya untuk membandingkan, dan model membaca teks asli.
+
+\akui Salah ketik, ``don't'' dan ``dont'', serta kalimat semakna dengan kata berbeda tidak terdeteksi.
+
+\bukti Fungsi \texttt{loose\_key} di notebook 02, Tabel 3.8, \path{contoh_kunci_pembanding.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa pasangan berlabel bertentangan dibuang semua, bukan diambil salah satu?}
+\inti Karena tidak bisa diketahui label mana yang benar. Jumlahnya juga hanya 142 baris.
+
+\bukti \path{data/split_v2/preprocessing_log.csv}.
+\end{tanya}
+
+\subbab{3.3.2}{Pembagian Data}
+
+\begin{tanyarawan}{Apakah yakin tidak ada kebocoran data?}
+\inti Comment dan parent comment yang sama tidak dibagi ke dua split. Enam pemeriksaan kebocoran di notebook 02 semuanya bernilai 0.
+
+\jelas Comment dan parent comment yang saling terhubung dikelompokkan dulu, lalu satu kelompok selalu masuk ke split yang sama.
+
+\akui Ada teks yang berganti peran: 2.586 comment uji (2,59\%) pernah menjadi parent comment di data latih, atau 1.116 jika teksnya harus persis sama. Mediannya 2 kata. Ada juga 68.019 author yang muncul di data latih dan uji, tetapi nama author bukan input. Pengaruh keduanya belum diuji.
+
+\bukti Notebook 02, \path{data/test_results_v2/teks_berganti_peran.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Kelompok terbesar dimasukkan ke data latih. Bukankah itu membuat data uji lebih mudah atau tidak mewakili?}
+\inti Tujuannya agar data validasi dan uji tidak didominasi satu kelompok. Konsekuensinya memang ada dan diakui.
+
+\jelas Kelompok itu berisi 36.065 baris (3,60\% data) dari balasan umum seperti ``Yes'' dan ``Thanks!''. Jika masuk ke data uji, isinya lebih dari sepertiga data uji.
+
+\akui Balasan umum dari kelompok itu tidak muncul di data uji, dan pengaruhnya terhadap skor belum diuji. Batas 0,5\% dipilih sendiri.
+
+\bukti Notebook 02 bagian 7, \path{data/split_v2/split_config.json}.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa dibagi per kelompok, bukan acak biasa?}
+\inti Karena teks yang sama sering muncul di banyak baris.
+
+\jelas Dengan pembagian acak, comment seperti ``Yes.'' atau parent comment yang sama bisa berada di data latih dan uji, sehingga skornya bisa terlalu bagus.
+
+\akui Seberapa besar perbedaan skornya dibanding pembagian acak tidak diuji.
+\end{tanya}
+
+\subbab{3.3.3}{Tokenisasi}
+
+\begin{tanya}{Mengapa batasnya 256 token, bukan 512?}
+\inti Karena 256 token sudah mencakup sekitar 99\% data.
+
+\jelas Pasangan yang terpotong hanya 0,82--0,87\% pada RoBERTa dan 0,96--1,03\% pada DistilBERT.
+
+\akui Batas yang lebih panjang tidak diuji.
+
+\bukti \path{data/tokenized_v2/token_stats.csv}, notebook 03 bagian 8.
+\end{tanya}
+
+\begin{tanya}{Mengapa yang dipotong bagian akhir parent comment, bukan comment?}
+\inti Karena yang ditebak labelnya adalah comment, jadi comment dijaga tetap utuh.
+
+\jelas Comment hanya ikut terpotong jika comment itu sendiri terlalu panjang, yaitu 48 comment (RoBERTa) dan 51 comment (DistilBERT) di data latih.
+
+\akui Cara memotong yang lain, misalnya bagian awal parent comment, tidak diuji.
+\end{tanya}
+
+\begin{tanyarawan}{Late fusion sebenarnya bisa membaca parent lebih panjang. Mengapa dipotong sama dengan early fusion?}
+\inti Agar kedua strategi membaca teks yang sama persis, sehingga yang berbeda hanya cara menggabungkannya.
+
+\akui Kemampuan late fusion membaca teks lebih panjang jadi tidak dimanfaatkan. Pengaruhnya tidak diuji.
+
+\bukti Notebook 03 bagian 4.
+\end{tanyarawan}
+
+\begin{tanya}{Tokenizer RoBERTa dan DistilBERT berbeda. Apakah perbandingannya adil?}
+\inti Setiap model memakai tokenizer bawaannya, karena bobot pralatihnya memang dibuat untuk tokenizer itu.
+
+\akui Karena itu perbandingan kedua model mencakup perbedaan tokenizer juga, bukan hanya ukurannya.
+\end{tanya}
+
+\subbab{3.4}{Model, Strategi Input, dan Pembekuan Layer}
+
+\begin{tanyarawan}{Apa saja perbedaan RoBERTa dan DistilBERT?}
+\inti Keduanya berbasis BERT. RoBERTa melatih ulang arsitektur BERT dengan data lebih banyak, sedangkan DistilBERT meringkas BERT menjadi setengah jumlah layer.
+
+\jelas RoBERTa: 12 layer, data lebih dari 160 GB, tanpa next sentence prediction, byte-level BPE. DistilBERT: 6 layer, bobot awal dari satu di antara setiap dua layer BERT, dilatih dengan tiga loss (distilasi, masked language modeling, dan cosine), data sama seperti BERT.
+
+\akui Perbedaannya lebih dari satu, jadi selisih hasil tidak bisa dianggap hanya karena jumlah layer. Paper DistilBERT tidak membahas versi cased secara khusus.
+
+\bukti Liu dkk.\ hlm.\ 1--7, Sanh dkk.\ hlm.\ 2--3, Tabel 3.15.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa head RoBERTa memakai tanh dan DistilBERT memakai ReLU? Bukankah tidak adil?}
+\inti Itu head bawaan masing-masing model di pustaka Transformers, dan sengaja tidak diubah.
+
+\jelas Susunannya ada di Persamaan (3.1) dan (3.2), dicek langsung di kode Transformers 5.17.0. Fungsi tanh, ReLU, dan dropout tidak punya parameter, sehingga ukuran head sama, 592.130. Untuk RQ1 sampai RQ3, perbandingan dilakukan di dalam model yang sama, jadi jenis head-nya tidak berubah.
+
+\akui Untuk RoBERTa dengan DistilBERT (RQ4), perbedaan head ikut termasuk dan pengaruhnya tidak diuji terpisah. Dropout-nya juga berbeda, 0,1 dan 0,2.
+
+\bukti \path{parameter_model.ipynb} bagian 1.1.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Dari mana tahu satu layer kedua model sama besar?}
+\inti Dari hitungan dan dari bobot modelnya. Keduanya 7.087.872 parameter.
+
+\jelas Self-attention $4\times(768\times768+768)=2.362.368$, feed-forward $4.722.432$, normalisasi $3.072$. Bentuk bobot di semua 12 layer RoBERTa dan 6 layer DistilBERT sama persis. Level 6 berarti $6\times7.087.872+592.130=43.119.362$.
+
+\akui Ukurannya sama, tetapi isi bobotnya berbeda.
+
+\bukti Tabel 3.16, \path{parameter_satu_layer.csv}, Liu dkk.\ hlm.\ 4 ($H=768$), Sanh dkk.\ hlm.\ 2 (\emph{common dimensionality}).
+\end{tanyarawan}
+
+\begin{tanya}{Jelaskan embedding, layer, dan head dengan bahasa sederhana.}
+\inti Embedding mengubah kata menjadi angka, layer memperkaya angka itu dengan melihat kata lain, dan head mengubahnya menjadi tebakan.
+
+\jelas Setiap token menjadi 768 angka (token ditambah posisi). Setiap layer berisi self-attention dan feed-forward, masing-masing diikuti normalisasi. Angka token pertama dari layer terakhir diberikan ke head.
+
+\bukti Gambar 3.10, Wolf dkk.\ hlm.\ 2 (tokenizer, transformer, dan head).
+\end{tanya}
+
+\begin{tanyarawan}{Early fusion dan late fusion punya ukuran head yang berbeda. Apakah perbandingannya adil?}
+\inti Teks yang dibaca sama, tetapi head late fusion memang lebih besar 1.769.472 parameter.
+
+\jelas Head late fusion harus menerima gabungan 3.072 angka, bukan 768. Bentuk head-nya tetap meniru head bawaan setiap model.
+
+\akui Pengaruh ukuran head tidak dipisahkan dari cara membaca teks. Head early fusion yang disamakan ukurannya tidak diuji.
+
+\bukti \path{src/training.py}, \path{parameter_model.ipynb} bagian 2, Persamaan (3.3).
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa menggabungkan dengan selisih dan perkalian? Mengapa bukan cara lain?}
+\inti Cara itu mengikuti Conneau dkk.\ untuk pasangan kalimat: gabungan kedua vektor, perkalian per angka, dan selisih mutlak.
+
+\jelas Conneau juga memakai satu encoder yang sama untuk kedua kalimat, seperti di penelitian ini.
+
+\akui Encoder Conneau adalah BiLSTM dan tugasnya berbeda. Cara gabung lain, misalnya attention antar kedua teks, tidak diuji.
+
+\bukti Conneau dkk.\ (2017), hlm.\ 3: \emph{``3 matching methods''}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Level 6 melatih jumlah parameter yang sama, tetapi persentasenya 34,59\% dan 65,55\%. Apakah sebanding?}
+\inti Yang disamakan adalah jumlah parameter yang dilatih, bukan persentasenya.
+
+\jelas Satu layer kedua model sama besar (7.087.872), sehingga melatih $k$ layer teratas memberi jumlah yang sama: 43,12; 21,86; dan 0,59 juta.
+
+\akui Pembandingan berdasarkan persentase akan memberi pasangan level yang berbeda dan tidak diuji.
+
+\bukti Tabel 3.17, \path{parameter_per_konfigurasi.csv} (24 konfigurasi cocok dengan \path{runs.csv}).
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa RoBERTa late fusion di catatan training 127,01 juta, tetapi di buku 126,42 juta?}
+\inti Selisih 590.592 parameter adalah pooler yang ikut terhitung tetapi tidak dipakai.
+
+\jelas Late fusion memakai \texttt{AutoModel}, yang membawa pooler pada RoBERTa. Model mengambil keluaran token pertama langsung, jadi pooler tidak menerima gradien dan tidak memengaruhi prediksi. DistilBERT tidak punya pooler.
+
+\bukti \path{parameter_model.ipynb} bagian 2 dan 3.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa self-attention tidak mengutip sumber aslinya (Vaswani dkk., 2017)?}
+\inti Yang dikutip adalah sumber lima tahun terakhir yang langsung membahas model atau bagian yang dipakai.
+
+\jelas Dubey dkk.\ (2025) menyebut self-attention sebagai bagian utama RoBERTa dan DistilBERT, Ardakani dkk.\ (2024) menjelaskan susunan embedding dan layer, dan Hu dkk.\ (2022) menyebut empat matriks self-attention dan dua matriks feed-forward.
+
+\akui Ketiganya bukan sumber asli self-attention.
+
+\bukti Dubey dkk.\ hlm.\ 8, Ardakani dkk.\ hlm.\ 3, Hu dkk.\ hlm.\ 5.
+\end{tanya}
+
+\begin{tanya}{Mengapa yang dibekukan layer bawah, dan mengapa levelnya semua, 6, 3, dan 0?}
+\inti Layer teratas paling dekat dengan head, dan level dipilih agar bisa dipasangkan di kedua model.
+
+\jelas DistilBERT hanya punya 6 layer, sehingga 6 adalah level terbesar yang bisa dipasangkan. Level 3 adalah setengahnya, dan 0 hanya melatih head.
+
+\akui Urutan pembekuan lain dan level di antaranya tidak diuji.
+\end{tanya}
+
+\begin{tanya}{Apakah dropout pada layer beku tetap aktif?}
+\inti Ya, karena seluruh model berada pada mode training.
+
+\jelas Yang dibekukan hanya bobotnya (\texttt{requires\_grad = False}). Saat validasi dan uji, dropout dimatikan.
+
+\akui Pengaruh mematikan dropout pada layer beku tidak diuji.
+
+\bukti \path{src/training.py}, fungsi \texttt{freeze\_lower\_layers}, \texttt{run\_experiment}, dan \texttt{predict}.
+\end{tanya}
+
+\subbab{3.5}{Pengaturan Training dan Rancangan Pengujian}
+
+\begin{tanyarawan}{Mengapa hanya 3 epoch? Bukankah modelnya belum selesai belajar?}
+\inti Karena waktu, dan untuk sebagian besar level tambahan skor di epoch ketiga sudah kecil. Level 3 dan level 0 memang masih naik.
+
+\jelas 192 run memerlukan 149,5 jam. Sajjad dkk.\ dan Ardakani dkk.\ juga memakai 3 epoch. Dari epoch 2 ke 3, level semua datar, level 6 dan 3 naik 0,11--0,32 poin, dan level 0 naik 0,36--1,05 poin pada data validasi.
+
+\akui Training lebih lama tidak diuji. Rencana analisis awalnya menyediakan pilihan 4 epoch jika perkiraan waktunya di bawah 145 jam, tetapi perkiraannya 216,7 jam. Perkiraan 3 epoch (164,5 jam) juga di atas batas itu. 91 dari 120 run final terbaik di epoch ketiga.
+
+\bukti Gambar 3.14, \path{kenaikan_epoch3_uji.csv}, \path{keputusan_epoch.json}, Sajjad dkk.\ hlm.\ 10.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Ada uji yang ditambahkan setelah skor uji dilihat. Bukankah itu memilih-milih hasil?}
+\inti Uji tambahan ditulis terang di buku, diberi koreksi Holm tersendiri, dan dilaporkan terpisah. Uji utama tidak berubah.
+
+\jelas Tambahannya 7 uji: arah sebaliknya pada level 0 untuk RQ2 (4) dan level semua untuk RQ4 (3). TOST juga diperluas ke 51 uji utama.
+
+\akui Uji tambahan tidak sekuat uji yang direncanakan sebelum skor dilihat.
+
+\bukti Notebook 09 bagian 16 dan 17, Subbab 3.5.3.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Dengan lima seed, apakah t-test layak dipakai?}
+\inti T-test dipakai bersama bootstrap, dan keduanya harus mendukung sebelum A disebut lebih baik.
+
+\jelas Uji Shapiro-Wilk menemukan 1 dari 51 selisih menyimpang dari normal. Wilcoxon tidak dijadikan penentu karena dengan lima pasangan nilai $p$ terkecilnya 0,0625 untuk uji dua arah.
+
+\akui Lima pasangan sedikit, dan Shapiro-Wilk pada lima angka juga lemah mendeteksi penyimpangan.
+
+\bukti \path{ringkasan_shapiro.csv}, rencana analisis bagian 6.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa batas setara 0,5 poin?}
+\inti Batas itu ditentukan sendiri sebelum skor uji dihitung.
+
+\akui Tidak ada acuan baku untuk angka 0,5. Jika batasnya lebih ketat, hasil setara bisa berubah.
+
+\bukti Rencana analisis bagian 6.2, Lakens (2017) menyarankan batas ditetapkan lebih dulu.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa RQ1 dan RQ2 satu arah?}
+\inti Arah dugaannya sudah ditetapkan di rencana: melatih semua layer lebih tinggi, dan parent comment menaikkan skor.
+
+\akui Untuk RQ2 level 0, arahnya ternyata berlawanan, sehingga diuji lagi sebagai uji tambahan.
+
+\bukti Rencana analisis bagian 6.3.
+\end{tanya}
+
+\begin{tanya}{Apa bedanya t-test dan bootstrap di sini?}
+\inti T-test melihat naik turunnya skor antarseed, bootstrap melihat pengaruh data uji yang terpilih.
+
+\jelas Bootstrap mengambil ulang kelompok sebanyak 1.000 kali, bukan baris, karena baris dalam satu kelompok saling terhubung.
+
+\bukti Rencana analisis bagian 6.1, notebook 09 bagian 4.
+\end{tanya}
+
+\begin{tanyarawan}{Mengapa learning rate level 0 jauh lebih besar? Tidak diuji dengan $2\times10^{-5}$?}
+\inti Karena yang dilatih hanya head dengan bobot awal acak, sedangkan layer lain sudah punya bobot pralatih. Nilai $2\times10^{-5}$ untuk head memang tidak dijalankan.
+
+\jelas Ben Zaken dkk.\ memakai $10^{-5}$ sampai $5\times10^{-5}$ untuk melatih seluruh model dan $10^{-4}$ sampai $10^{-3}$ untuk sebagian kecil. Hu dkk.\ memakai $5\times10^{-6}$ untuk seluruh model dan $2\times10^{-4}$ untuk LoRA. Di sini, $10^{-3}$ lebih tinggi daripada $10^{-4}$ pada 5 dari 6 konfigurasi.
+
+\akui Pada penelitian itu bagian yang dilatih bukan head. Setelah koreksi Holm, hanya 2 dari 6 perbedaan $10^{-3}$ dan $10^{-4}$ di data validasi yang nyata. Notebook 10 untuk head dengan $2\times10^{-5}$ sudah dibuat tetapi belum dijalankan.
+
+\bukti Ben Zaken dkk.\ hlm.\ 8, Hu dkk.\ hlm.\ 21, \path{lr_level0_uji.csv}, Tabel 3.19.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa biaya tidak diuji statistik?}
+\inti Biaya dilaporkan sebagai rata-rata dan simpangan baku lima seed, bukan sebagai uji hipotesis.
+
+\akui Biaya hanya diukur di satu GPU, jadi angkanya belum tentu sama di perangkat lain.
+\end{tanya}
+
+\end{document}

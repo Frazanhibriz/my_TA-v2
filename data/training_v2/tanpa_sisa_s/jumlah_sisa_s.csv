@@ -1,0 +1,4 @@
+split,jumlah_baris,sisa_s,sisa_s_sarkas,persen_sarkas_di_sisa_s,persen_sarkas_di_split
+train,800788,2984,2835,95.01,49.4
+val,100103,336,315,93.75,50.32
+test,99973,318,309,97.17,50.39

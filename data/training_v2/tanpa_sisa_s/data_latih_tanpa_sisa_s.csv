@@ -1,0 +1,3 @@
+model,baris_awal,dibuang,baris_tanpa_sisa_s,jumlah_kolom,persen_sarkas_awal,persen_sarkas_tanpa_sisa_s,file
+roberta,800788,2984,797804,10,49.4,49.23,data\tokenized_v2\roberta\train_tanpa_sisa_s.parquet
+distilbert,800788,2984,797804,10,49.4,49.23,data\tokenized_v2\distilbert\train_tanpa_sisa_s.parquet

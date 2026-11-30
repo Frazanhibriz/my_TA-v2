@@ -1,0 +1,3 @@
+model,jumlah layer,hidden,embedding,per layer,pooler (AutoModel),head,head late fusion,total comment/early
+RoBERTa,12,768,39000576,7087872,590592,592130,2361602,124647170
+DistilBERT,6,768,22663680,7087872,0,592130,2361602,65783042

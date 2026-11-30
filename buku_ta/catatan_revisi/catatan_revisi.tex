@@ -1,0 +1,94 @@
+%% Catatan revisi buku TA (dokumen kerja, bukan bagian buku). Baris baru ditambah di akhir tabel.
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[bahasa]{babel}
+\usepackage[margin=2cm,landscape]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\newcolumntype{K}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcounter{rev}
+% \rev{tanggal}{bagian}{permintaan}{yang dikerjakan}{status}
+\newcommand{\rev}[5]{\stepcounter{rev}\therev & #1 & #2 & #3 & #4 & #5 \\ \hline}
+\begin{document}
+{\LARGE\bfseries Catatan Revisi Buku TA}
+
+\medskip
+Setiap permintaan revisi dicatat di sini beserta hasilnya. Nomor halaman bisa bergeser setelah buku bertambah.
+
+\section*{Aturan tetap dari revisi}
+\begin{enumerate}[nosep]
+\item Subbab jangan terlalu banyak. Topik yang sama digabung.
+\item Tabel dan gambar tetap di subbabnya, sedekat mungkin dengan teks yang menyebutnya, dan tidak meninggalkan ruang kosong.
+\item Caption tabel di bawah tabel (panduan FIF 2.3.2 meminta di atas, perlu dipastikan ke dosen pembimbing).
+\item Semua tabel bergaya sama: judul kolom abu-abu, garis setiap baris, teks rata kiri, angka rata kanan.
+\item Setiap nama penulis atau sumber diberi sitasi. Referensi baru dilaporkan dan disetujui dulu, dengan bukti dari sumbernya.
+\item Angka hanya dari notebook atau CSV. Penyebab yang tidak diuji tidak ditebak.
+\item Setiap subbab selesai, pertanyaan sidangnya ditambahkan di \texttt{persiapan\_sidang.tex}.
+\item Kalimat langsung ke inti, tidak bertele-tele, dan tidak terdengar seperti tulisan AI.
+\item Setiap klaim eksplorasi disertai bukti (gambar, tabel, atau sumber), dan perhitungannya ada lengkap di notebook.
+\item Tidak memakai label tebal di awal paragraf (misalnya ``\textbf{Perbandingan yang adil.}''). Antarparagraf disambung dengan kalimat biasa.
+\item Rujukan ditulis ``pada Tabel X'', bukan ``(Tabel X)''.
+\item Pengetahuan umum tidak dijelaskan rinci, sedangkan istilah khusus dijelaskan saat pertama muncul.
+\item Tidak ada file buku yang diubah sebelum diperintah.
+\end{enumerate}
+
+\section*{Daftar revisi}
+\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{|p{0.6cm}|p{1.6cm}|K{2.4cm}|K{7.3cm}|K{9cm}|K{2cm}|}
+\hline
+\rowcolor{gray!20}\textbf{No.} & \textbf{Tanggal} & \textbf{Bagian} & \textbf{Permintaan} & \textbf{Yang dikerjakan} & \textbf{Status}\\ \hline
+\endhead
+\rev{28 Nov}{3.1}{Gambar 3.1 pindah ke bawah judul 3.2, seharusnya tetap di 3.1}{Diagram dibuat lebih ringkas dan dikunci di 3.1}{selesai}
+\rev{28 Nov}{3.2.1}{Tautan Kaggle di catatan kaki, seperti di paper}{Sudah ada di 3.2.1 sebagai catatan kaki 1}{selesai}
+\rev{28 Nov}{Bab 3}{Subbab terlalu banyak, gabungkan yang topiknya sama}{8 subbab menjadi 5. 3.2 dari 7 anak subbab menjadi 3}{selesai}
+\rev{29 Nov}{Sidang}{Siapkan kemungkinan pertanyaan dan jawabannya, dipisah per subbab dan dicatat}{Dibuat daftar pertanyaan per subbab}{selesai}
+\rev{29 Nov}{3.2}{Perbaiki kalimat rawan nomor 1--6, lalu 8 dan 9}{Klaim yang terlalu kuat diperbaiki. EDA memakai seluruh data diakui}{selesai}
+\rev{29 Nov}{3.2.1}{Tabel 3.1 diperjelas dan caption tabel di bawah}{Garis antarbaris, kolom Kegunaan, dan contoh utuh. Caption semua tabel pindah ke bawah}{selesai}
+\rev{29 Nov}{Semua tabel}{Semua tabel lebih dirapikan}{Gaya semua tabel disamakan}{selesai}
+\rev{29 Nov}{3.1, 3.2}{Perbaiki nomor 10, review celah yang bisa diserang penguji, lalu tutup}{28 perbaikan kalimat dan sel tabel}{selesai}
+\rev{29 Nov}{3.1, 3.5}{Setuju: eksperimen versi 1 ditulis}{Satu kalimat di 3.1 dan satu paragraf pengakuan di 3.5}{selesai}
+\rev{29 Nov}{3.2.3}{Setuju: Cliff's delta dihapus}{Diganti median selisih sentimen}{selesai}
+\rev{29 Nov}{Gambar 3.2}{Setuju: angka 39,2 (seharusnya 39,3) dibetulkan nanti}{Selesai 30 Nov, gambarnya diganti}{selesai}
+\rev{29 Nov}{Sidang}{Daftar pertanyaan jangan pakai md, buat dengan LaTeX}{\texttt{persiapan\_sidang.tex} dibuat, file md dihapus}{selesai}
+\rev{29 Nov}{3.2.2}{Ada ruang kosong di bawah Tabel 3.3}{Teks sekarang mengisi ruang kosong. Tabel dan gambar tetap di subbabnya}{selesai}
+\rev{29 Nov}{3.2.1}{Tabel 3.1 dan 3.2 dinaikkan}{Urutan paragraf ditukar, kedua tabel tepat di bawah teks yang menyebutnya}{selesai}
+\rev{29 Nov}{3.2.1}{Kalimat ``Khodak dkk.\ mencatat'' belum bersitasi}{Sitasi [1] ditambahkan, kalimat lain di Bab 3 ikut dicek}{selesai}
+\rev{29 Nov}{3.2.2}{Tambah gambar wordcloud di bagian kata yang sering muncul}{Gambar 3.3 dibuat dari sampel nb01, teks dan angkanya diperbarui}{selesai}
+\rev{30 Nov}{Umum}{Setiap revisi dicatat}{File ini dibuat}{selesai}
+\rev{30 Nov}{3.1}{Sebutkan early fusion dan late fusion pada strategi input}{Ketiga strategi ditulis sebagai daftar dengan nama dan artinya}{selesai}
+\rev{30 Nov}{3.1}{Gambaran sistem dipersingkat, rinciannya di subbab berikutnya}{3.1 menjadi satu halaman. Penjelasan seed dan data uji dipindah ke 3.5}{selesai}
+\rev{30 Nov}{3.2.1}{Beri alasan mengapa kesalahan label kecil, dan cek sitasinya}{Tabel 3.2 berisi hitungan label keliru. Sitasi dicek di PDF Khodak bagian 4.1}{selesai}
+\rev{30 Nov}{3.2.1}{Perbaiki kalimat jumlah pasangan kembar di Subbab 3.3}{Kalimat dihapus. Penjelasannya ada di kunci pembanding (3.3.1)}{selesai}
+\rev{30 Nov}{3.2.2}{Perjelas maksud ``right'' 1.354 dan 647 kali}{Diganti Tabel 3.5 (persentase comment yang memuat kata) dengan contoh membacanya}{selesai}
+\rev{30 Nov}{3.2.3}{Beri bukti untuk VADER}{README resmi dicek dan dirujuk, Tabel 3.6 berisi contoh skor}{selesai}
+\rev{30 Nov}{3.2.3}{Beri bukti visual, termasuk keseimbangan label}{Gambar 3.6, 3.7, dan 3.8 dari seluruh data, dengan selang kepercayaan untuk hubungan dan kontras}{selesai}
+\rev{30 Nov}{3.2}{Pastikan bukti kuat di seluruh 3.2}{8 gambar dan 6 tabel di Bab 3 sampai 3.2, dari notebook gambar\_buku}{selesai}
+\rev{30 Nov}{3.3.1}{Jelaskan selisih 7.208 dan 7.209}{Satu baris dengan comment kosong. Buku sekarang memakai satu angka (7.209)}{selesai}
+\rev{30 Nov}{3.3.1}{Jelaskan kunci pembanding dengan contoh}{Tiga langkah, Tabel 3.8, dan keterbatasannya}{selesai}
+\rev{30 Nov}{3.3.1}{``Tahap terakhir perlu penjelasan lebih'' terdengar seperti AI}{Diganti penjelasan langsung tentang potongan kalimat ``/s''}{selesai}
+\rev{30 Nov}{3.1--3.3}{Tulisan bertele-tele dan kurang jelas}{3.1--3.3 ditulis ulang, lebih pendek}{selesai}
+\rev{30 Nov}{Gambar 3.2}{Angka 39,2 (catatan 29 Nov)}{Gambarnya diganti sebaran panjang comment, jadi masalahnya hilang}{selesai}
+\rev{30 Nov}{Notebook}{Semua ditulis lengkap di notebook}{gambar\_buku.ipynb: 10 bagian dengan insight dan CSV}{selesai}
+\rev{30 Nov}{Gambar 3.8}{Pakai bar chart saja}{Diganti bar chart tegak, sarkas dan bukan sarkas berdampingan}{selesai}
+\rev{30 Nov}{Gambar 3.3}{Ganti ke visualisasi yang lebih mudah dipahami}{Diganti bar chart mendatar dengan garis 50\% dan dua warna}{selesai}
+\rev{30 Nov}{3.1--3.3, 3.5}{Label tebal seperti ``Perbandingan yang adil.'' terdengar seperti AI, ganti semua dan parafrase}{Semua label tebal dihapus, paragrafnya diparafrase, daftar bernomor dijadikan paragraf}{selesai}
+\rev{30 Nov}{3.4}{Tulis 3.4: to the point, tanpa overclaim, berdasarkan notebook, kesalahan lama jangan terulang}{3.4 ditulis (Tabel 3.15--3.16, Gambar 3.10--3.11). Parameter dihitung ulang di parameter\_model.ipynb}{selesai}
+\rev{30 Nov}{3.4.1}{Jelaskan perbedaan RoBERTa dan DistilBERT secara spesifik}{Tabel 3.15 disusun dari paper Liu dkk.\ dan Sanh dkk.}{selesai}
+\rev{30 Nov}{3.4.1}{Jelaskan maksud embedding, layer, dan head}{Penjelasan per bagian dan Gambar 3.10}{selesai}
+\rev{30 Nov}{3.4.1}{Kalimat head tanh dan ReLU rentan diserang}{Persamaan (3.1) dan (3.2), alasan, ukuran, dan batasnya}{selesai}
+\rev{30 Nov}{3.4.3}{Beri bukti bahwa satu layer kedua model sama besar}{Hitungan pada Tabel 3.16 dan pencocokan bobot di notebook}{selesai}
+\rev{30 Nov}{3.4.1, 3.4.3}{Sitasi self-attention dari lima tahun terakhir}{Dipasang Ardakani (2024), Dubey (2025), dan Hu (2022), semuanya sudah ada di daftar pustaka}{selesai}
+\rev{30 Nov}{3.5}{Tulis 3.5: to the point, mudah dipahami orang awam, bahasa riset diturunkan}{3.5 ditulis (Tabel 3.18--3.22, Gambar 3.13). Istilah diberi kolom arti. Angka di rancangan\_pengujian.ipynb}{menunggu review}
+\rev{30 Nov}{3.5.1}{Pilih satu, 3 atau 4 epoch, sesuai fakta eksperimen}{Ditulis 3 epoch saja, dengan alasan waktu, sitasi, dan Gambar 3.14}{selesai}
+\rev{30 Nov}{3.5.1}{Baris jadwal learning rate di Tabel 3.18 sulit dipahami}{Baris ditulis ulang dan ditambah Gambar 3.13}{selesai}
+\rev{30 Nov}{3.5.2}{Alasan dan bukti learning rate head berbeda}{Alasan bobot awal acak, sitasi Ben Zaken dan Hu, hasil 5 dari 6, batasnya ditulis}{selesai}
+\rev{30 Nov}{3.5.2}{Alasan lima seed dan sitasinya}{Sitasi Dubey (2026), Ben Zaken (2022), Liu (2019)}{selesai}
+\rev{30 Nov}{3.5.2}{Jelaskan fase 1, fase 2, dan perpindahannya, serta apakah learning rate berbeda itu aman}{Lima langkah, contoh satu konfigurasi, Tabel 3.19, dan uji dengan learning rate sama (36/36 dan 29/36)}{selesai}
+\rev{30 Nov}{3.5.3}{Perjelas eksperimen awal, alasan diganti, dan pengaruhnya}{Subbab sendiri: kelemahan data awal (4.501 baris) dan pemeriksaan pengaruhnya}{selesai}
+\rev{30 Nov}{Bab 3}{Pengetahuan umum dikurangi, istilah khusus dijelaskan}{Definisi precision, recall, dan lainnya dihapus. Distilasi, bootstrap, TOST, Holm, pooler, BF16, dan lainnya dijelaskan}{selesai}
+\end{longtable}
+\end{document}

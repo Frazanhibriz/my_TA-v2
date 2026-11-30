@@ -1,0 +1,9 @@
+model,level,comment,early,late
+roberta,all,2e-05,2e-05,2e-05
+roberta,6,3e-05,3e-05,2e-05
+roberta,3,3e-05,3e-05,3e-05
+roberta,0,0.001,0.001,0.001
+distilbert,all,2e-05,2e-05,2e-05
+distilbert,6,2e-05,2e-05,2e-05
+distilbert,3,3e-05,3e-05,3e-05
+distilbert,0,0.001,0.001,0.0001

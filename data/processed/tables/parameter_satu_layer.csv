@@ -1,0 +1,5 @@
+bagian,hitungan,hasil,RoBERTa,DistilBERT
+"self-attention (query, key, value, keluaran)",4 x (768 x 768 + 768),2362368,2362368,2362368
+feed-forward,(768 x 3072 + 3072) + (3072 x 768 + 768),4722432,4722432,4722432
+normalisasi (dua),2 x (768 + 768),3072,3072,3072
+satu layer,jumlah di atas,7087872,7087872,7087872

@@ -1,0 +1,5 @@
+RQ,uji utama,arah,TOST sesuai rencana,TOST lengkap
+RQ1,18,A > B,18,18
+RQ2,16,A > B,0,16
+RQ3,8,A ≠ B,8,8
+RQ4,9,A ≠ B,0,9
