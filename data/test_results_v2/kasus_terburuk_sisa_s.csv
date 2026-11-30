@@ -1,0 +1,59 @@
+RQ,A,B,selisih A-B,selisih A-B terburuk,arah tidak mungkin berbalik,keputusan,keputusan sama tanpa sisa
+RQ1,RoBERTa | Comment saja | semua layer,RoBERTa | Comment saja | 6 layer,0.1260531394298056,-0.19181610413446037,False,"semua layer lebih baik; selisih < 0,5 poin (setara)",True
+RQ1,RoBERTa | Comment saja | semua layer,RoBERTa | Comment saja | 3 layer,0.6334385810450783,0.31475847038639415,True,semua layer lebih baik,True
+RQ1,RoBERTa | Comment saja | semua layer,RoBERTa | Comment saja | hanya head,10.853508100584941,10.34885765244448,True,semua layer lebih baik,True
+RQ1,RoBERTa | Early fusion | semua layer,RoBERTa | Early fusion | 6 layer,0.0324673608659964,-0.2836354483222152,False,setara,True
+RQ1,RoBERTa | Early fusion | semua layer,RoBERTa | Early fusion | 3 layer,0.6447771717344807,0.32806496912046157,True,semua layer lebih baik,True
+RQ1,RoBERTa | Early fusion | semua layer,RoBERTa | Early fusion | hanya head,14.210817539376066,13.731696686411482,True,semua layer lebih baik,True
+RQ1,RoBERTa | Late fusion | semua layer,RoBERTa | Late fusion | 6 layer,0.15532458418671807,-0.1600599929295754,False,"semua layer lebih baik; selisih < 0,5 poin (setara)",True
+RQ1,RoBERTa | Late fusion | semua layer,RoBERTa | Late fusion | 3 layer,0.5231991106540477,0.20960654257787326,True,semua layer lebih baik,True
+RQ1,RoBERTa | Late fusion | semua layer,RoBERTa | Late fusion | hanya head,11.415124124782428,10.928430918103572,True,semua layer lebih baik,True
+RQ1,DistilBERT | Comment saja | semua layer,DistilBERT | Comment saja | 6 layer,0.023016706351231164,-0.29663827674026777,False,setara,True
+RQ1,DistilBERT | Comment saja | semua layer,DistilBERT | Comment saja | 3 layer,0.4656719208479984,0.14824593797597174,True,semua layer lebih baik,True
+RQ1,DistilBERT | Comment saja | semua layer,DistilBERT | Comment saja | hanya head,8.128922878280903,7.74019632850036,True,semua layer lebih baik,True
+RQ1,DistilBERT | Early fusion | semua layer,DistilBERT | Early fusion | 6 layer,0.037861252355750705,-0.28091523070172286,False,setara,True
+RQ1,DistilBERT | Early fusion | semua layer,DistilBERT | Early fusion | 3 layer,0.6000229333171347,0.27984492475087563,True,semua layer lebih baik,True
+RQ1,DistilBERT | Early fusion | semua layer,DistilBERT | Early fusion | hanya head,12.584948700114177,12.148193811095723,True,semua layer lebih baik,True
+RQ1,DistilBERT | Late fusion | semua layer,DistilBERT | Late fusion | 6 layer,-0.028068283783539982,0.29077718424261434,False,setara,True
+RQ1,DistilBERT | Late fusion | semua layer,DistilBERT | Late fusion | 3 layer,0.24917581747975817,-0.06706575295251582,False,semua layer lebih baik,True
+RQ1,DistilBERT | Late fusion | semua layer,DistilBERT | Late fusion | hanya head,9.080350356727362,8.667665239775928,True,semua layer lebih baik,True
+RQ2,RoBERTa | Early fusion | semua layer,RoBERTa | Comment saja | semua layer,1.3070987336147226,0.9881905388423746,True,dengan parent lebih baik,True
+RQ2,RoBERTa | Late fusion | semua layer,RoBERTa | Comment saja | semua layer,0.9093317845656713,0.5933465040822199,True,dengan parent lebih baik,True
+RQ2,RoBERTa | Early fusion | 6 layer,RoBERTa | Comment saja | 6 layer,1.4006845121785318,1.0801671029424114,True,dengan parent lebih baik,True
+RQ2,RoBERTa | Late fusion | 6 layer,RoBERTa | Comment saja | 6 layer,0.8800603398087589,0.561403156248403,True,dengan parent lebih baik,True
+RQ2,RoBERTa | Early fusion | 3 layer,RoBERTa | Comment saja | 3 layer,1.2957601429253203,0.9746542559494884,True,dengan parent lebih baik,True
+RQ2,RoBERTa | Late fusion | 3 layer,RoBERTa | Comment saja | 3 layer,1.019571254956702,0.6979194654036291,True,dengan parent lebih baik,True
+RQ2,RoBERTa | Early fusion | hanya head,RoBERTa | Comment saja | hanya head,-2.050210705176403,-1.7513088628618902,True,tidak dapat disimpulkan,True
+RQ2,RoBERTa | Late fusion | hanya head,RoBERTa | Comment saja | hanya head,0.3477157603681832,0.008147688027293043,True,dengan parent lebih baik,False
+RQ2,DistilBERT | Early fusion | semua layer,DistilBERT | Comment saja | semua layer,0.8385839341577735,0.5167638838068171,True,dengan parent lebih baik,True
+RQ2,DistilBERT | Late fusion | semua layer,DistilBERT | Comment saja | semua layer,0.8055728315597577,0.4864890808246827,True,dengan parent lebih baik,True
+RQ2,DistilBERT | Early fusion | 6 layer,DistilBERT | Comment saja | 6 layer,0.823739388153254,0.503516228995295,True,dengan parent lebih baik,True
+RQ2,DistilBERT | Late fusion | 6 layer,DistilBERT | Comment saja | 6 layer,0.8566578216945289,0.537381114221958,True,dengan parent lebih baik,True
+RQ2,DistilBERT | Early fusion | 3 layer,DistilBERT | Comment saja | 3 layer,0.7042329216886373,0.387267682495434,True,dengan parent lebih baik,True
+RQ2,DistilBERT | Late fusion | 3 layer,DistilBERT | Comment saja | 3 layer,1.0220689349279979,0.7034277109452631,True,dengan parent lebih baik,True
+RQ2,DistilBERT | Early fusion | hanya head,DistilBERT | Comment saja | hanya head,-3.6174418876754997,-3.246881159042715,True,tidak dapat disimpulkan,True
+RQ2,DistilBERT | Late fusion | hanya head,DistilBERT | Comment saja | hanya head,-0.1458546468867013,0.20337260929494505,False,setara,True
+RQ3,RoBERTa | Early fusion | semua layer,RoBERTa | Late fusion | semua layer,0.3977669490490513,0.07906877815926805,True,early lebih baik,True
+RQ3,RoBERTa | Early fusion | 6 layer,RoBERTa | Late fusion | 6 layer,0.520624172369773,0.20151996898695756,True,early lebih baik,True
+RQ3,RoBERTa | Early fusion | 3 layer,RoBERTa | Late fusion | 3 layer,0.27618888796861824,-0.04090091701937126,False,"early lebih baik; selisih < 0,5 poin (setara)",True
+RQ3,RoBERTa | Early fusion | hanya head,RoBERTa | Late fusion | hanya head,-2.397926465544586,-2.085739442073802,True,late lebih baik,True
+RQ3,DistilBERT | Early fusion | semua layer,DistilBERT | Late fusion | semua layer,0.033011102598015894,-0.28818085520450154,False,setara,True
+RQ3,DistilBERT | Early fusion | 6 layer,DistilBERT | Late fusion | 6 layer,-0.03291843354127479,0.28351155973983566,False,setara,True
+RQ3,DistilBERT | Early fusion | 3 layer,DistilBERT | Late fusion | 3 layer,-0.31783601323936067,0.0015890222801715481,False,"late lebih baik; selisih < 0,5 poin (setara)",True
+RQ3,DistilBERT | Early fusion | hanya head,DistilBERT | Late fusion | hanya head,-3.4715872407887987,-3.1274954059360027,True,late lebih baik,True
+RQ4,RoBERTa | Comment saja | 6 layer,DistilBERT | Comment saja | 6 layer,1.493306147772671,1.1754055887056012,True,RoBERTa lebih baik,True
+RQ4,RoBERTa | Comment saja | 3 layer,DistilBERT | Comment saja | 3 layer,1.4285759206541655,1.1131673910199282,True,RoBERTa lebih baik,True
+RQ4,RoBERTa | Comment saja | hanya head,DistilBERT | Comment saja | hanya head,-1.128242641452792,-0.6856762718560248,True,DistilBERT lebih baik,True
+RQ4,RoBERTa | Early fusion | 6 layer,DistilBERT | Early fusion | 6 layer,2.070251271797949,1.7529367049105957,True,RoBERTa lebih baik,True
+RQ4,RoBERTa | Early fusion | 3 layer,DistilBERT | Early fusion | 3 layer,2.0201031418908486,1.7016094388494167,True,RoBERTa lebih baik,True
+RQ4,RoBERTa | Early fusion | hanya head,DistilBERT | Early fusion | hanya head,0.43898854104630514,0.15629266226875416,True,RoBERTa lebih baik,True
+RQ4,RoBERTa | Late fusion | 6 layer,DistilBERT | Late fusion | 6 layer,1.5167086658869011,1.1988298954408236,True,RoBERTa lebih baik,True
+RQ4,RoBERTa | Late fusion | 3 layer,DistilBERT | Late fusion | 3 layer,1.4260782406828696,1.1082387735823005,True,RoBERTa lebih baik,True
+RQ4,RoBERTa | Late fusion | hanya head,DistilBERT | Late fusion | hanya head,-0.6346722341979074,-0.23546053924806642,True,DistilBERT lebih baik,True
+RQ2 tambahan,RoBERTa | Early fusion | hanya head,RoBERTa | Comment saja | hanya head,-2.050210705176403,-1.7513088628618902,True,dengan parent lebih rendah,True
+RQ2 tambahan,RoBERTa | Late fusion | hanya head,RoBERTa | Comment saja | hanya head,0.3477157603681832,0.008147688027293043,True,tidak terbukti lebih rendah,True
+RQ2 tambahan,DistilBERT | Early fusion | hanya head,DistilBERT | Comment saja | hanya head,-3.6174418876754997,-3.246881159042715,True,dengan parent lebih rendah,True
+RQ2 tambahan,DistilBERT | Late fusion | hanya head,DistilBERT | Comment saja | hanya head,-0.1458546468867013,0.20337260929494505,False,tidak terbukti lebih rendah,True
+RQ4 tambahan,RoBERTa | Comment saja | semua layer,DistilBERT | Comment saja | semua layer,1.5963425808512455,1.278632612342264,True,RoBERTa lebih baik,True
+RQ4 tambahan,RoBERTa | Early fusion | semua layer,DistilBERT | Early fusion | semua layer,2.0648573803081947,1.7487388980520535,True,RoBERTa lebih baik,True
+RQ4 tambahan,RoBERTa | Late fusion | semua layer,DistilBERT | Late fusion | semua layer,1.700101533857159,1.384091118491284,True,RoBERTa lebih baik,True

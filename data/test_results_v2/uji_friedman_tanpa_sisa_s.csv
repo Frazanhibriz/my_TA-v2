@@ -1,0 +1,7 @@
+model,input,p Friedman (Holm) | semua,p Friedman (Holm) | tanpa sisa,keputusan | semua,keputusan | tanpa sisa,keputusan sama
+RoBERTa,Comment saja,0.010899893799433933,0.010899893799433933,level berpengaruh,level berpengaruh,True
+RoBERTa,Early fusion,0.011404833721809022,0.011404833721809022,level berpengaruh,level berpengaruh,True
+RoBERTa,Late fusion,0.010899893799433933,0.010899893799433933,level berpengaruh,level berpengaruh,True
+DistilBERT,Comment saja,0.011404833721809022,0.011404833721809022,level berpengaruh,level berpengaruh,True
+DistilBERT,Early fusion,0.011404833721809022,0.011404833721809022,level berpengaruh,level berpengaruh,True
+DistilBERT,Late fusion,0.011404833721809022,0.011404833721809022,level berpengaruh,level berpengaruh,True

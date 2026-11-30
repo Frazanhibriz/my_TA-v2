@@ -1,0 +1,20 @@
+pemeriksaan,nilai
+comment yang mengulang 'jerry' >= 20 kali,1
+pengulangan 'jerry' terbanyak dalam satu comment,1342
+comment yang mengulang 'iphone' >= 20 kali,1
+pengulangan 'iphone' terbanyak dalam satu comment,1111
+comment yang mengulang 'pasta' >= 20 kali,1
+pengulangan 'pasta' terbanyak dalam satu comment,909
+ups bernilai -1,168045
+ups di bawah -1,41127
+ups dan downs sama-sama -1,147442
+"URL comment, pola 01_eda",125
+"URL comment, pola 02_preprocessing",99
+cocok pola 01_eda saja,27
+"parent berkode HTML, 01_eda (baris comment kosong dilewati)",7208
+"parent berkode HTML, 02_preprocessing (semua baris)",7209
+parent berkode HTML yang comment-nya kosong,1
+pasangan uji versi 2 yang ada di data latih versi 1,79961
+pasangan uji versi 2 yang ada di data validasi versi 1,9941
+pasangan uji versi 2 yang ada di data uji versi 1,10071
+pasangan unik data uji versi 2,99973

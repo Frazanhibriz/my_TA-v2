@@ -1,0 +1,13 @@
+split,kolom,pola,jumlah baris,berisi /s
+latih,comment,kata tersendiri,800788,0
+latih,comment,"longgar, termasuk /S",800788,0
+latih,parent comment,kata tersendiri,800788,0
+latih,parent comment,"longgar, termasuk /S",800788,0
+validasi,comment,kata tersendiri,100103,0
+validasi,comment,"longgar, termasuk /S",100103,0
+validasi,parent comment,kata tersendiri,100103,0
+validasi,parent comment,"longgar, termasuk /S",100103,0
+uji,comment,kata tersendiri,99973,0
+uji,comment,"longgar, termasuk /S",99973,0
+uji,parent comment,kata tersendiri,99973,0
+uji,parent comment,"longgar, termasuk /S",99973,0

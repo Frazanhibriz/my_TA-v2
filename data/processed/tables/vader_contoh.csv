@@ -1,0 +1,7 @@
+teks,skor,kategori,ada di data (baris)
+good,0.4404,positif,12
+GOOD!!!,0.5826,positif,0
+not good,-0.3412,negatif,0
+You're super smart,0.765,positif,1
+NC and NH.,0.0,netral,1
+That's a terrible idea.,-0.4767,negatif,2
