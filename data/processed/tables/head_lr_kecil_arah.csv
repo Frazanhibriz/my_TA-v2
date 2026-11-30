@@ -1,0 +1,16 @@
+RQ,perbandingan,learning rate terpilih,head 3e-5,arah sama
+RQ1,roberta comment: semua layer - hanya head,10.919339969288302,11.865767192336634,True
+RQ1,roberta early: semua layer - hanya head,14.067208594044018,14.720030616315569,True
+RQ1,roberta late: semua layer - hanya head,11.298691791738861,12.046506896604285,True
+RQ2,roberta: early - comment,-1.9711403319717675,-1.6775351311949862,True
+RQ2,roberta: late - comment,0.4856311756100098,0.6842432937929175,True
+RQ3,roberta: early - late,-2.4567715075817773,-2.3617784249879037,True
+RQ1,distilbert comment: semua layer - hanya head,8.151816170306688,9.24067973435767,True
+RQ1,distilbert early: semua layer - hanya head,12.856799923788657,13.536592932997308,True
+RQ1,distilbert late: semua layer - hanya head,9.055673937748423,9.78233072095425,True
+RQ2,distilbert: early - comment,-3.889018000187761,-3.479947445345431,True
+RQ2,distilbert: late - comment,-0.11665242699849898,0.24555435384665714,False
+RQ3,distilbert: early - late,-3.772365573189262,-3.725501799192088,True
+RQ4,comment: roberta - distilbert,-1.2018867867397347,-1.0594504457370846,True
+RQ4,early: roberta - distilbert,0.7159908814762588,0.7429618684133601,True
+RQ4,late: roberta - distilbert,-0.5996031841312259,-0.6207615057908242,True

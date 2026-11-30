@@ -433,7 +433,7 @@ Potongan ini dicari dengan pola teks, yaitu comment paling panjang delapan kata 
 \label{tab:bentuk-s}
 \end{table}
 
-Ketepatan pola ini belum diperiksa manual pada sampel yang lebih besar. Bentuk lain seperti ``Needs the'' juga tidak tertangkap dan baru ditemukan setelah training selesai. Dengan aturan yang lebih luas, sisanya diperkirakan 2.984 baris data latih (0,37\%), 336 baris data validasi (0,34\%), dan 318 baris data uji (0,32\%), dengan 93,75\% sampai 97,17\% berlabel sarkas. Khodak dkk.~\cite{khodak2018sarc} juga menyatakan bahwa tidak ada aturan sederhana yang bisa menghilangkan semua label keliru. Pengaruhnya pada skor data uji diperiksa di Bab~\ref{bab:hasil}, sedangkan pengaruhnya saat training belum diuji.
+Ketepatan pola ini belum diperiksa manual pada sampel yang lebih besar. Bentuk lain seperti ``Needs the'' juga tidak tertangkap dan baru ditemukan setelah training selesai. Dengan aturan yang lebih luas, sisanya diperkirakan 2.984 baris data latih (0,37\%), 336 baris data validasi (0,34\%), dan 318 baris data uji (0,32\%), dengan 93,75\% sampai 97,17\% berlabel sarkas. Khodak dkk.~\cite{khodak2018sarc} juga menyatakan bahwa tidak ada aturan sederhana yang bisa menghilangkan semua label keliru. Pengaruhnya pada skor data uji diperiksa di Bab~\ref{bab:hasil}. Pengaruhnya saat training diuji pada early fusion dengan semua layer, yaitu dengan membuang 2.984 baris itu dari data latih lalu melatih ulang dengan lima seed. Skor data uji tanpa sisa ``/s'' berubah $+0{,}05$ poin pada RoBERTa dan $-0{,}06$ poin pada DistilBERT, dan keduanya setara dengan skor sebelumnya menurut uji TOST pada Subbab~\ref{sec:rancang-uji} dengan batas 0,5 poin. Pada 318 baris sisa itu sendiri, accuracy turun dari 97,61\% menjadi 96,16\% pada RoBERTa dan dari 97,30\% menjadi 85,85\% pada DistilBERT. Konfigurasi lain tidak diuji.
 
 Secara keseluruhan dibuang 9.962 baris (0,99\%), sehingga tersisa 1.000.864 pasangan dengan 49,59\% sarkas. Spam tidak disaring secara khusus.
 
@@ -855,7 +855,36 @@ Setiap konfigurasi dilatih 3 epoch. Jumlah ini dipilih karena keterbatasan waktu
 \label{sec:pilih-lr}
 Learning rate menentukan seberapa besar bobot diubah di setiap langkah. Setiap konfigurasi mencoba dua nilai. Level semua, 6, dan 3 mencoba $2 \times 10^{-5}$ dan $3 \times 10^{-5}$, dua dari tiga nilai yang dicoba Liu dkk.~\cite{liu2019roberta} saat melatih RoBERTa untuk tugas lain. Level 0 mencoba $10^{-4}$ dan $10^{-3}$.
 
-Nilai level 0 lebih besar karena bagian yang dilatih berbeda. Pada level lain, layer yang dilatih sudah punya bobot hasil pelatihan sebelumnya. Pada level 0, yang dilatih hanya head, dan bobot awalnya acak. Learning rate yang lebih besar untuk bagian kecil model juga dipakai penelitian lain. Pada Ben Zaken dkk.~\cite{benzaken2022bitfit}, model yang dilatih seluruhnya memakai $10^{-5}$ sampai $5 \times 10^{-5}$, sedangkan model yang hanya dilatih sebagian kecilnya memakai $10^{-4}$ sampai $10^{-3}$, karena nilai yang lebih kecil perlu waktu sangat lama pada sebagian tugas. Pada Hu dkk.~\cite{hu2022lora}, satu model yang sama memakai $5 \times 10^{-6}$ jika dilatih seluruhnya dan $2 \times 10^{-4}$ dengan LoRA, cara melatih yang hanya menambahkan sedikit parameter. Hasil penelitian ini searah, karena $10^{-3}$ memberi skor validasi lebih tinggi daripada $10^{-4}$ pada 5 dari 6 konfigurasi level 0. Head dengan learning rate $2 \times 10^{-5}$ tidak dilatih, sehingga skornya tidak diketahui.
+Nilai level 0 lebih besar karena bagian yang dilatih berbeda. Pada level lain, layer yang dilatih sudah punya bobot hasil pelatihan sebelumnya. Pada level 0, yang dilatih hanya head, dan bobot awalnya acak. Learning rate yang lebih besar untuk bagian kecil model juga dipakai penelitian lain. Pada Ben Zaken dkk.~\cite{benzaken2022bitfit}, model yang dilatih seluruhnya memakai $10^{-5}$ sampai $5 \times 10^{-5}$, sedangkan model yang hanya dilatih sebagian kecilnya memakai $10^{-4}$ sampai $10^{-3}$, karena nilai yang lebih kecil perlu waktu sangat lama pada sebagian tugas. Pada Hu dkk.~\cite{hu2022lora}, satu model yang sama memakai $5 \times 10^{-6}$ jika dilatih seluruhnya dan $2 \times 10^{-4}$ dengan LoRA, cara melatih yang hanya menambahkan sedikit parameter. Hasil penelitian ini searah, karena $10^{-3}$ memberi skor validasi lebih tinggi daripada $10^{-4}$ pada 5 dari 6 konfigurasi level 0.
+
+Sebagai pembanding, head juga dilatih dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$. Pada Tabel~\ref{tab:head-lr}, skor validasinya lebih rendah daripada $10^{-4}$, dan ini terjadi pada 18 dari 18 pasangan (6 konfigurasi, 3 seed). Jika head memakai $3 \times 10^{-5}$, yang juga dicoba di level lain, arah 14 dari 15 perbandingan yang melibatkan level 0 tidak berubah di data validasi. Yang berbalik hanya DistilBERT late fusion dengan comment saja, dari $-0{,}12$ menjadi $+0{,}25$ poin. Pembanding ini dilatih setelah skor data uji dilihat, sehingga learning rate yang dipilih tidak diubah.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{2cm}|K{2.3cm}|T{1.95cm}|T{1.95cm}|T{1.95cm}|T{1.95cm}|}
+\hline
+\kepala
+\textbf{Model} & \textbf{Input} & $2 \times 10^{-5}$ & $3 \times 10^{-5}$ & $10^{-4}$ & $10^{-3}$ \\
+\hline
+\multirow{3}{2cm}{RoBERTa} & Comment saja & 66,19 $\pm$ 0,05 & 66,48 $\pm$ 0,05 & 66,88 $\pm$ 0,04 & 67,42 $\pm$ 0,01 \\
+\cline{2-6}
+ & Early fusion & 64,47 $\pm$ 0,03 & 64,80 $\pm$ 0,03 & 65,26 $\pm$ 0,01 & 65,50 $\pm$ 0,04 \\
+\cline{2-6}
+ & Late fusion & 66,69 $\pm$ 0,03 & 67,17 $\pm$ 0,02 & 67,77 $\pm$ 0,09 & 67,94 $\pm$ 0,02 \\
+\hline
+\multirow{3}{2cm}{DistilBERT} & Comment saja & 67,06 $\pm$ 0,05 & 67,55 $\pm$ 0,04 & 68,48 $\pm$ 0,01 & 68,65 $\pm$ 0,04 \\
+\cline{2-6}
+ & Early fusion & 63,72 $\pm$ 0,08 & 64,07 $\pm$ 0,08 & 64,72 $\pm$ 0,05 & 64,73 $\pm$ 0,11 \\
+\cline{2-6}
+ & Late fusion & 67,37 $\pm$ 0,03 & 67,79 $\pm$ 0,02 & 68,51 $\pm$ 0,01 & 68,16 $\pm$ 0,12 \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Skor validasi level 0 dengan empat learning rate]{Rata-rata $\pm$ simpangan baku macro-F1 validasi level 0 dengan empat learning rate (seed 42--44).}
+\label{tab:head-lr}
+\end{table}
 
 Setiap konfigurasi akhirnya dilatih dengan lima seed. Seed adalah angka awal yang mengatur proses acak, yaitu bobot awal head, urutan data latih, dan dropout. Dengan seed berbeda, skor konfigurasi yang sama bisa berbeda, sehingga satu run saja tidak cukup untuk menyimpulkan. Jumlah lima juga dipakai penelitian sejenis. Dubey dkk.~\cite{dubey2026efficient} memakai lima seed dan paired t-test untuk deteksi sarkasme, Ben Zaken dkk.~\cite{benzaken2022bitfit} melaporkan rata-rata dan simpangan baku lima seed, dan Liu dkk.~\cite{liu2019roberta} memakai median lima seed.
 

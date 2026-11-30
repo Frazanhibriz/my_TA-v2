@@ -150,7 +150,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \jelas Pada data latih, validasi, dan uji, jumlah ``/s'' adalah nol. Sisa yang ada berupa kalimat seperti ``you forgot the'', yaitu 318 baris data uji (0,32\%), dan 97,17\% di antaranya berlabel sarkas. Setelah baris itu dikeluarkan dari data uji, 63 dari 64 keputusan uji tetap sama.
 
-\akui Baris tersebut dikenali dengan aturan pola, jadi jumlahnya perkiraan. Di data latih ada 2.984 baris (0,37\%) dan pengaruhnya saat training belum diuji karena memerlukan training ulang.
+\akui Baris tersebut dikenali dengan aturan pola, jadi jumlahnya perkiraan. Di data latih ada 2.984 baris (0,37\%). Pengaruhnya saat training hanya diuji pada early fusion dengan semua layer.
 
 \bukti \path{cek_penanda_s_per_split.csv}, \path{sisa_penanda_s_per_split.csv}, \path{uji_tanpa_sisa_s.csv}, notebook 09 bagian 21.
 \end{tanyarawan}
@@ -321,7 +321,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \jelas Sisanya 0,32--0,37\% di setiap bagian data. Khodak dkk.\ juga menyebut ada label keliru yang tidak bisa dihilangkan dengan aturan sederhana. Pengaruhnya pada skor uji sudah diperiksa, dan 63 dari 64 keputusan uji tetap sama.
 
-\akui Training ulang memerlukan seluruh konfigurasi dijalankan lagi, jadi pengaruhnya saat training belum diuji.
+\akui Yang dilatih ulang tanpa sisa hanya early fusion dengan semua layer (10 run). Skornya setara, tetapi 22 konfigurasi lain tidak diuji.
 
 \bukti \path{sisa_penanda_s_per_split.csv}, \path{uji_tanpa_sisa_s.csv}, Khodak dkk.\ bagian 4.3.
 \end{tanyarawan}
@@ -540,6 +540,26 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \subbab{3.5}{Pengaturan Training dan Rancangan Pengujian}
 
+\begin{tanyarawan}{Apakah kesimpulan level 0 berubah jika head memakai learning rate yang sama dengan level lain?}
+\inti Hampir tidak. Arah 14 dari 15 perbandingan level 0 tetap sama di data validasi.
+
+\jelas Dengan $3\times10^{-5}$, selisih semua layer dengan hanya head justru membesar di keenam konfigurasi, misalnya RoBERTa comment saja dari 10,92 menjadi 11,87 poin.
+
+\akui Yang berbalik adalah DistilBERT late fusion dengan comment saja ($-0{,}12$ menjadi $+0{,}25$ poin). Uji statistiknya tidak diulang.
+
+\bukti \path{rancangan_pengujian.ipynb} bagian 9, \path{head_lr_kecil_arah.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Accuracy DistilBERT pada baris sisa ``/s'' turun dari 97,30\% menjadi 85,85\%. Bukankah berarti modelnya belajar dari kebocoran?}
+\inti Pada baris itu, ya, skornya turun saat sisa ``/s'' dibuang dari data latih. Tetapi barisnya hanya 318 dari 99.973 data uji, sehingga skor keseluruhan hampir sama.
+
+\jelas Tanpa sisa di data latih, skor data uji tanpa sisa berubah $+0{,}05$ (RoBERTa) dan $-0{,}06$ (DistilBERT), setara dengan batas 0,5 poin ($p$ TOST Holm 0,0022).
+
+\akui Hanya 2 dari 24 konfigurasi yang dilatih ulang.
+
+\bukti Notebook 11, \path{uji_perbandingan.csv}, \path{ringkasan_perbandingan.csv}.
+\end{tanyarawan}
+
 \begin{tanyarawan}{Mengapa hanya 3 epoch? Bukankah modelnya belum selesai belajar?}
 \inti Karena waktu, dan untuk sebagian besar level tambahan skor di epoch ketiga sudah kecil. Level 3 dan level 0 memang masih naik.
 
@@ -594,14 +614,14 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Rencana analisis bagian 6.1, notebook 09 bagian 4.
 \end{tanya}
 
-\begin{tanyarawan}{Mengapa learning rate level 0 jauh lebih besar? Tidak diuji dengan $2\times10^{-5}$?}
-\inti Karena yang dilatih hanya head dengan bobot awal acak, sedangkan layer lain sudah punya bobot pralatih. Nilai $2\times10^{-5}$ untuk head memang tidak dijalankan.
+\begin{tanyarawan}{Mengapa learning rate level 0 jauh lebih besar? Sudah dicoba yang kecil?}
+\inti Karena yang dilatih hanya head dengan bobot awal acak. Head dengan $2\times10^{-5}$ dan $3\times10^{-5}$ juga sudah dicoba, dan skornya selalu lebih rendah daripada $10^{-4}$.
 
-\jelas Ben Zaken dkk.\ memakai $10^{-5}$ sampai $5\times10^{-5}$ untuk melatih seluruh model dan $10^{-4}$ sampai $10^{-3}$ untuk sebagian kecil. Hu dkk.\ memakai $5\times10^{-6}$ untuk seluruh model dan $2\times10^{-4}$ untuk LoRA. Di sini, $10^{-3}$ lebih tinggi daripada $10^{-4}$ pada 5 dari 6 konfigurasi.
+\jelas Ben Zaken dkk.\ memakai $10^{-5}$ sampai $5\times10^{-5}$ untuk melatih seluruh model dan $10^{-4}$ sampai $10^{-3}$ untuk sebagian kecil. Hu dkk.\ memakai $5\times10^{-6}$ untuk seluruh model dan $2\times10^{-4}$ untuk LoRA. Di sini, $10^{-4}$ lebih tinggi daripada $2\times10^{-5}$ dan $3\times10^{-5}$ pada 18 dari 18 pasangan, dan $10^{-3}$ lebih tinggi daripada $10^{-4}$ pada 5 dari 6 konfigurasi.
 
-\akui Pada penelitian itu bagian yang dilatih bukan head. Setelah koreksi Holm, hanya 2 dari 6 perbedaan $10^{-3}$ dan $10^{-4}$ di data validasi yang nyata. Notebook 10 untuk head dengan $2\times10^{-5}$ sudah dibuat tetapi belum dijalankan.
+\akui Pada penelitian itu bagian yang dilatih bukan head. Setelah koreksi Holm, hanya 2 dari 6 perbedaan $10^{-3}$ dan $10^{-4}$ di data validasi yang nyata. Head dengan learning rate kecil dilatih setelah skor uji dilihat, jadi hanya pembanding.
 
-\bukti Ben Zaken dkk.\ hlm.\ 8, Hu dkk.\ hlm.\ 21, \path{lr_level0_uji.csv}, Tabel 3.19.
+\bukti Ben Zaken dkk.\ hlm.\ 8, Hu dkk.\ hlm.\ 21, \path{head_empat_learning_rate.csv}, \path{lr_level0_uji.csv}, Tabel 3.19 dan 3.20.
 \end{tanyarawan}
 
 \begin{tanya}{Mengapa biaya tidak diuji statistik?}
