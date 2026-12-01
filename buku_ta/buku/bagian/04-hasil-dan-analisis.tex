@@ -2,19 +2,116 @@
 \label{bab:hasil}
 
 \section{Skenario Percobaan}
-\isi{}
+\label{sec:skenario}
+Percobaan menguji 24 konfigurasi dari Bab~\ref{bab:perancangan}. Setiap sel learning rate pada Tabel~\ref{tab:daftar-konfigurasi} adalah satu konfigurasi, misalnya RoBERTa comment saja level 6 dengan learning rate $3 \times 10^{-5}$. Learning rate tersebut adalah hasil pemilihan pada Subbab~\ref{sec:pilih-lr}.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.8cm}|K{1.2cm}|K{4cm}|T{1.7cm}|T{1.7cm}|T{1.7cm}|}
+\hline
+\kepala
+ & & & \multicolumn{3}{c|}{\textbf{Learning rate terpilih}} \\
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Yang dibekukan} & \textbf{Comment saja} & \textbf{Early fusion} & \textbf{Late fusion} \\
+\hline
+\multirow{4}{1.8cm}{RoBERTa} & Semua & tidak ada & $2 \times 10^{-5}$ & $2 \times 10^{-5}$ & $2 \times 10^{-5}$ \\
+\cline{2-6}
+ & 6 & embedding dan 6 layer & $3 \times 10^{-5}$ & $3 \times 10^{-5}$ & $2 \times 10^{-5}$ \\
+\cline{2-6}
+ & 3 & embedding dan 9 layer & $3 \times 10^{-5}$ & $3 \times 10^{-5}$ & $3 \times 10^{-5}$ \\
+\cline{2-6}
+ & 0 & embedding dan 12 layer & $10^{-3}$ & $10^{-3}$ & $10^{-3}$ \\
+\hline
+\multirow{4}{1.8cm}{DistilBERT} & Semua & tidak ada & $2 \times 10^{-5}$ & $2 \times 10^{-5}$ & $2 \times 10^{-5}$ \\
+\cline{2-6}
+ & 6 & embedding & $2 \times 10^{-5}$ & $2 \times 10^{-5}$ & $2 \times 10^{-5}$ \\
+\cline{2-6}
+ & 3 & embedding dan 3 layer & $3 \times 10^{-5}$ & $3 \times 10^{-5}$ & $3 \times 10^{-5}$ \\
+\cline{2-6}
+ & 0 & embedding dan 6 layer & $10^{-3}$ & $10^{-3}$ & $10^{-4}$ \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption{Daftar 24 konfigurasi dan learning rate terpilih.}
+\label{tab:daftar-konfigurasi}
+\end{table}
+
+Konfigurasi tersebut dibandingkan dalam empat skenario pada Tabel~\ref{tab:skenario}, satu untuk setiap pertanyaan penelitian. Pada setiap perbandingan, hanya satu faktor yang diubah dan faktor lainnya dibuat sama. Pada Skenario 1, misalnya, RoBERTa early fusion level semua dibandingkan dengan RoBERTa early fusion level 6. Learning rate tidak ikut disamakan karena dipilih untuk setiap konfigurasi.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.5cm}|K{4.2cm}|K{2.6cm}|K{1.9cm}|K{2.2cm}|}
+\hline
+\kepala
+\textbf{Skenario} & \textbf{Pertanyaan} & \textbf{Yang diubah} & \textbf{Yang dibuat sama} & \textbf{Jumlah uji} \\
+\hline
+1 (RQ1) & Apakah pembekuan layer memengaruhi performa? & level pembekuan & model dan input & 18, ditambah 6 uji Friedman \\
+\hline
+2 (RQ2) & Apakah parent comment memengaruhi performa? & ada atau tidaknya parent comment & model dan level & 16, ditambah 4 uji tambahan \\
+\hline
+3 (RQ3) & Strategi mana yang lebih baik, early atau late fusion? & cara menggabungkan parent comment & model dan level & 8 \\
+\hline
+4 (RQ4) & Bagaimana pertukaran performa dan biaya RoBERTa dan DistilBERT? & model & input dan level & 9, ditambah 3 uji tambahan \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption{Empat skenario percobaan.}
+\label{tab:skenario}
+\end{table}
+
+Pada Skenario 4, biaya komputasi dilaporkan bersama performanya dan tidak diuji secara statistik. Skenario 1 dibahas pada Subbab~\ref{sec:rq1}, Skenario 2 pada Subbab~\ref{sec:rq2}, Skenario 3 pada Subbab~\ref{sec:rq3}, dan Skenario 4 pada Subbab~\ref{sec:rq4}.
+
+Run yang dijalankan ditunjukkan pada Tabel~\ref{tab:jumlah-run}. Hasil utama berasal dari 120 run, yaitu 72 run fase 1 dengan learning rate terpilih dan 48 run fase 2. Dua kelompok terakhir dilatih setelah skor data uji dilihat. Keduanya hanya dipakai sebagai pembanding dan tidak mengubah hasil utama. Pembanding pertama dibahas pada Subbab~\ref{sec:pilih-lr}, dan yang kedua pada Subbab~\ref{sec:keandalan}.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{6cm}|K{2.4cm}|N{1.7cm}|N{2.4cm}|}
+\hline
+\kepala
+\textbf{Kelompok} & \textbf{Seed} & \textbf{Jumlah run} & \textbf{Waktu training (jam)} \\
+\hline
+Fase 1 & 42, 43, 44 & 144 & 111,8 \\
+\hline
+Fase 2 & 45, 46 & 48 & 37,7 \\
+\hline
+Pembanding: head dengan learning rate $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ & 42--44, dan 45--46 untuk $3 \times 10^{-5}$ & 48 & 22,8 \\
+\hline
+Pembanding: training tanpa sisa ``/s'' & 42--46 & 10 & 10,3 \\
+\hline
+Jumlah & & 250 & 182,7 \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption{Jumlah run dan waktu training. Jumlah jam dihitung sebelum pembulatan.}
+\label{tab:jumlah-run}
+\end{table}
+
+Skor pada bab ini adalah skor data uji, kecuali disebutkan lain. Angka seperti $78{,}08 \pm 0{,}03$ berarti rata-rata lima seed 78,08 dengan simpangan baku 0,03. Selisih dua skor ditulis dalam poin. Istilah ``lebih tinggi'' dan ``setara'' dalam pembahasan hasil uji mengikuti aturan keputusan pada Subbab~\ref{sec:rancang-uji}.
+
 \section{Hasil Percobaan}
 \isi{}
 \section{Analisis}
 \subsection{Pengaruh Pembekuan Layer (RQ1)}
+\label{sec:rq1}
 \isi{}
 \subsection{Pengaruh Parent Comment (RQ2)}
+\label{sec:rq2}
 \isi{}
 \subsection{Early Fusion dan Late Fusion (RQ3)}
+\label{sec:rq3}
 \isi{}
 \subsection{Trade-off Performa dan Biaya (RQ4)}
+\label{sec:rq4}
 \isi{}
 \subsection{Keandalan Hasil}
+\label{sec:keandalan}
 \isi{}
 \subsection{Analisis Eksploratif}
 \isi{}

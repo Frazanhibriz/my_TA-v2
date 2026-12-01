@@ -650,4 +650,32 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \akui Biaya hanya diukur di satu GPU, jadi angkanya belum tentu sama di perangkat lain.
 \end{tanya}
 
+\subbab{4.1}{Skenario Percobaan}
+
+\begin{tanyarawan}{Katanya hanya satu faktor yang diubah, tetapi learning rate-nya juga berbeda. Bukankah bertentangan?}
+\inti Learning rate memang tidak disamakan, dan itu ditulis di buku. Nilainya dipilih per konfigurasi dengan cara yang sama.
+
+\jelas Dengan $2\times10^{-5}$ untuk semua, arah 36 dari 36 perbandingan sama di data validasi. Dengan $3\times10^{-5}$, 29 dari 36.
+
+\akui Perbandingan semua layer dengan level 6 bergantung pada learning rate.
+
+\bukti Subbab 3.5.2, \path{learning_rate_sama.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa ada run yang dilatih setelah skor uji dilihat?}
+\inti Untuk menjawab dua keraguan, yaitu learning rate head dan sisa ``/s''. Hasilnya hanya pembanding.
+
+\jelas Jumlahnya 58 run. Learning rate terpilih dan 120 run hasil utama tidak diubah.
+
+\bukti Tabel 4.3, \path{hasil_bab4.ipynb} bagian 1.
+\end{tanya}
+
+\begin{tanya}{Apakah saat membandingkan RoBERTa dan DistilBERT hanya modelnya yang berbeda?}
+\inti Input dan levelnya sama, tetapi modelnya membawa beberapa perbedaan sekaligus.
+
+\akui Tokenizer, data pralatih, jenis head, dan jumlah layer ikut berbeda, sehingga pengaruh masing-masing tidak dipisahkan.
+
+\bukti Tabel 3.15.
+\end{tanya}
+
 \end{document}
