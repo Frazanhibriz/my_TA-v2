@@ -66,7 +66,9 @@ Konfigurasi tersebut dibandingkan dalam empat skenario pada Tabel~\ref{tab:skena
 
 Pada Skenario 4, biaya komputasi dilaporkan bersama performanya dan tidak diuji secara statistik. Skenario 1 dibahas pada Subbab~\ref{sec:rq1}, Skenario 2 pada Subbab~\ref{sec:rq2}, Skenario 3 pada Subbab~\ref{sec:rq3}, dan Skenario 4 pada Subbab~\ref{sec:rq4}.
 
-Run yang dijalankan ditunjukkan pada Tabel~\ref{tab:jumlah-run}. Hasil utama berasal dari 120 run, yaitu 72 run fase 1 dengan learning rate terpilih dan 48 run fase 2. Dua kelompok terakhir dilatih setelah skor data uji dilihat. Keduanya hanya dipakai sebagai pembanding dan tidak mengubah hasil utama. Pembanding pertama dibahas pada Subbab~\ref{sec:pilih-lr}, dan yang kedua pada Subbab~\ref{sec:keandalan}.
+Run yang dijalankan ditunjukkan pada Tabel~\ref{tab:jumlah-run}. Hasil utama berasal dari 120 run, yaitu 72 run fase 1 dengan learning rate terpilih dan 48 run fase 2. Dua kelompok terakhir dilatih setelah skor data uji dilihat. Keduanya hanya dipakai sebagai pembanding dan tidak mengubah hasil utama. Pembanding pertama dibahas pada Subbab~\ref{sec:pilih-lr}, dan yang kedua pada Subbab~\ref{sec:keandalan}. Skor keduanya ada pada Lampiran C.
+
+Sebelum fase 1, dijalankan juga 25 run percobaan kecil dengan 20.000 data latih dan satu epoch untuk memeriksa kode dan memperkirakan lama training. Run ini tidak termasuk dalam Tabel~\ref{tab:jumlah-run} dan skornya tidak dipakai.
 
 \begin{table}[!htb]
 \centering
@@ -101,83 +103,133 @@ Subbab ini menyajikan skor dan biaya komputasi ke-24 konfigurasi. Hasil uji stat
 
 \subsection{Skor Data Uji}
 \label{sec:skor-uji}
-Skor RoBERTa ditunjukkan pada Tabel~\ref{tab:skor-roberta} dan skor DistilBERT pada Tabel~\ref{tab:skor-distilbert}. Precision, recall, dan F1 dihitung untuk kelas sarkas.
+Skor kedua kandidat learning rate ditunjukkan pada Tabel~\ref{tab:skor-roberta} untuk RoBERTa dan Tabel~\ref{tab:skor-distilbert} untuk DistilBERT. Learning rate terpilih dihitung dari lima seed, sedangkan kandidat lainnya hanya dilatih pada fase 1, sehingga dihitung dari tiga seed. Precision, recall, dan F1 dihitung untuk kelas sarkas. Skor setiap run ada pada Lampiran A.
+
+Learning rate tetap dipilih dari data validasi, jadi skor kandidat lain tidak mengubah pilihan. Pada seed 42--44, rata-rata macro-F1 uji learning rate terpilih lebih tinggi pada 18 dari 24 konfigurasi. Pada enam konfigurasi lainnya lebih rendah, paling besar 0,07 poin. Mulai paragraf berikutnya, yang dibahas hanya learning rate terpilih.
 
 \begin{table}[!htb]
 \centering
 \begin{singlespace}
-\gayatabel
-\begin{tabular}{|K{1.45cm}|T{1.0cm}|T{1.85cm}|T{1.85cm}|T{1.85cm}|T{1.85cm}|T{2.0cm}|}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|K{1.3cm}|T{0.95cm}|T{1.35cm}|T{0.75cm}|T{1.57cm}|T{1.57cm}|T{1.57cm}|T{1.57cm}|T{1.65cm}|}
 \hline
 \kepala
-\textbf{Input} & \textbf{Level} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
 \hline
-\multirow{4}{1.45cm}{Comment saja} & Semua & $78{,}08 \pm 0{,}03$ & $78{,}16 \pm 0{,}54$ & $78{,}42 \pm 0{,}93$ & $78{,}29 \pm 0{,}20$ & $78{,}08 \pm 0{,}03$ \\
-\cline{2-7}
- & 6 & $77{,}95 \pm 0{,}06$ & $78{,}55 \pm 0{,}31$ & $77{,}37 \pm 0{,}42$ & $77{,}95 \pm 0{,}08$ & $77{,}95 \pm 0{,}06$ \\
-\cline{2-7}
- & 3 & $77{,}44 \pm 0{,}06$ & $78{,}27 \pm 0{,}28$ & $76{,}47 \pm 0{,}39$ & $77{,}36 \pm 0{,}09$ & $77{,}44 \pm 0{,}06$ \\
-\cline{2-7}
- & 0 & $67{,}28 \pm 0{,}03$ & $69{,}35 \pm 0{,}47$ & $62{,}85 \pm 1{,}19$ & $65{,}93 \pm 0{,}43$ & $67{,}22 \pm 0{,}05$ \\
+\multirow{8}{1.3cm}{Comment saja} & \multirow{2}{*}{Semua} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$78{,}08 \pm 0{,}03$ & \cellcolor{gray!12}$78{,}16 \pm 0{,}54$ & \cellcolor{gray!12}$78{,}42 \pm 0{,}93$ & \cellcolor{gray!12}$78{,}29 \pm 0{,}20$ & \cellcolor{gray!12}$78{,}08 \pm 0{,}03$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $77{,}91 \pm 0{,}06$ & $77{,}66 \pm 0{,}20$ & $78{,}86 \pm 0{,}22$ & $78{,}25 \pm 0{,}02$ & $77{,}91 \pm 0{,}06$ \\
+\cline{2-9}
+ & \multirow{2}{*}{6} & $2 \times 10^{-5}$ & 3 & $77{,}99 \pm 0{,}05$ & $78{,}69 \pm 0{,}29$ & $77{,}24 \pm 0{,}37$ & $77{,}96 \pm 0{,}05$ & $77{,}99 \pm 0{,}05$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$3 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$77{,}95 \pm 0{,}06$ & \cellcolor{gray!12}$78{,}55 \pm 0{,}31$ & \cellcolor{gray!12}$77{,}37 \pm 0{,}42$ & \cellcolor{gray!12}$77{,}95 \pm 0{,}08$ & \cellcolor{gray!12}$77{,}95 \pm 0{,}06$ \\
+\cline{2-9}
+ & \multirow{2}{*}{3} & $2 \times 10^{-5}$ & 3 & $77{,}27 \pm 0{,}07$ & $78{,}16 \pm 0{,}32$ & $76{,}19 \pm 0{,}36$ & $77{,}16 \pm 0{,}04$ & $77{,}27 \pm 0{,}07$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$3 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$77{,}44 \pm 0{,}06$ & \cellcolor{gray!12}$78{,}27 \pm 0{,}28$ & \cellcolor{gray!12}$76{,}47 \pm 0{,}39$ & \cellcolor{gray!12}$77{,}36 \pm 0{,}09$ & \cellcolor{gray!12}$77{,}44 \pm 0{,}06$ \\
+\cline{2-9}
+ & \multirow{2}{*}{0} & $10^{-4}$ & 3 & $66{,}77 \pm 0{,}08$ & $68{,}23 \pm 0{,}99$ & $63{,}80 \pm 2{,}31$ & $65{,}92 \pm 0{,}75$ & $66{,}74 \pm 0{,}06$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$10^{-3}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$67{,}28 \pm 0{,}03$ & \cellcolor{gray!12}$69{,}35 \pm 0{,}47$ & \cellcolor{gray!12}$62{,}85 \pm 1{,}19$ & \cellcolor{gray!12}$65{,}93 \pm 0{,}43$ & \cellcolor{gray!12}$67{,}22 \pm 0{,}05$ \\
 \hline
-\multirow{4}{1.45cm}{Early fusion} & Semua & $79{,}40 \pm 0{,}12$ & $78{,}46 \pm 0{,}23$ & $81{,}49 \pm 0{,}20$ & $79{,}94 \pm 0{,}09$ & $\mathbf{79{,}38 \pm 0{,}12}$ \\
-\cline{2-7}
- & 6 & $79{,}35 \pm 0{,}08$ & $79{,}32 \pm 0{,}19$ & $79{,}85 \pm 0{,}15$ & $79{,}58 \pm 0{,}04$ & $79{,}35 \pm 0{,}08$ \\
-\cline{2-7}
- & 3 & $78{,}74 \pm 0{,}09$ & $78{,}91 \pm 0{,}19$ & $78{,}90 \pm 0{,}27$ & $78{,}90 \pm 0{,}10$ & $78{,}74 \pm 0{,}09$ \\
-\cline{2-7}
- & 0 & $65{,}24 \pm 0{,}07$ & $67{,}19 \pm 0{,}43$ & $60{,}63 \pm 1{,}34$ & $63{,}73 \pm 0{,}56$ & $65{,}17 \pm 0{,}11$ \\
+\multirow{8}{1.3cm}{Early fusion} & \multirow{2}{*}{Semua} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$79{,}40 \pm 0{,}12$ & \cellcolor{gray!12}$78{,}46 \pm 0{,}23$ & \cellcolor{gray!12}$81{,}49 \pm 0{,}20$ & \cellcolor{gray!12}$79{,}94 \pm 0{,}09$ & \cellcolor{gray!12}$\mathbf{79{,}38 \pm 0{,}12}$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $79{,}20 \pm 0{,}13$ & $78{,}27 \pm 0{,}36$ & $81{,}29 \pm 0{,}33$ & $79{,}75 \pm 0{,}06$ & $79{,}18 \pm 0{,}13$ \\
+\cline{2-9}
+ & \multirow{2}{*}{6} & $2 \times 10^{-5}$ & 3 & $79{,}37 \pm 0{,}06$ & $79{,}39 \pm 0{,}21$ & $79{,}77 \pm 0{,}27$ & $79{,}58 \pm 0{,}06$ & $79{,}37 \pm 0{,}06$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$3 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$79{,}35 \pm 0{,}08$ & \cellcolor{gray!12}$79{,}32 \pm 0{,}19$ & \cellcolor{gray!12}$79{,}85 \pm 0{,}15$ & \cellcolor{gray!12}$79{,}58 \pm 0{,}04$ & \cellcolor{gray!12}$79{,}35 \pm 0{,}08$ \\
+\cline{2-9}
+ & \multirow{2}{*}{3} & $2 \times 10^{-5}$ & 3 & $78{,}54 \pm 0{,}03$ & $78{,}71 \pm 0{,}15$ & $78{,}69 \pm 0{,}35$ & $78{,}70 \pm 0{,}10$ & $78{,}53 \pm 0{,}03$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$3 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$78{,}74 \pm 0{,}09$ & \cellcolor{gray!12}$78{,}91 \pm 0{,}19$ & \cellcolor{gray!12}$78{,}90 \pm 0{,}27$ & \cellcolor{gray!12}$78{,}90 \pm 0{,}10$ & \cellcolor{gray!12}$78{,}74 \pm 0{,}09$ \\
+\cline{2-9}
+ & \multirow{2}{*}{0} & $10^{-4}$ & 3 & $65{,}06 \pm 0{,}03$ & $66{,}37 \pm 0{,}20$ & $62{,}18 \pm 0{,}48$ & $64{,}21 \pm 0{,}16$ & $65{,}04 \pm 0{,}02$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$10^{-3}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$65{,}24 \pm 0{,}07$ & \cellcolor{gray!12}$67{,}19 \pm 0{,}43$ & \cellcolor{gray!12}$60{,}63 \pm 1{,}34$ & \cellcolor{gray!12}$63{,}73 \pm 0{,}56$ & \cellcolor{gray!12}$65{,}17 \pm 0{,}11$ \\
 \hline
-\multirow{4}{1.45cm}{Late fusion} & Semua & $78{,}99 \pm 0{,}07$ & $78{,}44 \pm 0{,}21$ & $80{,}43 \pm 0{,}28$ & $79{,}42 \pm 0{,}07$ & $78{,}99 \pm 0{,}07$ \\
-\cline{2-7}
- & 6 & $78{,}83 \pm 0{,}05$ & $78{,}98 \pm 0{,}36$ & $79{,}04 \pm 0{,}52$ & $79{,}00 \pm 0{,}09$ & $78{,}83 \pm 0{,}05$ \\
-\cline{2-7}
- & 3 & $78{,}46 \pm 0{,}04$ & $78{,}79 \pm 0{,}31$ & $78{,}35 \pm 0{,}44$ & $78{,}57 \pm 0{,}08$ & $78{,}46 \pm 0{,}04$ \\
-\cline{2-7}
- & 0 & $67{,}60 \pm 0{,}04$ & $69{,}02 \pm 0{,}85$ & $64{,}84 \pm 1{,}98$ & $66{,}84 \pm 0{,}67$ & $67{,}57 \pm 0{,}04$ \\
+\multirow{8}{1.3cm}{Late fusion} & \multirow{2}{*}{Semua} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$78{,}99 \pm 0{,}07$ & \cellcolor{gray!12}$78{,}44 \pm 0{,}21$ & \cellcolor{gray!12}$80{,}43 \pm 0{,}28$ & \cellcolor{gray!12}$79{,}42 \pm 0{,}07$ & \cellcolor{gray!12}$78{,}99 \pm 0{,}07$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $78{,}75 \pm 0{,}03$ & $77{,}97 \pm 0{,}28$ & $80{,}60 \pm 0{,}50$ & $79{,}26 \pm 0{,}10$ & $78{,}73 \pm 0{,}03$ \\
+\cline{2-9}
+ & \multirow{2}{*}{6} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$78{,}83 \pm 0{,}05$ & \cellcolor{gray!12}$78{,}98 \pm 0{,}36$ & \cellcolor{gray!12}$79{,}04 \pm 0{,}52$ & \cellcolor{gray!12}$79{,}00 \pm 0{,}09$ & \cellcolor{gray!12}$78{,}83 \pm 0{,}05$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $78{,}83 \pm 0{,}07$ & $78{,}79 \pm 0{,}24$ & $79{,}35 \pm 0{,}33$ & $79{,}07 \pm 0{,}07$ & $78{,}83 \pm 0{,}07$ \\
+\cline{2-9}
+ & \multirow{2}{*}{3} & $2 \times 10^{-5}$ & 3 & $78{,}28 \pm 0{,}02$ & $78{,}75 \pm 0{,}20$ & $77{,}93 \pm 0{,}33$ & $78{,}34 \pm 0{,}07$ & $78{,}28 \pm 0{,}02$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$3 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$78{,}46 \pm 0{,}04$ & \cellcolor{gray!12}$78{,}79 \pm 0{,}31$ & \cellcolor{gray!12}$78{,}35 \pm 0{,}44$ & \cellcolor{gray!12}$78{,}57 \pm 0{,}08$ & \cellcolor{gray!12}$78{,}46 \pm 0{,}04$ \\
+\cline{2-9}
+ & \multirow{2}{*}{0} & $10^{-4}$ & 3 & $67{,}46 \pm 0{,}05$ & $68{,}29 \pm 0{,}31$ & $66{,}15 \pm 0{,}68$ & $67{,}20 \pm 0{,}21$ & $67{,}46 \pm 0{,}05$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$10^{-3}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$67{,}60 \pm 0{,}04$ & \cellcolor{gray!12}$69{,}02 \pm 0{,}85$ & \cellcolor{gray!12}$64{,}84 \pm 1{,}98$ & \cellcolor{gray!12}$66{,}84 \pm 0{,}67$ & \cellcolor{gray!12}$67{,}57 \pm 0{,}04$ \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Skor data uji RoBERTa]{Skor data uji RoBERTa, yaitu rata-rata $\pm$ simpangan baku lima seed. Macro-F1 tertinggi dicetak tebal.}
+\caption[Skor data uji RoBERTa]{Skor data uji RoBERTa untuk kedua kandidat learning rate, yaitu rata-rata $\pm$ simpangan baku. Kolom seed berisi jumlah seed. Baris abu-abu adalah learning rate terpilih. Macro-F1 tertinggi di antara baris abu-abu dicetak tebal.}
 \label{tab:skor-roberta}
 \end{table}
 
 \begin{table}[!htb]
 \centering
 \begin{singlespace}
-\gayatabel
-\begin{tabular}{|K{1.45cm}|T{1.0cm}|T{1.85cm}|T{1.85cm}|T{1.85cm}|T{1.85cm}|T{2.0cm}|}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{|K{1.3cm}|T{0.95cm}|T{1.35cm}|T{0.75cm}|T{1.57cm}|T{1.57cm}|T{1.57cm}|T{1.57cm}|T{1.65cm}|}
 \hline
 \kepala
-\textbf{Input} & \textbf{Level} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
 \hline
-\multirow{4}{1.45cm}{Comment saja} & Semua & $76{,}49 \pm 0{,}07$ & $77{,}69 \pm 0{,}92$ & $74{,}87 \pm 1{,}43$ & $76{,}24 \pm 0{,}31$ & $76{,}48 \pm 0{,}06$ \\
-\cline{2-7}
- & 6 & $76{,}46 \pm 0{,}11$ & $77{,}70 \pm 0{,}84$ & $74{,}78 \pm 1{,}24$ & $76{,}20 \pm 0{,}26$ & $76{,}46 \pm 0{,}10$ \\
-\cline{2-7}
- & 3 & $76{,}02 \pm 0{,}08$ & $77{,}02 \pm 0{,}53$ & $74{,}71 \pm 1{,}11$ & $75{,}84 \pm 0{,}33$ & $76{,}01 \pm 0{,}09$ \\
-\cline{2-7}
- & 0 & $68{,}38 \pm 0{,}07$ & $70{,}19 \pm 0{,}25$ & $64{,}76 \pm 0{,}41$ & $67{,}37 \pm 0{,}12$ & $68{,}35 \pm 0{,}06$ \\
+\multirow{8}{1.3cm}{Comment saja} & \multirow{2}{*}{Semua} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$76{,}49 \pm 0{,}07$ & \cellcolor{gray!12}$77{,}69 \pm 0{,}92$ & \cellcolor{gray!12}$74{,}87 \pm 1{,}43$ & \cellcolor{gray!12}$76{,}24 \pm 0{,}31$ & \cellcolor{gray!12}$76{,}48 \pm 0{,}06$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $76{,}40 \pm 0{,}13$ & $77{,}09 \pm 0{,}72$ & $75{,}67 \pm 0{,}95$ & $76{,}37 \pm 0{,}14$ & $76{,}40 \pm 0{,}13$ \\
+\cline{2-9}
+ & \multirow{2}{*}{6} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$76{,}46 \pm 0{,}11$ & \cellcolor{gray!12}$77{,}70 \pm 0{,}84$ & \cellcolor{gray!12}$74{,}78 \pm 1{,}24$ & \cellcolor{gray!12}$76{,}20 \pm 0{,}26$ & \cellcolor{gray!12}$76{,}46 \pm 0{,}10$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $76{,}44 \pm 0{,}15$ & $77{,}31 \pm 0{,}96$ & $75{,}42 \pm 1{,}34$ & $76{,}34 \pm 0{,}22$ & $76{,}44 \pm 0{,}14$ \\
+\cline{2-9}
+ & \multirow{2}{*}{3} & $2 \times 10^{-5}$ & 3 & $75{,}86 \pm 0{,}05$ & $76{,}81 \pm 0{,}20$ & $74{,}64 \pm 0{,}24$ & $75{,}71 \pm 0{,}03$ & $75{,}86 \pm 0{,}05$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$3 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$76{,}02 \pm 0{,}08$ & \cellcolor{gray!12}$77{,}02 \pm 0{,}53$ & \cellcolor{gray!12}$74{,}71 \pm 1{,}11$ & \cellcolor{gray!12}$75{,}84 \pm 0{,}33$ & \cellcolor{gray!12}$76{,}01 \pm 0{,}09$ \\
+\cline{2-9}
+ & \multirow{2}{*}{0} & $10^{-4}$ & 3 & $68{,}19 \pm 0{,}01$ & $69{,}93 \pm 0{,}30$ & $64{,}69 \pm 0{,}69$ & $67{,}21 \pm 0{,}23$ & $68{,}16 \pm 0{,}02$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$10^{-3}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$68{,}38 \pm 0{,}07$ & \cellcolor{gray!12}$70{,}19 \pm 0{,}25$ & \cellcolor{gray!12}$64{,}76 \pm 0{,}41$ & \cellcolor{gray!12}$67{,}37 \pm 0{,}12$ & \cellcolor{gray!12}$68{,}35 \pm 0{,}06$ \\
 \hline
-\multirow{4}{1.45cm}{Early fusion} & Semua & $77{,}32 \pm 0{,}14$ & $77{,}97 \pm 0{,}72$ & $76{,}68 \pm 0{,}98$ & $77{,}31 \pm 0{,}18$ & $\mathbf{77{,}32 \pm 0{,}13}$ \\
-\cline{2-7}
- & 6 & $77{,}28 \pm 0{,}09$ & $77{,}52 \pm 0{,}49$ & $77{,}36 \pm 0{,}73$ & $77{,}44 \pm 0{,}15$ & $77{,}28 \pm 0{,}09$ \\
-\cline{2-7}
- & 3 & $76{,}72 \pm 0{,}07$ & $77{,}11 \pm 0{,}10$ & $76{,}51 \pm 0{,}10$ & $76{,}81 \pm 0{,}06$ & $76{,}72 \pm 0{,}07$ \\
-\cline{2-7}
- & 0 & $64{,}78 \pm 0{,}03$ & $66{,}46 \pm 0{,}14$ & $60{,}77 \pm 0{,}47$ & $63{,}49 \pm 0{,}19$ & $64{,}73 \pm 0{,}04$ \\
+\multirow{8}{1.3cm}{Early fusion} & \multirow{2}{*}{Semua} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$77{,}32 \pm 0{,}14$ & \cellcolor{gray!12}$77{,}97 \pm 0{,}72$ & \cellcolor{gray!12}$76{,}68 \pm 0{,}98$ & \cellcolor{gray!12}$77{,}31 \pm 0{,}18$ & \cellcolor{gray!12}$\mathbf{77{,}32 \pm 0{,}13}$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $77{,}35 \pm 0{,}14$ & $78{,}15 \pm 0{,}71$ & $76{,}45 \pm 0{,}86$ & $77{,}28 \pm 0{,}09$ & $77{,}35 \pm 0{,}14$ \\
+\cline{2-9}
+ & \multirow{2}{*}{6} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$77{,}28 \pm 0{,}09$ & \cellcolor{gray!12}$77{,}52 \pm 0{,}49$ & \cellcolor{gray!12}$77{,}36 \pm 0{,}73$ & \cellcolor{gray!12}$77{,}44 \pm 0{,}15$ & \cellcolor{gray!12}$77{,}28 \pm 0{,}09$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $77{,}30 \pm 0{,}17$ & $78{,}15 \pm 1{,}06$ & $76{,}32 \pm 1{,}56$ & $77{,}21 \pm 0{,}31$ & $77{,}30 \pm 0{,}18$ \\
+\cline{2-9}
+ & \multirow{2}{*}{3} & $2 \times 10^{-5}$ & 3 & $76{,}51 \pm 0{,}08$ & $77{,}05 \pm 0{,}06$ & $76{,}01 \pm 0{,}14$ & $76{,}53 \pm 0{,}09$ & $76{,}51 \pm 0{,}08$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$3 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$76{,}72 \pm 0{,}07$ & \cellcolor{gray!12}$77{,}11 \pm 0{,}10$ & \cellcolor{gray!12}$76{,}51 \pm 0{,}10$ & \cellcolor{gray!12}$76{,}81 \pm 0{,}06$ & \cellcolor{gray!12}$76{,}72 \pm 0{,}07$ \\
+\cline{2-9}
+ & \multirow{2}{*}{0} & $10^{-4}$ & 3 & $64{,}74 \pm 0{,}04$ & $66{,}30 \pm 0{,}07$ & $61{,}10 \pm 0{,}32$ & $63{,}59 \pm 0{,}14$ & $64{,}71 \pm 0{,}04$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$10^{-3}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$64{,}78 \pm 0{,}03$ & \cellcolor{gray!12}$66{,}46 \pm 0{,}14$ & \cellcolor{gray!12}$60{,}77 \pm 0{,}47$ & \cellcolor{gray!12}$63{,}49 \pm 0{,}19$ & \cellcolor{gray!12}$64{,}73 \pm 0{,}04$ \\
 \hline
-\multirow{4}{1.45cm}{Late fusion} & Semua & $77{,}29 \pm 0{,}11$ & $77{,}97 \pm 1{,}21$ & $76{,}64 \pm 1{,}92$ & $77{,}27 \pm 0{,}40$ & $77{,}29 \pm 0{,}11$ \\
-\cline{2-7}
- & 6 & $77{,}32 \pm 0{,}09$ & $78{,}15 \pm 1{,}03$ & $76{,}38 \pm 1{,}83$ & $77{,}23 \pm 0{,}45$ & $77{,}31 \pm 0{,}10$ \\
-\cline{2-7}
- & 3 & $77{,}04 \pm 0{,}04$ & $77{,}62 \pm 0{,}06$ & $76{,}49 \pm 0{,}12$ & $77{,}05 \pm 0{,}05$ & $77{,}04 \pm 0{,}04$ \\
-\cline{2-7}
- & 0 & $68{,}22 \pm 0{,}04$ & $69{,}67 \pm 0{,}22$ & $65{,}42 \pm 0{,}40$ & $67{,}48 \pm 0{,}11$ & $68{,}20 \pm 0{,}03$ \\
+\multirow{8}{1.3cm}{Late fusion} & \multirow{2}{*}{Semua} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$77{,}29 \pm 0{,}11$ & \cellcolor{gray!12}$77{,}97 \pm 1{,}21$ & \cellcolor{gray!12}$76{,}64 \pm 1{,}92$ & \cellcolor{gray!12}$77{,}27 \pm 0{,}40$ & \cellcolor{gray!12}$77{,}29 \pm 0{,}11$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $77{,}28 \pm 0{,}03$ & $78{,}74 \pm 1{,}23$ & $75{,}28 \pm 2{,}00$ & $76{,}95 \pm 0{,}44$ & $77{,}27 \pm 0{,}03$ \\
+\cline{2-9}
+ & \multirow{2}{*}{6} & \cellcolor{gray!12}$2 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$77{,}32 \pm 0{,}09$ & \cellcolor{gray!12}$78{,}15 \pm 1{,}03$ & \cellcolor{gray!12}$76{,}38 \pm 1{,}83$ & \cellcolor{gray!12}$77{,}23 \pm 0{,}45$ & \cellcolor{gray!12}$77{,}31 \pm 0{,}10$ \\
+\cline{3-9}
+ &  & $3 \times 10^{-5}$ & 3 & $77{,}33 \pm 0{,}03$ & $78{,}66 \pm 0{,}97$ & $75{,}55 \pm 1{,}58$ & $77{,}06 \pm 0{,}34$ & $77{,}33 \pm 0{,}03$ \\
+\cline{2-9}
+ & \multirow{2}{*}{3} & $2 \times 10^{-5}$ & 3 & $76{,}83 \pm 0{,}02$ & $77{,}49 \pm 0{,}16$ & $76{,}13 \pm 0{,}27$ & $76{,}80 \pm 0{,}06$ & $76{,}83 \pm 0{,}02$ \\
+\cline{3-9}
+ &  & \cellcolor{gray!12}$3 \times 10^{-5}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$77{,}04 \pm 0{,}04$ & \cellcolor{gray!12}$77{,}62 \pm 0{,}06$ & \cellcolor{gray!12}$76{,}49 \pm 0{,}12$ & \cellcolor{gray!12}$77{,}05 \pm 0{,}05$ & \cellcolor{gray!12}$77{,}04 \pm 0{,}04$ \\
+\cline{2-9}
+ & \multirow{2}{*}{0} & \cellcolor{gray!12}$10^{-4}$ & \cellcolor{gray!12}5 & \cellcolor{gray!12}$68{,}22 \pm 0{,}04$ & \cellcolor{gray!12}$69{,}67 \pm 0{,}22$ & \cellcolor{gray!12}$65{,}42 \pm 0{,}40$ & \cellcolor{gray!12}$67{,}48 \pm 0{,}11$ & \cellcolor{gray!12}$68{,}20 \pm 0{,}03$ \\
+\cline{3-9}
+ &  & $10^{-3}$ & 3 & $67{,}91 \pm 0{,}04$ & $70{,}28 \pm 0{,}50$ & $62{,}95 \pm 1{,}20$ & $66{,}41 \pm 0{,}45$ & $67{,}84 \pm 0{,}07$ \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Skor data uji DistilBERT]{Skor data uji DistilBERT, yaitu rata-rata $\pm$ simpangan baku lima seed. Macro-F1 tertinggi dicetak tebal.}
+\caption[Skor data uji DistilBERT]{Skor data uji DistilBERT untuk kedua kandidat learning rate, yaitu rata-rata $\pm$ simpangan baku. Kolom seed berisi jumlah seed. Baris abu-abu adalah learning rate terpilih. Macro-F1 tertinggi di antara baris abu-abu dicetak tebal.}
 \label{tab:skor-distilbert}
 \end{table}
 
@@ -223,7 +275,7 @@ RoBERTa lebih banyak keliru menebak bukan sarkas sebagai sarkas, yaitu 11.269 da
 
 \subsection{Biaya Komputasi}
 \label{sec:biaya}
-Waktu training per epoch, memori GPU, dan latensi ditunjukkan pada Tabel~\ref{tab:biaya} dan Gambar~\ref{fig:biaya}. Cara mengukurnya dijelaskan pada Subbab~\ref{sec:rancang-uji}. Jumlah parameternya sudah ditunjukkan pada Tabel~\ref{tab:param-latih}.
+Waktu training per epoch, memori GPU, dan latensi ditunjukkan pada Tabel~\ref{tab:biaya} dan Gambar~\ref{fig:biaya}. Cara mengukurnya dijelaskan pada Subbab~\ref{sec:rancang-uji}. Jumlah parameternya sudah ditunjukkan pada Tabel~\ref{tab:param-latih}. Biaya setiap run ada pada Lampiran B.
 
 \begin{table}[!htb]
 \centering

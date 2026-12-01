@@ -726,6 +726,28 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Subbab 3.5.
 \end{tanya}
 
+\begin{tanyarawan}{Apakah learning rate terpilih selalu paling baik di data uji?}
+\inti Tidak. Pada seed 42--44, learning rate terpilih lebih tinggi pada 18 dari 24 konfigurasi. Pada enam lainnya lebih rendah, paling besar 0,07 poin.
+
+\jelas Learning rate dipilih dari data validasi dan dikunci sebelum skor uji dihitung, jadi tidak diganti walaupun kandidat lain sedikit lebih tinggi di data uji.
+
+\bukti Tabel 4.4, Tabel 4.5, \path{bab4_lr_uji.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa simpangan baku ada yang dari lima seed dan ada yang dari tiga?}
+\inti Learning rate terpilih dilatih lagi dengan seed 45 dan 46 pada fase 2. Kandidat lain hanya dilatih pada fase 1.
+
+\bukti Lampiran A.
+\end{tanya}
+
+\begin{tanya}{Apakah ada hasil training yang tidak ditampilkan?}
+\inti Skor 250 run ada pada Lampiran A dan C. Yang tidak ditampilkan hanya 25 run percobaan kecil (20.000 data latih, satu epoch) dan training pada eksperimen awal.
+
+\akui Run percobaan kecil hanya untuk memeriksa kode dan memperkirakan lama training.
+
+\bukti \path{bab4_semua_run.csv}, notebook 08 bagian 3.
+\end{tanya}
+
 \subbab{Lain}{Pertanyaan umum dari penguji}
 
 \begin{tanyarawan}{Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar?}

@@ -1,3 +1,1245 @@
 \chapter*{LAMPIRAN}
 \addcontentsline{toc}{chapter}{LAMPIRAN}
-\isi{Tabel lengkap 144 run, hasil uji per perbandingan, dan konfigurasi training.}
+\phantomsection
+\section*{Lampiran A. Skor Setiap Run}
+\addcontentsline{toc}{section}{Lampiran A. Skor Setiap Run}
+\setcounter{table}{0}\renewcommand{\thetable}{A.\arabic{table}}\renewcommand{\theHtable}{A.\arabic{table}}
+Lampiran ini memuat skor data uji 192 run fase 1 dan fase 2. Seed 42--44 berasal dari fase 1 dan seed 45--46 dari fase 2. Kolom epoch berisi epoch dengan macro-F1 validasi tertinggi. Baris abu-abu adalah learning rate terpilih.
+
+
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|T{1.25cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.35cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endhead
+\multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
+\endfoot
+\caption[Skor data uji setiap run RoBERTa]{Skor data uji setiap run RoBERTa.}\label{tab:run-roberta}
+\endlastfoot
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 42 & 2 & 78,35 & 78,08 & 79,12 & 76,77 & 77,93 & 78,08 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 43 & 3 & 78,29 & 78,06 & 77,81 & 78,98 & 78,39 & 78,06 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 44 & 3 & 78,29 & 78,13 & 78,00 & 78,83 & 78,41 & 78,12 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 45 & 3 & 78,40 & 78,07 & 77,88 & 78,90 & 78,38 & 78,07 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 46 & 3 & 78,39 & 78,05 & 77,99 & 78,64 & 78,31 & 78,05 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 42 & 3 & 78,08 & 77,88 & 77,50 & 79,06 & 78,27 & 77,87 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 43 & 3 & 78,12 & 77,88 & 77,59 & 78,90 & 78,24 & 77,88 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 44 & 3 & 78,19 & 77,98 & 77,89 & 78,63 & 78,26 & 77,98 \\
+\hline
+Comment & 6 & $2 \times 10^{-5}$ & 42 & 3 & 78,13 & 78,03 & 78,80 & 77,15 & 77,97 & 78,02 \\
+\hline
+Comment & 6 & $2 \times 10^{-5}$ & 43 & 3 & 78,09 & 77,93 & 78,36 & 77,65 & 78,00 & 77,93 \\
+\hline
+Comment & 6 & $2 \times 10^{-5}$ & 44 & 3 & 78,17 & 78,01 & 78,91 & 76,92 & 77,90 & 78,01 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 42 & 3 & 78,14 & 77,86 & 78,31 & 77,54 & 77,92 & 77,86 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 43 & 3 & 78,17 & 77,92 & 78,20 & 77,90 & 78,05 & 77,92 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 44 & 3 & 78,31 & 77,98 & 78,95 & 76,77 & 77,84 & 77,98 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 45 & 3 & 78,23 & 77,97 & 78,54 & 77,45 & 77,99 & 77,97 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 46 & 3 & 78,22 & 78,02 & 78,77 & 77,18 & 77,96 & 78,02 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 42 & 3 & 77,58 & 77,23 & 78,07 & 76,22 & 77,13 & 77,23 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 43 & 3 & 77,56 & 77,22 & 77,88 & 76,53 & 77,20 & 77,22 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 44 & 3 & 77,61 & 77,35 & 78,51 & 75,81 & 77,14 & 77,35 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 42 & 3 & 77,77 & 77,36 & 77,99 & 76,72 & 77,35 & 77,36 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 43 & 3 & 77,75 & 77,44 & 77,98 & 76,96 & 77,47 & 77,44 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 44 & 3 & 77,84 & 77,53 & 78,47 & 76,38 & 77,41 & 77,53 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 45 & 3 & 77,78 & 77,45 & 78,33 & 76,37 & 77,34 & 77,45 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 46 & 3 & 77,81 & 77,44 & 78,58 & 75,93 & 77,23 & 77,44 \\
+\hline
+Comment & 0 & $10^{-4}$ & 42 & 3 & 66,92 & 66,83 & 68,75 & 62,66 & 65,56 & 66,79 \\
+\hline
+Comment & 0 & $10^{-4}$ & 43 & 3 & 66,84 & 66,80 & 68,85 & 62,28 & 65,40 & 66,74 \\
+\hline
+Comment & 0 & $10^{-4}$ & 44 & 2 & 66,87 & 66,68 & 67,10 & 66,46 & 66,78 & 66,68 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 42 & 3 & 67,41 & 67,30 & 69,65 & 62,21 & 65,72 & 67,23 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 43 & 3 & 67,44 & 67,29 & 69,53 & 62,47 & 65,81 & 67,23 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 44 & 3 & 67,42 & 67,23 & 69,48 & 62,35 & 65,72 & 67,16 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 45 & 2 & 67,46 & 67,31 & 68,52 & 64,98 & 66,70 & 67,30 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 46 & 3 & 67,39 & 67,26 & 69,58 & 62,24 & 65,71 & 67,20 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 42 & 3 & 79,46 & 79,32 & 78,34 & 81,49 & 79,88 & 79,30 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 43 & 3 & 79,64 & 79,54 & 78,67 & 81,48 & 80,05 & 79,52 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 44 & 3 & 79,48 & 79,45 & 78,42 & 81,69 & 80,02 & 79,43 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 45 & 3 & 79,52 & 79,24 & 78,16 & 81,60 & 79,84 & 79,22 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 46 & 3 & 79,50 & 79,45 & 78,72 & 81,17 & 79,93 & 79,44 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 42 & 3 & 79,22 & 79,05 & 77,90 & 81,57 & 79,69 & 79,03 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 43 & 3 & 79,31 & 79,25 & 78,30 & 81,36 & 79,80 & 79,23 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 44 & 3 & 79,39 & 79,30 & 78,61 & 80,93 & 79,76 & 79,29 \\
+\hline
+Early & 6 & $2 \times 10^{-5}$ & 42 & 3 & 79,36 & 79,42 & 79,39 & 79,92 & 79,65 & 79,42 \\
+\hline
+Early & 6 & $2 \times 10^{-5}$ & 43 & 3 & 79,39 & 79,30 & 79,19 & 79,93 & 79,56 & 79,30 \\
+\hline
+Early & 6 & $2 \times 10^{-5}$ & 44 & 3 & 79,39 & 79,39 & 79,60 & 79,45 & 79,53 & 79,38 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 42 & 3 & 79,36 & 79,23 & 79,01 & 80,05 & 79,53 & 79,23 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 43 & 3 & 79,47 & 79,38 & 79,33 & 79,90 & 79,61 & 79,38 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 44 & 3 & 79,54 & 79,44 & 79,51 & 79,75 & 79,63 & 79,44 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 45 & 3 & 79,56 & 79,36 & 79,31 & 79,88 & 79,59 & 79,35 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 46 & 3 & 79,52 & 79,36 & 79,43 & 79,67 & 79,55 & 79,36 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 42 & 3 & 78,63 & 78,57 & 78,54 & 79,10 & 78,82 & 78,57 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 43 & 3 & 78,61 & 78,52 & 78,82 & 78,46 & 78,64 & 78,52 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 44 & 3 & 78,61 & 78,51 & 78,77 & 78,52 & 78,64 & 78,51 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 42 & 3 & 78,80 & 78,71 & 78,69 & 79,20 & 78,94 & 78,71 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 43 & 3 & 78,82 & 78,87 & 79,08 & 78,94 & 79,01 & 78,87 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 44 & 3 & 78,91 & 78,61 & 78,81 & 78,73 & 78,77 & 78,61 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 45 & 3 & 78,86 & 78,75 & 78,81 & 79,10 & 78,96 & 78,75 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 46 & 3 & 78,91 & 78,75 & 79,13 & 78,55 & 78,84 & 78,75 \\
+\hline
+Early & 0 & $10^{-4}$ & 42 & 3 & 65,25 & 65,08 & 66,41 & 62,14 & 64,20 & 65,06 \\
+\hline
+Early & 0 & $10^{-4}$ & 43 & 2 & 65,27 & 65,03 & 66,15 & 62,68 & 64,37 & 65,02 \\
+\hline
+Early & 0 & $10^{-4}$ & 44 & 3 & 65,26 & 65,08 & 66,55 & 61,72 & 64,05 & 65,05 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 42 & 3 & 65,50 & 65,28 & 67,08 & 61,09 & 63,94 & 65,23 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 43 & 3 & 65,45 & 65,20 & 67,00 & 60,96 & 63,84 & 65,15 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 44 & 3 & 65,54 & 65,26 & 67,01 & 61,18 & 63,96 & 65,22 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 45 & 3 & 65,48 & 65,31 & 66,92 & 61,64 & 64,17 & 65,28 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 46 & 3 & 65,30 & 65,13 & 67,96 & 58,28 & 62,75 & 64,99 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 42 & 3 & 79,28 & 78,92 & 78,21 & 80,64 & 79,41 & 78,91 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 43 & 3 & 79,27 & 78,97 & 78,29 & 80,62 & 79,44 & 78,96 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 44 & 3 & 79,20 & 78,96 & 78,63 & 79,99 & 79,31 & 78,96 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 45 & 3 & 79,07 & 79,01 & 78,36 & 80,59 & 79,46 & 79,00 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 46 & 3 & 79,22 & 79,11 & 78,69 & 80,27 & 79,47 & 79,10 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 42 & 3 & 78,88 & 78,72 & 77,70 & 81,03 & 79,33 & 78,70 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 43 & 3 & 78,90 & 78,78 & 77,96 & 80,70 & 79,31 & 78,77 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 44 & 3 & 78,91 & 78,74 & 78,25 & 80,06 & 79,14 & 78,73 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 42 & 3 & 79,06 & 78,75 & 78,37 & 79,86 & 79,11 & 78,74 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 43 & 3 & 79,12 & 78,88 & 79,09 & 78,97 & 79,03 & 78,88 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 44 & 3 & 79,15 & 78,83 & 79,09 & 78,83 & 78,96 & 78,83 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 45 & 3 & 79,04 & 78,86 & 79,01 & 79,06 & 79,03 & 78,86 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 46 & 3 & 79,05 & 78,83 & 79,32 & 78,45 & 78,88 & 78,83 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 42 & 3 & 79,08 & 78,78 & 78,51 & 79,71 & 79,10 & 78,77 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 43 & 3 & 79,10 & 78,90 & 78,93 & 79,30 & 79,12 & 78,90 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 44 & 3 & 79,12 & 78,81 & 78,92 & 79,05 & 78,99 & 78,80 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 42 & 3 & 78,48 & 78,28 & 78,55 & 78,28 & 78,42 & 78,28 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 43 & 3 & 78,52 & 78,26 & 78,75 & 77,87 & 78,31 & 78,26 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 44 & 3 & 78,54 & 78,30 & 78,96 & 77,63 & 78,29 & 78,30 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 42 & 3 & 78,68 & 78,48 & 78,57 & 78,76 & 78,67 & 78,47 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 43 & 3 & 78,74 & 78,45 & 78,73 & 78,43 & 78,58 & 78,45 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 44 & 3 & 78,65 & 78,49 & 78,98 & 78,09 & 78,53 & 78,49 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 45 & 3 & 78,66 & 78,40 & 78,46 & 78,74 & 78,60 & 78,39 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 46 & 3 & 78,71 & 78,50 & 79,22 & 77,73 & 78,47 & 78,50 \\
+\hline
+Late & 0 & $10^{-4}$ & 42 & 3 & 67,70 & 67,40 & 68,00 & 66,71 & 67,35 & 67,40 \\
+\hline
+Late & 0 & $10^{-4}$ & 43 & 3 & 67,87 & 67,50 & 68,27 & 66,34 & 67,29 & 67,50 \\
+\hline
+Late & 0 & $10^{-4}$ & 44 & 3 & 67,74 & 67,48 & 68,61 & 65,39 & 66,96 & 67,48 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 42 & 3 & 67,95 & 67,60 & 68,54 & 66,00 & 67,25 & 67,60 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 43 & 3 & 67,94 & 67,57 & 68,12 & 67,00 & 67,55 & 67,57 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 44 & 3 & 67,91 & 67,66 & 69,58 & 63,63 & 66,47 & 67,62 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 45 & 3 & 67,90 & 67,56 & 68,66 & 65,52 & 67,05 & 67,55 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 46 & 3 & 67,84 & 67,60 & 70,19 & 62,07 & 65,88 & 67,52 \\
+\hline
+\end{longtable}
+\end{singlespace}
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|T{1.25cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.35cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endhead
+\multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
+\endfoot
+\caption[Skor data uji setiap run DistilBERT]{Skor data uji setiap run DistilBERT.}\label{tab:run-distilbert}
+\endlastfoot
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 42 & 2 & 76,84 & 76,49 & 78,08 & 74,17 & 76,08 & 76,49 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 43 & 2 & 76,62 & 76,42 & 76,74 & 76,36 & 76,55 & 76,42 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 44 & 2 & 76,87 & 76,53 & 77,29 & 75,66 & 76,47 & 76,53 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 45 & 2 & 76,77 & 76,41 & 77,22 & 75,43 & 76,31 & 76,41 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 46 & 2 & 76,80 & 76,57 & 79,09 & 72,74 & 75,78 & 76,55 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 42 & 2 & 76,71 & 76,52 & 77,86 & 74,61 & 76,20 & 76,51 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 43 & 2 & 76,61 & 76,27 & 76,45 & 76,46 & 76,45 & 76,27 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 44 & 2 & 76,66 & 76,42 & 76,95 & 75,94 & 76,45 & 76,42 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 42 & 2 & 76,84 & 76,38 & 78,04 & 73,93 & 75,93 & 76,37 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 43 & 2 & 76,64 & 76,41 & 76,88 & 76,06 & 76,47 & 76,41 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 44 & 2 & 76,81 & 76,51 & 77,48 & 75,26 & 76,36 & 76,51 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 45 & 2 & 76,71 & 76,38 & 77,10 & 75,57 & 76,33 & 76,38 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 46 & 2 & 76,81 & 76,62 & 78,97 & 73,07 & 75,91 & 76,60 \\
+\hline
+Comment & 6 & $3 \times 10^{-5}$ & 42 & 2 & 76,81 & 76,60 & 78,16 & 74,33 & 76,19 & 76,59 \\
+\hline
+Comment & 6 & $3 \times 10^{-5}$ & 43 & 2 & 76,57 & 76,31 & 76,27 & 76,91 & 76,59 & 76,30 \\
+\hline
+Comment & 6 & $3 \times 10^{-5}$ & 44 & 2 & 76,81 & 76,43 & 77,49 & 75,01 & 76,23 & 76,43 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 42 & 3 & 76,19 & 75,87 & 76,91 & 74,48 & 75,68 & 75,87 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 43 & 3 & 76,19 & 75,81 & 76,58 & 74,92 & 75,74 & 75,81 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 44 & 3 & 76,21 & 75,90 & 76,94 & 74,52 & 75,71 & 75,90 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 42 & 2 & 76,28 & 75,89 & 77,94 & 72,75 & 75,25 & 75,87 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 43 & 3 & 76,28 & 75,99 & 76,66 & 75,27 & 75,96 & 75,99 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 44 & 3 & 76,47 & 76,08 & 77,03 & 74,86 & 75,93 & 76,08 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 45 & 3 & 76,25 & 76,07 & 76,74 & 75,35 & 76,04 & 76,07 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 46 & 3 & 76,35 & 76,05 & 76,73 & 75,32 & 76,02 & 76,05 \\
+\hline
+Comment & 0 & $10^{-4}$ & 42 & 3 & 68,49 & 68,17 & 70,02 & 64,42 & 67,10 & 68,14 \\
+\hline
+Comment & 0 & $10^{-4}$ & 43 & 3 & 68,47 & 68,19 & 69,59 & 65,47 & 67,47 & 68,17 \\
+\hline
+Comment & 0 & $10^{-4}$ & 44 & 3 & 68,48 & 68,20 & 70,16 & 64,19 & 67,04 & 68,16 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 42 & 3 & 68,68 & 68,41 & 70,33 & 64,52 & 67,30 & 68,37 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 43 & 3 & 68,60 & 68,29 & 69,86 & 65,22 & 67,46 & 68,27 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 44 & 3 & 68,65 & 68,45 & 70,53 & 64,22 & 67,23 & 68,40 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 45 & 3 & 68,63 & 68,44 & 70,13 & 65,08 & 67,51 & 68,41 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 46 & 3 & 68,56 & 68,33 & 70,10 & 64,78 & 67,33 & 68,30 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 42 & 2 & 77,64 & 77,32 & 78,46 & 75,80 & 77,11 & 77,32 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 43 & 2 & 77,59 & 77,50 & 78,98 & 75,43 & 77,17 & 77,50 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 44 & 2 & 77,66 & 77,18 & 77,45 & 77,19 & 77,32 & 77,18 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 45 & 2 & 77,49 & 77,20 & 77,33 & 77,46 & 77,39 & 77,20 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 46 & 2 & 77,59 & 77,39 & 77,61 & 77,50 & 77,55 & 77,39 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 42 & 2 & 77,55 & 77,40 & 78,32 & 76,26 & 77,28 & 77,40 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 43 & 2 & 77,50 & 77,47 & 78,75 & 75,71 & 77,20 & 77,46 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 44 & 2 & 77,48 & 77,19 & 77,36 & 77,39 & 77,38 & 77,19 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 42 & 3 & 77,59 & 77,27 & 77,27 & 77,76 & 77,51 & 77,26 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 43 & 2 & 77,53 & 77,40 & 78,39 & 76,13 & 77,25 & 77,40 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 44 & 3 & 77,66 & 77,35 & 77,27 & 77,99 & 77,63 & 77,34 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 45 & 2 & 77,55 & 77,17 & 77,38 & 77,29 & 77,34 & 77,17 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 46 & 3 & 77,54 & 77,23 & 77,28 & 77,63 & 77,46 & 77,23 \\
+\hline
+Early & 6 & $3 \times 10^{-5}$ & 42 & 2 & 77,66 & 77,30 & 79,05 & 74,78 & 76,85 & 77,30 \\
+\hline
+Early & 6 & $3 \times 10^{-5}$ & 43 & 2 & 77,50 & 77,47 & 78,41 & 76,30 & 77,34 & 77,47 \\
+\hline
+Early & 6 & $3 \times 10^{-5}$ & 44 & 2 & 77,46 & 77,12 & 76,98 & 77,89 & 77,43 & 77,12 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 42 & 3 & 76,72 & 76,49 & 77,02 & 76,03 & 76,52 & 76,49 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 43 & 3 & 76,85 & 76,59 & 77,12 & 76,14 & 76,63 & 76,59 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 44 & 3 & 76,71 & 76,44 & 77,02 & 75,87 & 76,44 & 76,44 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 42 & 3 & 76,95 & 76,70 & 77,09 & 76,50 & 76,79 & 76,70 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 43 & 3 & 77,01 & 76,84 & 77,25 & 76,58 & 76,92 & 76,84 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 44 & 3 & 76,88 & 76,70 & 77,16 & 76,35 & 76,75 & 76,70 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 45 & 3 & 76,88 & 76,67 & 76,99 & 76,61 & 76,80 & 76,67 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 46 & 3 & 77,03 & 76,69 & 77,05 & 76,53 & 76,79 & 76,69 \\
+\hline
+Early & 0 & $10^{-4}$ & 42 & 3 & 64,78 & 64,75 & 66,26 & 61,22 & 63,64 & 64,71 \\
+\hline
+Early & 0 & $10^{-4}$ & 43 & 3 & 64,70 & 64,71 & 66,37 & 60,74 & 63,43 & 64,67 \\
+\hline
+Early & 0 & $10^{-4}$ & 44 & 3 & 64,69 & 64,78 & 66,26 & 61,34 & 63,70 & 64,75 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 42 & 3 & 64,75 & 64,76 & 66,43 & 60,77 & 63,47 & 64,71 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 43 & 3 & 64,61 & 64,75 & 66,68 & 60,05 & 63,19 & 64,68 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 44 & 3 & 64,83 & 64,82 & 66,37 & 61,20 & 63,68 & 64,79 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 45 & 3 & 64,77 & 64,78 & 66,31 & 61,18 & 63,64 & 64,74 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 46 & 3 & 64,73 & 64,79 & 66,52 & 60,64 & 63,44 & 64,74 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 42 & 2 & 77,65 & 77,28 & 79,31 & 74,30 & 76,72 & 77,27 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 43 & 2 & 77,68 & 77,44 & 79,18 & 74,94 & 77,00 & 77,43 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 44 & 2 & 77,52 & 77,36 & 77,69 & 77,25 & 77,47 & 77,36 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 45 & 2 & 77,51 & 77,14 & 76,88 & 78,13 & 77,50 & 77,14 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 46 & 2 & 77,47 & 77,24 & 76,79 & 78,59 & 77,68 & 77,23 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 42 & 2 & 77,60 & 77,29 & 79,28 & 74,39 & 76,75 & 77,28 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 43 & 2 & 77,52 & 77,30 & 79,61 & 73,88 & 76,64 & 77,29 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 44 & 2 & 77,56 & 77,24 & 77,33 & 77,57 & 77,45 & 77,24 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 42 & 2 & 77,61 & 77,20 & 79,38 & 73,97 & 76,58 & 77,19 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 43 & 2 & 77,65 & 77,39 & 79,15 & 74,84 & 76,93 & 77,38 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 44 & 2 & 77,51 & 77,27 & 77,29 & 77,74 & 77,51 & 77,27 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 45 & 3 & 77,61 & 77,43 & 77,66 & 77,51 & 77,58 & 77,43 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 46 & 2 & 77,64 & 77,30 & 77,29 & 77,83 & 77,56 & 77,30 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 42 & 2 & 77,57 & 77,35 & 79,36 & 74,39 & 76,79 & 77,33 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 43 & 2 & 77,57 & 77,36 & 79,06 & 74,91 & 76,93 & 77,35 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 44 & 2 & 77,58 & 77,30 & 77,54 & 77,34 & 77,44 & 77,30 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 42 & 3 & 77,28 & 76,82 & 77,64 & 75,85 & 76,73 & 76,82 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 43 & 3 & 77,12 & 76,84 & 77,50 & 76,15 & 76,82 & 76,84 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 44 & 3 & 76,98 & 76,81 & 77,32 & 76,38 & 76,85 & 76,81 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 42 & 3 & 77,39 & 77,01 & 77,69 & 76,27 & 76,98 & 77,01 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 43 & 3 & 77,26 & 77,01 & 77,54 & 76,55 & 77,04 & 77,01 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 44 & 3 & 77,15 & 77,04 & 77,59 & 76,53 & 77,06 & 77,04 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 45 & 3 & 77,24 & 77,03 & 77,59 & 76,51 & 77,05 & 77,03 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 46 & 3 & 77,21 & 77,10 & 77,67 & 76,56 & 77,11 & 77,10 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 42 & 3 & 68,51 & 68,26 & 69,90 & 64,99 & 67,36 & 68,23 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 43 & 3 & 68,52 & 68,22 & 69,64 & 65,46 & 67,49 & 68,20 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 44 & 3 & 68,51 & 68,16 & 69,36 & 65,94 & 67,61 & 68,15 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 45 & 3 & 68,50 & 68,25 & 69,86 & 65,04 & 67,37 & 68,22 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 46 & 3 & 68,51 & 68,23 & 69,59 & 65,65 & 67,56 & 68,22 \\
+\hline
+Late & 0 & $10^{-3}$ & 42 & 3 & 68,24 & 67,95 & 69,96 & 63,78 & 66,73 & 67,91 \\
+\hline
+Late & 0 & $10^{-3}$ & 43 & 3 & 68,03 & 67,88 & 70,86 & 61,57 & 65,89 & 67,77 \\
+\hline
+Late & 0 & $10^{-3}$ & 44 & 3 & 68,22 & 67,91 & 70,02 & 63,50 & 66,60 & 67,86 \\
+\hline
+\end{longtable}
+\end{singlespace}
+\phantomsection
+\section*{Lampiran B. Biaya Komputasi Setiap Run}
+\addcontentsline{toc}{section}{Lampiran B. Biaya Komputasi Setiap Run}
+\setcounter{table}{0}\renewcommand{\thetable}{B.\arabic{table}}\renewcommand{\theHtable}{B.\arabic{table}}
+Lampiran ini memuat biaya komputasi 192 run yang sama. Baris abu-abu adalah learning rate terpilih.
+
+
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|T{1.9cm}|T{1.4cm}|T{1.9cm}|T{1.3cm}|T{2.3cm}|T{2.2cm}|T{1.9cm}|}
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Waktu training (menit/epoch)} & \textbf{Memori GPU (GB)} & \textbf{Latensi (ms)} \\
+\hline
+\endhead
+\multicolumn{7}{r}{\textit{bersambung ke halaman berikutnya}} \\
+\endfoot
+\caption[Biaya komputasi setiap run RoBERTa]{Biaya komputasi setiap run RoBERTa.}\label{tab:biaya-run-roberta}
+\endlastfoot
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 42 & 25,47 & 5,09 & 16,17 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 43 & 25,23 & 5,08 & 16,21 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 44 & 25,40 & 5,10 & 16,16 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 45 & 24,77 & 5,10 & 16,01 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 46 & 24,78 & 5,09 & 15,99 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 42 & 25,44 & 5,09 & 16,30 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 43 & 25,22 & 5,08 & 16,16 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 44 & 25,20 & 5,10 & 16,19 \\
+\hline
+Comment & 6 & $2 \times 10^{-5}$ & 42 & 15,04 & 2,69 & 15,70 \\
+\hline
+Comment & 6 & $2 \times 10^{-5}$ & 43 & 15,03 & 2,69 & 15,72 \\
+\hline
+Comment & 6 & $2 \times 10^{-5}$ & 44 & 15,06 & 2,70 & 15,65 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 42 & 15,05 & 2,69 & 15,65 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 43 & 15,04 & 2,69 & 15,69 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 44 & 15,05 & 2,70 & 15,62 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 45 & 15,08 & 2,70 & 15,67 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $3 \times 10^{-5}$ & 46 & 15,08 & 2,69 & 15,69 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 42 & 11,40 & 1,66 & 15,46 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 43 & 11,42 & 1,66 & 15,45 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 44 & 11,43 & 1,67 & 15,43 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 42 & 11,42 & 1,66 & 15,62 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 43 & 11,41 & 1,66 & 15,44 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 44 & 11,43 & 1,67 & 15,50 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 45 & 11,42 & 1,67 & 15,47 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 46 & 11,48 & 1,67 & 15,51 \\
+\hline
+Comment & 0 & $10^{-4}$ & 42 & 8,51 & 0,71 & 15,27 \\
+\hline
+Comment & 0 & $10^{-4}$ & 43 & 8,50 & 0,71 & 15,39 \\
+\hline
+Comment & 0 & $10^{-4}$ & 44 & 8,48 & 0,71 & 15,47 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 42 & 8,47 & 0,71 & 15,76 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 43 & 8,56 & 0,71 & 15,32 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 44 & 8,48 & 0,71 & 15,29 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 45 & 8,50 & 0,71 & 15,36 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 46 & 8,51 & 0,71 & 15,39 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 42 & 26,20 & 5,11 & 16,23 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 43 & 26,00 & 5,11 & 16,01 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 44 & 26,10 & 5,11 & 16,19 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 45 & 26,19 & 5,10 & 16,30 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 46 & 25,76 & 5,11 & 16,02 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 42 & 26,10 & 5,11 & 16,10 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 43 & 26,33 & 5,11 & 16,02 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 44 & 25,65 & 5,11 & 16,00 \\
+\hline
+Early & 6 & $2 \times 10^{-5}$ & 42 & 15,89 & 2,70 & 15,91 \\
+\hline
+Early & 6 & $2 \times 10^{-5}$ & 43 & 15,74 & 2,70 & 15,65 \\
+\hline
+Early & 6 & $2 \times 10^{-5}$ & 44 & 15,62 & 2,70 & 15,75 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 42 & 15,63 & 2,70 & 15,60 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 43 & 15,61 & 2,70 & 15,71 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 44 & 15,62 & 2,70 & 15,57 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 45 & 15,66 & 2,70 & 15,70 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $3 \times 10^{-5}$ & 46 & 15,63 & 2,71 & 15,75 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 42 & 11,90 & 1,67 & 15,60 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 43 & 11,84 & 1,67 & 15,55 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 44 & 11,82 & 1,67 & 15,49 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 42 & 11,83 & 1,67 & 15,69 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 43 & 11,84 & 1,67 & 15,53 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 44 & 11,84 & 1,67 & 15,54 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 45 & 11,89 & 1,67 & 15,55 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 46 & 11,89 & 1,67 & 15,53 \\
+\hline
+Early & 0 & $10^{-4}$ & 42 & 8,81 & 0,71 & 15,54 \\
+\hline
+Early & 0 & $10^{-4}$ & 43 & 8,77 & 0,71 & 15,32 \\
+\hline
+Early & 0 & $10^{-4}$ & 44 & 8,77 & 0,71 & 15,38 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 42 & 8,77 & 0,71 & 15,34 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 43 & 8,78 & 0,71 & 15,27 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 44 & 8,77 & 0,71 & 15,34 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 45 & 8,79 & 0,71 & 15,43 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 46 & 8,79 & 0,71 & 15,35 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 42 & 42,35 & 8,38 & 28,59 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 43 & 42,37 & 8,38 & 28,51 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 44 & 42,44 & 8,40 & 28,61 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 45 & 44,03 & 8,41 & 28,63 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 46 & 42,67 & 8,40 & 29,77 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 42 & 42,43 & 8,38 & 28,46 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 43 & 42,40 & 8,38 & 28,80 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 44 & 43,02 & 8,40 & 28,59 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 42 & 27,70 & 4,34 & 29,77 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 43 & 27,70 & 4,35 & 29,70 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 44 & 27,72 & 4,36 & 29,69 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 45 & 28,22 & 4,37 & 29,77 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 46 & 27,73 & 4,36 & 29,89 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 42 & 27,74 & 4,34 & 29,93 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 43 & 27,71 & 4,35 & 29,83 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 44 & 27,70 & 4,36 & 29,84 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 42 & 22,12 & 2,52 & 30,38 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 43 & 22,12 & 2,52 & 30,27 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 44 & 22,63 & 2,52 & 30,82 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 42 & 22,27 & 2,52 & 30,48 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 43 & 22,15 & 2,52 & 30,57 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 44 & 22,16 & 2,52 & 30,64 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 45 & 22,16 & 2,53 & 30,36 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 46 & 22,19 & 2,52 & 30,38 \\
+\hline
+Late & 0 & $10^{-4}$ & 42 & 16,97 & 0,76 & 30,89 \\
+\hline
+Late & 0 & $10^{-4}$ & 43 & 16,92 & 0,76 & 30,77 \\
+\hline
+Late & 0 & $10^{-4}$ & 44 & 17,01 & 0,76 & 30,94 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 42 & 16,92 & 0,76 & 30,81 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 43 & 17,01 & 0,76 & 30,71 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 44 & 16,98 & 0,76 & 31,60 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 45 & 16,98 & 0,76 & 33,90 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-3}$ & 46 & 17,51 & 0,76 & 31,75 \\
+\hline
+\end{longtable}
+\end{singlespace}
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|T{1.9cm}|T{1.4cm}|T{1.9cm}|T{1.3cm}|T{2.3cm}|T{2.2cm}|T{1.9cm}|}
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Waktu training (menit/epoch)} & \textbf{Memori GPU (GB)} & \textbf{Latensi (ms)} \\
+\hline
+\endhead
+\multicolumn{7}{r}{\textit{bersambung ke halaman berikutnya}} \\
+\endfoot
+\caption[Biaya komputasi setiap run DistilBERT]{Biaya komputasi setiap run DistilBERT.}\label{tab:biaya-run-distilbert}
+\endlastfoot
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 42 & 13,00 & 2,63 & 8,10 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 43 & 13,02 & 2,63 & 8,16 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 44 & 13,02 & 2,64 & 8,07 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 45 & 13,08 & 2,64 & 8,36 \\
+\hline
+\rowcolor{gray!12}
+Comment & Semua & $2 \times 10^{-5}$ & 46 & 13,11 & 2,63 & 8,22 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 42 & 13,01 & 2,63 & 8,11 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 43 & 13,00 & 2,63 & 8,15 \\
+\hline
+Comment & Semua & $3 \times 10^{-5}$ & 44 & 13,00 & 2,64 & 8,12 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 42 & 11,43 & 2,42 & 7,99 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 43 & 11,42 & 2,42 & 8,01 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 44 & 11,42 & 2,42 & 8,02 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 45 & 11,76 & 2,43 & 8,17 \\
+\hline
+\rowcolor{gray!12}
+Comment & 6 & $2 \times 10^{-5}$ & 46 & 11,77 & 2,42 & 8,19 \\
+\hline
+Comment & 6 & $3 \times 10^{-5}$ & 42 & 11,44 & 2,42 & 8,00 \\
+\hline
+Comment & 6 & $3 \times 10^{-5}$ & 43 & 11,42 & 2,42 & 8,06 \\
+\hline
+Comment & 6 & $3 \times 10^{-5}$ & 44 & 11,44 & 2,42 & 8,05 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 42 & 7,81 & 1,41 & 7,85 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 43 & 7,76 & 1,41 & 7,87 \\
+\hline
+Comment & 3 & $2 \times 10^{-5}$ & 44 & 7,76 & 1,41 & 7,91 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 42 & 7,76 & 1,41 & 7,86 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 43 & 7,77 & 1,41 & 7,84 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 44 & 7,76 & 1,41 & 7,93 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 45 & 8,01 & 1,42 & 8,02 \\
+\hline
+\rowcolor{gray!12}
+Comment & 3 & $3 \times 10^{-5}$ & 46 & 8,00 & 1,41 & 8,04 \\
+\hline
+Comment & 0 & $10^{-4}$ & 42 & 4,85 & 0,46 & 7,72 \\
+\hline
+Comment & 0 & $10^{-4}$ & 43 & 4,83 & 0,46 & 7,66 \\
+\hline
+Comment & 0 & $10^{-4}$ & 44 & 4,83 & 0,46 & 7,77 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 42 & 4,83 & 0,46 & 7,67 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 43 & 4,85 & 0,46 & 7,72 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 44 & 4,83 & 0,46 & 7,75 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 45 & 5,02 & 0,46 & 7,89 \\
+\hline
+\rowcolor{gray!12}
+Comment & 0 & $10^{-3}$ & 46 & 5,03 & 0,46 & 7,84 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 42 & 13,29 & 2,64 & 7,99 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 43 & 13,29 & 2,64 & 8,01 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 44 & 13,25 & 2,64 & 8,01 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 45 & 13,62 & 2,64 & 8,24 \\
+\hline
+\rowcolor{gray!12}
+Early & Semua & $2 \times 10^{-5}$ & 46 & 13,62 & 2,64 & 8,14 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 42 & 13,29 & 2,64 & 8,00 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 43 & 13,26 & 2,64 & 8,02 \\
+\hline
+Early & Semua & $3 \times 10^{-5}$ & 44 & 13,27 & 2,64 & 8,02 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 42 & 11,92 & 2,43 & 8,00 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 43 & 11,94 & 2,42 & 8,02 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 44 & 11,94 & 2,42 & 7,99 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 45 & 12,26 & 2,43 & 8,28 \\
+\hline
+\rowcolor{gray!12}
+Early & 6 & $2 \times 10^{-5}$ & 46 & 12,25 & 2,43 & 8,26 \\
+\hline
+Early & 6 & $3 \times 10^{-5}$ & 42 & 12,01 & 2,43 & 8,00 \\
+\hline
+Early & 6 & $3 \times 10^{-5}$ & 43 & 11,93 & 2,42 & 8,00 \\
+\hline
+Early & 6 & $3 \times 10^{-5}$ & 44 & 11,93 & 2,42 & 8,08 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 42 & 8,10 & 1,41 & 7,87 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 43 & 8,08 & 1,41 & 7,86 \\
+\hline
+Early & 3 & $2 \times 10^{-5}$ & 44 & 8,10 & 1,42 & 7,90 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 42 & 8,08 & 1,41 & 7,90 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 43 & 8,08 & 1,41 & 7,91 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 44 & 8,10 & 1,42 & 7,92 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 45 & 8,34 & 1,42 & 7,99 \\
+\hline
+\rowcolor{gray!12}
+Early & 3 & $3 \times 10^{-5}$ & 46 & 8,33 & 1,42 & 8,21 \\
+\hline
+Early & 0 & $10^{-4}$ & 42 & 5,02 & 0,46 & 7,69 \\
+\hline
+Early & 0 & $10^{-4}$ & 43 & 5,01 & 0,46 & 7,67 \\
+\hline
+Early & 0 & $10^{-4}$ & 44 & 5,02 & 0,46 & 7,71 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 42 & 5,01 & 0,46 & 7,69 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 43 & 5,01 & 0,46 & 7,71 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 44 & 5,00 & 0,46 & 7,77 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 45 & 5,21 & 0,46 & 7,86 \\
+\hline
+\rowcolor{gray!12}
+Early & 0 & $10^{-3}$ & 46 & 5,21 & 0,46 & 7,80 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 42 & 21,55 & 4,28 & 14,12 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 43 & 21,54 & 4,28 & 14,03 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 44 & 21,59 & 4,29 & 14,02 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 45 & 22,13 & 4,29 & 14,30 \\
+\hline
+\rowcolor{gray!12}
+Late & Semua & $2 \times 10^{-5}$ & 46 & 22,18 & 4,29 & 14,26 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 42 & 21,57 & 4,28 & 13,97 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 43 & 21,52 & 4,28 & 13,98 \\
+\hline
+Late & Semua & $3 \times 10^{-5}$ & 44 & 22,43 & 4,29 & 14,13 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 42 & 19,97 & 4,04 & 14,09 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 43 & 19,94 & 4,04 & 14,00 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 44 & 19,96 & 4,05 & 13,98 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 45 & 20,53 & 4,05 & 14,44 \\
+\hline
+\rowcolor{gray!12}
+Late & 6 & $2 \times 10^{-5}$ & 46 & 20,50 & 4,04 & 14,35 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 42 & 19,94 & 4,04 & 13,98 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 43 & 19,92 & 4,04 & 14,06 \\
+\hline
+Late & 6 & $3 \times 10^{-5}$ & 44 & 19,95 & 4,05 & 14,08 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 42 & 14,34 & 2,24 & 14,49 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 43 & 14,31 & 2,24 & 14,58 \\
+\hline
+Late & 3 & $2 \times 10^{-5}$ & 44 & 14,30 & 2,25 & 14,66 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 42 & 14,29 & 2,24 & 14,70 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 43 & 14,30 & 2,24 & 14,54 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 44 & 14,31 & 2,25 & 14,57 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 45 & 14,74 & 2,25 & 14,92 \\
+\hline
+\rowcolor{gray!12}
+Late & 3 & $3 \times 10^{-5}$ & 46 & 14,76 & 2,25 & 14,91 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 42 & 9,18 & 0,51 & 15,18 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 43 & 9,19 & 0,51 & 15,23 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 44 & 9,20 & 0,51 & 15,23 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 45 & 9,89 & 0,51 & 15,77 \\
+\hline
+\rowcolor{gray!12}
+Late & 0 & $10^{-4}$ & 46 & 9,34 & 0,51 & 15,12 \\
+\hline
+Late & 0 & $10^{-3}$ & 42 & 9,19 & 0,51 & 15,19 \\
+\hline
+Late & 0 & $10^{-3}$ & 43 & 9,21 & 0,51 & 15,09 \\
+\hline
+Late & 0 & $10^{-3}$ & 44 & 9,19 & 0,51 & 15,16 \\
+\hline
+\end{longtable}
+\end{singlespace}
+\phantomsection
+\section*{Lampiran C. Skor Run Pembanding}
+\addcontentsline{toc}{section}{Lampiran C. Skor Run Pembanding}
+\setcounter{table}{0}\renewcommand{\thetable}{C.\arabic{table}}\renewcommand{\theHtable}{C.\arabic{table}}
+Lampiran ini memuat 58 run pembanding pada Tabel~\ref{tab:jumlah-run}. Skornya dihitung pada seluruh data uji.
+
+
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|T{1.25cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.35cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endhead
+\multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
+\endfoot
+\caption[Skor data uji run pembanding level 0 RoBERTa]{Skor data uji run pembanding level 0 RoBERTa.}\label{tab:run-head-roberta}
+\endlastfoot
+Comment & 0 & $2 \times 10^{-5}$ & 42 & 3 & 66,24 & 66,25 & 68,17 & 61,94 & 64,91 & 66,20 \\
+\hline
+Comment & 0 & $2 \times 10^{-5}$ & 43 & 3 & 66,15 & 66,17 & 68,55 & 60,73 & 64,40 & 66,09 \\
+\hline
+Comment & 0 & $2 \times 10^{-5}$ & 44 & 2 & 66,18 & 66,17 & 67,39 & 63,68 & 65,48 & 66,16 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 42 & 3 & 66,54 & 66,49 & 68,42 & 62,22 & 65,17 & 66,44 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 43 & 3 & 66,44 & 66,42 & 68,79 & 61,08 & 64,70 & 66,34 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 44 & 2 & 66,47 & 66,42 & 67,41 & 64,59 & 65,97 & 66,41 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 45 & 3 & 66,44 & 66,43 & 69,04 & 60,53 & 64,50 & 66,33 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 46 & 3 & 66,50 & 66,48 & 68,64 & 61,66 & 64,96 & 66,42 \\
+\hline
+Early & 0 & $2 \times 10^{-5}$ & 42 & 3 & 64,49 & 64,46 & 65,84 & 61,25 & 63,46 & 64,43 \\
+\hline
+Early & 0 & $2 \times 10^{-5}$ & 43 & 3 & 64,43 & 64,34 & 66,48 & 58,96 & 62,49 & 64,25 \\
+\hline
+Early & 0 & $2 \times 10^{-5}$ & 44 & 3 & 64,49 & 64,40 & 66,00 & 60,55 & 63,16 & 64,36 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 42 & 3 & 64,80 & 64,74 & 66,07 & 61,74 & 63,83 & 64,72 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 43 & 2 & 64,76 & 64,65 & 65,80 & 62,16 & 63,93 & 64,64 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 44 & 3 & 64,83 & 64,69 & 66,21 & 61,12 & 63,56 & 64,65 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 45 & 3 & 64,83 & 64,70 & 66,17 & 61,29 & 63,64 & 64,67 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 46 & 3 & 64,78 & 64,62 & 66,28 & 60,62 & 63,32 & 64,57 \\
+\hline
+Late & 0 & $2 \times 10^{-5}$ & 42 & 3 & 66,72 & 66,42 & 67,78 & 63,60 & 65,62 & 66,40 \\
+\hline
+Late & 0 & $2 \times 10^{-5}$ & 43 & 3 & 66,66 & 66,45 & 68,24 & 62,52 & 65,25 & 66,41 \\
+\hline
+Late & 0 & $2 \times 10^{-5}$ & 44 & 3 & 66,68 & 66,45 & 68,00 & 63,14 & 65,48 & 66,43 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 42 & 3 & 67,16 & 66,80 & 67,82 & 64,91 & 66,34 & 66,80 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 43 & 3 & 67,17 & 66,87 & 68,29 & 63,93 & 66,04 & 66,85 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 44 & 3 & 67,19 & 66,86 & 68,20 & 64,14 & 66,11 & 66,84 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 45 & 3 & 67,18 & 66,87 & 67,73 & 65,44 & 66,56 & 66,87 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 46 & 3 & 67,13 & 66,82 & 68,33 & 63,68 & 65,92 & 66,80 \\
+\hline
+\end{longtable}
+\end{singlespace}
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|T{1.25cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.35cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endhead
+\multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
+\endfoot
+\caption[Skor data uji run pembanding level 0 DistilBERT]{Skor data uji run pembanding level 0 DistilBERT.}\label{tab:run-head-distilbert}
+\endlastfoot
+Comment & 0 & $2 \times 10^{-5}$ & 42 & 3 & 67,10 & 66,73 & 68,22 & 63,59 & 65,83 & 66,71 \\
+\hline
+Comment & 0 & $2 \times 10^{-5}$ & 43 & 3 & 67,00 & 66,68 & 68,11 & 63,71 & 65,84 & 66,66 \\
+\hline
+Comment & 0 & $2 \times 10^{-5}$ & 44 & 3 & 67,08 & 66,66 & 68,32 & 63,10 & 65,61 & 66,63 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 42 & 3 & 67,57 & 67,26 & 68,82 & 64,05 & 66,35 & 67,24 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 43 & 3 & 67,57 & 67,18 & 68,65 & 64,18 & 66,34 & 67,16 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 44 & 3 & 67,51 & 67,26 & 68,99 & 63,63 & 66,20 & 67,23 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 45 & 3 & 67,54 & 67,18 & 68,56 & 64,38 & 66,40 & 67,16 \\
+\hline
+Comment & 0 & $3 \times 10^{-5}$ & 46 & 3 & 67,50 & 67,19 & 68,61 & 64,30 & 66,39 & 67,17 \\
+\hline
+Early & 0 & $2 \times 10^{-5}$ & 42 & 3 & 63,80 & 63,78 & 64,99 & 60,94 & 62,90 & 63,76 \\
+\hline
+Early & 0 & $2 \times 10^{-5}$ & 43 & 3 & 63,65 & 63,76 & 65,00 & 60,85 & 62,86 & 63,74 \\
+\hline
+Early & 0 & $2 \times 10^{-5}$ & 44 & 3 & 63,70 & 63,68 & 65,03 & 60,41 & 62,63 & 63,65 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 42 & 3 & 64,16 & 64,17 & 65,48 & 61,10 & 63,22 & 64,14 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 43 & 3 & 64,01 & 64,10 & 65,51 & 60,72 & 63,02 & 64,07 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 44 & 3 & 64,03 & 64,07 & 65,57 & 60,43 & 62,90 & 64,04 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 45 & 3 & 64,03 & 64,09 & 65,16 & 61,75 & 63,41 & 64,08 \\
+\hline
+Early & 0 & $3 \times 10^{-5}$ & 46 & 3 & 64,06 & 64,12 & 65,23 & 61,69 & 63,41 & 64,11 \\
+\hline
+Late & 0 & $2 \times 10^{-5}$ & 42 & 3 & 67,37 & 67,24 & 68,31 & 65,25 & 66,75 & 67,23 \\
+\hline
+Late & 0 & $2 \times 10^{-5}$ & 43 & 3 & 67,33 & 67,13 & 67,83 & 66,15 & 66,98 & 67,13 \\
+\hline
+Late & 0 & $2 \times 10^{-5}$ & 44 & 3 & 67,40 & 67,17 & 68,07 & 65,61 & 66,82 & 67,16 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 42 & 3 & 67,77 & 67,58 & 68,92 & 64,97 & 66,89 & 67,57 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 43 & 3 & 67,81 & 67,56 & 68,57 & 65,75 & 67,13 & 67,55 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 44 & 3 & 67,79 & 67,53 & 68,72 & 65,28 & 66,96 & 67,52 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 45 & 3 & 67,80 & 67,61 & 68,93 & 65,05 & 66,93 & 67,60 \\
+\hline
+Late & 0 & $3 \times 10^{-5}$ & 46 & 3 & 67,75 & 67,51 & 68,80 & 65,00 & 66,84 & 67,49 \\
+\hline
+\end{longtable}
+\end{singlespace}
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|T{1.5cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.25cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endhead
+\multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
+\endfoot
+\caption[Skor data uji run tanpa sisa ``/s'']{Skor data uji run early fusion yang dilatih tanpa sisa ``/s''.}\label{tab:run-tanpa-s}
+\endlastfoot
+RoBERTa & Semua & $2 \times 10^{-5}$ & 42 & 2 & 79,65 & 79,38 & 81,03 & 77,14 & 79,04 & 79,37 \\
+\hline
+RoBERTa & Semua & $2 \times 10^{-5}$ & 43 & 3 & 79,61 & 79,48 & 78,68 & 81,31 & 79,97 & 79,47 \\
+\hline
+RoBERTa & Semua & $2 \times 10^{-5}$ & 44 & 3 & 79,64 & 79,51 & 78,85 & 81,08 & 79,95 & 79,50 \\
+\hline
+RoBERTa & Semua & $2 \times 10^{-5}$ & 45 & 2 & 79,54 & 79,48 & 79,71 & 79,52 & 79,61 & 79,48 \\
+\hline
+RoBERTa & Semua & $2 \times 10^{-5}$ & 46 & 3 & 79,52 & 79,34 & 78,58 & 81,12 & 79,83 & 79,33 \\
+\hline
+DistilBERT & Semua & $2 \times 10^{-5}$ & 42 & 2 & 77,49 & 77,16 & 77,23 & 77,53 & 77,38 & 77,15 \\
+\hline
+DistilBERT & Semua & $2 \times 10^{-5}$ & 43 & 2 & 77,51 & 77,36 & 77,94 & 76,80 & 77,37 & 77,36 \\
+\hline
+DistilBERT & Semua & $2 \times 10^{-5}$ & 44 & 2 & 77,56 & 77,37 & 78,61 & 75,69 & 77,12 & 77,37 \\
+\hline
+DistilBERT & Semua & $2 \times 10^{-5}$ & 45 & 2 & 77,18 & 77,02 & 76,15 & 79,22 & 77,65 & 77,01 \\
+\hline
+DistilBERT & Semua & $2 \times 10^{-5}$ & 46 & 2 & 77,54 & 77,20 & 78,43 & 75,52 & 76,95 & 77,19 \\
+\hline
+\end{longtable}
+\end{singlespace}
