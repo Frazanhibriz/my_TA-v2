@@ -748,6 +748,54 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti \path{bab4_semua_run.csv}, notebook 08 bagian 3.
 \end{tanya}
 
+\subbab{4.3.1}{Pengaruh Pembekuan Layer}
+
+\begin{tanyarawan}{Level 6 disebut setara, tetapi pada dua perbandingan level semua lebih baik. Bukankah bertentangan?}
+\inti Tidak. Selisihnya ada, yaitu 0,13 dan 0,16 poin, tetapi terbukti di bawah 0,5 poin.
+
+\jelas T-test menjawab ada atau tidaknya selisih. TOST menjawab apakah selisihnya kecil.
+
+\akui Batas 0,5 ditentukan sendiri. Dengan batas 0,3 poin, RoBERTa late fusion tidak lagi setara.
+
+\bukti Tabel 4.8, \path{batas_setara.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apakah kesimpulan level 6 bergantung pada learning rate?}
+\inti Ya. Pada $3 \times 10^{-5}$, level semua lebih tinggi hanya pada 1 dari 6 perbandingan. Pada $2 \times 10^{-5}$, level semua lebih tinggi pada 5 dan hampir sama pada 1.
+
+\jelas Karena itu, yang disimpulkan hanya selisihnya kecil. Untuk level 3 dan 0, arahnya sama pada kedua learning rate.
+
+\bukti Tabel 4.10, \path{bab4_skenario1_lr_sama.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Selisih 0,25 poin pada DistilBERT late fusion level 3 di bawah 0,5. Mengapa tidak setara?}
+\inti TOST tidak hanya melihat rata-rata, tetapi juga naik turunnya selisih antarseed. Nilai $p$-nya 0,077 setelah koreksi Holm, di atas 0,05.
+
+\bukti Tabel 4.8.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa skor level 0 turun sampai 14 poin?}
+\inti Yang dapat ditunjukkan, level 0 hanya melatih head, dan skornya turun 8,13 sampai 14,21 poin pada semua perbandingan.
+
+\akui Penyebabnya tidak diuji. Head dengan learning rate lebih kecil skornya lebih rendah lagi, dan training lebih dari 3 epoch tidak diuji.
+
+\bukti Tabel 4.8, Tabel 4.10, \path{head_empat_learning_rate.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Apa manfaat praktis pembekuan?}
+\inti Pada RoBERTa level 6, waktu training turun 35,0\% sampai 40,1\% dan memori 47,1\% sampai 48,1\%, dengan penurunan skor paling besar 0,16 poin.
+
+\akui Latensi tidak turun banyak, karena semua layer tetap dilewati saat model dipakai.
+
+\bukti Tabel 4.11, \path{bab4_hemat_pembekuan.csv}.
+\end{tanya}
+
+\begin{tanya}{Friedman menunjukkan apa, dan mengapa tidak cukup?}
+\inti Friedman menunjukkan skor keempat level tidak sama ($p$ chi-square 0,011 dan $p$ eksak di bawah 0,001), tetapi tidak menunjukkan level yang berbeda. Karena itu, dipakai uji berpasangan.
+
+\bukti Tabel 4.9.
+\end{tanya}
+
 \subbab{Lain}{Pertanyaan umum dari penguji}
 
 \begin{tanyarawan}{Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar?}
