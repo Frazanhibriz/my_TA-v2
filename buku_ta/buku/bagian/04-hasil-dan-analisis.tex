@@ -39,7 +39,7 @@ Percobaan menguji 24 konfigurasi dari Bab~\ref{bab:perancangan}. Setiap sel lear
 \label{tab:daftar-konfigurasi}
 \end{table}
 
-Konfigurasi tersebut dibandingkan dalam empat skenario pada Tabel~\ref{tab:skenario}, satu untuk setiap pertanyaan penelitian. Pada setiap perbandingan, hanya satu faktor yang diubah dan faktor lainnya dibuat sama. Pada Skenario 1, misalnya, RoBERTa early fusion level semua dibandingkan dengan RoBERTa early fusion level 6. Learning rate tidak ikut disamakan karena dipilih untuk setiap konfigurasi.
+Konfigurasi tersebut dibandingkan dalam empat skenario pada Tabel~\ref{tab:skenario}, satu untuk setiap rumusan masalah pada Bab~\ref{bab:pendahuluan}. Pada setiap perbandingan, hanya satu faktor yang diubah dan faktor lainnya dibuat sama. Pada Skenario 1, misalnya, RoBERTa early fusion level semua dibandingkan dengan RoBERTa early fusion level 6. Learning rate tidak ikut disamakan karena dipilih untuk setiap konfigurasi.
 
 \begin{table}[!htb]
 \centering
@@ -50,13 +50,13 @@ Konfigurasi tersebut dibandingkan dalam empat skenario pada Tabel~\ref{tab:skena
 \kepala
 \textbf{Skenario} & \textbf{Pertanyaan} & \textbf{Yang diubah} & \textbf{Yang dibuat sama} & \textbf{Jumlah uji} \\
 \hline
-1 (RQ1) & Apakah pembekuan layer memengaruhi performa? & level pembekuan & model dan input & 18, ditambah 6 uji Friedman \\
+1 & Apakah pembekuan layer memengaruhi performa? & level pembekuan & model dan input & 18, ditambah 6 uji Friedman \\
 \hline
-2 (RQ2) & Apakah parent comment memengaruhi performa? & ada atau tidaknya parent comment & model dan level & 16, ditambah 4 uji tambahan \\
+2 & Apakah parent comment memengaruhi performa? & ada atau tidaknya parent comment & model dan level & 16, ditambah 4 uji tambahan \\
 \hline
-3 (RQ3) & Strategi mana yang lebih baik, early atau late fusion? & cara menggabungkan parent comment & model dan level & 8 \\
+3 & Strategi mana yang lebih baik, early atau late fusion? & cara menggabungkan parent comment & model dan level & 8 \\
 \hline
-4 (RQ4) & Bagaimana pertukaran performa dan biaya RoBERTa dan DistilBERT? & model & input dan level & 9, ditambah 3 uji tambahan \\
+4 & Bagaimana pertukaran performa dan biaya RoBERTa dan DistilBERT? & model & input dan level & 9, ditambah 3 uji tambahan \\
 \hline
 \end{tabular}
 \end{singlespace}
@@ -98,16 +98,16 @@ Skor pada bab ini adalah skor data uji, kecuali disebutkan lain. Angka seperti $
 \section{Hasil Percobaan}
 \isi{}
 \section{Analisis}
-\subsection{Pengaruh Pembekuan Layer (RQ1)}
+\subsection{Pengaruh Pembekuan Layer}
 \label{sec:rq1}
 \isi{}
-\subsection{Pengaruh Parent Comment (RQ2)}
+\subsection{Pengaruh Parent Comment}
 \label{sec:rq2}
 \isi{}
-\subsection{Early Fusion dan Late Fusion (RQ3)}
+\subsection{Early Fusion dan Late Fusion}
 \label{sec:rq3}
 \isi{}
-\subsection{Trade-off Performa dan Biaya (RQ4)}
+\subsection{Performa dan Biaya RoBERTa dan DistilBERT}
 \label{sec:rq4}
 \isi{}
 \subsection{Keandalan Hasil}

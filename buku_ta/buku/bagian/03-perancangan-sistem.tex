@@ -24,7 +24,7 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 % baris 3: kiri ke kanan
 \node[langkah] (s7) at (0,-4.6)   {\textbf{7. Training fase 2}\\48 run dengan seed baru};
 \node[langkah] (s8) at (4.6,-4.6) {\textbf{8. Evaluasi data uji}\\120 run final dan uji statistik};
-\node[langkah] (s9) at (9.2,-4.6) {\textbf{9. Analisis}\\menjawab empat pertanyaan penelitian};
+\node[langkah] (s9) at (9.2,-4.6) {\textbf{9. Analisis}\\menjawab empat rumusan masalah};
 \draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3); \draw[panah] (s3) -- (s4);
 \draw[panah] (s4) -- (s5); \draw[panah] (s5) -- (s6); \draw[panah] (s6) -- (s7);
 \draw[panah] (s7) -- (s8); \draw[panah] (s8) -- (s9);
@@ -999,16 +999,16 @@ Jumlah parameter & total dan yang dilatih, seperti pada Tabel~\ref{tab:param-lat
 \label{tab:ukuran-biaya}
 \end{table}
 
-Untuk menjawab keempat pertanyaan penelitian (RQ), direncanakan 51 perbandingan pada Tabel~\ref{tab:rancang-uji}. Pada RQ1 dan RQ2, yang diuji hanya satu arah, yaitu A lebih tinggi daripada B. Pada RQ3 dan RQ4, yang diuji dua arah, yaitu A lebih tinggi atau lebih rendah. RQ4 memakai level 6, 3, dan 0 karena jumlah parameter yang dilatih sama di kedua model.
+Untuk menjawab keempat rumusan masalah, direncanakan 51 perbandingan dalam empat skenario pada Tabel~\ref{tab:rancang-uji}. Pada Skenario 1 dan 2, yang diuji hanya satu arah, yaitu A lebih tinggi daripada B. Pada Skenario 3 dan 4, yang diuji dua arah, yaitu A lebih tinggi atau lebih rendah. Skenario 4 memakai level 6, 3, dan 0 karena jumlah parameter yang dilatih sama di kedua model.
 
 \begin{table}[!htb]
 \centering
 \begin{singlespace}
 \gayatabel
-\begin{tabular}{|T{1.2cm}|K{5.2cm}|K{4.2cm}|N{2cm}|}
+\begin{tabular}{|T{1.6cm}|K{4.9cm}|K{4.2cm}|N{2cm}|}
 \hline
 \kepala
-\textbf{RQ} & \textbf{Yang dibandingkan} & \textbf{Dugaan yang diuji} & \textbf{Jumlah uji} \\
+\textbf{Skenario} & \textbf{Yang dibandingkan} & \textbf{Dugaan yang diuji} & \textbf{Jumlah uji} \\
 \hline
 1 & semua layer dengan level 6, 3, dan 0, per model dan input & semua layer lebih tinggi & 18 \\
 \hline
@@ -1043,7 +1043,7 @@ TOST & menguji dua hal sekaligus, yaitu selisihnya lebih besar dari $-0{,}5$ dan
 \hline
 Wilcoxon & seperti t-test, tetapi yang dipakai urutan besar selisih. Hanya pendukung, karena dengan lima selisih nilai $p$ terkecilnya 0,031 (satu arah) atau 0,0625 (dua arah) \\
 \hline
-Friedman & khusus RQ1, memeriksa apakah urutan keempat level konsisten di lima seed \\
+Friedman & khusus Skenario 1, memeriksa apakah urutan keempat level konsisten di lima seed \\
 \hline
 Koreksi Holm & makin banyak uji, makin besar peluang ada yang tampak nyata secara kebetulan. Holm mengurutkan nilai $p$ dari yang terkecil, lalu mengalikannya dengan jumlah uji yang tersisa. Pada 18 uji, nilai $p$ terkecil dikali 18, berikutnya dikali 17, dan seterusnya \\
 \hline
@@ -1065,7 +1065,7 @@ Keputusan diambil dengan aturan berikut:
 \end{itemize}
 Satu perbandingan bisa masuk dua keputusan pertama, yaitu jika selisihnya ada tetapi kurang dari 0,5 poin. Batas 0,5 poin ditentukan sendiri sebelum skor data uji dihitung.
 
-Setelah skor data uji dilihat, pengujiannya ditambah. TOST yang semula hanya direncanakan untuk RQ1 dan sebagian RQ3 dijalankan untuk ke-51 perbandingan. Selain itu, ada 7 uji tambahan, yaitu arah sebaliknya pada level 0 untuk RQ2 (4 uji) dan RoBERTa dengan DistilBERT pada level semua untuk RQ4 (3 uji). Uji tambahan ini diberi koreksi Holm tersendiri dan dilaporkan terpisah dari uji utama.
+Setelah skor data uji dilihat, pengujiannya ditambah. TOST yang semula hanya direncanakan untuk Skenario 1 dan sebagian Skenario 3 dijalankan untuk ke-51 perbandingan. Selain itu, ada 7 uji tambahan, yaitu arah sebaliknya pada level 0 untuk Skenario 2 (4 uji) dan RoBERTa dengan DistilBERT pada level semua untuk Skenario 4 (3 uji). Uji tambahan ini diberi koreksi Holm tersendiri dan dilaporkan terpisah dari uji utama.
 
 \section*{Ringkasan Bab}
 Penelitian ini memakai data SARC dari Reddit, yang berisi comment, parent comment, dan label sarkas. Setelah dibersihkan, tersisa 1.000.864 pasangan yang hampir seimbang. Data dibagi menjadi data latih, validasi, dan uji per kelompok, sehingga comment yang sama tidak menjadi comment di dua bagian, begitu juga parent comment.

@@ -176,7 +176,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \end{tanyarawan}
 
 \begin{tanya}{Mengapa memilih SARC?}
-\inti Karena datanya besar dan setiap comment punya parent comment, yang dibutuhkan untuk RQ2 dan RQ3.
+\inti Karena datanya besar dan setiap comment punya parent comment, yang dibutuhkan untuk Skenario 2 dan 3.
 
 \jelas Berkasnya berisi 1.010.826 pasangan comment dan parent comment, dengan 505.413 baris untuk setiap label.
 
@@ -272,7 +272,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \begin{tanya}{Kalau polanya selemah itu, mengapa parent comment tetap dipakai?}
 \inti Justru karena eksplorasi tidak bisa menjawabnya, pengaruh parent comment diuji langsung lewat eksperimen.
 
-\jelas Eksplorasi hanya melihat ciri sederhana seperti panjang dan sentimen, sedangkan model membaca teks lengkapnya. Hasil pengujiannya ada pada RQ2.
+\jelas Eksplorasi hanya melihat ciri sederhana seperti panjang dan sentimen, sedangkan model membaca teks lengkapnya. Hasil pengujiannya ada pada Skenario 2.
 \end{tanya}
 
 \begin{tanyarawan}{Apakah VADER cocok untuk teks sarkas, dan dari mana batas 0,05?}
@@ -447,9 +447,9 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \begin{tanyarawan}{Mengapa head RoBERTa memakai tanh dan DistilBERT memakai ReLU? Bukankah tidak adil?}
 \inti Itu head bawaan masing-masing model di pustaka Transformers, dan sengaja tidak diubah.
 
-\jelas Susunannya ada di Persamaan (3.1) dan (3.2), dicek langsung di kode Transformers 5.17.0. Fungsi tanh, ReLU, dan dropout tidak punya parameter, sehingga ukuran head sama, 592.130. Untuk RQ1 sampai RQ3, perbandingan dilakukan di dalam model yang sama, jadi jenis head-nya tidak berubah.
+\jelas Susunannya ada di Persamaan (3.1) dan (3.2), dicek langsung di kode Transformers 5.17.0. Fungsi tanh, ReLU, dan dropout tidak punya parameter, sehingga ukuran head sama, 592.130. Untuk Skenario 1 sampai 3, perbandingan dilakukan di dalam model yang sama, jadi jenis head-nya tidak berubah.
 
-\akui Untuk RoBERTa dengan DistilBERT (RQ4), perbedaan head ikut termasuk dan pengaruhnya tidak diuji terpisah. Dropout-nya juga berbeda, 0,1 dan 0,2.
+\akui Untuk RoBERTa dengan DistilBERT (Skenario 4), perbedaan head ikut termasuk dan pengaruhnya tidak diuji terpisah. Dropout-nya juga berbeda, 0,1 dan 0,2.
 
 \bukti \path{parameter_model.ipynb} bagian 1.1.
 \end{tanyarawan}
@@ -573,7 +573,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \begin{tanyarawan}{Ada uji yang ditambahkan setelah skor uji dilihat. Bukankah itu memilih-milih hasil?}
 \inti Uji tambahan ditulis terang di buku, diberi koreksi Holm tersendiri, dan dilaporkan terpisah. Uji utama tidak berubah.
 
-\jelas Tambahannya 7 uji: arah sebaliknya pada level 0 untuk RQ2 (4) dan level semua untuk RQ4 (3). TOST juga diperluas ke 51 uji utama.
+\jelas Tambahannya 7 uji: arah sebaliknya pada level 0 untuk Skenario 2 (4) dan level semua untuk Skenario 4 (3). TOST juga diperluas ke 51 uji utama.
 
 \akui Uji tambahan tidak sekuat uji yang direncanakan sebelum skor dilihat.
 
@@ -618,10 +618,10 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Rencana analisis bagian 6.2, Lakens (2017) menyarankan batas ditetapkan lebih dulu.
 \end{tanyarawan}
 
-\begin{tanya}{Mengapa RQ1 dan RQ2 satu arah?}
+\begin{tanya}{Mengapa Skenario 1 dan 2 satu arah?}
 \inti Arah dugaannya sudah ditetapkan di rencana: melatih semua layer lebih tinggi, dan parent comment menaikkan skor.
 
-\akui Untuk RQ2 level 0, arahnya ternyata berlawanan, sehingga diuji lagi sebagai uji tambahan.
+\akui Untuk Skenario 2 level 0, arahnya ternyata berlawanan, sehingga diuji lagi sebagai uji tambahan.
 
 \bukti Rencana analisis bagian 6.3.
 \end{tanya}
