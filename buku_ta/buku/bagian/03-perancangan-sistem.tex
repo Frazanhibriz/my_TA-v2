@@ -1066,4 +1066,10 @@ Satu perbandingan bisa masuk dua keputusan pertama, yaitu jika selisihnya ada te
 Setelah skor data uji dilihat, pengujiannya ditambah. TOST yang semula hanya direncanakan untuk RQ1 dan sebagian RQ3 dijalankan untuk ke-51 perbandingan. Selain itu, ada 7 uji tambahan, yaitu arah sebaliknya pada level 0 untuk RQ2 (4 uji) dan RoBERTa dengan DistilBERT pada level semua untuk RQ4 (3 uji). Uji tambahan ini diberi koreksi Holm tersendiri dan dilaporkan terpisah dari uji utama.
 
 \section*{Ringkasan Bab}
-\isi{}
+Penelitian ini memakai data SARC dari Reddit, yang berisi comment, parent comment, dan label sarkas. Setelah dibersihkan, tersisa 1.000.864 pasangan yang hampir seimbang. Data dibagi menjadi data latih, validasi, dan uji per kelompok, sehingga comment yang sama tidak menjadi comment di dua bagian, begitu juga parent comment.
+
+Yang dibandingkan adalah dua model (RoBERTa dan DistilBERT), tiga strategi input (comment saja, early fusion, dan late fusion), dan empat level pembekuan (semua, 6, 3, dan 0). Kombinasinya menghasilkan 24 konfigurasi. Pada level 6, 3, dan 0, jumlah parameter yang dilatih di kedua model sama untuk strategi input yang sama.
+
+Setiap konfigurasi dilatih 3 epoch. Learning rate dipilih dari dua kandidat dengan data validasi, lalu setiap konfigurasi dinilai dari lima seed. Skor data uji baru dihitung setelah learning rate dikunci. Hasilnya dibandingkan dengan macro-F1 dan biaya komputasi, dan 51 perbandingan yang direncanakan diuji secara statistik.
+
+Beberapa hal perlu diingat saat membaca hasilnya pada Bab~\ref{bab:hasil}. Label diambil otomatis dari penanda ``/s'', dan masih ada sedikit potongan kalimat yang kehilangan penanda itu. Kandidat learning rate hanya dua, dan training lebih dari 3 epoch tidak diuji. Rancangan ini juga disusun setelah hasil eksperimen awal dilihat.
