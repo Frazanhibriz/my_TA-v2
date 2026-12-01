@@ -590,6 +590,26 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti \path{ringkasan_shapiro.csv}, rencana analisis bagian 6.
 \end{tanyarawan}
 
+\begin{tanyarawan}{Dem\v{s}ar (2006) dan Rainio dkk.\ (2024) tidak menyarankan paired t-test. Mengapa tetap dipakai?}
+\inti T-test sudah ditetapkan di rencana, dan hasilnya diperiksa dengan tiga cara lain. Semua hasil yang nyata tetap didukung.
+
+\jelas Dari 51 perbandingan, 42 nyata menurut t-test setelah Holm. Ke-42-nya searah di 5 dari 5 seed, rentang bootstrap-nya tidak memuat nol, dan nilai $p$ Wilcoxon-nya mencapai yang terkecil dengan lima seed. Keberatan Dem\v{s}ar terutama untuk skor dari banyak dataset yang tidak setara, sedangkan di sini datanya sama dan yang berbeda hanya seed.
+
+\akui Selisih lima seed tidak bisa dipastikan normal. Wilcoxon dua arah dengan lima seed tidak mungkin di bawah 0,0625, dan nilai $p$ Wilcoxon tidak dikoreksi Holm.
+
+\bukti Dem\v{s}ar hlm.\ 6--7, \path{rancangan_pengujian.ipynb} bagian 11, \path{ketahanan_t_test.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Uji Friedman memakai chi-square, padahal hanya 5 seed dan 4 level. Apakah sah?}
+\inti Pendekatannya memang kurang tepat, jadi nilai $p$ eksaknya juga dihitung. Kesimpulannya sama.
+
+\jelas Dari 331.776 kemungkinan urutan, nilai $p$ eksak setelah Holm paling besar 0,0003, sedangkan chi-square 0,0114. Keenam uji tetap nyata.
+
+\akui Seed dipakai sebagai pengganti dataset, berbeda dari pemakaian Dem\v{s}ar.
+
+\bukti Dem\v{s}ar hlm.\ 11 (aturan $N>10$ dan $k>5$), \path{friedman_eksak.csv}.
+\end{tanyarawan}
+
 \begin{tanyarawan}{Mengapa batas setara 0,5 poin?}
 \inti Batas itu ditentukan sendiri sebelum skor uji dihitung.
 

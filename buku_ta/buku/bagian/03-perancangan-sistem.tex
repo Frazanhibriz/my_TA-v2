@@ -1053,7 +1053,9 @@ Koreksi Holm & makin banyak uji, makin besar peluang ada yang tampak nyata secar
 \label{tab:alat-uji}
 \end{table}
 
-Paired t-test dan bootstrap dibahas Dror dkk.~\cite{dror2018hitchhiker} sebagai cara membandingkan model bahasa, dan TOST mengikuti Lakens~\cite{lakens2017equivalence}. T-test memperhitungkan perbedaan antarseed, sedangkan bootstrap memperhitungkan pilihan data uji. T-test mengandaikan selisihnya tersebar normal. Pemeriksaan dengan uji Shapiro-Wilk menemukan 1 dari 51 perbandingan yang menyimpang.
+Paired t-test dan bootstrap dibahas Dror dkk.~\cite{dror2018hitchhiker} sebagai cara membandingkan model bahasa, dan TOST mengikuti Lakens~\cite{lakens2017equivalence}. T-test memperhitungkan perbedaan antarseed, sedangkan bootstrap memperhitungkan pilihan data uji. T-test mengandaikan selisihnya tersebar normal. Pemeriksaan dengan uji Shapiro-Wilk menemukan 1 dari 51 perbandingan yang menyimpang. Namun, pemeriksaan seperti ini lemah pada sampel kecil, dan Dem\v{s}ar~\cite{demsar2006statistical} mengingatkan bahwa t-test pada sampel kecil memerlukan selisih yang normal. Karena itu, jumlah seed yang searah dan hasil Wilcoxon ikut diperiksa.
+
+Uji Friedman juga mengikuti Dem\v{s}ar~\cite{demsar2006statistical}. Pada tulisannya, yang diurutkan adalah beberapa model di banyak dataset. Di sini, yang diurutkan adalah empat level di lima seed. Nilai $p$-nya dihitung dengan pendekatan chi-square, yang kurang tepat untuk jumlah sekecil ini, sehingga nilai $p$ eksak dari semua kemungkinan urutan ikut dihitung sebagai pembanding. Koreksi Holm mengikuti penjelasan Menyhart dkk.~\cite{menyhart2021multiple}.
 
 Keputusan diambil dengan aturan berikut:
 \begin{itemize}
