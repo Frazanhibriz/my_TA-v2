@@ -1,0 +1,5 @@
+aturan,% ditebak sarkas,accuracy,macro-F1
+selalu menebak bukan sarkas,0.0,49.60939453652486,33.15927765780342
+selalu menebak sarkas,100.0,50.39060546347513,33.50648486863984
+"sarkas jika memuat obviously, totally, atau clearly",2.7617456713312594,51.70095925899994,38.120181952612
+"sarkas jika memuat yeah, right, sure, obviously, totally, atau clearly",10.513838736458844,54.809798645634324,46.65643483798817

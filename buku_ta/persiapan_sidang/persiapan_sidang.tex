@@ -193,12 +193,12 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \akui Kemungkinan metadata menaikkan skor tidak diuji.
 \end{tanya}
 
-\begin{tanya}{Mengapa jumlah duplikat di Tabel 3.3 berbeda dengan jumlah yang dibuang di Tabel 3.9?}
+\begin{tanya}{Mengapa jumlah duplikat di Tabel 3.3 berbeda dengan jumlah yang dibuang di Tabel 3.10?}
 \inti Karena aturan pencocokannya berbeda. Tabel 3.3 membandingkan teks yang persis sama, sedangkan pembersihan memakai kunci pembanding.
 
 \jelas Dengan teks persis sama ada 809 pasangan berulang dan 7 pasangan bertentangan. Dengan kunci pembanding, ``Yes you can!'' dan ``YES YOU CAN!'' dianggap sama, sehingga dibuang 142 baris bertentangan dan 1.157 pasangan kembar.
 
-\bukti \path{eda_audit.csv}, \path{data/split_v2/preprocessing_log.csv}, Tabel 3.8.
+\bukti \path{eda_audit.csv}, \path{data/split_v2/preprocessing_log.csv}, Tabel 3.9.
 \end{tanya}
 
 \begin{tanya}{Mengapa hanya satu parent comment, bukan seluruh percakapan?}
@@ -207,13 +207,15 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \akui Pengaruh percakapan yang lebih panjang tidak diuji.
 \end{tanya}
 
-\begin{tanya}{Apakah satu parent bisa punya balasan sarkas dan bukan sarkas?}
-\inti Bisa, dan parent yang sama tetap dijaga di split yang sama.
+\begin{tanyarawan}{Apakah parent comment sendiri sudah membocorkan label?}
+\inti Kemungkinan itu tidak bisa ditutup. Model yang hanya membaca parent comment tidak diuji, dan ini ditulis di buku.
 
-\jelas Khodak dkk.\ menyusun tugas seimbang dengan mengambil satu balasan sarkas dan satu balasan bukan sarkas dari kumpulan balasan percakapan yang sama. Pemeriksaan parent yang sama antar-split bernilai 0.
+\jelas Dari 967.807 parent comment, 950.127 hanya punya satu balasan. Dari 17.680 yang punya dua balasan atau lebih, 7.773 punya balasan sarkas dan bukan sarkas. Jadi kedua label umumnya tidak berasal dari parent comment yang sama, walaupun Khodak dkk.\ menyusun tugas seimbangnya secara berpasangan.
 
-\bukti Khodak dkk., bagian 5.1.1. Notebook 02.
-\end{tanya}
+\akui Manfaat parent comment tidak bisa dipastikan berasal dari pemahaman hubungan kedua teks.
+
+\bukti \path{label_parent_sama.csv}, Khodak dkk.\ bagian 5.1.1.
+\end{tanyarawan}
 
 \subbab{3.2.2}{Karakteristik Teks}
 
@@ -278,7 +280,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \begin{tanyarawan}{Apakah VADER cocok untuk teks sarkas, dan dari mana batas 0,05?}
 \inti VADER dipakai untuk menggambarkan nada kalimat di eksplorasi, tidak masuk ke model. Batas 0,05 berasal dari README resminya.
 
-\jelas README menyebut \emph{typical threshold values}: positif $\geq 0{,}05$, negatif $\leq -0{,}05$. Skornya juga ditunjukkan langsung di Tabel 3.6. VADER menilai kata, bukan maksud: ``You're super smart'' mendapat 0,7650 padahal berlabel sarkas.
+\jelas README menyebut \emph{typical threshold values}: positif $\geq 0{,}05$, negatif $\leq -0{,}05$. Skornya juga ditunjukkan langsung di Tabel 3.7. VADER menilai kata, bukan maksud: ``You're super smart'' mendapat 0,7650 padahal berlabel sarkas.
 
 \akui Skornya tidak dicocokkan dengan penilaian manusia pada data ini.
 
@@ -359,7 +361,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Salah ketik, ``don't'' dan ``dont'', serta kalimat semakna dengan kata berbeda tidak terdeteksi.
 
-\bukti Fungsi \texttt{loose\_key} di notebook 02, Tabel 3.8, \path{contoh_kunci_pembanding.csv}.
+\bukti Fungsi \texttt{loose\_key} di notebook 02, Tabel 3.9, \path{contoh_kunci_pembanding.csv}.
 \end{tanyarawan}
 
 \begin{tanya}{Mengapa pasangan berlabel bertentangan dibuang semua, bukan diambil salah satu?}
@@ -370,14 +372,14 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \subbab{3.3.2}{Pembagian Data}
 
-\begin{tanyarawan}{Apakah yakin tidak ada kebocoran data?}
-\inti Comment dan parent comment yang sama tidak dibagi ke dua split. Enam pemeriksaan kebocoran di notebook 02 semuanya bernilai 0.
+\begin{tanyarawan}{Apakah yakin tidak ada kebocoran data? Bagaimana dengan akun yang sama?}
+\inti Comment dan parent comment yang sama tidak dibagi ke dua bagian. Akun yang sama memang ada, dan pengaruhnya sudah diperiksa di data uji.
 
-\jelas Comment dan parent comment yang saling terhubung dikelompokkan dulu, lalu satu kelompok selalu masuk ke split yang sama.
+\jelas 92.705 dari 99.973 comment uji (92,73\%) ditulis akun yang juga ada di data latih. Tanpa baris itu, skor berubah $-0{,}39$ sampai $+0{,}78$ poin dan arah 48 dari 51 perbandingan sama. Tanpa 3.840 teks yang berganti peran, skor naik 0,08 sampai 0,18 poin dan arah 51 perbandingan sama.
 
-\akui Ada teks yang berganti peran: 2.586 comment uji (2,59\%) pernah menjadi parent comment di data latih, atau 1.116 jika teksnya harus persis sama. Mediannya 2 kata. Ada juga 68.019 author yang muncul di data latih dan uji, tetapi nama author bukan input. Pengaruh keduanya belum diuji.
+\akui Yang diperiksa hanya sisi data uji. Tanpa akun yang sama, data uji tinggal 7.268 baris. Kalimat yang mirip tetapi tidak sama tidak dicegah.
 
-\bukti Notebook 02, \path{data/test_results_v2/teks_berganti_peran.csv}.
+\bukti Tabel 3.14, \path{uji_tanpa_baris_dipertanyakan.csv}.
 \end{tanyarawan}
 
 \begin{tanyarawan}{Kelompok terbesar dimasukkan ke data latih. Bukankah itu membuat data uji lebih mudah atau tidak mewakili?}
@@ -441,7 +443,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Perbedaannya lebih dari satu, jadi selisih hasil tidak bisa dianggap hanya karena jumlah layer. Paper DistilBERT tidak membahas versi cased secara khusus.
 
-\bukti Liu dkk.\ hlm.\ 1--7, Sanh dkk.\ hlm.\ 2--3, Tabel 3.15.
+\bukti Liu dkk.\ hlm.\ 1--7, Sanh dkk.\ hlm.\ 2--3, Tabel 3.17.
 \end{tanyarawan}
 
 \begin{tanyarawan}{Mengapa head RoBERTa memakai tanh dan DistilBERT memakai ReLU? Bukankah tidak adil?}
@@ -461,7 +463,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Ukurannya sama, tetapi isi bobotnya berbeda.
 
-\bukti Tabel 3.16, \path{parameter_satu_layer.csv}, Liu dkk.\ hlm.\ 4 ($H=768$), Sanh dkk.\ hlm.\ 2 (\emph{common dimensionality}).
+\bukti Tabel 3.18, \path{parameter_satu_layer.csv}, Liu dkk.\ hlm.\ 4 ($H=768$), Sanh dkk.\ hlm.\ 2 (\emph{common dimensionality}).
 \end{tanyarawan}
 
 \begin{tanya}{Jelaskan embedding, layer, dan head dengan bahasa sederhana.}
@@ -499,7 +501,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Pembandingan berdasarkan persentase akan memberi pasangan level yang berbeda dan tidak diuji.
 
-\bukti Tabel 3.17, \path{parameter_per_konfigurasi.csv} (24 konfigurasi cocok dengan \path{runs.csv}).
+\bukti Tabel 3.19, \path{parameter_per_konfigurasi.csv} (24 konfigurasi cocok dengan \path{runs.csv}).
 \end{tanyarawan}
 
 \begin{tanyarawan}{Mengapa RoBERTa late fusion di catatan training 127,01 juta, tetapi di buku 126,42 juta?}
@@ -610,12 +612,14 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Dem\v{s}ar hlm.\ 11 (aturan $N>10$ dan $k>5$), \path{friedman_eksak.csv}.
 \end{tanyarawan}
 
-\begin{tanyarawan}{Mengapa batas setara 0,5 poin?}
-\inti Batas itu ditentukan sendiri sebelum skor uji dihitung.
+\begin{tanyarawan}{Mengapa batas setara 0,5 poin? Apakah hasilnya berubah jika batasnya lain?}
+\inti Batas itu ditentukan sendiri sebelum skor uji dihitung. Jumlah pasangan yang setara memang berubah jika batasnya diubah, dan angkanya ditulis di buku.
 
-\akui Tidak ada acuan baku untuk angka 0,5. Jika batasnya lebih ketat, hasil setara bisa berubah.
+\jelas Dari 51 perbandingan, yang setara 5 dengan batas 0,3 poin, 11 dengan 0,5, dan 24 dengan 1,0. Simpangan baku antarseed hanya 0,03 sampai 0,13 poin.
 
-\bukti Rencana analisis bagian 6.2, Lakens (2017) menyarankan batas ditetapkan lebih dulu.
+\akui Tidak ada acuan baku untuk 0,5.
+
+\bukti \path{batas_setara.csv}, rencana analisis bagian 6.2.
 \end{tanyarawan}
 
 \begin{tanya}{Mengapa Skenario 1 dan 2 satu arah?}
@@ -641,7 +645,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Pada penelitian itu bagian yang dilatih bukan head. Setelah koreksi Holm, hanya 2 dari 6 perbedaan $10^{-3}$ dan $10^{-4}$ di data validasi yang nyata. Head dengan learning rate kecil dilatih setelah skor uji dilihat, jadi hanya pembanding.
 
-\bukti Ben Zaken dkk.\ hlm.\ 8, Hu dkk.\ hlm.\ 21, \path{head_empat_learning_rate.csv}, \path{lr_level0_uji.csv}, Tabel 3.19 dan 3.20.
+\bukti Ben Zaken dkk.\ hlm.\ 8, Hu dkk.\ hlm.\ 21, \path{head_empat_learning_rate.csv}, \path{lr_level0_uji.csv}, Tabel 3.21 dan 3.22.
 \end{tanyarawan}
 
 \begin{tanya}{Mengapa biaya tidak diuji statistik?}
@@ -675,7 +679,55 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Tokenizer, data pralatih, jenis head, dan jumlah layer ikut berbeda, sehingga pengaruh masing-masing tidak dipisahkan.
 
-\bukti Tabel 3.15.
+\bukti Tabel 3.17.
+\end{tanya}
+
+\subbab{Lain}{Pertanyaan umum dari penguji}
+
+\begin{tanyarawan}{Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar?}
+\inti Keduanya sudah dibandingkan untuk deteksi sarkasme, dan mewakili model besar dan model ringkas.
+
+\jelas Satu layer kedua model sama besar, sehingga level pembekuan bisa dipasangkan.
+
+\akui Model bahasa besar, BERT, dan DistilRoBERTa tidak diuji.
+
+\bukti Dubey dkk.\ (2025, 2026), Subbab 3.4.1.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa tidak ada pembanding sederhana seperti TF-IDF?}
+\inti Yang ada adalah aturan kata penanda tanpa pelatihan, dengan macro-F1 46,66. Konfigurasi terendah 64,73.
+
+\akui Model sederhana yang dilatih, misalnya TF-IDF dengan regresi logistik, tidak diuji. Penelitian ini membandingkan konfigurasi transformer.
+
+\bukti \path{aturan_sederhana.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apa bukti rencana analisis dibuat sebelum hasilnya dilihat?}
+\inti Di git, rencana (10 November pukul 13.25) dan learning rate terpilih (14.17) tercatat sebelum skor uji dihitung.
+
+\akui Rencana ditulis 3 November, tetapi baru disimpan di git setelah training selesai. Rencana juga disusun setelah hasil eksperimen awal dilihat.
+
+\bukti Commit 8acb8adf dan 876afcec.
+\end{tanyarawan}
+
+\begin{tanya}{Skornya bisa dibandingkan dengan penelitian lain yang memakai SARC?}
+\inti Tidak langsung, karena pembagian datanya dibuat sendiri.
+
+\bukti Subbab 3.2.1.
+\end{tanya}
+
+\begin{tanya}{Apakah hasilnya bisa diulang persis sama?}
+\inti Seed, kode, dan versi perangkat lunak dicatat, tetapi angka terakhir bisa berbeda karena mode deterministik PyTorch tidak diaktifkan.
+
+\bukti \path{src/training.py}, Subbab 3.5.1.
+\end{tanya}
+
+\begin{tanya}{Mengapa layer bawah yang dibekukan?}
+\inti Layer bawah mempelajari hubungan antarkata yang dekat dan menjadi masukan layer atas, sehingga bobot pralatihnya dipertahankan.
+
+\akui Urutan pembekuan lain tidak diuji.
+
+\bukti Sajjad dkk.\ (2023), hlm.\ 8.
 \end{tanya}
 
 \end{document}
