@@ -682,6 +682,50 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Tabel 3.17.
 \end{tanya}
 
+\subbab{4.2}{Hasil Percobaan}
+
+\begin{tanyarawan}{Konfigurasi mana yang terbaik?}
+\inti Macro-F1 tertinggi diperoleh RoBERTa early fusion level semua, yaitu 79,38. Skor level 6-nya 79,35.
+
+\jelas Skor tertinggi belum berarti berbeda dari yang lain. Pernyataan lebih tinggi atau setara diambil dari uji pada Subbab 4.3.
+
+\akui Pilihan terbaik bergantung pada tujuan, karena biaya komputasinya juga berbeda.
+
+\bukti Tabel 4.4, Tabel 4.7, \path{bab4_skor.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa simpangan baku recall jauh lebih besar daripada macro-F1?}
+\inti Yang teramati, simpangan baku recall paling besar 1,98 poin, sedangkan macro-F1 paling besar 0,13 poin.
+
+\jelas Antarseed, precision dan recall bergerak berlawanan arah pada 24 dari 24 konfigurasi, dihitung dari \path{skor_test_per_run.csv}.
+
+\akui Batas keputusan 0,5 tidak diatur ulang untuk setiap konfigurasi.
+
+\bukti Tabel 4.4 dan 4.5.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa skor data uji selalu lebih rendah daripada skor validasi?}
+\inti Selisihnya kecil, yaitu 0,004 sampai 0,35 poin, pada semua konfigurasi.
+
+\akui Penyebabnya tidak diuji. Data validasi dipakai untuk memilih epoch dan learning rate, sedangkan data uji tidak.
+
+\bukti \path{bab4_skor.csv}, kolom \path{selisih_test_val_mean}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa latensi late fusion naik ketika lebih banyak layer dibekukan?}
+\inti Kenaikannya teramati di kedua model, misalnya RoBERTa dari 28,82 menjadi 31,76 ms.
+
+\akui Penyebabnya tidak diuji. Simpangan baku tertinggi 1,28 ms, pada RoBERTa late fusion level 0.
+
+\bukti Tabel 4.7, \path{bab4_biaya.csv}.
+\end{tanyarawan}
+
+\begin{tanya}{Apakah biaya yang sama akan didapat pada perangkat lain?}
+\inti Tidak. Waktu, memori, dan latensi diukur pada satu GPU (RTX 5070 Ti), sehingga angkanya berlaku untuk perangkat itu.
+
+\bukti Subbab 3.5.
+\end{tanya}
+
 \subbab{Lain}{Pertanyaan umum dari penguji}
 
 \begin{tanyarawan}{Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar?}
