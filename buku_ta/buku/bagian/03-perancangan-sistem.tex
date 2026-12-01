@@ -58,12 +58,12 @@ Berkas yang digunakan adalah \texttt{train-balanced-sarcasm.csv} dari Kaggle\foo
 \centering
 \begin{singlespace}
 \gayatabel
-\begin{tabular}{|m{2.75cm}|K{4.35cm}|K{3.5cm}|K{2.2cm}|}
+\begin{tabular}{|m{2.65cm}|K{4.25cm}|K{3.85cm}|K{2.05cm}|}
 \hline
 \kepala
 \textbf{Kolom} & \textbf{Isi} & \textbf{Contoh} & \textbf{Kegunaan} \\
 \hline
-\texttt{label} & 1 = sarkas, 0 = bukan sarkas & 0 & target model \\
+\texttt{label} & 1 = sarkas, 0 = bukan & 0 & target model \\
 \hline
 \texttt{comment} & teks yang ditebak labelnya & \textit{NC and NH.} & input model \\
 \hline
@@ -89,16 +89,16 @@ Berkas yang digunakan adalah \texttt{train-balanced-sarcasm.csv} dari Kaggle\foo
 \label{tab:kolom-sarc}
 \end{table}
 
-Label otomatis tidak selalu benar. Khodak dkk.~\cite{khodak2018sarc} memeriksa manual 500 comment berlabel sarkas dan 500 berlabel bukan sarkas. Hasilnya, 1,0\% label sarkas ternyata bukan sarkas, dan 2,0\% label bukan sarkas ternyata sarkas. Mereka menyebut kesalahan ini kecil untuk data yang seimbang. Alasannya bisa dilihat dengan hitungan pada Tabel~\ref{tab:label-keliru}. Pada 1.000 comment yang seimbang, hanya sekitar 15 label yang keliru. Pada proporsi asli Reddit, yang menurut mereka hanya 0,25\% sarkas, sarkas yang terlewat justru lebih banyak daripada sarkas yang berlabel.
+Label otomatis tidak selalu benar. Khodak dkk.~\cite{khodak2018sarc} memeriksa manual 500 comment berlabel sarkas dan 500 berlabel bukan sarkas. Hasilnya, 1,0\% label sarkas dan 2,0\% label bukan sarkas ternyata keliru. Mereka menyebut kesalahan ini kecil untuk data yang seimbang. Alasannya bisa dilihat dengan hitungan pada Tabel~\ref{tab:label-keliru}. Pada 1.000 comment yang seimbang, hanya sekitar 15 label yang keliru. Pada proporsi asli Reddit, yang menurut mereka hanya 0,25\% sarkas, sarkas yang terlewat justru lebih banyak.
 
 \begin{table}[!htb]
 \centering
 \begin{singlespace}
 \gayatabel
-\begin{tabular}{|K{3.6cm}|N{2.6cm}|N{3.2cm}|N{3.2cm}|}
+\begin{tabular}{|K{3.8cm}|N{1.8cm}|N{3.4cm}|N{3.4cm}|}
 \hline
 \kepala
-\textbf{Dalam 1.000 comment} & \textbf{Berlabel sarkas} & \textbf{Label sarkas yang keliru (1,0\%)} & \textbf{Sarkas yang terlewat (2,0\%)} \\
+\textbf{Per 1.000 comment} & \textbf{Berlabel sarkas} & \textbf{Label sarkas yang keliru (1,0\%)} & \textbf{Sarkas yang terlewat (2,0\%)} \\
 \hline
 Data seimbang (dipakai) & 500 & 5 & 10 \\
 \hline
@@ -110,7 +110,7 @@ Proporsi asli Reddit & 2,5 & kurang dari 1 & sekitar 20 \\
 \label{tab:label-keliru}
 \end{table}
 
-Persentase tersebut berasal dari sampel SARC yang diperiksa penyusunnya. Label pada berkas Kaggle tidak diperiksa manual lagi. Karena proporsinya dibuat seimbang, skor pada penelitian ini berguna untuk membandingkan model, bukan untuk memperkirakan performa pada proporsi asli Reddit.
+Persentase itu berasal dari sampel penyusunnya. Label pada berkas Kaggle tidak diperiksa manual lagi. Karena proporsinya dibuat seimbang, skor pada penelitian ini berguna untuk membandingkan model, bukan untuk memperkirakan performa pada proporsi asli Reddit.
 
 Pemeriksaan kualitas data mentah ditunjukkan pada Tabel~\ref{tab:audit}. Masalah teks yang paling sering adalah kode HTML, misalnya \texttt{\&amp;} yang seharusnya tampil sebagai ``\&''. Kolom \texttt{ups} dan \texttt{downs} tidak dipakai karena berisi nilai negatif, padahal jumlah \textit{upvote} tidak mungkin negatif.
 
