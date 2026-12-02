@@ -1034,7 +1034,79 @@ Pemeriksaan keempat adalah baris data uji yang dipertanyakan, yaitu teks yang be
 Jadi, keputusan bahwa satu konfigurasi lebih baik daripada yang lain tidak berubah oleh keempat pemeriksaan ini. Yang tidak tetap adalah arah selisih pada perbandingan yang setara. Pemeriksaan ini masih terbatas pada data SARC, training 3 epoch, dan dua kandidat learning rate untuk setiap level.
 
 \subsection{Analisis Eksploratif}
-\isi{}
+Bagian ini melihat pada data uji seperti apa parent comment paling banyak menaikkan skor. Analisis ini sudah direncanakan sebelum skor data uji dihitung, tetapi tidak diuji secara statistik dan tidak masuk koreksi Holm, sehingga angkanya hanya gambaran.
+
+Data uji dibagi dengan dua cara. Pertama, menurut panjang comment, yaitu 1--3 kata, 4--10 kata, dan lebih dari 10 kata. Kedua, comment berulang dengan label berbeda, yaitu comment yang muncul dua kali atau lebih di data uji menurut kunci pembanding pada Subbab~\ref{sec:pembersihan}, dengan sebagian berlabel sarkas dan sebagian tidak. Ada 517 comment seperti ini, dengan 2.700 baris. Kelompok ini bertumpang tindih dengan kelompok panjang comment. Untuk setiap kelompok, macro-F1 dihitung ulang dari prediksi 120 run, lalu skor early dan late fusion dikurangi skor comment saja. Hasilnya ditunjukkan pada Tabel~\ref{tab:subkelompok} dan Gambar~\ref{fig:subkelompok}.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{2.8cm}|T{1.0cm}|T{2.0cm}|T{2.0cm}|T{2.0cm}|T{2.0cm}|}
+\hline
+\kepala
+\textbf{Kelompok} & \textbf{Level} & \textbf{RoBERTa early} & \textbf{RoBERTa late} & \textbf{DistilBERT early} & \textbf{DistilBERT late} \\
+\hline
+\multirow{4}{2.8cm}{Semua data (99.973 baris, 50,39\% sarkas)} & semua & $+1{,}31$ & $+0{,}91$ & $+0{,}84$ & $+0{,}81$ \\
+\cline{2-6}
+ & 6 & $+1{,}40$ & $+0{,}88$ & $+0{,}82$ & $+0{,}86$ \\
+\cline{2-6}
+ & 3 & $+1{,}30$ & $+1{,}02$ & $+0{,}70$ & $+1{,}02$ \\
+\cline{2-6}
+ & 0 & $-2{,}05$ & $+0{,}35$ & $-3{,}62$ & $-0{,}15$ \\
+\hline
+\multirow{4}{2.8cm}{1--3 kata (12.303 baris, 39,85\% sarkas)} & semua & $+3{,}48$ & $+2{,}71$ & $+2{,}73$ & $+2{,}55$ \\
+\cline{2-6}
+ & 6 & $+3{,}62$ & $+2{,}99$ & $+2{,}69$ & $+2{,}88$ \\
+\cline{2-6}
+ & 3 & $+3{,}54$ & $+2{,}90$ & $+2{,}39$ & $+2{,}86$ \\
+\cline{2-6}
+ & 0 & $+0{,}84$ & $+2{,}29$ & $+0{,}33$ & $+2{,}37$ \\
+\hline
+\multirow{4}{2.8cm}{4--10 kata (47.050 baris, 52,92\% sarkas)} & semua & $+1{,}28$ & $+0{,}85$ & $+0{,}93$ & $+0{,}82$ \\
+\cline{2-6}
+ & 6 & $+1{,}53$ & $+0{,}91$ & $+0{,}90$ & $+0{,}79$ \\
+\cline{2-6}
+ & 3 & $+1{,}43$ & $+1{,}05$ & $+0{,}67$ & $+0{,}94$ \\
+\cline{2-6}
+ & 0 & $-1{,}83$ & $+0{,}49$ & $-3{,}31$ & $-0{,}30$ \\
+\hline
+\multirow{4}{2.8cm}{Lebih dari 10 kata (40.620 baris, 50,65\% sarkas)} & semua & $+0{,}90$ & $+0{,}60$ & $+0{,}39$ & $+0{,}47$ \\
+\cline{2-6}
+ & 6 & $+0{,}85$ & $+0{,}43$ & $+0{,}42$ & $+0{,}56$ \\
+\cline{2-6}
+ & 3 & $+0{,}73$ & $+0{,}65$ & $+0{,}44$ & $+0{,}79$ \\
+\cline{2-6}
+ & 0 & $-2{,}84$ & $+0{,}03$ & $-4{,}25$ & $-0{,}34$ \\
+\hline
+\multirow{4}{2.8cm}{Comment berulang, label berbeda (2.700 baris, 47,33\% sarkas)} & semua & $+5{,}30$ & $+3{,}95$ & $+3{,}88$ & $+3{,}61$ \\
+\cline{2-6}
+ & 6 & $+5{,}90$ & $+4{,}09$ & $+3{,}82$ & $+3{,}88$ \\
+\cline{2-6}
+ & 3 & $+4{,}64$ & $+3{,}93$ & $+3{,}16$ & $+3{,}69$ \\
+\cline{2-6}
+ & 0 & $+5{,}23$ & $+3{,}09$ & $+6{,}53$ & $+5{,}97$ \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Kenaikan karena parent comment per subkelompok]{Kenaikan macro-F1 dengan parent comment dibandingkan comment saja (poin, rata-rata lima seed) pada subkelompok data uji. Analisis ini tidak diuji secara statistik.}
+\label{tab:subkelompok}
+\end{table}
+
+Pada level semua, 6, dan 3, kenaikan terbesar ada pada comment berulang dengan label berbeda, yaitu 3,16 sampai 5,90 poin, lalu pada comment 1--3 kata, yaitu 2,39 sampai 3,62 poin. Pada seluruh data uji, kenaikannya 0,70 sampai 1,40 poin. Pada comment 4--10 kata, kenaikannya 0,67 sampai 1,53 poin, dan pada comment lebih dari 10 kata hanya 0,39 sampai 0,90 poin. Pada setiap kelompok, model, dan level ini, kelima seed naik.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{gambar/subkelompok_parent.png}
+\caption[Kenaikan karena parent comment per subkelompok]{Kenaikan macro-F1 dengan parent comment dibandingkan comment saja pada level semua, menurut subkelompok data uji.}
+\label{fig:subkelompok}
+\end{figure}
+
+Skor comment saja pada kelompok dengan kenaikan besar juga lebih rendah. Pada level semua, 6, dan 3, macro-F1 comment saja 61,71 sampai 64,30 pada comment berulang dengan label berbeda dan 68,75 sampai 71,51 pada comment 1--3 kata, sedangkan pada comment lebih dari 10 kata 79,19 sampai 81,65. Proporsi sarkas pada comment 1--3 kata juga lebih rendah, yaitu 39,85\%.
+
+Pada level 0, early fusion yang secara keseluruhan lebih rendah daripada comment saja tetap naik pada comment 1--3 kata, yaitu 0,84 poin pada RoBERTa dan 0,33 poin pada DistilBERT, dan pada comment berulang dengan label berbeda, yaitu 5,23 dan 6,53 poin. Penurunannya ada pada comment 4--10 kata dan lebih dari 10 kata, yaitu $-1{,}83$ sampai $-4{,}25$ poin.
+
+Jadi, kenaikan karena parent comment paling besar pada comment pendek dan comment berulang dengan label berbeda. Hasil ini hanya gambaran. Penyebabnya tidak diuji, dan seperti dijelaskan pada Subbab~\ref{sec:rq2}, belum dapat dipastikan apakah kenaikannya berasal dari hubungan comment dengan parent comment atau dari isi parent comment sendiri.
 
 \section*{Ringkasan Bab}
 \isi{}
