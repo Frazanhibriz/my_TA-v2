@@ -518,7 +518,168 @@ Jadi, untuk Skenario 1, dengan learning rate terpilih, skor level 6 setara denga
 
 \subsection{Pengaruh Parent Comment}
 \label{sec:rq2}
-\isi{}
+Skenario 2 membandingkan early fusion dan late fusion dengan comment saja pada model dan level yang sama. Hasilnya ditunjukkan pada Tabel~\ref{tab:uji-s2} dan Gambar~\ref{fig:selisih-s2}. Uji utamanya satu arah, yaitu skor dengan parent comment lebih tinggi. Pada level 0, ada juga uji tambahan untuk arah sebaliknya, yang ditambahkan setelah skor data uji dilihat, seperti dijelaskan pada Subbab~\ref{sec:rancang-uji}.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}
+\begin{tabular}{|K{1.45cm}|T{0.85cm}|K{0.85cm}|T{0.95cm}|T{1.95cm}|T{0.95cm}|T{1.05cm}|T{1.05cm}|T{1.5cm}|K{1.75cm}|}
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Fusion} & \textbf{Selisih} & \textbf{Rentang bootstrap 95\%} & \textbf{Seed searah} & \textbf{$p$ t-test} & \textbf{$p$ TOST} & \textbf{$p$ arah sebaliknya} & \textbf{Keputusan} \\
+\hline
+\multirow{8}{1.45cm}{RoBERTa} & \multirow{2}{0.85cm}{semua} & Early & $1{,}31$ & $[1{,}15;\ 1{,}46]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{3-10}
+ &  & Late & $0{,}91$ & $[0{,}78;\ 1{,}04]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{2-10}
+ & \multirow{2}{0.85cm}{6} & Early & $1{,}40$ & $[1{,}23;\ 1{,}55]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{3-10}
+ &  & Late & $0{,}88$ & $[0{,}74;\ 1{,}02]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{2-10}
+ & \multirow{2}{0.85cm}{3} & Early & $1{,}30$ & $[1{,}14;\ 1{,}45]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{3-10}
+ &  & Late & $1{,}02$ & $[0{,}88;\ 1{,}17]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{2-10}
+ & \multirow{2}{0.85cm}{0} & Early & $-2{,}05$ & $[-2{,}35;\ -1{,}78]$ & 0 dari 5 & 1,000 & 1,000 & $<$ 0,001 & parent lebih rendah \\
+\cline{3-10}
+ &  & Late & $0{,}35$ & $[0{,}18;\ 0{,}52]$ & 5 dari 5 & $<$ 0,001 & 0,073 & 1,000 & parent lebih baik \\
+\hline
+\multirow{8}{1.45cm}{DistilBERT} & \multirow{2}{0.85cm}{semua} & Early & $0{,}84$ & $[0{,}70;\ 0{,}97]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{3-10}
+ &  & Late & $0{,}81$ & $[0{,}67;\ 0{,}93]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{2-10}
+ & \multirow{2}{0.85cm}{6} & Early & $0{,}82$ & $[0{,}67;\ 0{,}97]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{3-10}
+ &  & Late & $0{,}86$ & $[0{,}72;\ 0{,}98]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{2-10}
+ & \multirow{2}{0.85cm}{3} & Early & $0{,}70$ & $[0{,}55;\ 0{,}86]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{3-10}
+ &  & Late & $1{,}02$ & $[0{,}87;\ 1{,}17]$ & 5 dari 5 & $<$ 0,001 & 1,000 & -- & parent lebih baik \\
+\cline{2-10}
+ & \multirow{2}{0.85cm}{0} & Early & $-3{,}62$ & $[-3{,}96;\ -3{,}32]$ & 0 dari 5 & 1,000 & 1,000 & $<$ 0,001 & parent lebih rendah \\
+\cline{3-10}
+ &  & Late & $-0{,}15$ & $[-0{,}35;\ 0{,}06]$ & 0 dari 5 & 1,000 & 0,004 & 0,014 & setara \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Hasil uji Skenario 2]{Hasil uji Skenario 2. Selisih adalah macro-F1 early atau late fusion dikurangi comment saja (poin). Kolom seed searah berisi jumlah seed dengan skor dengan parent comment lebih tinggi. Kolom $p$ arah sebaliknya adalah uji tambahan pada level 0 dengan koreksi Holm tersendiri. Semua nilai $p$ sudah dikoreksi Holm.}
+\label{tab:uji-s2}
+\end{table}
+
+Pada level semua, 6, dan 3, skor dengan parent comment lebih tinggi pada kedua belas perbandingan, dengan selisih 0,70 sampai 1,40 poin. Pada setiap perbandingan, kelima seed searah dan rentang bootstrapnya tidak menyentuh nol. Selisih terbesar ada pada RoBERTa early fusion, yaitu 1,30 sampai 1,40 poin. Pada DistilBERT, selisih early dan late fusion berdekatan, yaitu 0,70 sampai 1,02 poin.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{gambar/selisih_parent.png}
+\caption[Selisih macro-F1 dengan dan tanpa parent comment]{Selisih macro-F1 dengan parent comment dikurangi comment saja. Garis hitam adalah rentang bootstrap 95\%. Batang di atas nol berarti skor dengan parent comment lebih tinggi.}
+\label{fig:selisih-s2}
+\end{figure}
+
+Level 0 berbeda dari ketiga level lainnya. Pada early fusion, skor dengan parent comment justru lebih rendah, yaitu $-2{,}05$ poin pada RoBERTa dan $-3{,}62$ poin pada DistilBERT. Uji arah sebaliknya menyatakan keduanya lebih rendah, dengan nilai $p$ di bawah 0,001 dan rentang bootstrap yang seluruhnya di bawah nol. Pada RoBERTa late fusion, skor dengan parent comment lebih tinggi 0,35 poin, tetapi tidak setara karena nilai $p$ TOST-nya 0,073. Pada DistilBERT late fusion, selisihnya $-0{,}15$ poin. Nilai $p$ arah sebaliknya 0,014, tetapi rentang bootstrapnya $[-0{,}35;\ 0{,}06]$ masih memuat nol, sehingga tidak bisa dikatakan lebih rendah. Yang dapat dikatakan hanya setara, dengan nilai $p$ TOST 0,004.
+
+Hasil ini juga dicek dengan learning rate yang sama pada Tabel~\ref{tab:lr-s2}. Pada level semua, 6, dan 3, skor dengan parent comment tetap lebih tinggi 0,64 sampai 1,43 poin, baik dengan $2 \times 10^{-5}$ maupun $3 \times 10^{-5}$. Pada level 0, early fusion lebih rendah dengan keempat learning rate, yaitu $-1{,}69$ sampai $-3{,}62$ poin, dan RoBERTa late fusion lebih tinggi 0,26 sampai 0,72 poin. Hanya DistilBERT late fusion yang arahnya berubah, dari $+0{,}51$ poin dengan $2 \times 10^{-5}$ sampai $-0{,}50$ poin dengan $10^{-3}$. Jadi, untuk konfigurasi ini, yang dapat dikatakan hanya bahwa selisihnya kecil. Skor ini hanya pembanding dan tidak diuji secara statistik.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.7cm}|T{0.9cm}|K{1.95cm}|T{1.6cm}|T{1.35cm}|T{1.35cm}|T{1.35cm}|T{1.35cm}|}
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Input} & \textbf{Learning rate terpilih} & \textbf{$2 \times 10^{-5}$} & \textbf{$3 \times 10^{-5}$} & \textbf{$10^{-4}$} & \textbf{$10^{-3}$} \\
+\hline
+\multirow{8}{1.7cm}{RoBERTa} & \multirow{2}{0.9cm}{semua} & Early fusion & $+1{,}33$ & $+1{,}33$ & $+1{,}27$ & -- & -- \\
+\cline{3-8}
+ &  & Late fusion & $+0{,}86$ & $+0{,}86$ & $+0{,}82$ & -- & -- \\
+\cline{2-8}
+ & \multirow{2}{0.9cm}{6} & Early fusion & $+1{,}43$ & $+1{,}38$ & $+1{,}43$ & -- & -- \\
+\cline{3-8}
+ &  & Late fusion & $+0{,}90$ & $+0{,}83$ & $+0{,}91$ & -- & -- \\
+\cline{2-8}
+ & \multirow{2}{0.9cm}{3} & Early fusion & $+1{,}29$ & $+1{,}27$ & $+1{,}29$ & -- & -- \\
+\cline{3-8}
+ &  & Late fusion & $+1{,}03$ & $+1{,}01$ & $+1{,}03$ & -- & -- \\
+\cline{2-8}
+ & \multirow{2}{0.9cm}{0} & Early fusion & $-2{,}01$ & $-1{,}80$ & $-1{,}73$ & $-1{,}69$ & $-2{,}01$ \\
+\cline{3-8}
+ &  & Late fusion & $+0{,}39$ & $+0{,}26$ & $+0{,}43$ & $+0{,}72$ & $+0{,}39$ \\
+\hline
+\multirow{8}{1.7cm}{DistilBERT} & \multirow{2}{0.9cm}{semua} & Early fusion & $+0{,}85$ & $+0{,}85$ & $+0{,}95$ & -- & -- \\
+\cline{3-8}
+ &  & Late fusion & $+0{,}87$ & $+0{,}87$ & $+0{,}87$ & -- & -- \\
+\cline{2-8}
+ & \multirow{2}{0.9cm}{6} & Early fusion & $+0{,}90$ & $+0{,}90$ & $+0{,}86$ & -- & -- \\
+\cline{3-8}
+ &  & Late fusion & $+0{,}85$ & $+0{,}85$ & $+0{,}89$ & -- & -- \\
+\cline{2-8}
+ & \multirow{2}{0.9cm}{3} & Early fusion & $+0{,}76$ & $+0{,}64$ & $+0{,}76$ & -- & -- \\
+\cline{3-8}
+ &  & Late fusion & $+1{,}04$ & $+0{,}96$ & $+1{,}04$ & -- & -- \\
+\cline{2-8}
+ & \multirow{2}{0.9cm}{0} & Early fusion & $-3{,}62$ & $-2{,}95$ & $-3{,}13$ & $-3{,}45$ & $-3{,}62$ \\
+\cline{3-8}
+ &  & Late fusion & $-0{,}15$ & $+0{,}51$ & $+0{,}34$ & $+0{,}04$ & $-0{,}50$ \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Selisih dengan dan tanpa parent comment menurut learning rate]{Selisih macro-F1 data uji dengan parent comment dikurangi comment saja (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua konfigurasi yang dibandingkan memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
+\label{tab:lr-s2}
+\end{table}
+
+Parent comment juga menambah biaya, seperti pada Tabel~\ref{tab:biaya-s2}. Pada early fusion, waktu training hanya naik 2,8\% sampai 4,3\%, memori GPU paling banyak 0,3\%, dan latensi berubah $-1{,}3$\% sampai $+0{,}6$\%. Pada late fusion, waktu training naik 67,1\% sampai 100,7\% dan latensi naik 72,9\% sampai 105,9\%, karena encoder dijalankan dua kali. Memori GPU late fusion naik 51,4\% sampai 66,9\% pada level semua, 6, dan 3, tetapi hanya 6,9\% dan 10,1\% pada level 0. Perbandingan early dan late fusion secara langsung dibahas pada Subbab~\ref{sec:rq3}.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.7cm}|T{0.9cm}|K{1.95cm}|T{1.85cm}|T{1.85cm}|T{1.85cm}|T{1.65cm}|}
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Input} & \textbf{Waktu training naik (\%)} & \textbf{Memori GPU naik (\%)} & \textbf{Latensi naik (\%)} & \textbf{Skor naik (poin)} \\
+\hline
+\multirow{8}{1.7cm}{RoBERTa} & \multirow{2}{0.9cm}{semua} & Early fusion & $3{,}6$ & $0{,}3$ & $0{,}3$ & $1{,}31$ \\
+\cline{3-7}
+ &  & Late fusion & $70{,}2$ & $64{,}9$ & $78{,}9$ & $0{,}91$ \\
+\cline{2-7}
+ & \multirow{2}{0.9cm}{6} & Early fusion & $3{,}8$ & $0{,}2$ & $0{,}0$ & $1{,}40$ \\
+\cline{3-7}
+ &  & Late fusion & $84{,}7$ & $61{,}7$ & $90{,}0$ & $0{,}88$ \\
+\cline{2-7}
+ & \multirow{2}{0.9cm}{3} & Early fusion & $3{,}7$ & $0{,}3$ & $0{,}4$ & $1{,}30$ \\
+\cline{3-7}
+ &  & Late fusion & $94{,}1$ & $51{,}4$ & $96{,}6$ & $1{,}02$ \\
+\cline{2-7}
+ & \multirow{2}{0.9cm}{0} & Early fusion & $3{,}2$ & $0{,}1$ & $-0{,}5$ & $-2{,}05$ \\
+\cline{3-7}
+ &  & Late fusion & $100{,}7$ & $6{,}9$ & $105{,}9$ & $0{,}35$ \\
+\hline
+\multirow{8}{1.7cm}{DistilBERT} & \multirow{2}{0.9cm}{semua} & Early fusion & $2{,}8$ & $0{,}3$ & $-1{,}3$ & $0{,}84$ \\
+\cline{3-7}
+ &  & Late fusion & $67{,}1$ & $62{,}7$ & $72{,}9$ & $0{,}81$ \\
+\cline{2-7}
+ & \multirow{2}{0.9cm}{6} & Early fusion & $4{,}3$ & $0{,}2$ & $0{,}4$ & $0{,}82$ \\
+\cline{3-7}
+ &  & Late fusion & $74{,}5$ & $66{,}9$ & $75{,}5$ & $0{,}86$ \\
+\cline{2-7}
+ & \multirow{2}{0.9cm}{3} & Early fusion & $4{,}1$ & $0{,}2$ & $0{,}6$ & $0{,}70$ \\
+\cline{3-7}
+ &  & Late fusion & $84{,}2$ & $59{,}2$ & $85{,}6$ & $1{,}02$ \\
+\cline{2-7}
+ & \multirow{2}{0.9cm}{0} & Early fusion & $3{,}6$ & $0{,}1$ & $-0{,}1$ & $-3{,}62$ \\
+\cline{3-7}
+ &  & Late fusion & $90{,}7$ & $10{,}1$ & $96{,}9$ & $-0{,}15$ \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Perubahan biaya dan skor karena parent comment]{Perubahan biaya dan skor karena parent comment, dibandingkan dengan comment saja pada model dan level yang sama.}
+\label{tab:biaya-s2}
+\end{table}
+
+Hasil ini tidak menunjukkan dari mana manfaat parent comment berasal. Seperti dijelaskan pada Subbab~\ref{sec:hubungan-parent}, 950.127 dari 967.807 parent comment hanya punya satu balasan, sehingga isi parent comment sendiri mungkin sudah membawa petunjuk tentang label. Model yang hanya membaca parent comment tidak diuji. Karena itu, kenaikan skor di atas tidak bisa dipastikan berasal dari pemahaman hubungan comment dan parent comment.
+
+Jadi, untuk Skenario 2, parent comment menaikkan macro-F1 0,70 sampai 1,40 poin pada level semua, 6, dan 3, baik dengan early fusion maupun late fusion. Pada level 0, early fusion menurunkan skor 2 sampai 4 poin, RoBERTa late fusion menaikkannya 0,35 poin, dan DistilBERT late fusion setara dengan comment saja. Kenaikan dari early fusion didapat dengan tambahan waktu training kurang dari 5\%, sedangkan late fusion menambah waktu training dan latensi 67\% sampai 106\%.
+
 \subsection{Early Fusion dan Late Fusion}
 \label{sec:rq3}
 \isi{}

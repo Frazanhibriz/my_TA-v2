@@ -796,6 +796,54 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Tabel 4.9.
 \end{tanya}
 
+\subbab{4.3.2}{Pengaruh Parent Comment}
+
+\begin{tanyarawan}{Uji utama Skenario 2 hanya satu arah. Bagaimana bisa menyatakan early fusion level 0 lebih rendah?}
+\inti Lewat uji tambahan arah sebaliknya pada level 0 (4 uji, koreksi Holm sendiri). Early fusion kedua model lebih rendah, $p < 0{,}001$, rentang bootstrap seluruhnya di bawah nol.
+
+\akui Uji tambahan ini dibuat setelah skor data uji dilihat, dan itu ditulis di Subbab 3.5.4. Karena itu dilaporkan terpisah dari 51 uji utama.
+
+\bukti Tabel 4.12, \path{uji_tambahan_5seed.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{DistilBERT late fusion level 0: $p$ arah sebaliknya 0,014, tetapi tidak disebut lebih rendah. Mengapa?}
+\inti Aturan keputusan butuh dua syarat: $p$ Holm di bawah 0,05 dan rentang bootstrap tidak memuat nol. Rentangnya $[-0{,}35;\ 0{,}06]$, jadi syarat kedua tidak terpenuhi.
+
+\jelas Yang terbukti hanya setara, $p$ TOST 0,004. Arahnya juga berubah menurut learning rate ($+0{,}51$ sampai $-0{,}50$).
+
+\bukti Tabel 4.12 dan 4.13.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apakah parent comment benar-benar membantu model memahami sarkasme?}
+\inti Yang terbukti hanya skornya naik 0,70 sampai 1,40 poin pada level semua, 6, dan 3. Dari mana kenaikannya berasal tidak diuji.
+
+\akui 950.127 dari 967.807 parent comment hanya punya satu balasan, jadi isi parent comment sendiri bisa membawa petunjuk label. Model yang hanya membaca parent comment tidak dilatih. Ini masuk saran.
+
+\bukti Subbab 3.2.3, Tabel 4.12.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apakah kenaikan karena parent comment hanya kebetulan dari learning rate yang dipilih?}
+\inti Tidak untuk level semua, 6, dan 3. Dengan $2 \times 10^{-5}$ maupun $3 \times 10^{-5}$, selisihnya tetap positif, 0,64 sampai 1,43 poin.
+
+\akui Ini dihitung dari data uji seed 42--44 dan tidak diuji statistik.
+
+\bukti Tabel 4.13, \path{bab4_skenario2_lr.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa early fusion hampir tidak menambah waktu training, padahal teksnya lebih panjang?}
+\inti Faktanya waktu training naik 2,8\% sampai 4,3\% dan memori paling banyak 0,3\%. Penyebabnya tidak diuji.
+
+\jelas Yang diketahui dari kode: panjang input disamakan per batch (padding dinamis) dan batch disusun menurut panjang input (\path{src/training.py}). Late fusion menjalankan encoder dua kali, sehingga waktunya naik 67\% sampai 101\%.
+
+\bukti Tabel 4.14, \path{bab4_biaya_parent.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa early fusion level 0 lebih rendah daripada comment saja?}
+\inti Penyebabnya tidak diuji. Yang ditunjukkan hanya bahwa ini terjadi pada kedua model dan pada keempat learning rate ($-1{,}69$ sampai $-3{,}62$ poin).
+
+\bukti Tabel 4.12 dan 4.13.
+\end{tanyarawan}
+
 \subbab{Lain}{Pertanyaan umum dari penguji}
 
 \begin{tanyarawan}{Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar?}
