@@ -798,7 +798,144 @@ Jadi, untuk Skenario 3, early fusion lebih baik pada RoBERTa level semua, 6, dan
 
 \subsection{Performa dan Biaya RoBERTa dan DistilBERT}
 \label{sec:rq4}
-\isi{}
+Skenario 4 membandingkan RoBERTa dengan DistilBERT pada input dan level yang sama. Uji utamanya memakai level 6, 3, dan 0, karena pada level tersebut jumlah parameter yang dilatih kedua model sama, seperti pada Tabel~\ref{tab:param-latih}. Level semua ditambahkan sebagai uji tambahan setelah skor data uji dilihat, seperti dijelaskan pada Subbab~\ref{sec:rancang-uji}. Semua ujinya dua arah. Hasilnya ditunjukkan pada Tabel~\ref{tab:uji-s4} dan Gambar~\ref{fig:selisih-s4}.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.0cm}|K{2.3cm}|T{1.0cm}|T{2.1cm}|T{1.3cm}|T{1.3cm}|T{1.0cm}|T{1.6cm}|}
+\hline
+\kepala
+\textbf{Level} & \textbf{Input} & \textbf{Selisih} & \textbf{Rentang bootstrap 95\%} & \textbf{Seed searah} & \textbf{$p$ t-test} & \textbf{$p$ TOST} & \textbf{Lebih baik} \\
+\hline
+\multirow{3}{1.0cm}{semua$^{*}$} & Comment saja & $1{,}60$ & $[1{,}41;\ 1{,}76]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\cline{2-8}
+ & Early fusion & $2{,}06$ & $[1{,}89;\ 2{,}23]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\cline{2-8}
+ & Late fusion & $1{,}70$ & $[1{,}53;\ 1{,}86]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\hline
+\multirow{3}{1.0cm}{6} & Comment saja & $1{,}49$ & $[1{,}32;\ 1{,}66]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\cline{2-8}
+ & Early fusion & $2{,}07$ & $[1{,}89;\ 2{,}24]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\cline{2-8}
+ & Late fusion & $1{,}52$ & $[1{,}34;\ 1{,}68]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\hline
+\multirow{3}{1.0cm}{3} & Comment saja & $1{,}43$ & $[1{,}25;\ 1{,}60]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\cline{2-8}
+ & Early fusion & $2{,}02$ & $[1{,}84;\ 2{,}22]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\cline{2-8}
+ & Late fusion & $1{,}43$ & $[1{,}25;\ 1{,}59]$ & 5 dari 5 & $<$ 0,001 & 1,000 & RoBERTa \\
+\hline
+\multirow{3}{1.0cm}{0} & Comment saja & $-1{,}13$ & $[-1{,}41;\ -0{,}86]$ & 5 dari 5 & $<$ 0,001 & 1,000 & DistilBERT \\
+\cline{2-8}
+ & Early fusion & $0{,}44$ & $[0{,}15;\ 0{,}71]$ & 5 dari 5 & 0,001 & 1,000 & RoBERTa \\
+\cline{2-8}
+ & Late fusion & $-0{,}63$ & $[-0{,}94;\ -0{,}36]$ & 5 dari 5 & $<$ 0,001 & 1,000 & DistilBERT \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Hasil uji Skenario 4]{Hasil uji Skenario 4. Selisih adalah macro-F1 RoBERTa dikurangi DistilBERT (poin). Kolom seed searah berisi jumlah seed yang arahnya sama dengan rata-rata selisih. Kolom lebih baik diisi jika t-test dan bootstrap menunjukkan selisih. Nilai $p$ sudah dikoreksi Holm. $^{*}$Level semua adalah uji tambahan dengan koreksi Holm tersendiri.}
+\label{tab:uji-s4}
+\end{table}
+
+Pada level 6 dan 3, RoBERTa lebih baik pada keenam perbandingan, dengan selisih 1,43 sampai 2,07 poin. Uji tambahan pada level semua memberi arah yang sama, dengan selisih 1,60 sampai 2,06 poin. Tidak ada yang setara. Selisih terbesar ada pada early fusion, yaitu 2,02 sampai 2,07 poin. Jika dihitung dalam persen, skor DistilBERT pada level semua, 6, dan 3 adalah 97,39\% sampai 98,18\% dari skor RoBERTa.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{gambar/selisih_model.png}
+\caption[Selisih macro-F1 RoBERTa dan DistilBERT]{Selisih macro-F1 RoBERTa dikurangi DistilBERT. Garis hitam adalah rentang bootstrap 95\%. Batang di atas nol berarti skor RoBERTa lebih tinggi.}
+\label{fig:selisih-s4}
+\end{figure}
+
+Pada level 0, hasilnya tidak searah. DistilBERT lebih baik pada comment saja dan late fusion, dengan selisih 1,13 dan 0,63 poin. RoBERTa lebih baik pada early fusion, dengan selisih 0,44 poin. Skor kedua model pada level 0 hanya 64,73 sampai 68,35, jauh di bawah level lainnya.
+
+Hasil ini juga dicek dengan learning rate yang sama pada Tabel~\ref{tab:lr-s4}. Arah kedua belas perbandingan tidak berubah. Pada level semua, 6, dan 3, RoBERTa tetap lebih tinggi 1,41 sampai 2,08 poin. Pada level 0, DistilBERT tetap lebih tinggi pada comment saja (0,52 sampai 1,42 poin) dan late fusion (0,25 sampai 0,76 poin), sedangkan RoBERTa tetap lebih tinggi pada early fusion (0,33 sampai 0,63 poin). Skor ini hanya pembanding dan tidak diuji secara statistik.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.0cm}|K{2.5cm}|T{1.8cm}|T{1.6cm}|T{1.6cm}|T{1.4cm}|T{1.4cm}|}
+\hline
+\kepala
+\textbf{Level} & \textbf{Input} & \textbf{Learning rate terpilih} & \textbf{$2 \times 10^{-5}$} & \textbf{$3 \times 10^{-5}$} & \textbf{$10^{-4}$} & \textbf{$10^{-3}$} \\
+\hline
+\multirow{3}{1.0cm}{semua} & Comment saja & $+1{,}61$ & $+1{,}61$ & $+1{,}51$ & -- & -- \\
+\cline{2-7}
+ & Early fusion & $+2{,}08$ & $+2{,}08$ & $+1{,}83$ & -- & -- \\
+\cline{2-7}
+ & Late fusion & $+1{,}59$ & $+1{,}59$ & $+1{,}46$ & -- & -- \\
+\hline
+\multirow{3}{1.0cm}{6} & Comment saja & $+1{,}49$ & $+1{,}56$ & $+1{,}48$ & -- & -- \\
+\cline{2-7}
+ & Early fusion & $+2{,}01$ & $+2{,}03$ & $+2{,}05$ & -- & -- \\
+\cline{2-7}
+ & Late fusion & $+1{,}54$ & $+1{,}54$ & $+1{,}50$ & -- & -- \\
+\hline
+\multirow{3}{1.0cm}{3} & Comment saja & $+1{,}46$ & $+1{,}41$ & $+1{,}46$ & -- & -- \\
+\cline{2-7}
+ & Early fusion & $+1{,}98$ & $+2{,}03$ & $+1{,}98$ & -- & -- \\
+\cline{2-7}
+ & Late fusion & $+1{,}45$ & $+1{,}46$ & $+1{,}45$ & -- & -- \\
+\hline
+\multirow{3}{1.0cm}{0} & Comment saja & $-1{,}14$ & $-0{,}52$ & $-0{,}81$ & $-1{,}42$ & $-1{,}14$ \\
+\cline{2-7}
+ & Early fusion & $+0{,}47$ & $+0{,}63$ & $+0{,}59$ & $+0{,}33$ & $+0{,}47$ \\
+\cline{2-7}
+ & Late fusion & $-0{,}60$ & $-0{,}76$ & $-0{,}72$ & $-0{,}74$ & $-0{,}25$ \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Selisih RoBERTa dan DistilBERT menurut learning rate]{Selisih macro-F1 data uji RoBERTa dikurangi DistilBERT (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua model memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
+\label{tab:lr-s4}
+\end{table}
+
+Biaya kedua model dibandingkan pada Tabel~\ref{tab:biaya-s4}. Latensi RoBERTa 1,93 sampai 2,10 kali DistilBERT di semua level. Saat model dipakai, data tetap melewati semua layer, termasuk yang dibekukan. Waktu training dan memori GPU bergantung pada level. Pada level semua, waktu training dan memori RoBERTa 1,93 sampai 1,96 kali DistilBERT. Pada level 6, waktu training hanya 1,30 sampai 1,38 kali dan memori 1,08 sampai 1,11 kali. Pada level 3, waktu training 1,45 sampai 1,53 kali dan memori 1,12 sampai 1,18 kali. Pada level 0, waktu training 1,73 sampai 1,82 kali dan memori 1,49 sampai 1,54 kali.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.0cm}|K{2.5cm}|T{1.5cm}|T{1.5cm}|T{1.5cm}|T{2.0cm}|T{1.6cm}|}
+\hline
+\kepala
+\textbf{Level} & \textbf{Input} & \textbf{Waktu training} & \textbf{Memori GPU} & \textbf{Latensi} & \textbf{Skor DistilBERT (\% RoBERTa)} & \textbf{Selisih skor (poin)} \\
+\hline
+\multirow{3}{1.0cm}{semua} & Comment saja & 1,93$\times$ & 1,93$\times$ & 1,97$\times$ & 97,96 & $+1{,}60$ \\
+\cline{2-7}
+ & Early fusion & 1,94$\times$ & 1,93$\times$ & 2,00$\times$ & 97,40 & $+2{,}06$ \\
+\cline{2-7}
+ & Late fusion & 1,96$\times$ & 1,96$\times$ & 2,04$\times$ & 97,85 & $+1{,}70$ \\
+\hline
+\multirow{3}{1.0cm}{6} & Comment saja & 1,30$\times$ & 1,11$\times$ & 1,94$\times$ & 98,08 & $+1{,}49$ \\
+\cline{2-7}
+ & Early fusion & 1,30$\times$ & 1,11$\times$ & 1,93$\times$ & 97,39 & $+2{,}07$ \\
+\cline{2-7}
+ & Late fusion & 1,38$\times$ & 1,08$\times$ & 2,10$\times$ & 98,08 & $+1{,}52$ \\
+\hline
+\multirow{3}{1.0cm}{3} & Comment saja & 1,45$\times$ & 1,18$\times$ & 1,95$\times$ & 98,16 & $+1{,}43$ \\
+\cline{2-7}
+ & Early fusion & 1,45$\times$ & 1,18$\times$ & 1,95$\times$ & 97,43 & $+2{,}02$ \\
+\cline{2-7}
+ & Late fusion & 1,53$\times$ & 1,12$\times$ & 2,07$\times$ & 98,18 & $+1{,}43$ \\
+\hline
+\multirow{3}{1.0cm}{0} & Comment saja & 1,73$\times$ & 1,54$\times$ & 1,98$\times$ & 101,68 & $-1{,}13$ \\
+\cline{2-7}
+ & Early fusion & 1,73$\times$ & 1,54$\times$ & 1,98$\times$ & 99,33 & $+0{,}44$ \\
+\cline{2-7}
+ & Late fusion & 1,82$\times$ & 1,49$\times$ & 2,07$\times$ & 100,94 & $-0{,}63$ \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Biaya RoBERTa dibandingkan dengan DistilBERT]{Biaya RoBERTa dibandingkan dengan DistilBERT pada input dan level yang sama. Angka $\times$ adalah biaya RoBERTa dibagi biaya DistilBERT. Selisih skor adalah RoBERTa dikurangi DistilBERT.}
+\label{tab:biaya-s4}
+\end{table}
+
+Perlu diingat bahwa pada level 6 kedua model tidak membekukan bagian yang sama. RoBERTa level 6 membekukan embedding dan 6 layer, sedangkan DistilBERT level 6 hanya membekukan embedding, seperti dijelaskan pada Subbab~\ref{sec:rq1}.
+
+Jadi, untuk Skenario 4, RoBERTa lebih baik 1,43 sampai 2,07 poin pada level 6 dan 3, dan 1,60 sampai 2,06 poin pada level semua. Pada level 0, DistilBERT lebih baik pada comment saja dan late fusion, sedangkan RoBERTa lebih baik pada early fusion. Dari sisi biaya, latensi DistilBERT sekitar setengah RoBERTa di semua level, sedangkan selisih waktu training dan memori GPU paling kecil pada level 6.
+
 \subsection{Keandalan Hasil}
 \label{sec:keandalan}
 \isi{}

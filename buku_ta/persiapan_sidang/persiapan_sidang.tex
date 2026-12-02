@@ -882,6 +882,40 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Tabel 4.12 dan 4.15.
 \end{tanyarawan}
 
+\subbab{4.3.4}{Performa dan Biaya RoBERTa dan DistilBERT}
+
+\begin{tanyarawan}{Mengapa uji utama Skenario 4 tidak memakai level semua?}
+\inti Karena pada level 6, 3, dan 0 jumlah parameter yang dilatih kedua model sama, sehingga perbandingannya adil dari sisi bagian yang dilatih. Level semua ditambahkan sebagai uji tambahan dengan koreksi Holm sendiri.
+
+\akui Uji tambahan itu dibuat setelah skor data uji dilihat, dan ditulis begitu di Subbab 3.5.4.
+
+\bukti Tabel 3.19, Tabel 4.18, \path{uji_tambahan_5seed.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Jadi lebih baik pakai RoBERTa atau DistilBERT?}
+\inti Bergantung kebutuhan. RoBERTa lebih tinggi 1,43--2,07 poin pada level semua, 6, dan 3. DistilBERT mencapai 97,39--98,18\% skor RoBERTa dengan latensi sekitar setengahnya.
+
+\akui Penelitian ini tidak menentukan batas selisih skor yang ``layak'' ditukar dengan biaya. Itu keputusan pemakai.
+
+\bukti Tabel 4.18 dan 4.20.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Pada level 0, DistilBERT lebih baik pada comment saja dan late fusion, tetapi RoBERTa lebih baik pada early fusion. Mengapa?}
+\inti Penyebabnya tidak diuji. Arahnya tetap sama pada keempat learning rate, jadi bukan kebetulan pemilihan learning rate.
+
+\akui Skor level 0 hanya 64,73--68,35, jauh di bawah level lain, dan berlaku untuk training 3 epoch.
+
+\bukti Tabel 4.18 dan 4.19.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa rasio waktu training RoBERTa terhadap DistilBERT pada level 6 hanya 1,30--1,38 kali?}
+\inti Pada level 6, RoBERTa membekukan embedding dan 6 layer, sedangkan DistilBERT hanya membekukan embedding. Jumlah parameter yang dilatih sama, tetapi bagian yang dibekukan berbeda.
+
+\jelas Latensi tidak ikut turun: RoBERTa tetap 1,93--2,10 kali DistilBERT, karena saat dipakai data melewati semua layer.
+
+\bukti Tabel 4.11 dan 4.20.
+\end{tanyarawan}
+
 \subbab{Lain}{Pertanyaan umum dari penguji}
 
 \begin{tanyarawan}{Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar?}
