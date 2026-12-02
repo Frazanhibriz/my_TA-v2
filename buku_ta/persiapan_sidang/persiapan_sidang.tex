@@ -916,6 +916,40 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Tabel 4.11 dan 4.20.
 \end{tanyarawan}
 
+\subbab{4.3.5}{Keandalan Hasil}
+
+\begin{tanyarawan}{Seberapa yakin kesimpulan ``lebih baik'' di buku ini tidak kebetulan?}
+\inti Pada 45 keputusan lebih baik, kelima seed selalu searah, nilai $p$ Holm di bawah 0,05, dan rentang bootstrap tidak memuat nol.
+
+\jelas Arah ke-40 perbandingan utama yang tidak setara juga tidak berubah dengan learning rate mana pun, tanpa sisa ``/s'', dan tanpa baris data uji yang dipertanyakan.
+
+\bukti Tabel 4.21--4.23.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Bagian mana dari hasil yang paling rapuh?}
+\inti Arah selisih pada perbandingan yang setara. Delapan perbandingan berganti arah jika learning rate diubah, dan semuanya diputuskan setara (selisih paling besar 0,16 poin).
+
+\akui Karena itu buku hanya menyebut selisihnya kecil, tanpa menyebut mana yang lebih tinggi.
+
+\bukti Tabel 4.22, \path{bab4_arah_lr.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Sisa ``/s'' berarti label bocor ke data uji. Bukankah hasilnya tidak sah?}
+\inti Bukan kebocoran dari data latih ke data uji, tetapi jejak cara pelabelan. Jumlahnya 318 baris uji (0,32\%). Setelah dikeluarkan, 63 dari 64 keputusan sama, dan arah 58 dari 58 perbandingan tidak berubah.
+
+\jelas Pada kasus terburuk (semua 318 baris salah di satu sisi, benar di sisi lain), arah 45 dari 58 perbandingan tetap tidak mungkin berbalik. Training tanpa sisa ``/s'' juga sudah diuji: skornya setara.
+
+\akui Training tanpa sisa hanya diuji pada early fusion level semua.
+
+\bukti Tabel 4.23, Subbab 3.3.1, \path{uji_tanpa_sisa_s.csv}, \path{kasus_terburuk_sisa_s.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Uji Shapiro-Wilk menemukan satu perbandingan yang tidak normal. Apakah t-test-nya masih bisa dipakai?}
+\inti Perbandingan itu (RoBERTa comment saja, level semua dengan level 3) tetap didukung kelima seed dan rentang bootstrap $[0{,}49;\ 0{,}78]$, yang tidak mengandaikan sebaran normal.
+
+\bukti Subbab 4.3.5, \path{ringkasan_shapiro.csv}.
+\end{tanyarawan}
+
 \subbab{Lain}{Pertanyaan umum dari penguji}
 
 \begin{tanyarawan}{Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar?}
