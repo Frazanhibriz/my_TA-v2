@@ -1109,4 +1109,10 @@ Pada level 0, early fusion yang secara keseluruhan lebih rendah daripada comment
 Jadi, kenaikan karena parent comment paling besar pada comment pendek dan comment berulang dengan label berbeda. Hasil ini hanya gambaran. Penyebabnya tidak diuji, dan seperti dijelaskan pada Subbab~\ref{sec:rq2}, belum dapat dipastikan apakah kenaikannya berasal dari hubungan comment dengan parent comment atau dari isi parent comment sendiri.
 
 \section*{Ringkasan Bab}
-\isi{}
+Dari 24 konfigurasi, skor tertinggi diperoleh RoBERTa early fusion level semua, yaitu macro-F1 79,38, dan skor terendah diperoleh DistilBERT early fusion level 0, yaitu 64,73. Dari 51 uji utama, 42 menunjukkan selisih, 7 hanya setara, dan 2 tidak dapat disimpulkan.
+
+Untuk Skenario 1, level 6 setara dengan level semua. Pada RoBERTa, level 6 menurunkan waktu training 35,0\% sampai 40,1\% dan memori GPU 47,1\% sampai 48,1\%. Level 3 menurunkan skor 0,25 sampai 0,64 poin, dan level 0 menurunkan skor 8 sampai 14 poin. Untuk Skenario 2, parent comment menaikkan skor 0,70 sampai 1,40 poin pada level semua, 6, dan 3. Pada level 0, early fusion justru lebih rendah daripada comment saja.
+
+Untuk Skenario 3, early fusion lebih baik pada RoBERTa level semua, 6, dan 3, sedangkan pada DistilBERT keduanya setara pada level semua dan 6, dan late fusion lebih tinggi 0,32 poin pada level 3. Pada level 0, late fusion lebih baik. Early fusion selalu lebih murah. Late fusion memerlukan waktu training 1,63 sampai 1,94 kali dan latensi 1,75 sampai 2,07 kali early fusion. Untuk Skenario 4, RoBERTa lebih baik 1,43 sampai 2,07 poin pada level 6 dan 3, dan skor DistilBERT 97,39\% sampai 98,18\% dari skor RoBERTa, dengan latensi sekitar setengahnya.
+
+Arah perbandingan yang tidak setara tidak berubah ketika learning rate diganti, sisa penanda ``/s'' dikeluarkan, atau baris data uji yang dipertanyakan dikeluarkan. Yang tidak tetap adalah arah selisih pada perbandingan yang setara. Asal manfaat parent comment belum dapat dipastikan, karena model yang hanya membaca parent comment tidak diuji. Semua hasil ini berlaku untuk data SARC, training 3 epoch, dan satu GPU RTX 5070 Ti.
