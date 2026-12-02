@@ -1,0 +1,17 @@
+model,level,input,tambah_benar
+roberta,all,early,1318.6000000000058
+roberta,all,late,914.6000000000058
+roberta,6,early,1402.5999999999913
+roberta,6,late,881.4000000000087
+roberta,3,early,1296.199999999997
+roberta,3,late,1019.6000000000058
+roberta,0,early,-2040.0
+roberta,0,late,320.0
+distilbert,all,early,833.7999999999884
+distilbert,all,late,806.0
+distilbert,6,early,819.6000000000058
+distilbert,6,late,856.6000000000058
+distilbert,3,early,700.9999999999854
+distilbert,3,late,1018.3999999999942
+distilbert,0,early,-3603.0
+distilbert,0,late,-159.79999999998836

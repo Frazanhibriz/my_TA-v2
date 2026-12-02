@@ -563,9 +563,9 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \end{tanyarawan}
 
 \begin{tanyarawan}{Mengapa hanya 3 epoch? Bukankah modelnya belum selesai belajar?}
-\inti Karena waktu, dan untuk sebagian besar level tambahan skor di epoch ketiga sudah kecil. Level 3 dan level 0 memang masih naik.
+\inti Karena waktu. Level semua sudah datar di epoch ketiga, level 6 naik sedikit, sedangkan level 3 dan level 0 masih naik.
 
-\jelas 192 run memerlukan 149,5 jam. Sajjad dkk.\ dan Ardakani dkk.\ juga memakai 3 epoch. Dari epoch 2 ke 3, level semua datar, level 6 dan 3 naik 0,11--0,32 poin, dan level 0 naik 0,36--1,05 poin pada data validasi.
+\jelas 192 run memerlukan 149,5 jam. Sajjad dkk.\ dan Ardakani dkk.\ juga memakai 3 epoch. Dari epoch 2 ke 3 pada data validasi fase 1: level semua $-0{,}02$ sampai 0,00 poin, level 6 naik 0,11--0,15 poin (hanya 9--11 dari 18 run naik), level 3 naik 0,27--0,32 poin, dan level 0 naik 0,36--1,05 poin (16--18 dari 18 run naik).
 
 \akui Training lebih lama tidak diuji. Rencana analisis awalnya menyediakan pilihan 4 epoch jika perkiraan waktunya di bawah 145 jam, tetapi perkiraannya 216,7 jam. Perkiraan 3 epoch (164,5 jam) juga di atas batas itu. 91 dari 120 run final terbaik di epoch ketiga.
 
@@ -974,6 +974,46 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \akui Karena memakai kunci, teks aslinya bisa berbeda huruf kapital atau tanda baca.
 
 \bukti Subbab 3.3.1, \path{hasil_bab4.ipynb} bagian 24.
+\end{tanyarawan}
+
+\subbab{3--4}{Celah dari pemeriksaan ulang Bab 3 dan 4}
+
+\begin{tanyarawan}{Kenaikan 0,7--1,4 poin karena parent comment itu kecil. Apa artinya secara nyata?}
+\inti Pada data uji, kenaikan itu berarti 701 sampai 1.403 dari 99.973 comment lebih banyak ditebak benar (rata-rata lima seed), dan kelima seed selalu naik.
+
+\akui Besar kecilnya manfaat ini untuk aplikasi tertentu tidak dinilai di penelitian ini.
+
+\bukti Subbab 4.3.2, \path{bab4_tebakan_benar_parent.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Head late fusion lebih besar. Bukankah perbandingan early dan late fusion jadi tidak adil?}
+\inti Perbedaan itu disebut terbuka di Subbab 3.4.2 dan 4.3.3. Yang dibandingkan adalah kedua rancangan secara utuh, yaitu cara membaca teks dan ukuran head-nya (2.361.602 lawan 592.130 parameter).
+
+\akui Pengaruh ukuran head tidak dipisahkan. Untuk memisahkannya perlu early fusion dengan head sebesar late fusion, dan itu tidak diuji.
+
+\bukti Subbab 3.4.2, Subbab 4.3.3.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apakah RoBERTa lebih baik karena punya 12 layer?}
+\inti Tidak bisa disimpulkan begitu. Selain jumlah layer, data dan cara pralatih, tokenizer, dan head kedua model juga berbeda.
+
+\bukti Tabel 3.17 (perbedaan RoBERTa dan DistilBERT), Subbab 4.3.4.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Level 6 masih naik di epoch ketiga. Apakah kesimpulan setara dengan level semua bisa berubah jika epoch ditambah?}
+\inti Bisa saja, dan itu tidak diuji. Yang diketahui: level semua sudah datar, sedangkan level 6 hanya naik 0,11--0,15 poin dan hanya pada 9--11 dari 18 run.
+
+\akui Kesimpulan level 6, 3, dan 0 berlaku untuk 3 epoch, dan ini ditulis di 4.3.1 dan 4.3.5.
+
+\bukti Subbab 3.5.1, \path{bab4_naik_epoch.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Di Bab 3 disebut Wilcoxon ikut diperiksa. Hasilnya mana?}
+\inti Di Subbab 4.3.5. Pada 47 keputusan lebih baik atau lebih rendah, nilai $p$ Wilcoxon sebelum Holm 0,031 (satu arah) dan 0,0625 (dua arah), yaitu nilai terkecil yang mungkin dengan lima seed.
+
+\jelas Karena pada uji dua arah nilai terkecilnya 0,0625, Wilcoxon tidak pernah di bawah 0,05 di Skenario 3 dan 4. Karena itu keputusan memakai t-test dan bootstrap, dan Wilcoxon hanya pendukung.
+
+\bukti Tabel 3.25 (cara pengujian), \path{bab4_wilcoxon.csv}.
 \end{tanyarawan}
 
 \subbab{Lain}{Pertanyaan umum dari penguji}
