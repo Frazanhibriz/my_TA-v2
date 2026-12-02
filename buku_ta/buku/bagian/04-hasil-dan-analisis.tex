@@ -682,7 +682,120 @@ Jadi, untuk Skenario 2, parent comment menaikkan macro-F1 0,70 sampai 1,40 poin 
 
 \subsection{Early Fusion dan Late Fusion}
 \label{sec:rq3}
-\isi{}
+Skenario 3 membandingkan early fusion dengan late fusion pada model dan level yang sama. Uji ini dua arah, sehingga keputusannya bisa early fusion lebih baik, late fusion lebih baik, atau setara. Hasilnya ditunjukkan pada Tabel~\ref{tab:uji-s3} dan Gambar~\ref{fig:selisih-s3}.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.7cm}|T{0.9cm}|T{1.1cm}|T{2.2cm}|T{1.2cm}|T{1.2cm}|T{1.2cm}|K{2.2cm}|}
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Selisih} & \textbf{Rentang bootstrap 95\%} & \textbf{Seed searah} & \textbf{$p$ t-test} & \textbf{$p$ TOST} & \textbf{Keputusan} \\
+\hline
+\multirow{4}{1.7cm}{RoBERTa} & semua & $0{,}40$ & $[0{,}28;\ 0{,}52]$ & 5 dari 5 & 0,009 & 0,303 & early lebih baik \\
+\cline{2-8}
+ & 6 & $0{,}52$ & $[0{,}38;\ 0{,}66]$ & 5 dari 5 & $<$ 0,001 & 1,000 & early lebih baik \\
+\cline{2-8}
+ & 3 & $0{,}28$ & $[0{,}15;\ 0{,}40]$ & 5 dari 5 & 0,017 & 0,031 & early lebih baik, setara \\
+\cline{2-8}
+ & 0 & $-2{,}40$ & $[-2{,}67;\ -2{,}15]$ & 5 dari 5 & $<$ 0,001 & 1,000 & late lebih baik \\
+\hline
+\multirow{4}{1.7cm}{DistilBERT} & semua & $0{,}03$ & $[-0{,}08;\ 0{,}15]$ & 4 dari 5 & 1,000 & 0,004 & setara \\
+\cline{2-8}
+ & 6 & $-0{,}03$ & $[-0{,}15;\ 0{,}09]$ & 2 dari 5 & 1,000 & 0,006 & setara \\
+\cline{2-8}
+ & 3 & $-0{,}32$ & $[-0{,}44;\ -0{,}18]$ & 5 dari 5 & 0,007 & 0,031 & late lebih baik, setara \\
+\cline{2-8}
+ & 0 & $-3{,}47$ & $[-3{,}75;\ -3{,}20]$ & 5 dari 5 & $<$ 0,001 & 1,000 & late lebih baik \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Hasil uji Skenario 3]{Hasil uji Skenario 3. Selisih adalah macro-F1 early fusion dikurangi late fusion (poin). Kolom seed searah berisi jumlah seed yang arahnya sama dengan rata-rata selisih. Nilai $p$ sudah dikoreksi Holm.}
+\label{tab:uji-s3}
+\end{table}
+
+Pada RoBERTa level semua, 6, dan 3, early fusion lebih baik dengan selisih 0,40, 0,52, dan 0,28 poin. Pada level 3, selisihnya juga setara, karena nilai $p$ TOST-nya 0,031. Artinya, sama seperti pada Skenario 1, selisihnya ada tetapi masih di bawah 0,5 poin. Pada level semua, selisih 0,40 poin tidak setara, karena nilai $p$ TOST-nya 0,30.
+
+Pada DistilBERT level semua dan 6, selisihnya hanya 0,03 dan $-0{,}03$ poin, dan keduanya setara. Pada level 3, late fusion lebih baik dengan selisih 0,32 poin, dan selisih ini juga setara. Jadi, pada level semua, 6, dan 3, arah keunggulan early fusion pada RoBERTa tidak terjadi pada DistilBERT.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\textwidth]{gambar/selisih_fusion.png}
+\caption[Selisih macro-F1 early fusion dan late fusion]{Selisih macro-F1 early fusion dikurangi late fusion. Garis hitam adalah rentang bootstrap 95\%.}
+\label{fig:selisih-s3}
+\end{figure}
+
+Pada level 0, late fusion lebih baik pada kedua model, dengan selisih 2,40 poin pada RoBERTa dan 3,47 poin pada DistilBERT. Ini sejalan dengan Subbab~\ref{sec:rq2}, karena pada level 0 early fusion lebih rendah daripada comment saja, sedangkan late fusion tidak.
+
+Hasil ini juga dicek dengan learning rate yang sama pada Tabel~\ref{tab:lr-s3}. Pada RoBERTa level semua, 6, dan 3, early fusion tetap lebih tinggi 0,25 sampai 0,55 poin. Pada level 0, late fusion lebih tinggi dengan keempat learning rate, dengan selisih 2,06 sampai 3,48 poin. Pada DistilBERT level 3, late fusion tetap lebih tinggi 0,27 sampai 0,32 poin. Pada DistilBERT level semua dan 6, arahnya berganti, tetapi selisihnya hanya $-0{,}03$ sampai $+0{,}08$ poin. Skor ini hanya pembanding dan tidak diuji secara statistik.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.9cm}|T{1.0cm}|T{1.9cm}|T{1.7cm}|T{1.7cm}|T{1.5cm}|T{1.5cm}|}
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Learning rate terpilih} & \textbf{$2 \times 10^{-5}$} & \textbf{$3 \times 10^{-5}$} & \textbf{$10^{-4}$} & \textbf{$10^{-3}$} \\
+\hline
+\multirow{4}{1.9cm}{RoBERTa} & semua & $+0{,}47$ & $+0{,}47$ & $+0{,}45$ & -- & -- \\
+\cline{2-7}
+ & 6 & $+0{,}53$ & $+0{,}55$ & $+0{,}52$ & -- & -- \\
+\cline{2-7}
+ & 3 & $+0{,}26$ & $+0{,}25$ & $+0{,}26$ & -- & -- \\
+\cline{2-7}
+ & 0 & $-2{,}40$ & $-2{,}06$ & $-2{,}16$ & $-2{,}41$ & $-2{,}40$ \\
+\hline
+\multirow{4}{1.9cm}{DistilBERT} & semua & $-0{,}02$ & $-0{,}02$ & $+0{,}08$ & -- & -- \\
+\cline{2-7}
+ & 6 & $+0{,}06$ & $+0{,}06$ & $-0{,}03$ & -- & -- \\
+\cline{2-7}
+ & 3 & $-0{,}27$ & $-0{,}32$ & $-0{,}27$ & -- & -- \\
+\cline{2-7}
+ & 0 & $-3{,}47$ & $-3{,}46$ & $-3{,}46$ & $-3{,}48$ & $-3{,}12$ \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Selisih early dan late fusion menurut learning rate]{Selisih macro-F1 data uji early fusion dikurangi late fusion (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua fusion memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
+\label{tab:lr-s3}
+\end{table}
+
+Dari sisi biaya, early fusion selalu lebih murah, seperti pada Tabel~\ref{tab:biaya-s3}. Waktu training late fusion 1,63 sampai 1,94 kali early fusion, dan latensinya 1,75 sampai 2,07 kali. Memori GPU late fusion 1,51 sampai 1,67 kali pada level semua, 6, dan 3, tetapi hanya 1,07 dan 1,10 kali pada level 0.
+
+\begin{table}[!htb]
+\centering
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{1.7cm}|T{0.9cm}|T{1.45cm}|T{1.45cm}|T{1.45cm}|T{1.45cm}|T{1.45cm}|T{1.45cm}|}
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Waktu early (menit/ epoch)} & \textbf{Waktu late (menit/ epoch)} & \textbf{Waktu late / early} & \textbf{Memori late / early} & \textbf{Latensi late / early} & \textbf{Selisih skor (poin)} \\
+\hline
+\multirow{4}{1.7cm}{RoBERTa} & semua & 26,05 & 42,77 & 1,64$\times$ & 1,64$\times$ & 1,78$\times$ & $+0{,}40$ \\
+\cline{2-8}
+ & 6 & 15,63 & 27,81 & 1,78$\times$ & 1,61$\times$ & 1,90$\times$ & $+0{,}52$ \\
+\cline{2-8}
+ & 3 & 11,86 & 22,19 & 1,87$\times$ & 1,51$\times$ & 1,96$\times$ & $+0{,}28$ \\
+\cline{2-8}
+ & 0 & 8,78 & 17,08 & 1,94$\times$ & 1,07$\times$ & 2,07$\times$ & $-2{,}40$ \\
+\hline
+\multirow{4}{1.7cm}{DistilBERT} & semua & 13,41 & 21,80 & 1,63$\times$ & 1,62$\times$ & 1,75$\times$ & $+0{,}03$ \\
+\cline{2-8}
+ & 6 & 12,06 & 20,18 & 1,67$\times$ & 1,67$\times$ & 1,75$\times$ & $-0{,}03$ \\
+\cline{2-8}
+ & 3 & 8,18 & 14,48 & 1,77$\times$ & 1,59$\times$ & 1,84$\times$ & $-0{,}32$ \\
+\cline{2-8}
+ & 0 & 5,09 & 9,36 & 1,84$\times$ & 1,10$\times$ & 1,97$\times$ & $-3{,}47$ \\
+\hline
+\end{tabular}
+\end{singlespace}
+\caption[Biaya late fusion dibandingkan dengan early fusion]{Biaya late fusion dibandingkan dengan early fusion pada model dan level yang sama. Angka $\times$ adalah biaya late fusion dibagi biaya early fusion. Selisih skor adalah early fusion dikurangi late fusion.}
+\label{tab:biaya-s3}
+\end{table}
+
+Jadi, untuk Skenario 3, early fusion lebih baik pada RoBERTa level semua, 6, dan 3, dengan selisih 0,28 sampai 0,52 poin. Pada DistilBERT, kedua fusion setara pada level semua dan 6, sedangkan late fusion lebih tinggi 0,32 poin pada level 3. Pada level 0, late fusion lebih baik 2,40 dan 3,47 poin. Untuk semua model dan level, early fusion membutuhkan waktu training dan latensi yang lebih kecil.
+
 \subsection{Performa dan Biaya RoBERTa dan DistilBERT}
 \label{sec:rq4}
 \isi{}

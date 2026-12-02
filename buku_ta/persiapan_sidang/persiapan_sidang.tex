@@ -844,6 +844,44 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Tabel 4.12 dan 4.13.
 \end{tanyarawan}
 
+\subbab{4.3.3}{Early Fusion dan Late Fusion}
+
+\begin{tanyarawan}{RoBERTa level 3 dan DistilBERT level 3 disebut lebih baik sekaligus setara. Bagaimana bisa?}
+\inti T-test menunjukkan selisihnya ada (0,28 dan 0,32 poin), TOST menunjukkan selisih itu di bawah 0,5 poin ($p$ 0,031). Keduanya bisa benar bersamaan.
+
+\bukti Tabel 4.15, aturan keputusan Subbab 3.5.4.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Jadi mana yang lebih baik, early atau late fusion?}
+\inti Bergantung model dan level. RoBERTa level semua, 6, 3: early lebih baik 0,28--0,52 poin. DistilBERT level semua dan 6: setara; level 3: late lebih tinggi 0,32 poin. Level 0: late lebih baik pada kedua model.
+
+\jelas Dari sisi biaya, early fusion selalu lebih murah: waktu training late 1,63--1,94 kali dan latensi 1,75--2,07 kali early.
+
+\bukti Tabel 4.15 dan 4.17.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Banyak catatan ``t-test dan Wilcoxon beda keputusan''. Bukankah hasilnya meragukan?}
+\inti Tidak. Dengan lima seed dan uji dua arah, nilai $p$ Wilcoxon terkecil yang mungkin adalah 0,0625, jadi Wilcoxon tidak akan pernah di bawah 0,05 di Skenario 3. Ini sudah ditulis di Tabel uji Bab 3.
+
+\jelas Pada perbandingan yang disebut lebih baik, kelima seed searah, sehingga Wilcoxon sudah mencapai nilai terkecilnya.
+
+\bukti Tabel 4.15 (seed searah), Subbab 3.5.4.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apakah hasil early lawan late bergantung pada learning rate?}
+\inti Arahnya tetap untuk RoBERTa level semua, 6, 3 (early +0,25 sampai +0,55), level 0 kedua model (late lebih tinggi 2,06--3,48), dan DistilBERT level 3. Yang berganti arah hanya DistilBERT level semua dan 6, selisihnya $-0{,}03$ sampai $+0{,}08$.
+
+\akui Dihitung dari data uji seed 42--44 dan tidak diuji statistik.
+
+\bukti Tabel 4.16, \path{bab4_skenario3_lr.csv}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa late fusion lebih baik pada level 0, tetapi tidak pada level lain di RoBERTa?}
+\inti Penyebabnya tidak diuji. Yang ditunjukkan hanya hasilnya, dan hasil ini sejalan dengan Skenario 2: pada level 0 early fusion lebih rendah daripada comment saja.
+
+\bukti Tabel 4.12 dan 4.15.
+\end{tanyarawan}
+
 \subbab{Lain}{Pertanyaan umum dari penguji}
 
 \begin{tanyarawan}{Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar?}
