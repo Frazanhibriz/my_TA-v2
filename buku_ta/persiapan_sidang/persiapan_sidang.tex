@@ -84,6 +84,92 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Liu dkk.\ hlm.\ 1, 3--7.
 \end{tanyarawan}
 
+\subbab{2.3}{Konteks Percakapan: Early Fusion dan Late Fusion}
+
+\begin{tanyarawan}{Dari mana istilah early fusion dan late fusion?}
+\inti Istilah fusion umum dipakai untuk menggabungkan beberapa sumber informasi, misalnya pada deteksi sarkasme multimodal yang dirangkum Zhang dkk. Di buku ini artinya ditetapkan sendiri: early fusion digabung sebelum encoder, late fusion digabung sesudah encoder.
+
+\jelas Kedua cara itu sendiri bukan buatan sendiri. Penggabungan dua teks dalam satu input mengikuti format pasangan kalimat BERT (Devlin dkk.), dan pembacaan terpisah dipakai Kumar dan Anand. Cara menggabungkan hasilnya mengikuti Conneau dkk.
+
+\bukti Subbab 2.3, Devlin hlm.\ 4174, Kumar dan Anand hlm.\ 90--91, Conneau hlm.\ 3.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa tidak memakai informasi penulis atau subreddit sebagai konteks, seperti Hao dkk.?}
+\inti Penelitian ini ingin melihat sejauh mana sarkasme dikenali dari teks saja, jadi konteks yang dipakai hanya parent comment.
+
+\akui Informasi penulis tidak diberikan ke model, tetapi 92,73\% comment uji ditulis akun yang juga ada di data latih. Pengaruhnya diperiksa di Subbab 3.3.2.
+
+\bukti Subbab 2.3 dan 3.2.1, Hao dkk.\ hlm.\ 1.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apakah konteks selalu membantu deteksi sarkasme?}
+\inti Tidak selalu. Dubey dkk.\ dan Kumar dan Anand melaporkan kenaikan, tetapi Zhang dkk.\ mencatat ada penelitian yang hasil terbaiknya di Reddit justru tanpa konteks. Karena itu pengaruhnya diuji langsung di Skenario 2.
+
+\bukti Subbab 2.3, Zhang dkk.\ hlm.\ 4.
+\end{tanyarawan}
+
+\subbab{2.4}{Fine-tuning Efisien}
+
+\begin{tanyarawan}{Mengapa memilih pembekuan layer, bukan LoRA atau adapter yang lebih populer?}
+\inti Pembekuan layer paling sederhana: tidak menambah bagian baru, jumlah parameter yang dilatih bisa disamakan persis antara RoBERTa dan DistilBERT, dan biayanya mudah dibandingkan dengan DistilBERT.
+
+\akui LoRA, BitFit, adapter, dan pembekuan bertahap tidak diuji. Hasil penelitian ini tidak bisa dipakai untuk menyimpulkan cara mana yang terbaik di antara semua PEFT. Ini masuk saran.
+
+\bukti Subbab 2.4 dan 3.4.3.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa yang dibekukan layer bawah, bukan layer atas?}
+\inti Menurut Sajjad dkk., layer bawah memodelkan hubungan antarkata yang dekat dan menjadi masukan penting bagi layer atas, sedangkan layer atas lebih terarah ke tugas pralatih. Membuang layer bawah berdampak paling buruk.
+
+\akui Urutan pembekuan lain tidak diuji.
+
+\bukti Sajjad dkk.\ hlm.\ 1 dan 8.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Kalau pembekuan menghemat biaya, mengapa latensinya tidak turun?}
+\inti Layer yang dibekukan tetap dilewati data saat prediksi. Pembekuan hanya mengurangi hitungan saat training (gradien dan optimizer state). Untuk menurunkan biaya prediksi, model harus diperkecil, misalnya DistilBERT.
+
+\bukti Subbab 2.4, Tabel 4.11 (latensi berubah $-5{,}0$\% sampai $+10{,}2$\%).
+\end{tanyarawan}
+
+\subbab{2.5}{Evaluasi dan Uji Statistik}
+
+\begin{tanyarawan}{Mengapa tidak memakai uji ASO seperti saran Ulmer dkk.?}
+\inti Cara pengujian sudah ditetapkan di rencana analisis sebelum data uji dibuka (paired t-test, bootstrap, TOST, Holm), dan tidak diubah setelah melihat hasil.
+
+\jelas Asumsi t-test diperiksa dengan Shapiro-Wilk (1 dari 51 menyimpang), dan setiap keputusan lebih baik juga harus didukung bootstrap. Pada 45 keputusan lebih baik, kelima seed searah.
+
+\akui ASO tidak dijalankan sebagai pembanding.
+
+\bukti Subbab 2.5, 3.5.4, dan 4.3.5.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Mengapa perlu uji kesetaraan? Bukankah tidak signifikan berarti sama?}
+\inti Tidak. Menurut Lakens, hasil tidak signifikan hanya berarti selisihnya belum terbukti, bukan terbukti tidak ada. Untuk menyatakan setara, TOST menguji apakah selisihnya berada di dalam batas yang ditentukan lebih dulu (di sini $\pm 0{,}5$ poin).
+
+\bukti Lakens hlm.\ 1, Subbab 3.5.4.
+\end{tanyarawan}
+
+\subbab{2.6}{Penelitian Terkait dan Posisi Penelitian}
+
+\begin{tanyarawan}{Skor Anda (79,38) jauh di bawah Dubey dkk.\ (F1 95,6) dan Zhang dkk.\ (0,917). Mengapa?}
+\inti Skornya tidak bisa dibandingkan langsung. Dubey dkk.\ memakai subset 7.370 data, dan Zhang dkk.\ membagi data hanya menjadi latih dan validasi 80/20. Keduanya juga mengubah huruf menjadi kecil dan melakukan lematisasi, dan pembagian datanya berbeda.
+
+\jelas Penelitian ini memakai 1.000.864 pasangan, data uji terpisah yang dikelompokkan agar teks yang sama tidak bocor, dan tidak mengubah teks. Yang dibandingkan di buku ini adalah arah hasil, bukan skornya.
+
+\akui Penelitian ini tidak mengulang cara Dubey atau Zhang pada data yang sama, jadi penyebab selisih skornya tidak diuji.
+
+\bukti Subbab 2.6, Tabel 2.1, Subbab 3.2.1 dan 3.3.2.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apa kebaruan penelitian ini?}
+\inti Bukan arsitektur baru. Di antara penelitian deteksi sarkasme yang ditinjau, belum ada yang menguji pembekuan layer, dan belum ada yang membandingkan cara memakai parent comment, level pembekuan, dan ukuran model sekaligus pada data yang sama dengan lima seed dan uji statistik termasuk uji kesetaraan.
+
+\akui Klaim ini terbatas pada penelitian yang ditinjau (Tabel 2.1), bukan seluruh literatur.
+
+\bukti Subbab 2.6, Tabel 2.1.
+\end{tanyarawan}
+
 \subbab{3.1}{Gambaran Umum Sistem}
 
 \begin{tanyarawan}{Data uji disebut ``disegel''. Apa buktinya?}
@@ -935,7 +1021,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \begin{tanyarawan}{Apakah sudah ada penelitian lain yang membandingkan early dan late fusion untuk sarkasme?}
 \inti Ada, Kumar dan Anand (2020, FigLang ACL). RoBERTa-large dengan konteks terpisah lebih tinggi 0,61 poin F1 di Reddit, tetapi lebih rendah 0,17 poin di Twitter. Selisih kecil dan arah tidak tetap, sejalan dengan Skenario 3.
 
-\akui Paper itu memakai 4.400 data, satu run, tanpa uji statistik, tanpa biaya, dan late fusion-nya digabung dengan BiLSTM. Karena itu penelitian ini tidak mengklaim sebagai yang pertama membandingkan kedua cara.
+\akui Paper itu memakai 4.400 data, tidak menyebutkan jumlah run maupun uji statistik, tidak mengukur biaya, dan late fusion-nya digabung dengan BiLSTM. Karena itu penelitian ini tidak mengklaim sebagai yang pertama membandingkan kedua cara.
 
 \bukti Subbab 4.3.3, Tabel 1 dan 2 paper Kumar dan Anand (PDF di \path{references}).
 \end{tanyarawan}
