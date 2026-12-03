@@ -796,6 +796,8 @@ Dari sisi biaya, early fusion selalu lebih murah, seperti pada Tabel~\ref{tab:bi
 \label{tab:biaya-s3}
 \end{table}
 
+Perbandingan seperti ini juga pernah dilakukan Kumar dan Anand~\cite{kumar2020transformers}. Mereka membandingkan konteks yang digabung dengan respons dalam satu input dengan konteks dan respons yang dibaca transformer terpisah, pada data Reddit dari SARC dan data Twitter. Dengan RoBERTa-large, cara terpisah lebih tinggi 0,61 poin F1 pada Reddit (68,10 dan 67,49), tetapi lebih rendah 0,17 poin pada Twitter (75,88 dan 76,05). Selisih yang kecil dan arah yang tidak tetap ini sejalan dengan hasil Skenario 3. Penelitian tersebut hanya memakai 4.400 data Reddit, satu kali training, dan tidak diuji secara statistik, sehingga yang dibandingkan hanya arahnya.
+
 Jadi, untuk Skenario 3, early fusion lebih baik pada RoBERTa level semua, 6, dan 3, dengan selisih 0,28 sampai 0,52 poin. Pada DistilBERT, kedua fusion setara pada level semua dan 6, sedangkan late fusion lebih tinggi 0,32 poin pada level 3. Pada level 0, late fusion lebih baik 2,40 dan 3,47 poin. Untuk semua model dan level, early fusion membutuhkan waktu training dan latensi yang lebih kecil.
 
 \subsection{Performa dan Biaya RoBERTa dan DistilBERT}
