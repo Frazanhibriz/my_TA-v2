@@ -42,6 +42,26 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 {\setcounter{tocdepth}{2}\renewcommand{\contentsname}{Daftar Pertanyaan}\tableofcontents}
 
 \clearpage
+\subbab{2.1}{Sarkasme dan Deteksi Sarkasme}
+
+\begin{tanyarawan}{Mengapa tidak membandingkan dengan metode lama seperti SVM atau TF-IDF?}
+\inti Fokus penelitian ini adalah pembekuan layer, parent comment, dan model transformer. Metode lama tidak dilatih.
+
+\jelas Sebagai gambaran, aturan enam kata penanda hanya mencapai macro-F1 46,66, sedangkan konfigurasi terendah 64,73. Menurut Dubey dkk.\ (2025), model SVM dengan TF-IDF belum memperhitungkan konteks.
+
+\akui Model TF-IDF yang dilatih tidak diuji, sehingga selisih dengan metode lama yang setara tidak diketahui. Ini masuk saran.
+
+\bukti Subbab 2.1 dan 3.2.2, Tabel aturan sederhana.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apa beda self-annotation dengan anotasi manual, dan mengapa dipilih?}
+\inti Self-annotation berarti label diberikan penulis sendiri lewat ``/s''. Cara ini memungkinkan data besar: SARC berisi 1,3 juta pernyataan sarkas, 10 kali data sebelumnya.
+
+\akui Labelnya bisa keliru: 1,0\% label sarkas dan 2,0\% label bukan sarkas menurut pemeriksaan Khodak dkk., dan masih ada sisa potongan ``/s''. Dampaknya diperiksa di 3.3.1 dan 4.3.5.
+
+\bukti Khodak dkk.\ hlm.\ 1--3, Subbab 3.2.1.
+\end{tanyarawan}
+
 \subbab{3.1}{Gambaran Umum Sistem}
 
 \begin{tanyarawan}{Data uji disebut ``disegel''. Apa buktinya?}

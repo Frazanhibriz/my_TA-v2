@@ -2,18 +2,34 @@
 \label{bab:pustaka}
 
 \section{Sarkasme dan Deteksi Sarkasme}
-\isi{}
+\label{sec:sarkasme}
+Sarkasme adalah bentuk ironi verbal, yaitu ucapan yang maksudnya berlawanan dengan arti harfiahnya~\cite{prakash2025sarcasm}. Hao dkk.~\cite{hao2023enhanced} menyebutnya sebagai bahasa kiasan yang arti harfiahnya berbeda dengan maksud penulisnya. Zhang dkk.~\cite{zhang2025enhancing} memberi contoh kalimat ``Oh sure, because spending hours in traffic just to get to work is everyone's idea of a perfect morning'' (tentu saja, menghabiskan berjam-jam di jalan macet demi sampai ke kantor adalah pagi yang sempurna bagi semua orang). Kalimat itu terdengar senang, padahal penulisnya sedang kesal.
+
+Karena kata-katanya bisa terdengar positif padahal maksudnya negatif, sarkasme dapat mengecoh analisis sentimen~\cite{zhang2025enhancing}. Dubey dkk.~\cite{dubey2025unpacking} juga menyebut sarkasme dapat mengacaukan penafsiran sentimen. Karena itu, deteksi sarkasme dibutuhkan pada analisis sentimen dan analisis opini~\cite{dubey2025unpacking}, juga pada tugas lain seperti moderasi konten~\cite{zhang2025enhancing}.
+
+Sarkasme sulit dikenali dari teks. Dalam percakapan langsung, sarkasme biasanya terbantu oleh nada suara dan ekspresi wajah, sedangkan pada teks keduanya tidak ada~\cite{prakash2025sarcasm,jimenez2026bert}. Maknanya juga bergantung pada konteks~\cite{prakash2025sarcasm}. Kalimat yang sama bisa sarkas atau tidak, tergantung kalimat yang dibalasnya. Kumar dan Anand~\cite{kumar2020transformers} mencontohkan kalimat ``I love going to the doctor'' (saya senang pergi ke dokter). Jika berdiri sendiri, kalimat itu tidak sarkas. Jika menjawab pertanyaan ``What you love on weekends?'' (apa yang kamu sukai di akhir pekan?), kalimat itu menjadi sarkas. Khodak dkk.~\cite{khodak2018sarc} menambahkan bahwa sarkasme jarang muncul dan sulit dikenali, bahkan oleh manusia. Karena bergantung pada konteks, penelitian ini juga memberikan komentar yang dibalas (parent comment) kepada model, seperti dibahas pada Subbab~\ref{sec:konteks}.
+
+Cara mendeteksi sarkasme berkembang dalam beberapa tahap. Penelitian awal memakai aturan dan ciri yang disusun manual, misalnya kata dari kamus sentimen, potongan kata (n-gram), emotikon, dan ketidakcocokan antara bagian kalimat~\cite{hao2023enhanced,dubey2025unpacking}. Ciri tersebut kemudian dipakai oleh model pembelajaran mesin seperti support vector machine (SVM) dan random forest, sering dengan TF-IDF atau ciri dari kamus~\cite{dubey2025unpacking}. Menurut Dubey dkk.~\cite{dubey2025unpacking}, model ini memberi hasil yang lebih baik, tetapi belum memperhitungkan konteks. Hao dkk.~\cite{hao2023enhanced} juga mencatat bahwa penyusunan ciri secara manual memakan waktu.
+
+Tahap berikutnya adalah deep learning, yaitu CNN, RNN, LSTM, dan GRU, yang mencari ciri sendiri dari data~\cite{zhang2025enhancing}. Setelah itu muncul model berbasis transformer seperti BERT dan RoBERTa, yang lebih baik dalam memahami arti kata menurut kalimat di sekitarnya~\cite{zhang2025enhancing,jimenez2026bert}. Penelitian ini berada pada tahap terakhir, yaitu memakai RoBERTa dan DistilBERT yang dijelaskan pada Subbab~\ref{sec:transformer}. Pendekatan lama tidak dibandingkan secara langsung. Sebagai gambaran saja, aturan enam kata penanda pada Subbab~\ref{sec:karakteristik-teks} hanya mencapai macro-F1 46,66 pada data uji.
+
+Model seperti ini memerlukan data yang sudah berlabel sarkas atau bukan. Labelnya bisa diberikan oleh pembaca yang ditugaskan (anotasi manual) atau oleh penulisnya sendiri (\textit{self-annotation}), misalnya tagar \#sarcasm di Twitter dan penanda ``/s'' di Reddit~\cite{khodak2018sarc}. Cara kedua memungkinkan data yang jauh lebih besar. SARC, yang dibuat dengan penanda ``/s'', berisi 1,3 juta pernyataan sarkas, atau 10 kali lebih banyak daripada data sebelumnya~\cite{khodak2018sarc}. Kekurangannya, sebagian label bisa keliru, seperti dijelaskan pada Subbab~\ref{sec:sumber-data}.
+
+Pada penelitian ini, deteksi sarkasme dirumuskan sebagai klasifikasi dua kelas. Model membaca teks comment, dan pada sebagian strategi input juga parent comment, lalu menebak apakah comment itu sarkas atau bukan. Data, model, dan cara mengujinya dijelaskan pada Bab~\ref{bab:perancangan}.
 \section{Transformer, BERT, RoBERTa, dan DistilBERT}
+\label{sec:transformer}
 \isi{}
 \section{Konteks Percakapan: Early Fusion dan Late Fusion}
+\label{sec:konteks}
 \isi{}
-\section{Pembekuan Layer dan Fine-tuning yang Efisien}
+\section{Fine-tuning Efisien: Pembekuan Layer dan Model Ringkas}
+\label{sec:efisien}
 \isi{}
-\section{Metrik Evaluasi}
-\isi{}
-\section{Uji Statistik untuk Membandingkan Model}
+\section{Evaluasi dan Uji Statistik Perbandingan Model}
+\label{sec:evaluasi}
 \isi{}
 \section{Penelitian Terkait dan Posisi Penelitian}
+\label{sec:terkait}
 \isi{}
 
 \section*{Ringkasan Bab}
