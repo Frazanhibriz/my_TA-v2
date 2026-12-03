@@ -42,6 +42,44 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 {\setcounter{tocdepth}{2}\renewcommand{\contentsname}{Daftar Pertanyaan}\tableofcontents}
 
 \clearpage
+\subbab{1}{Pendahuluan}
+
+\begin{tanyarawan}{Di proposal datanya sekitar 200.000 pasangan dan rumusan masalahnya tiga. Mengapa di buku berubah?}
+\inti Setelah eksperimen awal, pembagian datanya diperbaiki (dikelompokkan menurut comment dan parent comment) dan seluruh berkas Kaggle dipakai, yaitu 1.000.864 pasangan setelah dibersihkan. Rumusan masalah ditambah agar pengaruh pembekuan layer dan parent comment dijawab langsung, sesuai judul resmi.
+
+\jelas Rumusan RoBERTa dan DistilBERT dari proposal tetap ada sebagai rumusan keempat.
+
+\bukti Subbab 1.2, 3.3.2, dan 3.5.3 (eksperimen awal).
+\end{tanyarawan}
+
+\begin{tanyarawan}{Jadwal di Tabel 1.3 rencana atau realisasi?}
+\inti Realisasi, disusun dari tanggal commit di riwayat git, dari commit pertama 30 September 2026 sampai penyusunan buku Desember 2026.
+
+\bukti Tabel 1.3, \path{git log}.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Catatan kaki Kaggle menulis diakses 5 Oktober 2026, padahal eksplorasi data sudah ada di commit 30 September. Mana yang benar?}
+\inti Tanggal 5 Oktober adalah tanggal halaman Kaggle diakses untuk memastikan versi data (versi 4). Berkasnya sudah dipakai untuk eksplorasi sejak 30 September.
+
+\bukti Catatan kaki Subbab 3.2.1, commit awal 30 September 2026.
+\end{tanyarawan}
+
+\subbab{5}{Kesimpulan dan Saran}
+
+\begin{tanyarawan}{Jadi konfigurasi mana yang Anda sarankan?}
+\inti Bergantung kebutuhan. Untuk skor tertinggi, RoBERTa early fusion: level semua 79,38 dan level 6 79,35 (setara), dengan level 6 memerlukan waktu training 40,0\% lebih singkat. Jika latensi dan memori saat dipakai lebih penting, DistilBERT early fusion: 77,32 dengan latensi 8,08 ms, dibanding 16,15 ms.
+
+\akui Arah selisih level semua dan level 6 dapat berbalik jika learning rate diganti, jadi yang dikatakan hanya selisihnya kecil. Berlaku untuk SARC, 3 epoch, dan satu GPU.
+
+\bukti Subbab 5.1, Tabel 4.4, 4.5, 4.7, dan 4.8.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Saran mana yang paling penting?}
+\inti Melatih model yang hanya membaca parent comment, karena itu yang menentukan apakah manfaat parent comment benar-benar berasal dari hubungan kedua teks.
+
+\bukti Subbab 4.3.2 dan 5.2.
+\end{tanyarawan}
+
 \subbab{2.1}{Sarkasme dan Deteksi Sarkasme}
 
 \begin{tanyarawan}{Mengapa tidak membandingkan dengan metode lama seperti SVM atau TF-IDF?}

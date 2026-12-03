@@ -2,6 +2,22 @@
 \label{bab:kesimpulan}
 
 \section{Kesimpulan}
-\isi{Menjawab setiap tujuan sesuai Tabel~\ref{tab:tujuan}.}
+\label{sec:kesimpulan}
+Penelitian ini membandingkan 24 konfigurasi RoBERTa dan DistilBERT untuk deteksi sarkasme pada data SARC. Untuk tujuan pertama, level 6 memberi macro-F1 yang setara dengan level semua, dengan selisih $-0{,}03$ sampai 0,16 poin. Pada RoBERTa, level 6 menurunkan waktu training 35,0\% sampai 40,1\% dan memori GPU 47,1\% sampai 48,1\%, sedangkan latensinya hampir tidak berubah. Arah selisih kecil ini dapat berbalik jika learning rate diganti. Membekukan lebih banyak layer menurunkan skor, yaitu 0,25 sampai 0,64 poin pada level 3 dan 8,13 sampai 14,21 poin pada level 0. Untuk tujuan kedua, parent comment menaikkan macro-F1 0,70 sampai 1,40 poin pada level semua, 6, dan 3, pada kedua model dan kedua strategi fusion. Pada level 0, early fusion justru lebih rendah daripada comment saja. Untuk tujuan ketiga, early fusion lebih baik 0,28 sampai 0,52 poin pada RoBERTa level semua, 6, dan 3, sedangkan pada DistilBERT kedua strategi setara pada level semua dan 6, dan late fusion lebih tinggi 0,32 poin pada level 3. Early fusion selalu lebih murah, karena late fusion memerlukan waktu training 1,63 sampai 1,94 kali dan latensi 1,75 sampai 2,07 kali early fusion. Untuk tujuan keempat, RoBERTa lebih baik 1,43 sampai 2,07 poin pada level 6 dan 3, sedangkan skor DistilBERT 97,39\% sampai 98,18\% skor RoBERTa dengan latensi sekitar setengahnya.
+
+Dari hasil tersebut, pilihan konfigurasi bergantung pada kebutuhan. Jika skor tertinggi yang diutamakan, RoBERTa early fusion memberi macro-F1 tertinggi, yaitu 79,38 pada level semua dan 79,35 pada level 6. Kedua level ini setara, dan level 6 memerlukan waktu training 40,0\% lebih singkat. Jika latensi dan memori saat model dipakai lebih penting, DistilBERT early fusion memberi macro-F1 77,32 dengan latensi 8,08 ms, dibandingkan 16,15 ms pada RoBERTa early fusion level semua. Arah perbandingan yang tidak setara tidak berubah ketika learning rate diganti, sisa penanda ``/s'' dikeluarkan, atau baris data uji yang dipertanyakan dikeluarkan. Jika koreksi uji diperketat, yang hilang hanya keputusan dengan selisih paling besar 0,28 poin. Kesimpulan ini berlaku untuk data SARC, training 3 epoch, dan pengukuran biaya di satu GPU RTX 5070 Ti.
+
 \section{Saran}
-\isi{Diambil dari keterbatasan penelitian.}
+\label{sec:saran}
+Saran untuk penelitian berikutnya diambil dari batasan dan keterbatasan penelitian ini.
+\begin{enumerate}
+\item Melatih model yang hanya membaca parent comment, untuk memastikan apakah kenaikan skor berasal dari hubungan comment dengan parent comment atau dari isi parent comment sendiri, seperti dibahas pada Subbab~\ref{sec:rq2}.
+\item Membagi data per akun, sehingga akun yang sama tidak muncul di data latih dan data uji. Pada penelitian ini, 92,73\% comment uji ditulis oleh akun yang juga ada di data latih, dan pengaruhnya hanya diperiksa di sisi data uji (Subbab~\ref{sec:pembagian}).
+\item Melatih lebih dari 3 epoch dan mencoba lebih banyak kandidat learning rate. Skor validasi level 3 dan 0 masih naik dari epoch 2 ke 3 (Subbab~\ref{sec:atur-training}), dan arah selisih level semua dan level 6 berubah menurut learning rate (Subbab~\ref{sec:rq1}).
+\item Membandingkan pembekuan layer dengan cara lain seperti LoRA, BitFit, adapter, dan pembekuan bertahap, yang dibahas pada Subbab~\ref{sec:efisien}.
+\item Menambah model lain, misalnya BERT, DistilRoBERTa, DeBERTa, dan model bahasa besar, serta pembanding yang lebih sederhana seperti TF-IDF yang dilatih, agar selisih dengan pendekatan lain dapat diukur (Subbab~\ref{sec:sarkasme}).
+\item Menguji pada proporsi label yang mendekati kondisi asli Reddit, pada bahasa lain termasuk bahasa Indonesia, dan pada platform lain, karena data penelitian ini seimbang dan berbahasa Inggris (Subbab~\ref{sec:sumber-data}).
+\item Mengukur biaya di perangkat lain dan mengukur pemakaian listrik, karena biaya pada penelitian ini hanya diukur di satu GPU (Subbab~\ref{sec:rancang-uji}).
+\item Memperbaiki aturan pembersihan sisa penanda ``/s'' dan memeriksanya secara manual pada sampel yang lebih besar, lalu melatih ulang semua konfigurasi tanpa sisa tersebut. Pada penelitian ini, pelatihan ulang hanya dilakukan pada early fusion level semua (Subbab~\ref{sec:pembersihan}).
+\item Membandingkan keputusan uji dengan uji lain seperti \textit{Almost Stochastic Order}, yang dibahas pada Subbab~\ref{sec:evaluasi}.
+\end{enumerate}
