@@ -1,0 +1,5 @@
+cara,lebih_baik,setara,tdd,berubah,lebih_hilang,maks_selisih_hilang
+per skenario,42,11,2,0,0,
+Holm gabungan,39,8,5,5,3,0.27618888796861824
+dua arah,39,11,3,3,3,0.24917581747975817
+gabungan dan dua arah,38,8,5,6,4,0.27618888796861824

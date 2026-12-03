@@ -950,6 +950,34 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Subbab 4.3.5, \path{ringkasan_shapiro.csv}.
 \end{tanyarawan}
 
+\begin{tanyarawan}{Koreksi Holm dihitung per skenario. Bukankah itu terlalu longgar? Bagaimana jika ke-51 uji dikoreksi sekaligus?}
+\inti Dipisah per skenario karena setiap skenario menjawab satu rumusan masalah. Jika ke-51 uji dikoreksi sekaligus, keputusan lebih baik turun dari 42 menjadi 39.
+
+\jelas Yang berubah hanya perbandingan dengan selisih 0,13; 0,25; dan 0,28 poin. Keputusan lain tetap sama.
+
+\bukti Tabel 4.24, \path{bab4_ketahanan_koreksi.csv}, notebook \path{hasil_bab4} bagian 26.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Uji satu arah pada Skenario 1 dan 2 memudahkan hasil menjadi signifikan. Bagaimana jika dua arah?}
+\inti Jika diuji dua arah, keputusan lebih baik turun dari 42 menjadi 39. Jika dua arah dan Holm gabungan sekaligus, menjadi 38.
+
+\jelas Keempat yang hilang selisihnya paling besar 0,28 poin. Dua di antaranya (RoBERTa comment saja dan late fusion level semua dengan level 6) tetap setara. Keputusan lebih baik dengan selisih 0,32 poin atau lebih tidak berubah.
+
+\akui Arah uji satu arah sudah ditentukan di rencana analisis sebelum data uji dibuka, tetapi dasar dugaannya hanya Dubey dkk.\ untuk Skenario 2.
+
+\bukti Tabel 4.24.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Bagaimana hasil Anda dibandingkan penelitian sebelumnya?}
+\inti Arahnya sama. Dubey dkk.\ (2025) melaporkan F1 SARC naik dari 68,2 menjadi 75 dengan konteks parent. Dubey dkk.\ (2026) melaporkan RoBERTa lebih tinggi 2,6 poin F1 dengan waktu training 1,76 kali, latensi 1,69 kali, dan memori 1,86 kali DistilBERT.
+
+\jelas Pada penelitian ini kenaikan karena parent comment 0,70--1,40 poin, RoBERTa lebih tinggi 1,60--2,06 poin pada level semua, dengan rasio biaya 1,93--2,04 kali.
+
+\akui Besarnya tidak bisa dibandingkan langsung: Dubey dkk.\ memakai subset 7.370 data, lematisasi, 10 epoch (2025), dan perangkat serta cara ukur biaya yang berbeda. Skor absolut SARC tidak dibandingkan karena pembagian data dibuat sendiri.
+
+\bukti Subbab 4.3.2 dan 4.3.4, \path{bab4_pembanding_dubey.csv}, PDF di folder \path{references}.
+\end{tanyarawan}
+
 \subbab{4.3.6}{Analisis Eksploratif}
 
 \begin{tanyarawan}{Analisis subkelompok dibuat setelah melihat hasil, bukan?}
@@ -965,7 +993,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Skor comment saja pada kelompok ini juga lebih rendah, dan proporsi sarkas comment 1--3 kata hanya 39,85\%. Model yang hanya membaca parent comment tidak diuji, jadi asal kenaikannya belum bisa dipastikan.
 
-\bukti Tabel 4.24.
+\bukti Tabel 4.25.
 \end{tanyarawan}
 
 \begin{tanyarawan}{Apa itu comment berulang dengan label berbeda?}
