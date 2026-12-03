@@ -62,6 +62,28 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Khodak dkk.\ hlm.\ 1--3, Subbab 3.2.1.
 \end{tanyarawan}
 
+\subbab{2.2}{Transformer, BERT, RoBERTa, dan DistilBERT}
+
+\begin{tanyarawan}{Jelaskan rumus attention (Persamaan 2.1).}
+\inti Query satu token dibandingkan dengan key semua token ($QK^\top$), dibagi $\sqrt{d_k}$, diubah softmax menjadi bobot yang jumlahnya 1, lalu dipakai untuk menjumlahkan value. Hasilnya arti token yang sudah memperhitungkan token lain.
+
+\jelas Pembagian $\sqrt{d_k}$ menurut Vaswani dkk.\ mencegah nilai perbandingan terlalu besar sehingga softmax sulit dilatih. Pada RoBERTa-base dan DistilBERT, hitungan ini diulang di 12 kepala attention per layer.
+
+\bukti Vaswani dkk.\ hlm.\ 6000--6002.
+\end{tanyarawan}
+
+\begin{tanyarawan}{DistilBERT disebut mempertahankan 97\% kemampuan BERT. Hasil Anda 97,39--98,18\%. Apakah ini membuktikan klaim Sanh dkk.?}
+\inti Tidak. Angka Sanh dkk.\ dibandingkan dengan BERT pada tolok ukur GLUE, sedangkan angka penelitian ini dibandingkan dengan RoBERTa pada data sarkasme. Gurunya berbeda dan tugasnya berbeda.
+
+\bukti Subbab 2.2, Sanh dkk.\ Tabel 1, Subbab 4.3.4.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Apa beda RoBERTa dan BERT jika arsitekturnya sama?}
+\inti Yang berbeda cara pralatihnya: lebih lama, batch lebih besar, data lebih banyak (160 GB), tanpa next sentence prediction, teks lebih panjang, kata yang ditutup diganti setiap kali dibaca, dan tokenizer byte-level BPE 50 ribu potongan kata.
+
+\bukti Liu dkk.\ hlm.\ 1, 3--7.
+\end{tanyarawan}
+
 \subbab{3.1}{Gambaran Umum Sistem}
 
 \begin{tanyarawan}{Data uji disebut ``disegel''. Apa buktinya?}
