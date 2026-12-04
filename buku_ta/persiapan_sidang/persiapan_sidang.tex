@@ -373,12 +373,12 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \akui Kemungkinan metadata menaikkan skor tidak diuji.
 \end{tanya}
 
-\begin{tanya}{Mengapa jumlah duplikat di Tabel 3.3 berbeda dengan jumlah yang dibuang di Tabel 3.10?}
+\begin{tanya}{Mengapa jumlah duplikat di Tabel 3.3 berbeda dengan jumlah yang dibuang di Tabel 3.11?}
 \inti Karena aturan pencocokannya berbeda. Tabel 3.3 membandingkan teks yang persis sama, sedangkan pembersihan memakai kunci pembanding.
 
 \jelas Dengan teks persis sama ada 809 pasangan berulang dan 7 pasangan bertentangan. Dengan kunci pembanding, ``Yes you can!'' dan ``YES YOU CAN!'' dianggap sama, sehingga dibuang 142 baris bertentangan dan 1.157 pasangan kembar.
 
-\bukti \path{eda_audit.csv}, \path{data/split_v2/preprocessing_log.csv}, Tabel 3.9.
+\bukti \path{eda_audit.csv}, \path{data/split_v2/preprocessing_log.csv}, Tabel 3.10.
 \end{tanya}
 
 \begin{tanya}{Mengapa hanya satu parent comment, bukan seluruh percakapan?}
@@ -395,6 +395,28 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \akui Manfaat parent comment tidak bisa dipastikan berasal dari pemahaman hubungan kedua teks.
 
 \bukti \path{label_parent_sama.csv}, Khodak dkk.\ bagian 5.1.1.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Data Anda dari Kaggle atau dari Khodak dkk.? Mengapa jumlahnya 1.010.826, bukan 1,3 juta?}
+\inti Berkas diunduh dari Kaggle (\emph{Sarcasm on Reddit}, Dan Ofer, versi 4, 27 Mei 2018), yang menyebut datanya dikumpulkan Khodak dkk. Angka 1,3 juta adalah jumlah pernyataan sarkas pada SARC lengkap menurut paper Khodak dan juga subjudul halaman Kaggle, sedangkan berkas \path{train-balanced-sarcasm.csv} berisi 1.010.826 pasangan.
+
+\akui Cara Kaggle menyusun berkas seimbang ini tidak dijelaskan di halamannya.
+
+\bukti Subbab 3.2.1, API Kaggle (\path{kaggle.com/api/v1/datasets/view/danofer/sarcasm}), Khodak dkk.\ hlm.\ 1.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Khodak dkk.\ membuat data seimbang dengan satu balasan sarkas dan satu bukan sarkas per percakapan. Mengapa di data Anda 98,17\% parent hanya punya satu balasan?}
+\inti Itu temuan dari berkas Kaggle sendiri: dari 967.807 parent comment yang berbeda, 950.127 hanya punya satu balasan, dan hanya 7.773 yang punya kedua label. Pola pasangan dari Khodak dkk.\ hampir tidak terlihat.
+
+\akui Penyebabnya tidak diketahui, karena cara berkas Kaggle disusun tidak dijelaskan. Akibatnya isi parent comment sendiri bisa membawa petunjuk label, dan model yang hanya membaca parent tidak diuji.
+
+\bukti Gambar 3.7, Khodak dkk.\ hlm.\ 4 (\emph{``taking only one sarcastic and one non-sarcastic response from each set of responses''}), \path{label_parent_sama.csv}, notebook \path{gambar_buku} bagian 11.
+\end{tanyarawan}
+
+\begin{tanyarawan}{Persentase sarkas berbeda per subreddit. Bukankah model bisa menebak dari topik?}
+\inti Bisa saja. Nama subreddit tidak diberikan ke model, tetapi topik bisa tercermin dari kata-kata dalam comment. Hal ini tidak diuji, dan ditulis sebagai temuan nomor 6 di Tabel 3.8.
+
+\bukti Gambar 3.4, Tabel 3.8.
 \end{tanyarawan}
 
 \subbab{3.2.2}{Karakteristik Teks}
@@ -448,7 +470,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Ciri-ciri itu tidak digabung menjadi sebuah model, jadi kemampuan gabungannya tidak diuji.
 
-\bukti Gambar 3.3--3.8, \path{gambar_buku.ipynb}.
+\bukti Gambar 3.3--3.7, \path{gambar_buku.ipynb}.
 \end{tanya}
 
 \begin{tanya}{Kalau polanya selemah itu, mengapa parent comment tetap dipakai?}
@@ -474,7 +496,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Bootstrap mengambil ulang per baris, jadi belum memperhitungkan baris yang berbagi parent comment. Dengan data sebesar ini, perbedaan kecil pun mudah terlihat nyata.
 
-\bukti Gambar 3.7, \path{hubungan_comment_parent.csv}.
+\bukti Gambar 3.5, \path{hubungan_comment_parent.csv}.
 \end{tanya}
 
 \begin{tanya}{Di notebook 01 ada sampel 25.000 per label. Mengapa buku memakai angka lain?}
@@ -541,7 +563,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Salah ketik, ``don't'' dan ``dont'', serta kalimat semakna dengan kata berbeda tidak terdeteksi.
 
-\bukti Fungsi \texttt{loose\_key} di notebook 02, Tabel 3.9, \path{contoh_kunci_pembanding.csv}.
+\bukti Fungsi \texttt{loose\_key} di notebook 02, Tabel 3.10, \path{contoh_kunci_pembanding.csv}.
 \end{tanyarawan}
 
 \begin{tanya}{Mengapa pasangan berlabel bertentangan dibuang semua, bukan diambil salah satu?}
@@ -559,7 +581,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Yang diperiksa hanya sisi data uji. Tanpa akun yang sama, data uji tinggal 7.268 baris. Kalimat yang mirip tetapi tidak sama tidak dicegah.
 
-\bukti Tabel 3.14, \path{uji_tanpa_baris_dipertanyakan.csv}.
+\bukti Tabel 3.15, \path{uji_tanpa_baris_dipertanyakan.csv}.
 \end{tanyarawan}
 
 \begin{tanyarawan}{Kelompok terbesar dimasukkan ke data latih. Bukankah itu membuat data uji lebih mudah atau tidak mewakili?}
@@ -623,7 +645,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Perbedaannya lebih dari satu, jadi selisih hasil tidak bisa dianggap hanya karena jumlah layer. Paper DistilBERT tidak membahas versi cased secara khusus.
 
-\bukti Liu dkk.\ hlm.\ 1--7, Sanh dkk.\ hlm.\ 2--3, Tabel 3.17.
+\bukti Liu dkk.\ hlm.\ 1--7, Sanh dkk.\ hlm.\ 2--3, Tabel 3.18.
 \end{tanyarawan}
 
 \begin{tanyarawan}{Mengapa head RoBERTa memakai tanh dan DistilBERT memakai ReLU? Bukankah tidak adil?}
@@ -643,7 +665,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Ukurannya sama, tetapi isi bobotnya berbeda.
 
-\bukti Tabel 3.18, \path{parameter_satu_layer.csv}, Liu dkk.\ hlm.\ 4 ($H=768$), Sanh dkk.\ hlm.\ 2 (\emph{common dimensionality}).
+\bukti Tabel 3.19, \path{parameter_satu_layer.csv}, Liu dkk.\ hlm.\ 4 ($H=768$), Sanh dkk.\ hlm.\ 2 (\emph{common dimensionality}).
 \end{tanyarawan}
 
 \begin{tanya}{Jelaskan embedding, layer, dan head dengan bahasa sederhana.}
@@ -651,7 +673,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \jelas Setiap token menjadi 768 angka (token ditambah posisi). Setiap layer berisi self-attention dan feed-forward, masing-masing diikuti normalisasi. Angka token pertama dari layer terakhir diberikan ke head.
 
-\bukti Gambar 3.10, Wolf dkk.\ hlm.\ 2 (tokenizer, transformer, dan head).
+\bukti Gambar 3.9, Wolf dkk.\ hlm.\ 2 (tokenizer, transformer, dan head).
 \end{tanya}
 
 \begin{tanyarawan}{Early fusion dan late fusion punya ukuran head yang berbeda. Apakah perbandingannya adil?}
@@ -681,7 +703,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Pembandingan berdasarkan persentase akan memberi pasangan level yang berbeda dan tidak diuji.
 
-\bukti Tabel 3.19, \path{parameter_per_konfigurasi.csv} (24 konfigurasi cocok dengan \path{runs.csv}).
+\bukti Tabel 3.20, \path{parameter_per_konfigurasi.csv} (24 konfigurasi cocok dengan \path{runs.csv}).
 \end{tanyarawan}
 
 \begin{tanyarawan}{Mengapa RoBERTa late fusion di catatan training 127,01 juta, tetapi di buku 126,42 juta?}
@@ -757,7 +779,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Training lebih lama tidak diuji. Rencana analisis awalnya menyediakan pilihan 4 epoch jika perkiraan waktunya di bawah 145 jam, tetapi perkiraannya 216,7 jam. Perkiraan 3 epoch (164,5 jam) juga di atas batas itu. 91 dari 120 run final terbaik di epoch ketiga.
 
-\bukti Gambar 3.14, \path{kenaikan_epoch3_uji.csv}, \path{keputusan_epoch.json}, Sajjad dkk.\ hlm.\ 10.
+\bukti Gambar 3.13, \path{kenaikan_epoch3_uji.csv}, \path{keputusan_epoch.json}, Sajjad dkk.\ hlm.\ 10.
 \end{tanyarawan}
 
 \begin{tanyarawan}{Ada uji yang ditambahkan setelah skor uji dilihat. Bukankah itu memilih-milih hasil?}
@@ -833,7 +855,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Pada penelitian itu bagian yang dilatih bukan head. Setelah koreksi Holm, hanya 2 dari 6 perbedaan $10^{-3}$ dan $10^{-4}$ di data validasi yang nyata. Head dengan learning rate kecil dilatih setelah skor uji dilihat, jadi hanya pembanding.
 
-\bukti Ben Zaken dkk.\ hlm.\ 8, Hu dkk.\ hlm.\ 21, \path{head_empat_learning_rate.csv}, \path{lr_level0_uji.csv}, Tabel 3.21 dan 3.22.
+\bukti Ben Zaken dkk.\ hlm.\ 8, Hu dkk.\ hlm.\ 21, \path{head_empat_learning_rate.csv}, \path{lr_level0_uji.csv}, Tabel 3.22 dan 3.22.
 \end{tanyarawan}
 
 \begin{tanya}{Mengapa biaya tidak diuji statistik?}
@@ -867,7 +889,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Tokenizer, data pralatih, jenis head, dan jumlah layer ikut berbeda, sehingga pengaruh masing-masing tidak dipisahkan.
 
-\bukti Tabel 3.17.
+\bukti Tabel 3.18.
 \end{tanya}
 
 \subbab{4.2}{Hasil Percobaan}
@@ -1085,7 +1107,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \akui Uji tambahan itu dibuat setelah skor data uji dilihat, dan ditulis begitu di Subbab 3.5.4.
 
-\bukti Tabel 3.19, Tabel 4.18, \path{uji_tambahan_5seed.csv}.
+\bukti Tabel 3.20, Tabel 4.18, \path{uji_tambahan_5seed.csv}.
 \end{tanyarawan}
 
 \begin{tanyarawan}{Jadi lebih baik pakai RoBERTa atau DistilBERT?}
@@ -1221,7 +1243,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \begin{tanyarawan}{Apakah RoBERTa lebih baik karena punya 12 layer?}
 \inti Tidak bisa disimpulkan begitu. Selain jumlah layer, data dan cara pralatih, tokenizer, dan head kedua model juga berbeda.
 
-\bukti Tabel 3.17 (perbedaan RoBERTa dan DistilBERT), Subbab 4.3.4.
+\bukti Tabel 3.18 (perbedaan RoBERTa dan DistilBERT), Subbab 4.3.4.
 \end{tanyarawan}
 
 \begin{tanyarawan}{Level 6 masih naik di epoch ketiga. Apakah kesimpulan setara dengan level semua bisa berubah jika epoch ditambah?}
@@ -1237,7 +1259,7 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 
 \jelas Karena pada uji dua arah nilai terkecilnya 0,0625, Wilcoxon tidak pernah di bawah 0,05 di Skenario 3 dan 4. Karena itu keputusan memakai t-test dan bootstrap, dan Wilcoxon hanya pendukung.
 
-\bukti Tabel 3.25 (cara pengujian), \path{bab4_wilcoxon.csv}.
+\bukti Tabel 3.26 (cara pengujian), \path{bab4_wilcoxon.csv}.
 \end{tanyarawan}
 
 \subbab{Lain}{Pertanyaan umum dari penguji}

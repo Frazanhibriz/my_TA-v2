@@ -98,20 +98,17 @@ Faktor ketiga adalah level pembekuan, yaitu berapa layer teratas yang ikut dilat
 
 \section{Dataset SARC dan Eksplorasi Data}
 \label{sec:dataset}
-Sebelum dipakai, data SARC diperiksa kualitasnya dan dieksplorasi untuk mencari ciri yang membedakan comment sarkas dan bukan sarkas. Eksplorasi memakai seluruh data, termasuk yang kemudian menjadi data uji. Temuannya hanya dipakai sebagai pertimbangan rancangan dan tidak dijadikan fitur model. Learning rate tetap dipilih hanya dari data validasi.
+Sebelum dipakai, data diperiksa kualitasnya dan dieksplorasi untuk mencari ciri yang membedakan comment sarkas dan bukan sarkas. Eksplorasi ini memakai seluruh data, termasuk bagian yang kemudian menjadi data uji. Karena itu, temuannya hanya dipakai untuk keputusan umum, seperti pilihan ukuran utama dan cara membersihkan teks, dan tidak dijadikan fitur model. Learning rate tetap dipilih hanya dari data validasi. Semua temuan, termasuk kekurangan datanya, dirangkum pada Tabel~\ref{tab:ringkas-eda} di akhir subbab ini.
 
 \subsection{Sumber dan Kualitas Data}
 \label{sec:sumber-data}
-Data yang dipakai adalah Self-Annotated Reddit Corpus (SARC) dari Khodak dkk.~\cite{khodak2018sarc}. Isinya comment berbahasa Inggris dari Reddit, forum diskusi yang terbagi menjadi banyak komunitas bernama subreddit. Data ini dipilih karena besar dan setiap comment punya parent comment, yang diperlukan untuk menguji strategi input. Hasilnya belum tentu berlaku untuk bahasa atau media sosial lain. Labelnya diambil otomatis dari kebiasaan pengguna Reddit, yaitu menambahkan ``/s'' di akhir comment yang menyindir, misalnya ``Wah, idenya brilian sekali /s''. Comment seperti ini diberi label sarkas, lalu ``/s'' dihapus dari teksnya agar model tidak menebak label dari tanda tersebut. Khodak dkk.~\cite{khodak2018sarc} hanya mengambil penulis yang pernah memakai ``/s'', supaya comment tanpa ``/s'' tidak disebabkan penulisnya belum mengenal tanda itu.
+Data penelitian ini diunduh dari Kaggle, bukan langsung dari pembuat aslinya. Berkas yang dipakai adalah \texttt{train-balanced-sarcasm.csv} dari halaman \textit{Sarcasm on Reddit} versi 4 yang diunggah Dan Ofer\footnote{\url{https://www.kaggle.com/datasets/danofer/sarcasm}, versi 4 (27 Mei 2018), diakses 5 Oktober 2026.}. Menurut keterangan di halaman tersebut, datanya dikumpulkan oleh Khodak dkk.~\cite{khodak2018sarc} dan merupakan Self-Annotated Reddit Corpus (SARC). Berkas ini adalah versi yang labelnya sudah dibuat seimbang.
 
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.8\textwidth]{gambar/keseimbangan_label}
-\caption[Proporsi sarkas dan bukan sarkas]{Proporsi sarkas dan bukan sarkas pada data mentah dan setelah setiap tahap persiapan data.}
-\label{fig:keseimbangan}
-\end{figure}
+SARC sendiri dibuat oleh Khodak dkk.~\cite{khodak2018sarc} dari comment berbahasa Inggris di Reddit, forum diskusi yang terbagi menjadi banyak komunitas bernama subreddit. Menurut mereka, SARC berisi 1,3 juta pernyataan sarkas, sepuluh kali lebih banyak daripada data sarkasme sebelumnya. Setiap comment dilengkapi informasi penulis, topik, dan percakapan, termasuk komentar yang dibalasnya (parent comment). SARC tersedia dalam versi seimbang dan versi tidak seimbang. Data ini dipilih karena besar dan setiap comment punya parent comment, yang diperlukan untuk menguji strategi input.
 
-Berkas yang digunakan adalah \texttt{train-balanced-sarcasm.csv} dari Kaggle\footnote{\url{https://www.kaggle.com/datasets/danofer/sarcasm}, versi 4, diakses 5 Oktober 2026.}. Isinya 1.010.826 pasangan comment dan parent comment, masing-masing 505.413 sarkas dan bukan sarkas, dari 14.878 subreddit dan 256.561 akun, pada Januari 2009 sampai Desember 2016. Proporsi kedua label ditunjukkan pada Gambar~\ref{fig:keseimbangan}, bersama proporsinya setelah data dibersihkan dan dibagi pada Subbab~\ref{sec:prapemrosesan}. Di setiap tahap, label sarkas berkisar 49,40\% sampai 50,39\%. Kolomnya ditunjukkan pada Tabel~\ref{tab:kolom-sarc}. Model hanya membaca \texttt{comment} dan \texttt{parent\_comment}, karena penelitian ini ingin melihat sejauh mana sarkasme dikenali dari teks saja. Nama akun tidak ditampilkan di buku ini, tidak diberikan ke model, dan hanya dipakai untuk memeriksa pembagian data. Pembagian data latih dan uji dibuat sendiri pada Subbab~\ref{sec:pembagian}, sehingga skornya tidak bisa dibandingkan langsung dengan penelitian lain yang membagi SARC dengan cara berbeda.
+Label SARC tidak dibuat oleh pembaca yang ditugaskan, tetapi oleh penulis comment itu sendiri. Pengguna Reddit biasa menambahkan ``/s'' di akhir comment yang menyindir, misalnya ``Wah, idenya brilian sekali /s''. Comment seperti ini diberi label sarkas, lalu ``/s'' dihapus dari teksnya agar model tidak menebak label dari tanda tersebut. Khodak dkk.~\cite{khodak2018sarc} hanya mengambil penulis yang pernah memakai ``/s'' dan hanya comment yang ``/s''-nya ada di akhir, supaya tanda itu memang berarti sindiran.
+
+Berkas yang dipakai berisi 1.010.826 pasangan comment dan parent comment, dengan 505.413 sarkas dan 505.413 bukan sarkas. Data berasal dari 14.878 subreddit dan 256.561 akun, dari Januari 2009 sampai Desember 2016. Jumlah ini lebih kecil daripada angka 1,3 juta pada paper Khodak dkk.~\cite{khodak2018sarc} dan pada subjudul halaman Kaggle, sehingga ukuran data penelitian ini tidak sama dengan ukuran SARC lengkap. Kolom berkasnya ditunjukkan pada Tabel~\ref{tab:kolom-sarc}.
 
 \begin{table}[!htb]
 \centering
@@ -148,7 +145,9 @@ Berkas yang digunakan adalah \texttt{train-balanced-sarcasm.csv} dari Kaggle\foo
 \label{tab:kolom-sarc}
 \end{table}
 
-Label otomatis tidak selalu benar. Khodak dkk.~\cite{khodak2018sarc} memeriksa manual 500 comment berlabel sarkas dan 500 berlabel bukan sarkas. Hasilnya, 1,0\% label sarkas dan 2,0\% label bukan sarkas ternyata keliru. Mereka menyebut kesalahan ini kecil untuk data yang seimbang. Alasannya bisa dilihat dengan hitungan pada Tabel~\ref{tab:label-keliru}. Pada 1.000 comment yang seimbang, hanya sekitar 15 label yang keliru. Pada proporsi asli Reddit, yang menurut mereka hanya 0,25\% sarkas, sarkas yang terlewat justru lebih banyak.
+Model hanya membaca kolom \texttt{comment} dan \texttt{parent\_comment}, karena penelitian ini ingin melihat sejauh mana sarkasme dikenali dari teks saja. Nama akun tidak ditampilkan di buku ini, tidak diberikan ke model, dan hanya dipakai untuk memeriksa pembagian data. Subreddit dan skor hanya dipakai untuk eksplorasi. Pembagian data latih dan uji dibuat sendiri pada Subbab~\ref{sec:pembagian}, sehingga skornya tidak bisa dibandingkan langsung dengan penelitian lain yang membagi SARC dengan cara berbeda.
+
+Label yang diambil otomatis tidak selalu benar. Khodak dkk.~\cite{khodak2018sarc} memeriksa manual 500 comment berlabel sarkas dan 500 berlabel bukan sarkas, lalu menemukan 1,0\% label sarkas dan 2,0\% label bukan sarkas keliru. Persentase itu berasal dari sampel mereka, sedangkan label pada berkas Kaggle tidak diperiksa manual lagi dalam penelitian ini. Hitungan pada Tabel~\ref{tab:label-keliru} menunjukkan bahwa pada 1.000 comment yang seimbang, perkiraannya hanya sekitar 15 label yang keliru.
 
 \begin{table}[!htb]
 \centering
@@ -169,9 +168,16 @@ Proporsi asli Reddit & 2,5 & kurang dari 1 & sekitar 20 \\
 \label{tab:label-keliru}
 \end{table}
 
-Persentase itu berasal dari sampel penyusunnya. Label pada berkas Kaggle tidak diperiksa manual lagi. Karena proporsinya dibuat seimbang, skor pada penelitian ini berguna untuk membandingkan model, bukan untuk memperkirakan performa pada proporsi asli Reddit.
+Data yang seimbang juga berbeda dengan kondisi asli Reddit. Menurut Khodak dkk.~\cite{khodak2018sarc}, comment sarkas di Reddit hanya sekitar 0,25\%, sedangkan halaman Kaggle menyebut rasio sebenarnya sekitar 1:100. Kedua angka itu sama-sama menunjukkan bahwa sarkas jauh lebih jarang daripada data yang dipakai di sini. Akibatnya, skor pada penelitian ini berguna untuk membandingkan konfigurasi, bukan untuk memperkirakan performa pada kondisi asli. Proporsi label di setiap tahap persiapan data ditunjukkan pada Gambar~\ref{fig:keseimbangan}, dan di semua tahap label sarkas tetap berkisar 49,40\% sampai 50,39\%.
 
-Pemeriksaan kualitas data mentah ditunjukkan pada Tabel~\ref{tab:audit}. Masalah teks yang paling sering adalah kode HTML, misalnya \texttt{\&amp;} yang seharusnya tampil sebagai ``\&''. Kolom \texttt{ups} dan \texttt{downs} tidak dipakai karena berisi nilai negatif, padahal jumlah \textit{upvote} tidak mungkin negatif.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{gambar/keseimbangan_label}
+\caption[Proporsi sarkas dan bukan sarkas]{Proporsi sarkas dan bukan sarkas pada data mentah dan setelah setiap tahap persiapan data.}
+\label{fig:keseimbangan}
+\end{figure}
+
+Kualitas data mentah juga diperiksa langsung, seperti pada Tabel~\ref{tab:audit}. Masalah teks yang paling sering adalah kode HTML, misalnya \texttt{\&amp;} yang seharusnya tampil sebagai ``\&'', dan masalah ini dibersihkan pada Subbab~\ref{sec:pembersihan}. Kolom \texttt{ups} berisi nilai negatif pada 20,69\% baris, padahal jumlah \textit{upvote} tidak mungkin negatif. Karena isinya tidak masuk akal, kolom \texttt{ups} dan \texttt{downs} tidak dipakai.
 
 \begin{table}[!htb]
 \centering
@@ -208,11 +214,13 @@ Kolom \texttt{ups} bernilai di bawah $-1$ & 41.127 & 4,069 \\
 \label{tab:audit}
 \end{table}
 
+Ada satu cacat data yang baru ditemukan setelah training selesai. Sebagian comment ternyata adalah potongan kalimat yang kehilangan ``/s'', misalnya ``Needs the'', dan hampir semuanya berlabel sarkas. Pembersihan awal hanya menangkap sebagian bentuknya, sehingga masih tersisa 318 baris di data uji (0,32\%). Bentuk cacat ini, cara mencarinya, dan pengaruhnya dijelaskan pada Subbab~\ref{sec:pembersihan} dan \ref{sec:keandalan}.
+
 \subsection{Karakteristik Teks}
 \label{sec:karakteristik-teks}
-Comment sarkas dan bukan sarkas dibandingkan dari panjangnya, subreddit asalnya, skor, hari posting, dan kata yang dipakai. Tujuannya mencari tahu apakah salah satu ciri itu sudah cukup untuk membedakan keduanya. Panjang comment dihitung dari data mentah, sedangkan ciri lainnya dari 1.000.864 pasangan yang sudah dibersihkan pada Subbab~\ref{sec:prapemrosesan}.
+Bagian ini mencari tahu apakah ada ciri sederhana yang sudah cukup untuk membedakan comment sarkas dan bukan sarkas. Ciri yang diperiksa adalah panjang comment, subreddit asalnya, skor, hari posting, dan kata yang dipakai. Panjang comment dihitung dari data mentah, sedangkan ciri lainnya dari 1.000.864 pasangan yang sudah dibersihkan pada Subbab~\ref{sec:prapemrosesan}. Hasilnya, tidak ada satu ciri pun yang cukup.
 
-Dilihat dari rata-rata dan mediannya, panjang comment sarkas dan bukan sarkas hampir sama, seperti pada Tabel~\ref{tab:panjang-teks}. Perbedaannya baru terlihat dari sebarannya pada Gambar~\ref{fig:panjang-comment}. Comment 1--3 kata lebih banyak pada bukan sarkas (18,6\% dibanding 11,7\%), sedangkan comment 4--15 kata lebih banyak pada sarkas (70,3\% dibanding 60,4\%). Walaupun begitu, comment sarkas dan bukan sarkas tetap ada di semua kelompok panjang, sehingga panjang comment belum bisa dipakai untuk membedakannya.
+Panjang comment sarkas dan bukan sarkas hampir sama jika dilihat dari rata-rata dan mediannya, seperti pada Tabel~\ref{tab:panjang-teks}. Perbedaannya baru terlihat dari sebarannya pada Gambar~\ref{fig:panjang-comment}. Comment 1--3 kata lebih banyak pada bukan sarkas (18,6\% dibanding 11,7\%), sedangkan comment 4--15 kata lebih banyak pada sarkas (70,3\% dibanding 60,4\%). Namun, kedua label tetap ada di semua kelompok panjang, sehingga panjang comment tidak bisa dipakai sendiri untuk membedakannya.
 
 \begin{table}[!htb]
 \centering
@@ -248,7 +256,7 @@ Dilihat dari rata-rata dan mediannya, panjang comment sarkas dan bukan sarkas ha
 \label{fig:panjang-comment}
 \end{figure}
 
-Persentase sarkas juga berbeda di tiap subreddit. Pada Gambar~\ref{fig:subreddit}, batang yang melewati garis 50\% berarti comment sarkasnya lebih banyak. Dari 15 subreddit terbesar, yang paling tinggi adalah worldnews (63,8\%), lalu news (60,3\%) dan politics (59,9\%). Yang paling rendah AskReddit, yaitu 39,8\%. Nama subreddit tidak diberikan ke model.
+Persentase sarkas berbeda cukup jauh antarsubreddit. Pada Gambar~\ref{fig:subreddit}, dari 15 subreddit terbesar, yang paling tinggi adalah worldnews (63,8\%), news (60,3\%), dan politics (59,9\%), sedangkan yang paling rendah AskReddit (39,8\%). Nama subreddit tidak diberikan ke model, tetapi topik tiap subreddit bisa tercermin dari kata-kata dalam comment. Apakah model ikut memanfaatkan topik untuk menebak sarkasme tidak diuji dalam penelitian ini.
 
 \begin{figure}[!htb]
 \centering
@@ -257,25 +265,9 @@ Persentase sarkas juga berbeda di tiap subreddit. Pada Gambar~\ref{fig:subreddit
 \label{fig:subreddit}
 \end{figure}
 
-Ciri berikutnya adalah skor, yaitu jumlah \textit{upvote} dikurangi \textit{downvote}. Median skor kedua kelas sama-sama 2. Pada Gambar~\ref{fig:skor-hari}a, comment yang skornya positif ada 84,0\% pada sarkas dan 91,1\% pada bukan sarkas, jadi di kedua kelas sebagian besar skornya tetap positif. Hari posting juga hampir tidak berbeda, karena persentase sarkas per hari pada Gambar~\ref{fig:skor-hari}b hanya berkisar 48,5\% sampai 50,2\%. Hari dihitung dalam waktu UTC.
+Skor dan hari posting hampir tidak membedakan kedua label. Median skor kedua label sama-sama 2, dan comment dengan skor positif ada 84,0\% pada sarkas dan 91,1\% pada bukan sarkas. Persentase sarkas per hari posting hanya berkisar 48,5\% sampai 50,2\% (waktu UTC). Karena perbedaannya kecil dan kedua kolom ini tidak dibaca model, keduanya tidak dibahas lebih jauh.
 
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=0.95\textwidth]{gambar/skor_hari}
-\caption[Skor comment dan persentase sarkas per hari]{(a) Skor comment dan (b) persentase sarkas per hari posting.}
-\label{fig:skor-hari}
-\end{figure}
-
-Untuk melihat kata yang sering dipakai, dibuat wordcloud dari sampel 50.000 comment per label pada Gambar~\ref{fig:wordcloud}. Makin besar tulisannya, makin sering kata itu muncul. Kata umum seperti ``the'' dan kata kasar tidak ditampilkan. Di comment sarkas banyak kata yang terdengar setuju atau yakin, misalnya ``yeah'', ``right'', dan ``sure''. Di comment bukan sarkas ada spam seperti ``JERRY JERRY'', yang ternyata berasal dari satu comment yang mengulang kata itu 1.342 kali.
-
-\begin{figure}[!htb]
-\centering
-\includegraphics[width=0.68\textwidth]{gambar/wordcloud}
-\caption[Wordcloud comment sarkas dan bukan sarkas]{Wordcloud comment sarkas (atas) dan bukan sarkas (bawah).}
-\label{fig:wordcloud}
-\end{figure}
-
-Karena pengulangan seperti itu bisa mengacaukan hitungan, Tabel~\ref{tab:kata} menghitung persentase comment yang memuat suatu kata di seluruh data bersih, dan setiap comment hanya dihitung satu kali. Sembilan kata itu dipilih sebagai contoh dari wordcloud, bukan hasil pengurutan semua kata. Misalnya, ``yeah'' ada di 6,48\% comment sarkas dan 1,73\% comment bukan sarkas, berarti 3,74 kali lebih sering pada sarkas. Dari semua comment yang memuat ``yeah'', 78,63\% berlabel sarkas.
+Kata tertentu memang lebih sering muncul pada comment sarkas, tetapi jarang dipakai. Tabel~\ref{tab:kata} menghitung persentase comment yang memuat sembilan kata contoh, yang dipilih dari kata yang paling menonjol pada wordcloud di notebook eksplorasi, bukan dari pengurutan semua kata. Setiap comment dihitung satu kali, karena ada comment spam yang mengulang satu kata sampai 1.342 kali. Misalnya, hampir 90\% comment yang memuat ``obviously'' berlabel sarkas, tetapi hanya 1,85\% comment sarkas yang memuat kata itu.
 
 \begin{table}[!htb]
 \centering
@@ -310,7 +302,7 @@ game & 1,63 & 1,42 & 1,14 & 52,91 \\
 \label{tab:kata}
 \end{table}
 
-Hampir 90\% comment yang memuat ``obviously'' berlabel sarkas, tetapi hanya 1,85\% comment sarkas yang memuat kata itu. Kebanyakan comment sarkas tidak memakai kata-kata ini. Untuk memeriksanya, enam kata teratas dijadikan aturan sederhana pada Tabel~\ref{tab:aturan}, yaitu comment ditebak sarkas jika memuat salah satunya. Pada data uji, aturan ini hanya mencapai macro-F1 46,66, sedangkan konfigurasi terendah pada penelitian ini mencapai 64,73. Jadi enam kata penanda saja tidak cukup. Model berbasis hitungan kata yang dilatih tidak diuji.
+Kata penanda saja tidak cukup untuk menebak sarkasme. Enam kata teratas dijadikan aturan sederhana pada Tabel~\ref{tab:aturan}, yaitu comment ditebak sarkas jika memuat salah satunya. Pada data uji, aturan ini hanya mencapai macro-F1 46,66, sedangkan konfigurasi terendah pada penelitian ini mencapai 64,73. Model berbasis hitungan kata yang dilatih, seperti TF-IDF, tidak diuji sebagai pembanding.
 
 \begin{table}[!htb]
 \centering
@@ -337,9 +329,9 @@ Sarkas jika memuat yeah, right, sure, obviously, totally, atau clearly & 10,51 &
 
 \subsection{Hubungan Comment dan Parent Comment}
 \label{sec:hubungan-parent}
-Sarkasme kadang baru terasa setelah komentar yang dibalas ikut dibaca. Karena itu, hubungan comment dengan parent comment dibandingkan dari panjangnya, kata yang sama, dan sentimennya. Perbandingan ini memakai seluruh 1.000.864 pasangan bersih.
+Sarkasme kadang baru terasa setelah komentar yang dibalas ikut dibaca, sehingga hubungan comment dan parent comment perlu diperiksa. Hubungan ini dibandingkan dari panjangnya, kata yang sama, dan sentimennya pada seluruh 1.000.864 pasangan bersih. Hasilnya menunjukkan bahwa hubungan itu ada, tetapi lemah.
 
-Sentimen dihitung dengan VADER~\cite{hutto2014vader}, alat berbasis kamus dan aturan yang dibuat untuk teks media sosial. VADER menjumlahkan skor setiap kata, menyesuaikannya dengan aturan, lalu mengubahnya ke rentang $-1$ (paling negatif) sampai $+1$ (paling positif). Skor 0,05 ke atas biasanya dianggap positif, $-0{,}05$ ke bawah dianggap negatif, dan di antaranya netral\footnote{README resmi VADER, bagian \textit{About the Scoring}, \url{https://github.com/cjhutto/vaderSentiment}, diakses 30 November 2026.}. Contoh skor dari VADER versi 3.3.2 ada di Tabel~\ref{tab:vader}. Huruf kapital dan tanda seru membuat skor lebih kuat, dan kata ingkar membaliknya. Yang dinilai VADER hanya kata-katanya. ``You're super smart'' mendapat skor positif, padahal di data berlabel sarkas. Maka dari itu, VADER di sini hanya dipakai untuk melihat nada kalimat.
+Sentimen dihitung dengan VADER~\cite{hutto2014vader}, alat berbasis kamus dan aturan yang dibuat untuk teks media sosial. VADER menjumlahkan skor setiap kata, menyesuaikannya dengan aturan, lalu mengubahnya ke rentang $-1$ (paling negatif) sampai $+1$ (paling positif). Skor 0,05 ke atas biasanya dianggap positif, $-0{,}05$ ke bawah negatif, dan di antaranya netral\footnote{README resmi VADER, bagian \textit{About the Scoring}, \url{https://github.com/cjhutto/vaderSentiment}, diakses 30 November 2026.}. Contohnya ada di Tabel~\ref{tab:vader}. VADER hanya menilai kata-katanya, sehingga ``You're super smart'' tetap mendapat skor positif walaupun di data berlabel sarkas. Karena itu, VADER di sini hanya dipakai untuk melihat nada kalimat.
 
 \begin{table}[!htb]
 \centering
@@ -368,9 +360,7 @@ That's a terrible idea. & $-0{,}4767$ & negatif & comment di data \\
 \label{tab:vader}
 \end{table}
 
-Hasil perbandingannya ada di Gambar~\ref{fig:hubungan}. Garis kecil di ujung batang adalah selang kepercayaan 95\%, yaitu rentang nilai yang diperoleh jika data diambil ulang secara acak 200 kali (bootstrap). Korelasi Spearman antara panjang comment dan panjang parent comment adalah 0,148 pada sarkas dan 0,240 pada bukan sarkas, sedangkan korelasi sentimennya 0,058 dan 0,106. Korelasi 0 berarti tidak berhubungan, dan 1 berarti keduanya selalu naik bersama. Rata-rata proporsi kata comment yang juga ada di parent comment adalah 0,137 pada sarkas dan 0,151 pada bukan sarkas. Median selisih sentimen keduanya 0,419 dan 0,380.
-
-Pada keempat ukuran tersebut, selang kepercayaan sarkas dan bukan sarkas tidak bertumpang tindih. Artinya perbedaannya memang ada, tetapi kecil, dan semua korelasinya lemah. Pengambilan ulang dilakukan per baris, sehingga baris yang berbagi parent comment dianggap terpisah, dan dengan data sebesar ini perbedaan kecil pun mudah terlihat.
+Perbedaan hubungan comment dan parent comment antara kedua label ada, tetapi kecil. Pada Gambar~\ref{fig:hubungan}, korelasi Spearman panjang comment dan panjang parent comment adalah 0,148 pada sarkas dan 0,240 pada bukan sarkas, dan korelasi sentimennya 0,058 dan 0,106. Korelasi 0 berarti tidak berhubungan, dan 1 berarti keduanya selalu naik bersama. Rata-rata proporsi kata comment yang juga ada di parent comment adalah 0,137 dan 0,151, dan median selisih sentimennya 0,419 dan 0,380. Garis kecil di ujung batang adalah selang kepercayaan 95\% dari 200 kali pengambilan ulang (bootstrap), dan selang kedua label tidak bertumpang tindih. Namun, pengambilan ulangnya per baris, sehingga baris yang berbagi parent comment dianggap terpisah, dan dengan data sebesar ini perbedaan kecil pun mudah terlihat.
 
 \begin{figure}[!htb]
 \centering
@@ -379,7 +369,7 @@ Pada keempat ukuran tersebut, selang kepercayaan sarkas dan bukan sarkas tidak b
 \label{fig:hubungan}
 \end{figure}
 
-Berikutnya, persentase sarkas dihitung untuk setiap kombinasi sentimen parent comment dan comment pada Gambar~\ref{fig:kontras-sentimen}. Jika sentimen tidak ada hubungannya dengan sarkasme, setiap kotak akan berisi sekitar 50\%. Persentase tertinggi ada pada comment positif yang membalas parent comment negatif (58,3\%), dan terendah saat keduanya netral (41,8\%). Selang kepercayaan 95\% di setiap kotak paling lebar $\pm$0,38 poin, jauh lebih kecil daripada selisih antarkotak tersebut. Meski begitu, 58,3\% masih terlalu rendah untuk menebak sarkasme hanya dari sentimen.
+Sentimen yang berlawanan sedikit menaikkan persentase sarkas, tetapi tidak cukup untuk menebaknya. Gambar~\ref{fig:kontras-sentimen} menunjukkan persentase sarkas untuk setiap kombinasi sentimen parent comment dan comment. Jika sentimen tidak berhubungan dengan sarkasme, setiap kotak akan berisi sekitar 50\%. Persentase tertinggi ada pada comment positif yang membalas parent comment negatif (58,3\%), dan terendah saat keduanya netral (41,8\%). Angka 58,3\% itu masih jauh dari cukup untuk menebak sarkasme hanya dari sentimen.
 
 \begin{figure}[!htb]
 \centering
@@ -388,9 +378,49 @@ Berikutnya, persentase sarkas dihitung untuk setiap kombinasi sentimen parent co
 \label{fig:kontras-sentimen}
 \end{figure}
 
-Satu hal lagi yang diperiksa adalah label pada parent comment yang sama. Dari 967.807 parent comment yang berbeda menurut kunci pembanding pada Subbab~\ref{sec:pembersihan}, 950.127 hanya punya satu balasan di data ini. Dari 17.680 parent comment yang punya dua balasan atau lebih, 7.773 punya balasan sarkas dan bukan sarkas sekaligus. Jadi pada sebagian besar data, balasan sarkas dan bukan sarkas tidak berasal dari parent comment yang sama. Akibatnya, isi parent comment sendiri mungkin membawa petunjuk tentang label. Model yang hanya membaca parent comment tidak diuji, sehingga manfaat parent comment pada Bab~\ref{bab:hasil} tidak bisa dipastikan berasal dari pemahaman hubungan kedua teks.
+Temuan yang paling penting untuk membaca hasil penelitian ini adalah jumlah balasan setiap parent comment. Pada Gambar~\ref{fig:balasan-parent}, dari 967.807 parent comment yang berbeda, 950.127 (98,17\%) hanya punya satu balasan di data ini. Hanya 7.773 parent comment yang punya balasan sarkas dan bukan sarkas sekaligus. Artinya, pada hampir semua data, balasan sarkas dan bukan sarkas berasal dari parent comment yang berbeda, sehingga isi parent comment sendiri mungkin sudah membawa petunjuk tentang label.
 
-Hasil eksplorasi ini dipakai untuk menentukan tiga hal. Pertama, hubungan comment dan parent comment pada Gambar~\ref{fig:hubungan} dan \ref{fig:kontras-sentimen} ada tetapi lemah, sehingga pengaruh parent comment perlu diuji langsung pada model. Kedua, huruf kapital dan tanda baca dipertahankan, karena Prakash~\cite{prakash2025sarcasm} menyebut jumlah tanda seru, tanda tanya, dan kata yang seluruhnya kapital sebagai ciri yang terkait dengan sarkasme. Manfaatnya tidak diuji terpisah di penelitian ini. Ketiga, macro-F1 dipakai sebagai ukuran utama karena memberi bobot yang sama pada kedua kelas. Seperti pada Gambar~\ref{fig:keseimbangan}, label di setiap tahap memang hampir seimbang, tetapi tidak persis sama.
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.9\textwidth]{gambar/balasan_parent}
+\caption[Jumlah balasan setiap parent comment]{Jumlah balasan setiap parent comment pada 1.000.864 pasangan bersih. Parent comment dianggap sama jika kunci pembandingnya sama.}
+\label{fig:balasan-parent}
+\end{figure}
+
+Temuan ini juga berbeda dengan cara Khodak dkk.~\cite{khodak2018sarc} membuat tugas seimbang mereka, yaitu mengambil satu balasan sarkas dan satu bukan sarkas dari setiap rangkaian balasan. Pada berkas Kaggle ini, pola tersebut hampir tidak terlihat, dan cara berkas ini disusun tidak dijelaskan di halaman Kaggle. Karena model yang hanya membaca parent comment tidak diuji, kenaikan skor karena parent comment pada Bab~\ref{bab:hasil} tidak bisa dipastikan berasal dari pemahaman hubungan kedua teks. Hal ini menjadi salah satu batasan penting penelitian ini.
+
+Semua temuan eksplorasi dirangkum pada Tabel~\ref{tab:ringkas-eda}, baik yang mendukung maupun yang menjadi kekurangan data. Temuan itu memengaruhi tiga keputusan rancangan. Pertama, macro-F1 dipakai sebagai ukuran utama karena memberi bobot yang sama pada kedua kelas, walaupun label tidak persis seimbang di setiap tahap. Kedua, pengaruh parent comment diuji langsung pada model, karena hubungannya lemah dan asalnya belum jelas. Ketiga, huruf kapital dan tanda baca dipertahankan, karena Prakash~\cite{prakash2025sarcasm} menyebut tanda seru, tanda tanya, dan kata yang seluruhnya kapital sebagai ciri yang terkait dengan sarkasme, walaupun manfaatnya tidak diuji terpisah di penelitian ini.
+
+\begin{singlespace}
+\gayatabel
+\begin{longtable}{|T{0.7cm}|K{4.6cm}|K{3.1cm}|K{4.9cm}|}
+\hline
+\kepala
+\textbf{No.} & \textbf{Temuan} & \textbf{Bukti} & \textbf{Akibat bagi penelitian} \\
+\hline
+\endhead
+\caption{Ringkasan temuan eksplorasi data, termasuk kekurangan data.}\label{tab:ringkas-eda}
+\endlastfoot
+1 & Label diambil otomatis dan sebagian bisa keliru & 1,0\% dan 2,0\% pada sampel Khodak dkk.; berkas ini tidak diperiksa ulang & skor dibaca sebagai perbandingan antarkonfigurasi, bukan kebenaran mutlak \\
+\hline
+2 & Masih ada sisa potongan ``/s'', dan ini baru ditemukan setelah training & 318 baris data uji (0,32\%) & dampaknya diperiksa pada Subbab~\ref{sec:pembersihan} dan \ref{sec:keandalan} \\
+\hline
+3 & Label dibuat seimbang, padahal di Reddit sarkas jauh lebih jarang & 50:50 dibanding 0,25\% & skor tidak menggambarkan kondisi asli; macro-F1 dipakai \\
+\hline
+4 & Kolom \texttt{ups} dan \texttt{downs} berisi nilai yang tidak masuk akal & 20,69\% baris bernilai negatif & kedua kolom tidak dipakai \\
+\hline
+5 & Tidak ada ciri sederhana yang cukup & aturan enam kata: macro-F1 46,66 & perlu model yang dilatih \\
+\hline
+6 & Persentase sarkas berbeda menurut subreddit & 39,8\% sampai 63,8\% & pengaruh topik pada model tidak diuji \\
+\hline
+7 & Hubungan comment dan parent comment ada, tetapi lemah & korelasi 0,058 sampai 0,240 & pengaruh parent comment diuji langsung (Skenario 2) \\
+\hline
+8 & Hampir setiap parent comment hanya punya satu balasan & 98,17\% & asal manfaat parent comment tidak dapat dipastikan \\
+\hline
+9 & Eksplorasi memakai seluruh data, termasuk data uji & seluruh 1.010.826 atau 1.000.864 pasangan & temuan hanya dipakai untuk keputusan umum, bukan untuk memilih learning rate \\
+\hline
+\end{longtable}
+\end{singlespace}
 
 \section{Persiapan Data: Prapemrosesan, Pembagian, dan Tokenisasi}
 \label{sec:prapemrosesan}
