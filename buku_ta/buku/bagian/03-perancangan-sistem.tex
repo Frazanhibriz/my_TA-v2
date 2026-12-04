@@ -168,12 +168,12 @@ Proporsi asli Reddit & 2,5 & kurang dari 1 & sekitar 20 \\
 \label{tab:label-keliru}
 \end{table}
 
-Data yang seimbang juga berbeda dengan kondisi asli Reddit. Menurut Khodak dkk.~\cite{khodak2018sarc}, comment sarkas di Reddit hanya sekitar 0,25\%, sedangkan halaman Kaggle menyebut rasio sebenarnya sekitar 1:100. Kedua angka itu sama-sama menunjukkan bahwa sarkas jauh lebih jarang daripada data yang dipakai di sini. Akibatnya, skor pada penelitian ini berguna untuk membandingkan konfigurasi, bukan untuk memperkirakan performa pada kondisi asli. Proporsi label di setiap tahap persiapan data ditunjukkan pada Gambar~\ref{fig:keseimbangan}, dan di semua tahap label sarkas tetap berkisar 49,40\% sampai 50,39\%.
+Data yang seimbang juga berbeda dengan kondisi asli Reddit. Menurut Khodak dkk.~\cite{khodak2018sarc}, comment sarkas di Reddit hanya sekitar 0,25\%, sedangkan halaman Kaggle menyebut rasio sebenarnya sekitar 1:100. Kedua angka itu sama-sama menunjukkan bahwa sarkas jauh lebih jarang daripada data yang dipakai di sini. Akibatnya, skor pada penelitian ini berguna untuk membandingkan konfigurasi, bukan untuk memperkirakan performa pada kondisi asli. Proporsi label di setiap tahap persiapan data ditunjukkan pada Gambar~\ref{fig:keseimbangan}, dan di semua tahap label sarkas tetap berkisar 49,40\% sampai 50,39\%. Tahap ``setelah dibersihkan'' adalah data setelah comment kosong, pasangan kembar, pasangan dengan label bertentangan, dan potongan kalimat sisa ``/s'' dibuang, seperti dijelaskan pada Subbab~\ref{sec:pembersihan}.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.8\textwidth]{gambar/keseimbangan_label}
-\caption[Proporsi sarkas dan bukan sarkas]{Proporsi sarkas dan bukan sarkas di setiap tahap persiapan data. ``Setelah dibersihkan'' adalah data setelah comment kosong, pasangan kembar, pasangan dengan label bertentangan, dan potongan kalimat sisa ``/s'' dibuang, seperti dijelaskan pada Subbab~\ref{sec:pembersihan}.}
+\caption{Proporsi sarkas dan bukan sarkas di setiap tahap persiapan data.}
 \label{fig:keseimbangan}
 \end{figure}
 
