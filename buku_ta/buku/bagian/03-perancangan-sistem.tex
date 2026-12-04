@@ -1,4 +1,4 @@
-\chapter{PERANCANGAN SISTEM}
+\chapter{METODOLOGI}
 \label{bab:perancangan}
 
 \section{Gambaran Umum Sistem}
@@ -9,25 +9,51 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 \centering
 \begin{singlespace}
 \begin{tikzpicture}[
-  langkah/.style={rectangle, rounded corners=2pt, draw=black, thick, fill=gray!8,
-                  text width=3.7cm, minimum height=1.55cm, align=center, inner sep=3pt, font=\footnotesize,
-                  execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  panah/.style={-{Stealth[length=2mm]}, thick}]
-% baris 1: kiri ke kanan
-\node[langkah] (s1) at (0,0)     {\textbf{1. Data mentah SARC}\\1.010.826 pasangan};
-\node[langkah] (s2) at (4.6,0)   {\textbf{2. Prapemrosesan}\\tersisa 1.000.864 pasangan};
-\node[langkah] (s3) at (9.2,0)   {\textbf{3. Pembagian data}\\latih 800.788, validasi 100.103, uji 99.973};
-% baris 2: kanan ke kiri
-\node[langkah] (s4) at (9.2,-2.3) {\textbf{4. Tokenisasi}\\paling panjang 256 token};
-\node[langkah] (s5) at (4.6,-2.3) {\textbf{5. 24 konfigurasi}\\2 model $\times$ 3 input $\times$ 4 level};
-\node[langkah] (s6) at (0,-2.3)   {\textbf{6. Training fase 1}\\144 run, learning rate dipilih lalu dikunci};
-% baris 3: kiri ke kanan
-\node[langkah] (s7) at (0,-4.6)   {\textbf{7. Training fase 2}\\48 run dengan seed baru};
-\node[langkah] (s8) at (4.6,-4.6) {\textbf{8. Evaluasi data uji}\\120 run final dan uji statistik};
-\node[langkah] (s9) at (9.2,-4.6) {\textbf{9. Analisis}\\menjawab empat rumusan masalah};
-\draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3); \draw[panah] (s3) -- (s4);
-\draw[panah] (s4) -- (s5); \draw[panah] (s5) -- (s6); \draw[panah] (s6) -- (s7);
-\draw[panah] (s7) -- (s8); \draw[panah] (s8) -- (s9);
+  dasar/.style={draw=black, thick, fill=gray!8, align=center, font=\footnotesize, inner sep=3pt,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  proses/.style={dasar, rectangle, text width=3.3cm, minimum height=1.35cm},
+  io/.style={dasar, trapezium, trapezium left angle=72, trapezium right angle=108, trapezium stretches body,
+             text width=2.9cm, minimum height=1.35cm},
+  simpan/.style={dasar, cylinder, shape border rotate=90, aspect=0.18, text width=3.0cm, minimum height=1.6cm},
+  putusan/.style={dasar, diamond, aspect=1.9, text width=2.6cm, inner sep=1pt},
+  ujung/.style={dasar, rounded rectangle, minimum width=2.2cm, minimum height=0.8cm, fill=gray!25},
+  panah/.style={-{Stealth[length=2mm]}, thick},
+  ket/.style={font=\scriptsize}]
+\node[ujung]   (mulai) at (0,1.75)    {Mulai};
+\node[io]      (s1) at (0,0)      {\textbf{1. Data mentah SARC}\\1.010.826 pasangan};
+\node[proses]  (s2) at (4.7,0)    {\textbf{2. Prapemrosesan}\\tersisa 1.000.864 pasangan};
+\node[simpan]  (s3) at (9.4,0)    {\textbf{3. Pembagian data}\\latih 800.788, validasi 100.103, uji 99.973};
+\node[proses]  (s4) at (9.4,-2.5) {\textbf{4. Tokenisasi}\\paling panjang 256 token};
+\node[proses]  (s5) at (4.7,-2.5) {\textbf{5. 24 konfigurasi}\\2 model $\times$ 3 input $\times$ 4 level};
+\node[proses]  (s6) at (0,-2.5)   {\textbf{6. Training fase 1}\\144 run: 2 learning rate $\times$ 3 seed};
+\node[putusan, text width=2.2cm, aspect=2.1] (d)  at (0,-5.3)   {Macro-F1 validasi kandidat kecil lebih tinggi?};
+\node[proses, text width=2.5cm, minimum height=0.85cm] (lk) at (5.1,-4.6) {pakai kandidat kecil};
+\node[proses, text width=2.5cm, minimum height=0.85cm] (lb) at (5.1,-6.0) {pakai kandidat besar};
+\node[proses]  (s7) at (9.4,-5.3) {\textbf{7. Training fase 2}\\learning rate dikunci, 48 run dengan seed baru};
+\node[proses]  (s8) at (9.4,-8.1) {\textbf{8. Evaluasi data uji}\\120 run final dan uji statistik};
+\node[io]      (s9) at (4.7,-8.1) {\textbf{9. Hasil dan analisis}\\jawaban empat rumusan masalah};
+\node[ujung]   (selesai) at (0,-8.1) {Selesai};
+\draw[panah] (mulai) -- (s1); \draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3); \draw[panah] (s3) -- (s4);
+\draw[panah] (s4) -- (s5); \draw[panah] (s5) -- (s6); \draw[panah] (s6) -- (d);
+\draw[thick] (d.east) -- ++(0.35,0) coordinate (cab);
+\draw[panah] (cab) |- node[ket, pos=0.75, above] {Ya} (lk.west);
+\draw[panah] (cab) |- node[ket, pos=0.75, below] {Tidak} (lb.west);
+\draw[panah] (lk.east) -| ([xshift=-6mm]s7.west) -- (s7.west);
+\draw[panah] (lb.east) -| ([xshift=-6mm]s7.west) -- (s7.west);
+\draw[panah] (s7) -- (s8); \draw[panah] (s8) -- (s9); \draw[panah] (s9) -- (selesai);
+% keterangan simbol, dua baris di tengah
+\begin{scope}[yshift=-9.75cm]
+\node[ujung, minimum width=0.8cm, minimum height=0.4cm] at (0.75,0) {};
+\node[ket, anchor=west] at (1.25,0) {mulai/selesai};
+\node[io, text width=0.45cm, minimum height=0.4cm] at (3.95,0) {};
+\node[ket, anchor=west] at (4.5,0) {data masuk/hasil};
+\node[proses, text width=0.45cm, minimum height=0.4cm] at (7.55,0) {};
+\node[ket, anchor=west] at (8.0,0) {proses};
+\node[putusan, text width=0.25cm, aspect=1.7] at (2.6,-0.65) {};
+\node[ket, anchor=west] at (3.05,-0.65) {keputusan};
+\node[simpan, text width=0.4cm, minimum height=0.5cm] at (5.35,-0.65) {};
+\node[ket, anchor=west] at (5.75,-0.65) {data tersimpan};
+\end{scope}
 \end{tikzpicture}
 \end{singlespace}
 \caption{Alur penelitian dari data mentah sampai analisis.}
@@ -42,7 +68,7 @@ Faktor yang dibandingkan ada tiga, yaitu model, strategi input, dan level pembek
 \end{itemize}
 Level pembekuan menunjukkan berapa layer teratas yang dilatih, yaitu semua layer, 6, 3, atau 0.
 
-Kombinasi ketiganya menghasilkan 24 konfigurasi ($2 \times 3 \times 4$). Setiap konfigurasi dilatih beberapa kali, dan satu kali training disebut satu run. Data (langkah 1) dijelaskan pada Subbab~\ref{sec:dataset}, persiapan data (langkah 2--4) pada Subbab~\ref{sec:prapemrosesan}, konfigurasi (langkah 5) pada Subbab~\ref{sec:model}, training dan pengujian (langkah 6--8) pada Subbab~\ref{sec:training}, dan hasilnya (langkah 9) pada Bab~\ref{bab:hasil}.
+Kombinasi ketiganya menghasilkan 24 konfigurasi ($2 \times 3 \times 4$). Setiap konfigurasi dilatih beberapa kali, dan satu kali training disebut satu run. Simbol pada Gambar~\ref{fig:alur-penelitian} mengikuti bentuk diagram alir yang umum: jajar genjang untuk data masuk dan hasil, persegi panjang untuk proses, tabung untuk data yang disimpan, dan belah ketupat untuk keputusan. Satu-satunya keputusan dalam alur ini adalah pemilihan learning rate setelah fase 1. Untuk setiap konfigurasi, dipakai kandidat dengan rata-rata macro-F1 validasi yang lebih tinggi, seperti dijelaskan pada Subbab~\ref{sec:pilih-lr}. Data (langkah 1) dijelaskan pada Subbab~\ref{sec:dataset}, persiapan data (langkah 2--4) pada Subbab~\ref{sec:prapemrosesan}, konfigurasi (langkah 5) pada Subbab~\ref{sec:model}, training dan pengujian (langkah 6--8) pada Subbab~\ref{sec:training}, dan hasilnya (langkah 9) pada Bab~\ref{bab:hasil}.
 
 \section{Dataset SARC dan Eksplorasi Data}
 \label{sec:dataset}
