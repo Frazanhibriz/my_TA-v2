@@ -29,12 +29,12 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 \node[simpan, below=of s2] (s3) {\textbf{3. Pembagian data}\\latih, validasi, uji};
 \node[proses, below=of s3] (s4) {\textbf{4. Tokenisasi}\\teks diubah menjadi token};
 % tahap B
-\node[proses] (s5) at ([xshift=4.55cm]s1) {\textbf{5. Pilot}\\menetapkan 3 epoch};
+\node[proses] (s5) at ([xshift=4.75cm]s1) {\textbf{5. Pilot}\\menetapkan 3 epoch};
 \node[proses, below=of s5] (s6) {\textbf{6. Training fase 1}\\2 learning rate, 3 seed};
 \node[proses, below=of s6] (s7) {\textbf{7. Pilih learning rate}\\skor validasi tertinggi, lalu disimpan};
 \node[proses, below=of s7] (s8) {\textbf{8. Training fase 2}\\2 seed baru};
 % tahap C
-\node[putusan] (d) at ([xshift=4.55cm]s5.north |- s6) {Learning rate terpilih sudah disimpan permanen?};
+\node[putusan] (d) at ([xshift=5.4cm]s5.north |- s6) {Learning rate terpilih sudah disimpan permanen?};
 \node[proses, below=8mm of d] (s9) {\textbf{9. Evaluasi data uji}\\skor dan uji statistik};
 \node[io,     below=of s9] (s10) {\textbf{10. Hasil}\\jawaban rumusan masalah};
 \node[ujung,  below=of s10] (selesai) {Selesai};
@@ -50,9 +50,11 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 \node[judul] at (tc.north) {C. Pengujian};
 % panah
 \draw[panah] (mulai) -- (s1); \draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3); \draw[panah] (s3) -- (s4);
-\draw[panah] (s4.east) -- ++(0.35,0) |- (s5.west);
+\path (ta.east) -- (tb.west) coordinate[midway] (gab);
+\draw[panah] (s4.east) -- (s4.east -| gab) |- (s5.west);
 \draw[panah] (s5) -- (s6); \draw[panah] (s6) -- (s7); \draw[panah] (s7) -- (s8);
-\draw[panah] (s8.east) -- ++(0.35,0) |- (d.west);
+\path (tb.east) -- (tc.west) coordinate[midway] (gbc);
+\draw[panah] (s8.east) -- (s8.east -| gbc) |- (d.west);
 \draw[panah] (d.north) -- node[ket, right] {Tidak} (henti.south);
 \draw[panah] (d.south) -- node[ket, right] {Ya} (s9.north);
 \draw[panah] (s9) -- (s10); \draw[panah] (s10) -- (selesai);
