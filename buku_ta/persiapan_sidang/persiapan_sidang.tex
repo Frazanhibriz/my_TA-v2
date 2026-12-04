@@ -287,12 +287,12 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \end{tanya}
 
 %==============================================================
-\begin{tanyarawan}{Mengapa hanya ada satu belah ketupat (keputusan) di diagram alir?}
-\inti Karena satu-satunya keputusan dalam alur adalah memilih learning rate setelah fase 1: untuk setiap konfigurasi, dipakai kandidat dengan rata-rata macro-F1 validasi lebih tinggi. Langkah lain berjalan tetap tanpa percabangan.
+\begin{tanyarawan}{Apa saja keputusan pada diagram alir Gambar 3.1, dan apa buktinya?}
+\inti Ada tiga. (A) Jumlah epoch: aturan tertulis memakai 4 epoch jika perkiraan dari pilot paling lama 145 jam; perkiraannya 216,7 jam, jadi 3 epoch. (B) Learning rate: per konfigurasi dipakai kandidat dengan rata-rata macro-F1 validasi lebih tinggi, lalu dikunci di \path{final_configs.csv}. (C) Data uji baru dibuka jika konfigurasi final sudah di-commit dan tidak berubah; jika belum, notebook evaluasi berhenti dengan error.
 
-\jelas ``Kandidat kecil'' adalah $2 \times 10^{-5}$ (atau $10^{-4}$ pada level 0), dan ``kandidat besar'' $3 \times 10^{-5}$ (atau $10^{-3}$).
+\jelas ``Kandidat kecil'' adalah $2 \times 10^{-5}$ (atau $10^{-4}$ pada level 0), ``kandidat besar'' $3 \times 10^{-5}$ (atau $10^{-3}$).
 
-\bukti Gambar 3.1, Subbab 3.5.2.
+\bukti (A) \path{keputusan_epoch.json}, notebook 08 bagian 4 (diputuskan 4 November 2026). (B) notebook 08 bagian 5 dan 8. (C) notebook 09 bagian 1, commit \texttt{876afcec}.
 \end{tanyarawan}
 
 \subbab{3.2}{Dataset SARC dan Eksplorasi Data}
