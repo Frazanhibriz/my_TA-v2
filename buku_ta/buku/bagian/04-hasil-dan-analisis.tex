@@ -95,11 +95,11 @@ Jumlah & & 250 & 182,7 \\
 \label{tab:jumlah-run}
 \end{table}
 
-Skor pada bab ini adalah skor data uji, kecuali disebutkan lain. Angka seperti $78{,}08 \pm 0{,}03$ berarti rata-rata lima seed 78,08 dengan simpangan baku 0,03. Selisih dua skor ditulis dalam poin. Istilah ``lebih tinggi'' dan ``setara'' dalam pembahasan hasil uji mengikuti aturan keputusan pada Subbab~\ref{sec:rancang-uji}.
+Semua skor yang dilaporkan adalah skor data uji, kecuali disebutkan lain. Angka seperti $78{,}08 \pm 0{,}03$ berarti rata-rata lima seed 78,08 dengan simpangan baku 0,03. Selisih dua skor ditulis dalam poin. Istilah ``lebih tinggi'' dan ``setara'' dalam pembahasan hasil uji mengikuti aturan keputusan pada Subbab~\ref{sec:rancang-uji}.
 
 \section{Hasil Percobaan}
 \label{sec:hasil}
-Subbab ini menyajikan skor dan biaya komputasi ke-24 konfigurasi. Hasil uji statistik dan pembahasannya ada pada Subbab~\ref{sec:analisis}, sehingga selisih pada subbab ini belum berarti berbeda atau setara.
+Skor dan biaya komputasi ke-24 konfigurasi dilaporkan lebih dulu tanpa uji statistik. Karena itu, selisih yang terlihat di sini belum berarti berbeda atau setara. Hasil uji dan pembahasannya ada pada Subbab~\ref{sec:analisis}.
 
 \subsection{Skor Data Uji}
 \label{sec:skor-uji}
@@ -1065,7 +1065,7 @@ Keduanya sekaligus & 38 & 8 & 5 & 6 \\
 Jadi, arah ke-40 perbandingan yang tidak setara tidak berubah oleh pemeriksaan learning rate, sisa ``/s'', dan baris data uji yang dipertanyakan. Dengan koreksi yang lebih ketat, keputusan lebih baik yang hilang hanya yang selisihnya paling besar 0,28 poin. Yang tidak tetap adalah arah selisih pada perbandingan yang setara. Pemeriksaan ini masih terbatas pada data SARC, training 3 epoch, dan dua kandidat learning rate untuk setiap level.
 
 \subsection{Analisis Eksploratif}
-Bagian ini melihat pada data uji seperti apa parent comment paling banyak menaikkan skor. Analisis ini sudah direncanakan sebelum skor data uji dihitung, tetapi tidak diuji secara statistik dan tidak masuk koreksi Holm, sehingga angkanya hanya gambaran.
+Kenaikan skor karena parent comment juga dilihat per kelompok data uji, untuk mengetahui jenis comment yang paling terbantu. Analisis ini sudah direncanakan sebelum skor data uji dihitung, tetapi tidak diuji secara statistik dan tidak masuk koreksi Holm, sehingga angkanya hanya gambaran.
 
 Data uji dibagi dengan dua cara. Pertama, menurut panjang comment, yaitu 1--3 kata, 4--10 kata, dan lebih dari 10 kata. Kedua, comment berulang dengan label berbeda, yaitu comment yang muncul dua kali atau lebih di data uji menurut kunci pembanding pada Subbab~\ref{sec:pembersihan}, dengan sebagian berlabel sarkas dan sebagian tidak. Ada 517 comment seperti ini, dengan 2.700 baris. Kelompok ini bertumpang tindih dengan kelompok panjang comment. Untuk setiap kelompok, macro-F1 dihitung ulang dari prediksi 120 run, lalu skor early dan late fusion dikurangi skor comment saja. Hasilnya ditunjukkan pada Tabel~\ref{tab:subkelompok} dan Gambar~\ref{fig:subkelompok}.
 

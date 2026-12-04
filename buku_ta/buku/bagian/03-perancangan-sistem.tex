@@ -98,7 +98,7 @@ Faktor ketiga adalah level pembekuan, yaitu berapa layer teratas yang ikut dilat
 
 \section{Dataset SARC dan Eksplorasi Data}
 \label{sec:dataset}
-Subbab ini menjelaskan asal data, kualitasnya, dan isinya. Eksplorasi memakai seluruh data, termasuk yang kemudian menjadi data uji. Temuannya ikut menjadi pertimbangan rancangan, tetapi tidak dijadikan fitur model. Learning rate tetap dipilih hanya dari data validasi.
+Sebelum dipakai, data SARC diperiksa kualitasnya dan dieksplorasi untuk mencari ciri yang membedakan comment sarkas dan bukan sarkas. Eksplorasi memakai seluruh data, termasuk yang kemudian menjadi data uji. Temuannya hanya dipakai sebagai pertimbangan rancangan dan tidak dijadikan fitur model. Learning rate tetap dipilih hanya dari data validasi.
 
 \subsection{Sumber dan Kualitas Data}
 \label{sec:sumber-data}
@@ -210,7 +210,7 @@ Kolom \texttt{ups} bernilai di bawah $-1$ & 41.127 & 4,069 \\
 
 \subsection{Karakteristik Teks}
 \label{sec:karakteristik-teks}
-Di bagian ini comment sarkas dan bukan sarkas dibandingkan dari panjangnya, subreddit asalnya, skor, hari posting, dan kata yang dipakai. Tujuannya mencari tahu apakah salah satu ciri itu sudah cukup untuk membedakan keduanya. Panjang comment dihitung dari data mentah, sedangkan ciri lainnya dari 1.000.864 pasangan yang sudah dibersihkan pada Subbab~\ref{sec:prapemrosesan}.
+Comment sarkas dan bukan sarkas dibandingkan dari panjangnya, subreddit asalnya, skor, hari posting, dan kata yang dipakai. Tujuannya mencari tahu apakah salah satu ciri itu sudah cukup untuk membedakan keduanya. Panjang comment dihitung dari data mentah, sedangkan ciri lainnya dari 1.000.864 pasangan yang sudah dibersihkan pada Subbab~\ref{sec:prapemrosesan}.
 
 Dilihat dari rata-rata dan mediannya, panjang comment sarkas dan bukan sarkas hampir sama, seperti pada Tabel~\ref{tab:panjang-teks}. Perbedaannya baru terlihat dari sebarannya pada Gambar~\ref{fig:panjang-comment}. Comment 1--3 kata lebih banyak pada bukan sarkas (18,6\% dibanding 11,7\%), sedangkan comment 4--15 kata lebih banyak pada sarkas (70,3\% dibanding 60,4\%). Walaupun begitu, comment sarkas dan bukan sarkas tetap ada di semua kelompok panjang, sehingga panjang comment belum bisa dipakai untuk membedakannya.
 
@@ -337,7 +337,7 @@ Sarkas jika memuat yeah, right, sure, obviously, totally, atau clearly & 10,51 &
 
 \subsection{Hubungan Comment dan Parent Comment}
 \label{sec:hubungan-parent}
-Sarkasme kadang baru terasa setelah komentar yang dibalas ikut dibaca. Karena itu, hubungan comment dengan parent comment dibandingkan dari panjangnya, kata yang sama, dan sentimennya. Semua angka di bagian ini dihitung dari 1.000.864 pasangan bersih.
+Sarkasme kadang baru terasa setelah komentar yang dibalas ikut dibaca. Karena itu, hubungan comment dengan parent comment dibandingkan dari panjangnya, kata yang sama, dan sentimennya. Perbandingan ini memakai seluruh 1.000.864 pasangan bersih.
 
 Sentimen dihitung dengan VADER~\cite{hutto2014vader}, alat berbasis kamus dan aturan yang dibuat untuk teks media sosial. VADER menjumlahkan skor setiap kata, menyesuaikannya dengan aturan, lalu mengubahnya ke rentang $-1$ (paling negatif) sampai $+1$ (paling positif). Skor 0,05 ke atas biasanya dianggap positif, $-0{,}05$ ke bawah dianggap negatif, dan di antaranya netral\footnote{README resmi VADER, bagian \textit{About the Scoring}, \url{https://github.com/cjhutto/vaderSentiment}, diakses 30 November 2026.}. Contoh skor dari VADER versi 3.3.2 ada di Tabel~\ref{tab:vader}. Huruf kapital dan tanda seru membuat skor lebih kuat, dan kata ingkar membaliknya. Yang dinilai VADER hanya kata-katanya. ``You're super smart'' mendapat skor positif, padahal di data berlabel sarkas. Maka dari itu, VADER di sini hanya dipakai untuk melihat nada kalimat.
 
@@ -394,7 +394,7 @@ Hasil eksplorasi ini dipakai untuk menentukan tiga hal. Pertama, hubungan commen
 
 \section{Persiapan Data: Prapemrosesan, Pembagian, dan Tokenisasi}
 \label{sec:prapemrosesan}
-Sebelum dipakai model, teks dibersihkan dan baris bermasalah dibuang. Data yang tersisa dibagi menjadi data latih, validasi, dan uji, lalu diubah menjadi token.
+Data mentah belum bisa langsung dipakai model. Teksnya perlu dibersihkan, dan baris yang bermasalah perlu dibuang. Data yang tersisa kemudian dibagi menjadi data latih, validasi, dan uji, lalu diubah menjadi token yang bisa dibaca model.
 
 \subsection{Prapemrosesan Data}
 \label{sec:pembersihan}
@@ -678,7 +678,7 @@ Hasil tokenisasi kemudian dicek. Tidak ada input yang lebih dari 256 token. Pada
 
 \section{Model, Strategi Input, dan Pembekuan Layer}
 \label{sec:model}
-Setiap konfigurasi adalah kombinasi satu model, satu strategi input, dan satu level pembekuan.
+Setiap konfigurasi adalah kombinasi satu model, satu strategi input, dan satu level pembekuan. Ketiganya menentukan teks yang dibaca model dan bagian model yang ikut dilatih. Karena itu, skor dan biaya setiap konfigurasi bisa berbeda.
 
 \subsection{Model}
 \label{sec:arsitektur}
@@ -902,7 +902,7 @@ Angka pada Tabel~\ref{tab:param-latih} cocok dengan catatan training, kecuali Ro
 
 \section{Pengaturan Training dan Rancangan Pengujian}
 \label{sec:training}
-Subbab ini menjelaskan cara model dilatih, cara learning rate dan seed ditentukan, dan cara hasilnya dibandingkan.
+Ke-24 konfigurasi dilatih dengan pengaturan yang sama, kecuali learning rate yang dipilih untuk setiap konfigurasi. Setiap konfigurasi dilatih dengan lima seed agar hasilnya tidak bergantung pada satu kali training. Hasilnya kemudian dibandingkan dengan uji statistik pada data uji.
 
 \subsection{Pengaturan Training}
 \label{sec:atur-training}
