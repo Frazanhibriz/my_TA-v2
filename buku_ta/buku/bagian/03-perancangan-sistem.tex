@@ -16,7 +16,7 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
   io/.style={dasar, trapezium, trapezium left angle=76, trapezium right angle=104, trapezium stretches body,
              text width=2.9cm, minimum height=0.95cm},
   simpan/.style={dasar, cylinder, shape border rotate=90, aspect=0.13, text width=3.2cm, minimum height=1.15cm},
-  putusan/.style={dasar, diamond, aspect=1.6, text width=2.0cm, inner sep=0pt},
+  putusan/.style={dasar, diamond, aspect=1.5, text width=2.3cm, inner sep=0pt},
   ujung/.style={dasar, rounded rectangle, minimum width=2.0cm, minimum height=0.6cm, fill=gray!25},
   panah/.style={-{Stealth[length=2mm]}, thick},
   ket/.style={font=\scriptsize},
@@ -31,10 +31,10 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 % tahap B
 \node[proses] (s5) at ([xshift=4.55cm]s1) {\textbf{5. Pilot}\\menetapkan 3 epoch};
 \node[proses, below=of s5] (s6) {\textbf{6. Training fase 1}\\2 learning rate, 3 seed};
-\node[proses, below=of s6] (s7) {\textbf{7. Pilih learning rate}\\skor validasi tertinggi};
+\node[proses, below=of s6] (s7) {\textbf{7. Pilih learning rate}\\skor validasi tertinggi, lalu disimpan};
 \node[proses, below=of s7] (s8) {\textbf{8. Training fase 2}\\2 seed baru};
 % tahap C
-\node[putusan] (d) at ([xshift=4.55cm]s5.north |- s6) {Pilihan sudah dikunci?};
+\node[putusan] (d) at ([xshift=4.55cm]s5.north |- s6) {Learning rate terpilih sudah disimpan permanen?};
 \node[proses, below=8mm of d] (s9) {\textbf{9. Evaluasi data uji}\\skor dan uji statistik};
 \node[io,     below=of s9] (s10) {\textbf{10. Hasil}\\jawaban rumusan masalah};
 \node[ujung,  below=of s10] (selesai) {Selesai};
@@ -84,7 +84,7 @@ Tahap A mengubah data mentah menjadi data yang siap dibaca model. Data mentah SA
 
 Tahap B melatih 24 konfigurasi, yaitu kombinasi 2 model, 3 strategi input, dan 4 level pembekuan. Pilot dengan data kecil dijalankan lebih dulu untuk memeriksa kode dan memperkirakan lama training, dan dari perkiraan itu ditetapkan 3 epoch. Pada training fase 1, setiap konfigurasi dilatih dengan dua kandidat learning rate dan tiga seed. Learning rate yang skor validasinya lebih tinggi dipilih, lalu dipakai lagi pada training fase 2 dengan dua seed baru, sehingga setiap konfigurasi punya lima run. Konfigurasi dijelaskan pada Subbab~\ref{sec:model}, dan training pada Subbab~\ref{sec:training}.
 
-Tahap C menilai model dengan data uji. Sebelum data uji dibuka, ada satu pemeriksaan, yaitu apakah pilihan learning rate sudah dikunci di git dan tidak berubah. Jika belum, proses berhenti dan data uji tidak dibuka. Jika sudah, 120 run final dinilai dengan data uji dan hasilnya diuji secara statistik untuk menjawab rumusan masalah. Cara pengujiannya dijelaskan pada Subbab~\ref{sec:rancang-uji}, dan hasilnya pada Bab~\ref{bab:hasil}.
+Tahap C menilai model dengan data uji. Sebelum data uji dibuka, ada satu pemeriksaan, yaitu apakah daftar learning rate terpilih dari langkah 7 sudah disimpan permanen dan tidak diubah lagi. Daftar ini disimpan di berkas \texttt{final\_configs.csv} dan dicatat di git, sehingga tanggal penyimpanannya tercatat dan setiap perubahan akan terlihat. Pemeriksaan ini memastikan bahwa pilihan learning rate hanya berasal dari data validasi dan tidak bisa diubah setelah skor data uji terlihat. Jika belum disimpan atau isinya sudah berubah, proses berhenti dan data uji tidak dibuka. Jika sudah, 120 run final dinilai dengan data uji dan hasilnya diuji secara statistik untuk menjawab rumusan masalah. Cara pengujiannya dijelaskan pada Subbab~\ref{sec:rancang-uji}, dan hasilnya pada Bab~\ref{bab:hasil}.
 
 Tiga faktor yang dibandingkan pada tahap B perlu dijelaskan sejak awal. Faktor pertama adalah model, yaitu RoBERTa dan DistilBERT. Faktor kedua adalah strategi input, yang menentukan teks apa yang dibaca model dan bagaimana cara membacanya:
 \begin{itemize}
