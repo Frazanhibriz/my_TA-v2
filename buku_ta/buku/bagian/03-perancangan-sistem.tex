@@ -5,55 +5,56 @@
 \label{sec:gambaran-sistem}
 Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah comment di Reddit bersifat sarkas atau tidak. Alurnya ditunjukkan pada Gambar~\ref{fig:alur-penelitian}.
 
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
 \begin{singlespace}
 \begin{tikzpicture}[
-  dasar/.style={draw=black, thick, fill=gray!8, align=center, font=\footnotesize, inner sep=3pt,
+  node distance=5mm,
+  dasar/.style={draw=black, thick, fill=gray!8, align=center, font=\footnotesize, inner sep=2pt,
                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  proses/.style={dasar, rectangle, text width=3.3cm, minimum height=1.35cm},
-  io/.style={dasar, trapezium, trapezium left angle=72, trapezium right angle=108, trapezium stretches body,
-             text width=2.9cm, minimum height=1.35cm},
-  simpan/.style={dasar, cylinder, shape border rotate=90, aspect=0.18, text width=3.0cm, minimum height=1.6cm},
-  putusan/.style={dasar, diamond, aspect=1.9, text width=2.6cm, inner sep=1pt},
-  ujung/.style={dasar, rounded rectangle, minimum width=2.2cm, minimum height=0.8cm, fill=gray!25},
+  proses/.style={dasar, rectangle, text width=4.5cm, minimum height=1.05cm},
+  io/.style={dasar, trapezium, trapezium left angle=78, trapezium right angle=102, trapezium stretches body,
+             text width=4.1cm, minimum height=1.05cm},
+  simpan/.style={dasar, cylinder, shape border rotate=90, aspect=0.12, text width=4.4cm, minimum height=1.25cm},
+  putusan/.style={dasar, diamond, aspect=2.6, text width=3.0cm, inner sep=0pt},
+  ujung/.style={dasar, rounded rectangle, minimum width=2.4cm, minimum height=0.65cm, fill=gray!25},
   panah/.style={-{Stealth[length=2mm]}, thick},
   ket/.style={font=\scriptsize}]
-\node[ujung]   (mulai) at (0,1.75)    {Mulai};
-\node[io]      (s1) at (0,0)      {\textbf{1. Data mentah SARC}\\1.010.826 pasangan};
-\node[proses]  (s2) at (4.7,0)    {\textbf{2. Prapemrosesan}\\tersisa 1.000.864 pasangan};
-\node[simpan]  (s3) at (9.4,0)    {\textbf{3. Pembagian data}\\latih 800.788, validasi 100.103, uji 99.973};
-\node[proses]  (s4) at (9.4,-2.5) {\textbf{4. Tokenisasi}\\paling panjang 256 token};
-\node[proses]  (s5) at (4.7,-2.5) {\textbf{5. 24 konfigurasi}\\2 model $\times$ 3 input $\times$ 4 level};
-\node[proses]  (s6) at (0,-2.5)   {\textbf{6. Training fase 1}\\144 run: 2 learning rate $\times$ 3 seed};
-\node[putusan, text width=2.2cm, aspect=2.1] (d)  at (0,-5.3)   {Macro-F1 validasi kandidat kecil lebih tinggi?};
-\node[proses, text width=2.5cm, minimum height=0.85cm] (lk) at (5.1,-4.6) {pakai kandidat kecil};
-\node[proses, text width=2.5cm, minimum height=0.85cm] (lb) at (5.1,-6.0) {pakai kandidat besar};
-\node[proses]  (s7) at (9.4,-5.3) {\textbf{7. Training fase 2}\\learning rate dikunci, 48 run dengan seed baru};
-\node[proses]  (s8) at (9.4,-8.1) {\textbf{8. Evaluasi data uji}\\120 run final dan uji statistik};
-\node[io]      (s9) at (4.7,-8.1) {\textbf{9. Hasil dan analisis}\\jawaban empat rumusan masalah};
-\node[ujung]   (selesai) at (0,-8.1) {Selesai};
-\draw[panah] (mulai) -- (s1); \draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3); \draw[panah] (s3) -- (s4);
-\draw[panah] (s4) -- (s5); \draw[panah] (s5) -- (s6); \draw[panah] (s6) -- (d);
-\draw[thick] (d.east) -- ++(0.35,0) coordinate (cab);
-\draw[panah] (cab) |- node[ket, pos=0.75, above] {Ya} (lk.west);
-\draw[panah] (cab) |- node[ket, pos=0.75, below] {Tidak} (lb.west);
-\draw[panah] (lk.east) -| ([xshift=-6mm]s7.west) -- (s7.west);
-\draw[panah] (lb.east) -| ([xshift=-6mm]s7.west) -- (s7.west);
+\node[ujung]  (mulai) {Mulai};
+\node[io,     below=of mulai] (s1) {\textbf{1. Data mentah SARC}\\1.010.826 pasangan};
+\node[proses, below=of s1] (s2) {\textbf{2. Prapemrosesan}\\tersisa 1.000.864 pasangan};
+\node[simpan, below=of s2] (s3) {\textbf{3. Pembagian data}\\latih 800.788, validasi 100.103,\\uji 99.973};
+\node[proses, below=of s3] (s4) {\textbf{4. Tokenisasi}\\paling panjang 256 token};
+\node[proses, below=of s4] (s5) {\textbf{5. Susun 24 konfigurasi}\\2 model $\times$ 3 input $\times$ 4 level};
+\node[proses] (s6) at ([xshift=6.9cm]mulai.south |- s1) {\textbf{6. Training fase 1}\\144 run (2 learning rate, 3 seed)};
+\node[putusan, below=of s6] (d) {Macro-F1 validasi kandidat kecil lebih tinggi?};
+\node[proses, below=9mm of d] (s7) {\textbf{7. Training fase 2}\\learning rate dikunci, 48 run};
+\node[proses, below=of s7] (s8) {\textbf{8. Evaluasi data uji}\\120 run final, uji statistik};
+\node[io,     below=of s8] (s9) {\textbf{9. Hasil dan analisis}\\jawaban rumusan masalah};
+\node[ujung,  below=of s9] (selesai) {Selesai};
+\draw[panah] (mulai) -- (s1); \draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3);
+\draw[panah] (s3) -- (s4); \draw[panah] (s4) -- (s5);
+\draw[panah] (s5.east) -- ++(0.95,0) |- (s6.west);
+\draw[panah] (s6) -- (d);
+\draw[panah] (d.south) -- node[ket, right] {Ya: pakai kandidat kecil} (s7.north);
+\draw[panah] (d.east) -- node[ket, above, pos=0.5] {Tidak} ++(0.6,0) |- node[ket, right, pos=0.25, align=left] {pakai\\kandidat\\besar} (s7.east);
 \draw[panah] (s7) -- (s8); \draw[panah] (s8) -- (s9); \draw[panah] (s9) -- (selesai);
-% keterangan simbol, dua baris di tengah
-\begin{scope}[yshift=-9.75cm]
-\node[ujung, minimum width=0.8cm, minimum height=0.4cm] at (0.75,0) {};
-\node[ket, anchor=west] at (1.25,0) {mulai/selesai};
-\node[io, text width=0.45cm, minimum height=0.4cm] at (3.95,0) {};
-\node[ket, anchor=west] at (4.5,0) {data masuk/hasil};
-\node[proses, text width=0.45cm, minimum height=0.4cm] at (7.55,0) {};
-\node[ket, anchor=west] at (8.0,0) {proses};
-\node[putusan, text width=0.25cm, aspect=1.7] at (2.6,-0.65) {};
-\node[ket, anchor=west] at (3.05,-0.65) {keputusan};
-\node[simpan, text width=0.4cm, minimum height=0.5cm] at (5.35,-0.65) {};
-\node[ket, anchor=west] at (5.75,-0.65) {data tersimpan};
-\end{scope}
+\end{tikzpicture}
+
+\vspace{3mm}
+\begin{tikzpicture}[
+  dasar/.style={draw=black, thick, fill=gray!8},
+  ket/.style={font=\scriptsize, anchor=west}]
+\node[dasar, rounded rectangle, minimum width=0.8cm, minimum height=0.35cm, fill=gray!25] (k1) at (0,0) {};
+\node[ket] at (0.5,0) {mulai/selesai};
+\node[dasar, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=0.8cm, minimum height=0.35cm] at (2.9,0) {};
+\node[ket] at (3.55,0) {data masuk/hasil};
+\node[dasar, rectangle, minimum width=0.7cm, minimum height=0.35cm] at (6.5,0) {};
+\node[ket] at (7.0,0) {proses};
+\node[dasar, diamond, aspect=1.7, minimum width=0.6cm, inner sep=0pt, minimum height=0.35cm] at (8.5,0) {};
+\node[ket] at (8.95,0) {keputusan};
+\node[dasar, cylinder, shape border rotate=90, aspect=0.2, minimum width=0.5cm, minimum height=0.45cm] at (10.9,0) {};
+\node[ket] at (11.25,0) {data tersimpan};
 \end{tikzpicture}
 \end{singlespace}
 \caption{Alur penelitian dari data mentah sampai analisis.}
