@@ -10,6 +10,12 @@ Lampiran ini memuat skor data uji 192 run fase 1 dan fase 2. Seed 42--44 berasal
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|T{1.25cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.35cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\caption[Skor data uji setiap run RoBERTa]{Skor data uji setiap run RoBERTa.}\label{tab:run-roberta} \\
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endfirsthead
 \hline
 \kepala
 \textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
@@ -17,7 +23,6 @@ Lampiran ini memuat skor data uji 192 run fase 1 dan fase 2. Seed 42--44 berasal
 \endhead
 \multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
 \endfoot
-\caption[Skor data uji setiap run RoBERTa]{Skor data uji setiap run RoBERTa.}\label{tab:run-roberta}
 \endlastfoot
 \rowcolor{gray!12}
 Comment & Semua & $2 \times 10^{-5}$ & 42 & 2 & 78,35 & 78,08 & 79,12 & 76,77 & 77,93 & 78,08 \\
@@ -276,6 +281,12 @@ Late & 0 & $10^{-3}$ & 46 & 3 & 67,84 & 67,60 & 70,19 & 62,07 & 65,88 & 67,52 \\
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|T{1.25cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.35cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\caption[Skor data uji setiap run DistilBERT]{Skor data uji setiap run DistilBERT.}\label{tab:run-distilbert} \\
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endfirsthead
 \hline
 \kepala
 \textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
@@ -283,7 +294,6 @@ Late & 0 & $10^{-3}$ & 46 & 3 & 67,84 & 67,60 & 70,19 & 62,07 & 65,88 & 67,52 \\
 \endhead
 \multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
 \endfoot
-\caption[Skor data uji setiap run DistilBERT]{Skor data uji setiap run DistilBERT.}\label{tab:run-distilbert}
 \endlastfoot
 \rowcolor{gray!12}
 Comment & Semua & $2 \times 10^{-5}$ & 42 & 2 & 76,84 & 76,49 & 78,08 & 74,17 & 76,08 & 76,49 \\
@@ -549,6 +559,12 @@ Lampiran ini memuat biaya komputasi 192 run yang sama. Baris abu-abu adalah lear
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|T{1.9cm}|T{1.4cm}|T{1.9cm}|T{1.3cm}|T{2.3cm}|T{2.2cm}|T{1.9cm}|}
+\caption[Biaya komputasi setiap run RoBERTa]{Biaya komputasi setiap run RoBERTa.}\label{tab:biaya-run-roberta} \\
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Waktu training (menit/epoch)} & \textbf{Memori GPU (GB)} & \textbf{Latensi (ms)} \\
+\hline
+\endfirsthead
 \hline
 \kepala
 \textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Waktu training (menit/epoch)} & \textbf{Memori GPU (GB)} & \textbf{Latensi (ms)} \\
@@ -556,7 +572,6 @@ Lampiran ini memuat biaya komputasi 192 run yang sama. Baris abu-abu adalah lear
 \endhead
 \multicolumn{7}{r}{\textit{bersambung ke halaman berikutnya}} \\
 \endfoot
-\caption[Biaya komputasi setiap run RoBERTa]{Biaya komputasi setiap run RoBERTa.}\label{tab:biaya-run-roberta}
 \endlastfoot
 \rowcolor{gray!12}
 Comment & Semua & $2 \times 10^{-5}$ & 42 & 25,47 & 5,09 & 16,17 \\
@@ -815,6 +830,12 @@ Late & 0 & $10^{-3}$ & 46 & 17,51 & 0,76 & 31,75 \\
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|T{1.9cm}|T{1.4cm}|T{1.9cm}|T{1.3cm}|T{2.3cm}|T{2.2cm}|T{1.9cm}|}
+\caption[Biaya komputasi setiap run DistilBERT]{Biaya komputasi setiap run DistilBERT.}\label{tab:biaya-run-distilbert} \\
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Waktu training (menit/epoch)} & \textbf{Memori GPU (GB)} & \textbf{Latensi (ms)} \\
+\hline
+\endfirsthead
 \hline
 \kepala
 \textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Waktu training (menit/epoch)} & \textbf{Memori GPU (GB)} & \textbf{Latensi (ms)} \\
@@ -822,7 +843,6 @@ Late & 0 & $10^{-3}$ & 46 & 17,51 & 0,76 & 31,75 \\
 \endhead
 \multicolumn{7}{r}{\textit{bersambung ke halaman berikutnya}} \\
 \endfoot
-\caption[Biaya komputasi setiap run DistilBERT]{Biaya komputasi setiap run DistilBERT.}\label{tab:biaya-run-distilbert}
 \endlastfoot
 \rowcolor{gray!12}
 Comment & Semua & $2 \times 10^{-5}$ & 42 & 13,00 & 2,63 & 8,10 \\
@@ -1088,6 +1108,12 @@ Lampiran ini memuat 58 run pembanding pada Tabel~\ref{tab:jumlah-run}. Skornya d
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|T{1.25cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.35cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\caption[Skor data uji run pembanding level 0 RoBERTa]{Skor data uji run pembanding level 0 RoBERTa.}\label{tab:run-head-roberta} \\
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endfirsthead
 \hline
 \kepala
 \textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
@@ -1095,7 +1121,6 @@ Lampiran ini memuat 58 run pembanding pada Tabel~\ref{tab:jumlah-run}. Skornya d
 \endhead
 \multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
 \endfoot
-\caption[Skor data uji run pembanding level 0 RoBERTa]{Skor data uji run pembanding level 0 RoBERTa.}\label{tab:run-head-roberta}
 \endlastfoot
 Comment & 0 & $2 \times 10^{-5}$ & 42 & 3 & 66,24 & 66,25 & 68,17 & 61,94 & 64,91 & 66,20 \\
 \hline
@@ -1150,6 +1175,12 @@ Late & 0 & $3 \times 10^{-5}$ & 46 & 3 & 67,13 & 66,82 & 68,33 & 63,68 & 65,92 &
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|T{1.25cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.35cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\caption[Skor data uji run pembanding level 0 DistilBERT]{Skor data uji run pembanding level 0 DistilBERT.}\label{tab:run-head-distilbert} \\
+\hline
+\kepala
+\textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endfirsthead
 \hline
 \kepala
 \textbf{Input} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
@@ -1157,7 +1188,6 @@ Late & 0 & $3 \times 10^{-5}$ & 46 & 3 & 67,13 & 66,82 & 68,33 & 63,68 & 65,92 &
 \endhead
 \multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
 \endfoot
-\caption[Skor data uji run pembanding level 0 DistilBERT]{Skor data uji run pembanding level 0 DistilBERT.}\label{tab:run-head-distilbert}
 \endlastfoot
 Comment & 0 & $2 \times 10^{-5}$ & 42 & 3 & 67,10 & 66,73 & 68,22 & 63,59 & 65,83 & 66,71 \\
 \hline
@@ -1212,6 +1242,12 @@ Late & 0 & $3 \times 10^{-5}$ & 46 & 3 & 67,75 & 67,51 & 68,80 & 65,00 & 66,84 &
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
 \begin{longtable}{|T{1.5cm}|T{0.9cm}|T{1.3cm}|T{0.7cm}|T{0.9cm}|T{1.25cm}|T{1.3cm}|T{1.32cm}|T{0.95cm}|T{0.83cm}|T{1.35cm}|}
+\caption[Skor data uji run tanpa sisa ``/s'']{Skor data uji run early fusion yang dilatih tanpa sisa ``/s''.}\label{tab:run-tanpa-s} \\
+\hline
+\kepala
+\textbf{Model} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
+\hline
+\endfirsthead
 \hline
 \kepala
 \textbf{Model} & \textbf{Level} & \textbf{Learning rate} & \textbf{Seed} & \textbf{Epoch} & \textbf{Macro-F1 validasi} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Macro-F1} \\
@@ -1219,7 +1255,6 @@ Late & 0 & $3 \times 10^{-5}$ & 46 & 3 & 67,75 & 67,51 & 68,80 & 65,00 & 66,84 &
 \endhead
 \multicolumn{11}{r}{\textit{bersambung ke halaman berikutnya}} \\
 \endfoot
-\caption[Skor data uji run tanpa sisa ``/s'']{Skor data uji run early fusion yang dilatih tanpa sisa ``/s''.}\label{tab:run-tanpa-s}
 \endlastfoot
 RoBERTa & Semua & $2 \times 10^{-5}$ & 42 & 2 & 79,65 & 79,38 & 81,03 & 77,14 & 79,04 & 79,37 \\
 \hline

@@ -3,32 +3,41 @@
 
 \section{Latar Belakang}
 \label{sec:latar}
-Banyak opini di media sosial disampaikan dalam bentuk teks, dan analisis sentimen dikembangkan untuk membaca reaksi pengguna terhadap suatu hal~\cite{jimenez2026bert}. Salah satu hal yang mengganggu analisis ini adalah sarkasme. Pada sarkasme, kata-kata yang terdengar positif bisa dipakai untuk menyampaikan maksud negatif, sehingga analisis sentimen dapat salah membaca maksud penulisnya~\cite{zhang2025enhancing}. Karena itu, deteksi sarkasme dibutuhkan pada analisis sentimen dan analisis opini~\cite{dubey2025unpacking}, juga pada tugas lain seperti moderasi konten~\cite{zhang2025enhancing}.
+Banyak opini di media sosial disampaikan dalam bentuk teks, dan analisis sentimen dikembangkan untuk membaca reaksi pengguna terhadap suatu hal~\cite{jimenez2026bert}. Salah satu hal yang sering mengecoh analisis ini adalah sarkasme, yaitu ucapan yang maksudnya berlawanan dengan arti harfiahnya~\cite{prakash2025sarcasm}. Zhang dkk.~\cite{zhang2025enhancing} memberi contoh kalimat ``Oh sure, because spending hours in traffic just to get to work is everyone's idea of a perfect morning'', yang terdengar senang padahal penulisnya kesal karena macet. Kalimat seperti ini dapat membuat analisis sentimen salah membaca maksud penulisnya~\cite{zhang2025enhancing}. Karena itu, deteksi sarkasme dibutuhkan pada analisis sentimen dan analisis opini~\cite{dubey2025unpacking}, juga pada tugas lain seperti moderasi konten~\cite{zhang2025enhancing}.
 
-Sarkasme sulit dikenali dari teks. Teks tidak membawa nada suara dan ekspresi wajah, dan maknanya bergantung pada konteks~\cite{prakash2025sarcasm,jimenez2026bert}. Di forum seperti Reddit, salah satu konteks yang tersedia adalah komentar yang dibalas, atau parent comment. Data Self-Annotated Reddit Corpus (SARC) menyediakan pasangan comment dan parent comment dalam jumlah besar~\cite{khodak2018sarc}. Beberapa penelitian melaporkan bahwa skor naik setelah konteks seperti ini ditambahkan~\cite{dubey2025unpacking,kumar2020transformers}, tetapi ada juga penelitian yang hasil terbaiknya di Reddit diperoleh tanpa konteks~\cite{zhang2025enhancing}.
+Masalahnya, sarkasme sulit dikenali dari teks. Teks tidak membawa nada suara dan ekspresi wajah, dan maknanya sering bergantung pada konteks~\cite{prakash2025sarcasm,jimenez2026bert}. Di forum seperti Reddit, salah satu konteks yang tersedia adalah komentar yang dibalas, atau parent comment, dan data Self-Annotated Reddit Corpus (SARC) menyediakan pasangan comment dan parent comment dalam jumlah besar~\cite{khodak2018sarc}. Namun, manfaat konteks ini tidak selalu sama. Ada penelitian yang melaporkan skor naik setelah konteks ditambahkan~\cite{dubey2025unpacking,kumar2020transformers}, tetapi ada juga yang mendapat hasil terbaik di Reddit tanpa konteks~\cite{zhang2025enhancing}.
 
-Model berbasis transformer seperti BERT dan RoBERTa memperbaiki pemahaman konteks pada deteksi sarkasme~\cite{zhang2025enhancing}. Masalahnya, melatih ulang seluruh model (fine-tuning penuh) memerlukan biaya komputasi yang besar~\cite{treviso2023efficient,han2024peft}. Menambahkan parent comment juga menambah biaya, karena input menjadi lebih panjang atau model harus membaca dua teks. Jadi ada tiga pilihan yang memengaruhi skor sekaligus biaya, yaitu ukuran model, jumlah layer yang ikut dilatih, dan cara memakai parent comment.
+Masalah kedua adalah biaya. Model berbasis transformer seperti BERT dan RoBERTa memperbaiki pemahaman konteks pada deteksi sarkasme~\cite{zhang2025enhancing}, tetapi melatih ulang seluruh model (fine-tuning penuh) memerlukan biaya komputasi yang besar~\cite{treviso2023efficient,han2024peft}. Menambahkan parent comment juga menambah biaya, karena input menjadi lebih panjang atau model harus membaca dua teks. Akibatnya, pengembang sistem dihadapkan pada tiga pertanyaan: apakah semua layer perlu dilatih, apakah parent comment perlu dipakai dan dengan cara apa, dan apakah model besar benar-benar diperlukan.
 
-Setiap pilihan sudah punya beberapa cara. Ukuran model dapat diperkecil dengan distilasi, seperti DistilBERT~\cite{sanh2019distilbert}. Biaya training dapat dikurangi dengan hanya melatih sebagian parameter, termasuk membekukan sebagian layer~\cite{han2024peft,ardakani2024slimfit}. Parent comment dapat digabung dengan comment dalam satu input atau dibaca terpisah lalu digabung hasilnya~\cite{kumar2020transformers,conneau2017infersent}. Dubey dkk.~\cite{dubey2025unpacking,dubey2026efficient} sudah membandingkan RoBERTa dan DistilBERT beserta biayanya pada SARC, tetapi hanya memakai subset 7.370 data dan tidak menguji pembekuan layer. Kumar dan Anand~\cite{kumar2020transformers} membandingkan konteks yang digabung dan yang dibaca terpisah, tetapi pada 4.400 data dan tanpa menyebutkan uji statistik. Dari penelitian deteksi sarkasme yang ditinjau pada Subbab~\ref{sec:terkait}, belum ada yang menguji pembekuan layer.
+Untuk setiap pertanyaan tersebut sudah ada beberapa solusi. Ukuran model dapat diperkecil dengan distilasi, seperti DistilBERT~\cite{sanh2019distilbert}. Biaya training dapat dikurangi dengan hanya melatih sebagian parameter, termasuk membekukan sebagian layer~\cite{han2024peft,ardakani2024slimfit}. Parent comment dapat digabung dengan comment dalam satu input atau dibaca terpisah lalu digabung hasilnya~\cite{kumar2020transformers,conneau2017infersent}. Namun, solusi-solusi ini biasanya diteliti terpisah. Dubey dkk.~\cite{dubey2025unpacking,dubey2026efficient} membandingkan RoBERTa dan DistilBERT beserta biayanya pada SARC, tetapi hanya memakai subset 7.370 data dan tidak menguji pembekuan layer. Kumar dan Anand~\cite{kumar2020transformers} membandingkan konteks yang digabung dan yang dibaca terpisah, tetapi pada 4.400 data dan tanpa menyebutkan uji statistik. Dari penelitian deteksi sarkasme yang ditinjau pada Subbab~\ref{sec:terkait}, belum ada yang menguji pembekuan layer.
 
-Penelitian ini membandingkan ketiga pilihan tersebut sekaligus pada data yang sama. Yang dibandingkan adalah RoBERTa dan DistilBERT, tiga strategi input (comment saja, early fusion, dan late fusion), dan empat level pembekuan layer, sehingga ada 24 konfigurasi. Data yang dipakai adalah 1.000.864 pasangan comment dan parent comment dari SARC. Setiap konfigurasi dilatih dengan lima seed, dan biayanya diukur di komputer yang sama. Perbandingannya diuji secara statistik, termasuk uji kesetaraan, supaya bisa dibedakan antara konfigurasi yang benar-benar lebih baik dan konfigurasi yang selisihnya terlalu kecil untuk berarti. Dengan begitu, pilihan konfigurasi bisa disesuaikan dengan skor yang dibutuhkan dan sumber daya yang tersedia.
+Karena itu, penelitian ini memilih untuk membandingkan ketiga solusi tersebut sekaligus pada data yang sama, bukan mengusulkan model baru. Yang dibandingkan adalah RoBERTa dan DistilBERT, tiga strategi input (comment saja, early fusion, dan late fusion), dan empat level pembekuan layer, sehingga ada 24 konfigurasi. Data yang dipakai adalah 1.000.864 pasangan comment dan parent comment dari SARC, setiap konfigurasi dilatih dengan lima seed, dan biayanya diukur di komputer yang sama. Perbandingannya diuji secara statistik, termasuk uji kesetaraan, sehingga bisa dibedakan antara konfigurasi yang benar-benar lebih baik dan konfigurasi yang selisihnya terlalu kecil untuk berarti. Dengan begitu, konfigurasi yang lebih murah dapat dipilih jika skornya terbukti setara.
 
 \section{Rumusan Masalah}
 \label{sec:rumusan}
-Berdasarkan latar belakang tersebut, rumusan masalah penelitian ini adalah sebagai berikut.
+Rumusan masalah penelitian ini adalah sebagai berikut.
 \begin{enumerate}
 \item Bagaimana pengaruh jumlah layer yang dibekukan (level semua, 6, 3, dan 0) terhadap macro-F1 dan biaya training RoBERTa dan DistilBERT?
 \item Bagaimana pengaruh penambahan parent comment terhadap macro-F1 dan biaya komputasi?
-\item Manakah yang lebih baik, early fusion atau late fusion, dari sisi macro-F1 dan biaya komputasi?
-\item Bagaimana perbandingan performa dan biaya komputasi RoBERTa dan DistilBERT pada jumlah parameter yang dilatih sama?
+\item Bagaimana perbandingan early fusion dan late fusion dari sisi macro-F1 dan biaya komputasi?
+\item Bagaimana perbandingan macro-F1 dan biaya komputasi RoBERTa dan DistilBERT pada jumlah parameter yang dilatih sama?
 \end{enumerate}
 
 \section{Tujuan dan Manfaat}
 \label{sec:tujuan}
-Tujuan pertama penelitian ini adalah mengetahui pengaruh jumlah layer yang dibekukan terhadap macro-F1 dan biaya training, untuk melihat sampai level mana pembekuan masih memberi skor yang setara dengan melatih semua layer. Tujuan kedua adalah mengetahui apakah parent comment menaikkan macro-F1, dan berapa tambahan biayanya. Tujuan ketiga adalah menentukan strategi yang lebih baik antara early fusion dan late fusion dari sisi macro-F1 dan biaya. Tujuan keempat adalah membandingkan macro-F1 dan biaya RoBERTa dan DistilBERT pada jumlah parameter yang dilatih sama. Keterkaitan setiap tujuan dengan pengujian dan kesimpulannya ditunjukkan pada Tabel~\ref{tab:tujuan}.
+Tujuan penelitian ini, sesuai urutan rumusan masalah, adalah sebagai berikut. Semua skor diukur pada data uji sebagai rata-rata lima seed.
+\begin{enumerate}
+\item Mengukur selisih macro-F1 antara level semua dengan level 6, 3, dan 0, serta persentase penurunan waktu training dan memori GPU, lalu menentukan dengan uji statistik apakah level semua lebih baik, setara dalam batas $\pm 0{,}5$ poin, atau tidak dapat disimpulkan.
+\item Mengukur kenaikan macro-F1 dari early fusion dan late fusion dibandingkan comment saja pada setiap model dan level, serta persentase tambahan waktu training, memori GPU, dan latensi.
+\item Mengukur selisih macro-F1 antara early fusion dan late fusion serta rasio waktu training, memori GPU, dan latensi keduanya, lalu menentukan strategi yang lebih baik atau setara.
+\item Mengukur selisih macro-F1 antara RoBERTa dan DistilBERT pada level 6, 3, dan 0, serta rasio waktu training, memori GPU, dan latensi keduanya.
+\end{enumerate}
+Keterkaitan setiap tujuan dengan pengujian dan kesimpulannya ditunjukkan pada Tabel~\ref{tab:tujuan}.
 
 \begin{table}[H]
 \centering
+\caption{Keterkaitan antara tujuan, pengujian, dan kesimpulan.}
+\label{tab:tujuan}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|T{0.8cm}|K{4.2cm}|K{3.6cm}|K{4.6cm}|}
@@ -46,85 +55,32 @@ Tujuan pertama penelitian ini adalah mengetahui pengaruh jumlah layer yang dibek
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Keterkaitan antara tujuan, pengujian, dan kesimpulan.}
-\label{tab:tujuan}
 \end{table}
 
 Bagi peneliti, penelitian ini memberi gambaran pengaruh ukuran model, pembekuan layer, dan parent comment pada deteksi sarkasme, beserta contoh pengujian yang memakai beberapa seed dan uji kesetaraan. Bagi pengembang sistem, hasilnya dapat menjadi dasar untuk memilih konfigurasi sesuai skor yang dibutuhkan dan sumber daya yang tersedia, dengan catatan bahwa hasil ini berlaku untuk data SARC.
 
 \section{Batasan Masalah}
 \label{sec:batasan}
-Batasan penelitian ini beserta alasannya ditunjukkan pada Tabel~\ref{tab:batasan}.
-
-\begin{singlespace}
-\gayatabel
-\begin{longtable}{|T{0.8cm}|K{5.6cm}|K{6.8cm}|}
-\hline
-\kepala
-\textbf{No.} & \textbf{Batasan} & \textbf{Alasan} \\
-\hline
-\endhead
-\caption{Batasan masalah dan alasannya.}\label{tab:batasan}
-\endlastfoot
-1 & Data yang dipakai hanya SARC berbahasa Inggris dari berkas Kaggle yang labelnya seimbang. & Datanya besar, labelnya tersedia, dan setiap comment punya parent comment (Subbab~\ref{sec:sumber-data}). Hasilnya belum tentu berlaku untuk bahasa, platform, atau proporsi label lain. \\
-\hline
-2 & Model yang dibandingkan hanya \texttt{roberta-base} dan \texttt{distilbert-base-cased}. & Keduanya sudah pernah dibandingkan untuk deteksi sarkasme dan mewakili model besar dan model ringkas (Subbab~\ref{sec:arsitektur}). Menambah model berarti menambah waktu training. \\
-\hline
-3 & Setiap konfigurasi dilatih 3 epoch dengan dua kandidat learning rate. & 192 run dengan 3 epoch sudah memerlukan 149,5 jam di satu GPU. Nilainya termasuk dalam rentang yang disarankan untuk BERT (Subbab~\ref{sec:atur-training} dan \ref{sec:pilih-lr}). \\
-\hline
-4 & Konteks yang dipakai hanya parent comment. Nama akun, subreddit, dan comment lain dalam percakapan tidak diberikan ke model. & Penelitian ini ingin melihat sejauh mana sarkasme dikenali dari teks saja (Subbab~\ref{sec:sumber-data}). \\
-\hline
-5 & Model yang hanya membaca parent comment tidak dilatih. & Keterbatasan waktu training. Akibatnya, asal manfaat parent comment tidak dapat dipastikan (Subbab~\ref{sec:rq2}). \\
-\hline
-6 & Pembekuan hanya pada layer bawah dengan level tetap selama training. Cara lain seperti LoRA dan adapter tidak diuji. & Dengan cara ini, jumlah parameter yang dilatih di kedua model bisa dibuat sama (Subbab~\ref{sec:pembekuan}). \\
-\hline
-7 & Data dibagi per kelompok teks, bukan per akun. & Tujuannya mencegah teks yang sama masuk ke dua bagian data. Pengaruh akun yang sama diperiksa di sisi data uji (Subbab~\ref{sec:pembagian}). \\
-\hline
-8 & Biaya diukur di satu komputer dengan GPU RTX 5070 Ti, dan pemakaian listrik tidak diukur. & Hanya satu perangkat yang tersedia, dan semua konfigurasi diukur dengan cara yang sama agar sebanding (Subbab~\ref{sec:rancang-uji}). \\
-\hline
-\end{longtable}
-\end{singlespace}
+Batasan penelitian ini adalah sebagai berikut.
+\begin{enumerate}
+\item Data yang dipakai adalah SARC berbahasa Inggris, yaitu berkas \texttt{train-balanced-\allowbreak sarcasm.csv} dari Kaggle yang labelnya seimbang.
+\item Model yang dibandingkan adalah \texttt{roberta-base} dan \texttt{distilbert-base-cased}.
+\item Input model hanya teks comment dan parent comment. Nama akun, subreddit, dan comment lain dalam percakapan tidak dipakai.
+\item Pembekuan dilakukan pada layer bawah dengan level tetap selama training, yaitu semua, 6, 3, dan 0 layer teratas yang dilatih.
+\item Setiap konfigurasi dilatih 3 epoch dengan dua kandidat learning rate dan lima seed.
+\item Performa diukur dengan macro-F1 sebagai ukuran utama, dan biaya diukur dari waktu training, memori GPU, dan latensi pada satu GPU RTX 5070 Ti.
+\end{enumerate}
 
 \section{Metode Penelitian}
 \label{sec:metode}
-Penelitian ini memakai pendekatan studi literatur, pengukuran empirik, dan analisis statistik. Studi literatur dilakukan untuk memahami deteksi sarkasme, model transformer, pemakaian konteks, cara fine-tuning yang efisien, dan cara menguji perbandingan model, seperti pada Bab~\ref{bab:pustaka}. Data SARC kemudian dieksplorasi, dibersihkan, dibagi menjadi data latih, validasi, dan uji per kelompok teks, lalu diubah menjadi token. Ke-24 konfigurasi dilatih dalam dua fase. Pada fase pertama, learning rate dipilih dengan data validasi, dan pada fase kedua, setiap konfigurasi dilatih lagi dengan seed baru sampai berjumlah lima seed. Setelah learning rate dikunci, setiap konfigurasi diuji dengan data uji, biayanya diukur, dan perbandingannya diuji secara statistik. Alurnya ditunjukkan pada Gambar~\ref{fig:alur-penelitian} dan dijelaskan pada Bab~\ref{bab:perancangan}. Hasilnya dianalisis pada Bab~\ref{bab:hasil}.
-
-\section{Jadwal Pelaksanaan}
-\label{sec:jadwal}
-Jadwal pelaksanaan penelitian ditunjukkan pada Tabel~\ref{tab:jadwal}. Jadwal ini disusun dari waktu pengerjaan yang tercatat di riwayat git.
-
-\begin{table}[H]
-\centering
-\begin{singlespace}
-\gayatabel
-\begin{tabular}{|T{0.8cm}|K{6.2cm}|T{1.6cm}|T{1.6cm}|T{1.6cm}|T{1.6cm}|}
-\hline
-\kepala
-\textbf{No.} & \textbf{Kegiatan} & \textbf{Sep 2026} & \textbf{Okt 2026} & \textbf{Nov 2026} & \textbf{Des 2026} \\
-\hline
-1 & Studi literatur dan proposal & \cellcolor{gray!35} & \cellcolor{gray!35} & \cellcolor{gray!35} & \cellcolor{gray!35} \\
-\hline
-2 & Pengumpulan dan eksplorasi data & \cellcolor{gray!35} & \cellcolor{gray!35} & & \\
-\hline
-3 & Prapemrosesan, pembagian data, dan tokenisasi & & \cellcolor{gray!35} & \cellcolor{gray!35} & \\
-\hline
-4 & Eksperimen awal (Subbab~\ref{sec:eksperimen-awal}) & & \cellcolor{gray!35} & & \\
-\hline
-5 & Training fase 1 dan fase 2 & & & \cellcolor{gray!35} & \\
-\hline
-6 & Pengujian, uji statistik, dan pemeriksaan tambahan & & & \cellcolor{gray!35} & \cellcolor{gray!35} \\
-\hline
-7 & Penulisan paper & & \cellcolor{gray!35} & \cellcolor{gray!35} & \cellcolor{gray!35} \\
-\hline
-8 & Penyusunan buku TA & & & \cellcolor{gray!35} & \cellcolor{gray!35} \\
-\hline
-9 & Sidang & & & & \cellcolor{gray!35} \\
-\hline
-\end{tabular}
-\end{singlespace}
-\caption{Jadwal pelaksanaan penelitian.}
-\label{tab:jadwal}
-\end{table}
-
-\section*{Ringkasan Bab}
-Sarkasme dapat mengecoh analisis sentimen dan sulit dikenali dari teks karena bergantung pada konteks. Model transformer dapat dipakai untuk mendeteksinya, tetapi skor dan biayanya dipengaruhi oleh ukuran model, jumlah layer yang dilatih, dan cara memakai parent comment. Penelitian ini membandingkan ketiga pilihan tersebut pada 24 konfigurasi RoBERTa dan DistilBERT dengan data SARC, lima seed, dan uji statistik, untuk menjawab empat rumusan masalah. Batasannya meliputi data SARC berbahasa Inggris, dua model, 3 epoch, konteks parent comment saja, dan pengukuran biaya di satu komputer.
+Langkah-langkah penelitian ini adalah sebagai berikut. Alurnya ditunjukkan pada Gambar~\ref{fig:alur-penelitian}.
+\begin{enumerate}
+\item Studi literatur tentang deteksi sarkasme, model transformer, pemakaian konteks, fine-tuning yang efisien, dan cara menguji perbandingan model (Bab~\ref{bab:pustaka}).
+\item Pengumpulan dan eksplorasi data SARC untuk memeriksa kualitas data dan ciri-cirinya (Subbab~\ref{sec:dataset}).
+\item Persiapan data, yaitu pembersihan teks, pembagian data latih, validasi, dan uji per kelompok teks, serta tokenisasi (Subbab~\ref{sec:prapemrosesan}).
+\item Penyusunan 24 konfigurasi dari 2 model, 3 strategi input, dan 4 level pembekuan (Subbab~\ref{sec:model}).
+\item Pilot untuk memeriksa kode dan menetapkan jumlah epoch, lalu training dua fase. Fase 1 memilih learning rate dengan data validasi, dan fase 2 melatih ulang dengan seed baru sampai setiap konfigurasi punya lima run (Subbab~\ref{sec:training}).
+\item Evaluasi pada data uji setelah learning rate dikunci, disertai pengukuran waktu training, memori GPU, dan latensi.
+\item Uji statistik terhadap 51 perbandingan dengan paired t-test, bootstrap, uji kesetaraan TOST, koreksi Holm, dan uji Friedman (Subbab~\ref{sec:rancang-uji}).
+\item Analisis hasil untuk menjawab rumusan masalah dan menarik kesimpulan (Bab~\ref{bab:hasil} dan \ref{bab:kesimpulan}).
+\end{enumerate}

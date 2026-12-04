@@ -7,6 +7,8 @@ Percobaan menguji 24 konfigurasi dari Bab~\ref{bab:perancangan}. Setiap sel lear
 
 \begin{table}[!htb]
 \centering
+\caption{Daftar 24 konfigurasi dan learning rate terpilih.}
+\label{tab:daftar-konfigurasi}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.8cm}|K{1.2cm}|K{3.8cm}|T{1.76cm}|T{1.76cm}|T{1.76cm}|}
@@ -35,14 +37,14 @@ Percobaan menguji 24 konfigurasi dari Bab~\ref{bab:perancangan}. Setiap sel lear
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Daftar 24 konfigurasi dan learning rate terpilih.}
-\label{tab:daftar-konfigurasi}
 \end{table}
 
 Konfigurasi tersebut dibandingkan dalam empat skenario pada Tabel~\ref{tab:skenario}, satu untuk setiap rumusan masalah pada Bab~\ref{bab:pendahuluan}. Pada setiap perbandingan, hanya satu faktor yang diubah dan faktor lainnya dibuat sama. Pada Skenario 1, misalnya, RoBERTa early fusion level semua dibandingkan dengan RoBERTa early fusion level 6. Learning rate tidak ikut disamakan karena dipilih untuk setiap konfigurasi.
 
 \begin{table}[!htb]
 \centering
+\caption{Empat skenario percobaan.}
+\label{tab:skenario}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.5cm}|K{4.2cm}|K{2.6cm}|K{1.9cm}|K{2.2cm}|}
@@ -60,8 +62,6 @@ Konfigurasi tersebut dibandingkan dalam empat skenario pada Tabel~\ref{tab:skena
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Empat skenario percobaan.}
-\label{tab:skenario}
 \end{table}
 
 Pada Skenario 4, biaya komputasi dilaporkan bersama performanya dan tidak diuji secara statistik. Skenario 1 dibahas pada Subbab~\ref{sec:rq1}, Skenario 2 pada Subbab~\ref{sec:rq2}, Skenario 3 pada Subbab~\ref{sec:rq3}, dan Skenario 4 pada Subbab~\ref{sec:rq4}.
@@ -72,6 +72,8 @@ Sebelum fase 1, dijalankan juga 25 run percobaan kecil dengan 20.000 data latih 
 
 \begin{table}[!htb]
 \centering
+\caption{Jumlah run dan waktu training. Jumlah jam dihitung sebelum pembulatan.}
+\label{tab:jumlah-run}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{6cm}|K{2.4cm}|N{1.7cm}|N{2.4cm}|}
@@ -91,8 +93,6 @@ Jumlah & & 250 & 182,7 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Jumlah run dan waktu training. Jumlah jam dihitung sebelum pembulatan.}
-\label{tab:jumlah-run}
 \end{table}
 
 Semua skor yang dilaporkan adalah skor data uji, kecuali disebutkan lain. Angka seperti $78{,}08 \pm 0{,}03$ berarti rata-rata lima seed 78,08 dengan simpangan baku 0,03. Selisih dua skor ditulis dalam poin. Istilah ``lebih tinggi'' dan ``setara'' dalam pembahasan hasil uji mengikuti aturan keputusan pada Subbab~\ref{sec:rancang-uji}.
@@ -109,6 +109,8 @@ Learning rate tetap dipilih dari data validasi, jadi skor kandidat lain tidak me
 
 \begin{table}[!htb]
 \centering
+\caption[Skor data uji RoBERTa]{Skor data uji RoBERTa untuk kedua kandidat learning rate, yaitu rata-rata $\pm$ simpangan baku. Kolom seed berisi jumlah seed. Baris abu-abu adalah learning rate terpilih. Macro-F1 tertinggi di antara baris abu-abu dicetak tebal.}
+\label{tab:skor-roberta}
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{|K{1.3cm}|T{0.95cm}|T{1.35cm}|T{0.75cm}|T{1.57cm}|T{1.57cm}|T{1.57cm}|T{1.57cm}|T{1.65cm}|}
@@ -166,12 +168,12 @@ Learning rate tetap dipilih dari data validasi, jadi skor kandidat lain tidak me
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Skor data uji RoBERTa]{Skor data uji RoBERTa untuk kedua kandidat learning rate, yaitu rata-rata $\pm$ simpangan baku. Kolom seed berisi jumlah seed. Baris abu-abu adalah learning rate terpilih. Macro-F1 tertinggi di antara baris abu-abu dicetak tebal.}
-\label{tab:skor-roberta}
 \end{table}
 
 \begin{table}[!htb]
 \centering
+\caption[Skor data uji DistilBERT]{Skor data uji DistilBERT untuk kedua kandidat learning rate, yaitu rata-rata $\pm$ simpangan baku. Kolom seed berisi jumlah seed. Baris abu-abu adalah learning rate terpilih. Macro-F1 tertinggi di antara baris abu-abu dicetak tebal.}
+\label{tab:skor-distilbert}
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{|K{1.3cm}|T{0.95cm}|T{1.35cm}|T{0.75cm}|T{1.57cm}|T{1.57cm}|T{1.57cm}|T{1.57cm}|T{1.65cm}|}
@@ -229,8 +231,6 @@ Learning rate tetap dipilih dari data validasi, jadi skor kandidat lain tidak me
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Skor data uji DistilBERT]{Skor data uji DistilBERT untuk kedua kandidat learning rate, yaitu rata-rata $\pm$ simpangan baku. Kolom seed berisi jumlah seed. Baris abu-abu adalah learning rate terpilih. Macro-F1 tertinggi di antara baris abu-abu dicetak tebal.}
-\label{tab:skor-distilbert}
 \end{table}
 
 Macro-F1 kedua model digambarkan pada Gambar~\ref{fig:skor-uji}. Pada level semua, 6, dan 3, macro-F1 berkisar antara 76,01 dan 79,38. Pada level 0, macro-F1 hanya antara 64,73 dan 68,35. Skor tertinggi diperoleh RoBERTa early fusion level semua, yaitu 79,38, dan skor terendah diperoleh DistilBERT early fusion level 0, yaitu 64,73. Skor ini tidak dibandingkan langsung dengan penelitian lain yang memakai SARC, karena pembagian datanya dibuat sendiri, seperti dijelaskan pada Subbab~\ref{sec:sumber-data}.
@@ -250,6 +250,8 @@ Tabel~\ref{tab:tebakan} merinci tebakan konfigurasi dengan macro-F1 tertinggi da
 
 \begin{table}[!htb]
 \centering
+\caption[Rincian tebakan early fusion level semua]{Rincian tebakan early fusion level semua pada 99.973 data uji, rata-rata lima seed dan dibulatkan.}
+\label{tab:tebakan}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.2cm}|K{2.6cm}|N{2.6cm}|N{3cm}|}
@@ -267,8 +269,6 @@ Tabel~\ref{tab:tebakan} merinci tebakan konfigurasi dengan macro-F1 tertinggi da
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Rincian tebakan early fusion level semua]{Rincian tebakan early fusion level semua pada 99.973 data uji, rata-rata lima seed dan dibulatkan.}
-\label{tab:tebakan}
 \end{table}
 
 RoBERTa lebih banyak keliru menebak bukan sarkas sebagai sarkas, yaitu 11.269 data, dibandingkan sebaliknya, yaitu 9.327 data. Pada DistilBERT, yang lebih banyak adalah sarkas yang ditebak bukan sarkas, yaitu 11.750 data dibandingkan 10.924 data.
@@ -279,6 +279,8 @@ Waktu training per epoch, memori GPU, dan latensi ditunjukkan pada Tabel~\ref{ta
 
 \begin{table}[!htb]
 \centering
+\caption[Biaya komputasi 24 konfigurasi]{Biaya komputasi 24 konfigurasi, yaitu rata-rata $\pm$ simpangan baku lima seed.}
+\label{tab:biaya}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.8cm}|K{2.2cm}|T{1.1cm}|T{2.6cm}|T{2.2cm}|T{2.3cm}|}
@@ -336,8 +338,6 @@ Waktu training per epoch, memori GPU, dan latensi ditunjukkan pada Tabel~\ref{ta
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Biaya komputasi 24 konfigurasi]{Biaya komputasi 24 konfigurasi, yaitu rata-rata $\pm$ simpangan baku lima seed.}
-\label{tab:biaya}
 \end{table}
 
 Waktu training berkisar antara 4,91 dan 42,77 menit per epoch. Waktu terpendek dicatat DistilBERT comment saja level 0 dan terpanjang RoBERTa late fusion level semua. Kedua konfigurasi itu juga mencatat memori GPU terkecil, yaitu 0,46 GB, dan terbesar, yaitu 8,39 GB. Pada setiap model dan input, waktu training dan memori turun dari level semua ke level 6, 3, lalu 0.
@@ -361,6 +361,8 @@ Skenario 1 membandingkan level semua dengan level 6, 3, dan 0. Hasilnya ditunjuk
 
 \begin{table}[!htb]
 \centering
+\caption[Hasil uji Skenario 1]{Hasil uji Skenario 1. Selisih adalah macro-F1 level semua dikurangi macro-F1 level pada kolom ketiga (poin). Nilai $p$ sudah dikoreksi Holm. Kolom seed searah berisi jumlah seed dengan skor level semua lebih tinggi.}
+\label{tab:uji-s1}
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{|K{1.5cm}|K{1.3cm}|T{0.8cm}|T{1.0cm}|T{1.95cm}|T{1.0cm}|T{1.05cm}|T{1.05cm}|K{2.1cm}|}
@@ -406,8 +408,6 @@ Skenario 1 membandingkan level semua dengan level 6, 3, dan 0. Hasilnya ditunjuk
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Hasil uji Skenario 1]{Hasil uji Skenario 1. Selisih adalah macro-F1 level semua dikurangi macro-F1 level pada kolom ketiga (poin). Nilai $p$ sudah dikoreksi Holm. Kolom seed searah berisi jumlah seed dengan skor level semua lebih tinggi.}
-\label{tab:uji-s1}
 \end{table}
 
 Pada level 6, selisihnya $-0{,}03$ sampai 0,16 poin dan setara pada semua perbandingan. Pada RoBERTa comment saja dan RoBERTa late fusion, level semua juga lebih baik, dengan selisih 0,13 dan 0,16 poin. Artinya, selisihnya ada, tetapi masih di bawah 0,5 poin. Pada RoBERTa comment saja, buktinya lemah, karena batas bawah rentang bootstrapnya hanya 0,006. Pada DistilBERT late fusion, level 6 sedikit lebih tinggi. Uji satu arah tidak bisa menyatakan level 6 lebih baik, sehingga yang dapat dikatakan hanya setara.
@@ -429,6 +429,8 @@ Urutan keempat level juga diuji sekaligus dengan Friedman pada Tabel~\ref{tab:fr
 
 \begin{table}[!htb]
 \centering
+\caption[Hasil uji Friedman]{Hasil uji Friedman atas keempat level. Nilai $p$ sudah dikoreksi Holm.}
+\label{tab:friedman}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.2cm}|K{2.6cm}|T{2cm}|T{2.6cm}|T{2.6cm}|}
@@ -450,14 +452,14 @@ Urutan keempat level juga diuji sekaligus dengan Friedman pada Tabel~\ref{tab:fr
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Hasil uji Friedman]{Hasil uji Friedman atas keempat level. Nilai $p$ sudah dikoreksi Holm.}
-\label{tab:friedman}
 \end{table}
 
 Hasil level 6 bergantung pada learning rate, seperti yang sudah terlihat pada data validasi di Subbab~\ref{sec:pilih-lr}. Pada data uji, hal yang sama terjadi pada Tabel~\ref{tab:lr-sama-s1}. Tabel ini hanya memakai seed 42--44, karena hanya seed itu yang dilatih dengan kedua learning rate. Jika semua konfigurasi memakai $2 \times 10^{-5}$, level semua lebih tinggi pada 5 dari 6 perbandingan dan hampir sama pada satu lainnya, yaitu DistilBERT early fusion. Jika semua memakai $3 \times 10^{-5}$, level semua lebih tinggi hanya pada 1 dari 6 perbandingan. Jadi, yang dapat dikatakan hanya bahwa selisih level semua dan level 6 kecil, bukan bahwa salah satunya selalu lebih tinggi. Skor ini hanya pembanding dan tidak diuji secara statistik.
 
 \begin{table}[!htb]
 \centering
+\caption[Selisih level semua dan level 6 menurut learning rate]{Selisih macro-F1 data uji level semua dikurangi level 6 (poin) menurut learning rate, seed 42--44.}
+\label{tab:lr-sama-s1}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.2cm}|K{2.6cm}|T{2.5cm}|T{2.5cm}|T{2.5cm}|}
@@ -479,8 +481,6 @@ Hasil level 6 bergantung pada learning rate, seperti yang sudah terlihat pada da
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Selisih level semua dan level 6 menurut learning rate]{Selisih macro-F1 data uji level semua dikurangi level 6 (poin) menurut learning rate, seed 42--44.}
-\label{tab:lr-sama-s1}
 \end{table}
 
 Hal yang sama tidak terjadi pada level 3 dan 0. Level semua lebih tinggi pada keenam perbandingan, baik dengan $2 \times 10^{-5}$ maupun $3 \times 10^{-5}$. Selisih level 3 antara 0,25 dan 0,88 poin, dan level 0 antara 9,19 dan 15,07 poin.
@@ -489,6 +489,8 @@ Pembekuan juga menurunkan biaya training, seperti pada Tabel~\ref{tab:hemat-s1}.
 
 \begin{table}[!htb]
 \centering
+\caption[Perubahan biaya dan skor karena pembekuan]{Perubahan biaya dan skor dibandingkan dengan level semua. Setiap sel adalah nilai terkecil dan terbesar dari tiga input.}
+\label{tab:hemat-s1}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.9cm}|T{1.0cm}|T{2.2cm}|T{2.2cm}|T{2.4cm}|T{2.2cm}|}
@@ -510,8 +512,6 @@ Pembekuan juga menurunkan biaya training, seperti pada Tabel~\ref{tab:hemat-s1}.
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Perubahan biaya dan skor karena pembekuan]{Perubahan biaya dan skor dibandingkan dengan level semua. Setiap sel adalah nilai terkecil dan terbesar dari tiga input.}
-\label{tab:hemat-s1}
 \end{table}
 
 Jadi, untuk Skenario 1, dengan learning rate terpilih, skor level 6 setara dengan level semua pada batas 0,5 poin. Membekukan sampai level 3 menurunkan skor 0,25 sampai 0,64 poin, dan level 0 menurunkan skor 8 sampai 14 poin. Angka ini berlaku untuk training 3 epoch. Seperti dijelaskan pada Subbab~\ref{sec:atur-training}, skor validasi level semua sudah datar dari epoch 2 ke 3, sedangkan level 6 masih naik 0,11 sampai 0,15 poin, level 3 naik 0,27 sampai 0,32 poin, dan level 0 naik 0,36 sampai 1,05 poin. Training yang lebih lama tidak diuji, sehingga selisih level 3 dan 0 mungkin mengecil jika model dilatih lebih lama.
@@ -522,6 +522,8 @@ Skenario 2 membandingkan early fusion dan late fusion dengan comment saja pada m
 
 \begin{table}[!htb]
 \centering
+\caption[Hasil uji Skenario 2]{Hasil uji Skenario 2. Selisih adalah macro-F1 early atau late fusion dikurangi comment saja (poin). Kolom seed searah berisi jumlah seed dengan skor dengan parent comment lebih tinggi. Kolom $p$ arah sebaliknya adalah uji tambahan pada level 0 dengan koreksi Holm tersendiri. Semua nilai $p$ sudah dikoreksi Holm.}
+\label{tab:uji-s2}
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{|K{1.45cm}|T{0.85cm}|K{0.85cm}|T{0.95cm}|T{1.95cm}|T{0.95cm}|T{1.05cm}|T{1.05cm}|T{1.5cm}|K{1.75cm}|}
@@ -563,8 +565,6 @@ Skenario 2 membandingkan early fusion dan late fusion dengan comment saja pada m
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Hasil uji Skenario 2]{Hasil uji Skenario 2. Selisih adalah macro-F1 early atau late fusion dikurangi comment saja (poin). Kolom seed searah berisi jumlah seed dengan skor dengan parent comment lebih tinggi. Kolom $p$ arah sebaliknya adalah uji tambahan pada level 0 dengan koreksi Holm tersendiri. Semua nilai $p$ sudah dikoreksi Holm.}
-\label{tab:uji-s2}
 \end{table}
 
 Pada level semua, 6, dan 3, skor dengan parent comment lebih tinggi pada kedua belas perbandingan, dengan selisih 0,70 sampai 1,40 poin. Pada setiap perbandingan, kelima seed searah dan rentang bootstrapnya tidak menyentuh nol. Selisih terbesar ada pada RoBERTa early fusion, yaitu 1,30 sampai 1,40 poin. Pada DistilBERT, selisih early dan late fusion berdekatan, yaitu 0,70 sampai 1,02 poin. Dalam jumlah data, kenaikan ini berarti 701 sampai 1.403 dari 99.973 data uji lebih banyak ditebak benar, rata-rata lima seed.
@@ -582,6 +582,8 @@ Hasil ini juga dicek dengan learning rate yang sama pada Tabel~\ref{tab:lr-s2}. 
 
 \begin{table}[!htb]
 \centering
+\caption[Selisih dengan dan tanpa parent comment menurut learning rate]{Selisih macro-F1 data uji dengan parent comment dikurangi comment saja (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua konfigurasi yang dibandingkan memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
+\label{tab:lr-s2}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.7cm}|T{0.9cm}|K{1.95cm}|T{1.6cm}|T{1.35cm}|T{1.35cm}|T{1.35cm}|T{1.35cm}|}
@@ -623,14 +625,14 @@ Hasil ini juga dicek dengan learning rate yang sama pada Tabel~\ref{tab:lr-s2}. 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Selisih dengan dan tanpa parent comment menurut learning rate]{Selisih macro-F1 data uji dengan parent comment dikurangi comment saja (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua konfigurasi yang dibandingkan memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
-\label{tab:lr-s2}
 \end{table}
 
 Parent comment juga menambah biaya, seperti pada Tabel~\ref{tab:biaya-s2}. Pada early fusion, waktu training hanya naik 2,8\% sampai 4,3\%, memori GPU paling banyak 0,3\%, dan latensi berubah $-1{,}3$\% sampai $+0{,}6$\%. Kenaikan ini kecil, padahal median panjang input early fusion 35 token pada RoBERTa dan 37 token pada DistilBERT, dibandingkan 13 dan 14 token pada comment saja, seperti pada Tabel~\ref{tab:panjang-token}. Penyebabnya tidak diuji. Pada late fusion, waktu training naik 67,1\% sampai 100,7\% dan latensi naik 72,9\% sampai 105,9\%, karena encoder dijalankan dua kali. Memori GPU late fusion naik 51,4\% sampai 66,9\% pada level semua, 6, dan 3, tetapi hanya 6,9\% dan 10,1\% pada level 0. Perbandingan early dan late fusion secara langsung dibahas pada Subbab~\ref{sec:rq3}.
 
 \begin{table}[!htb]
 \centering
+\caption[Perubahan biaya dan skor karena parent comment]{Perubahan biaya dan skor karena parent comment, dibandingkan dengan comment saja pada model dan level yang sama.}
+\label{tab:biaya-s2}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.7cm}|T{0.9cm}|K{1.95cm}|T{1.85cm}|T{1.85cm}|T{1.85cm}|T{1.65cm}|}
@@ -672,8 +674,6 @@ Parent comment juga menambah biaya, seperti pada Tabel~\ref{tab:biaya-s2}. Pada 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Perubahan biaya dan skor karena parent comment]{Perubahan biaya dan skor karena parent comment, dibandingkan dengan comment saja pada model dan level yang sama.}
-\label{tab:biaya-s2}
 \end{table}
 
 Arah kenaikan ini sama dengan Dubey dkk.~\cite{dubey2025unpacking}, yang juga memakai SARC dan melaporkan F1 naik dari 68,2 menjadi 75 setelah parent comment ditambahkan. Kenaikan pada penelitian ini jauh lebih kecil. Besarnya tidak dapat dibandingkan langsung, karena Dubey dkk.~\cite{dubey2025unpacking} memakai subset 7.370 data SARC, melatih 10 epoch, dan mengubah kata ke bentuk dasarnya, sedangkan penelitian ini memakai 1.000.864 pasangan tanpa mengubah kata.
@@ -688,6 +688,8 @@ Skenario 3 membandingkan early fusion dengan late fusion pada model dan level ya
 
 \begin{table}[!htb]
 \centering
+\caption[Hasil uji Skenario 3]{Hasil uji Skenario 3. Selisih adalah macro-F1 early fusion dikurangi late fusion (poin). Kolom seed searah berisi jumlah seed yang arahnya sama dengan rata-rata selisih. Nilai $p$ sudah dikoreksi Holm.}
+\label{tab:uji-s3}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.7cm}|T{0.9cm}|T{1.1cm}|T{2.2cm}|T{1.2cm}|T{1.2cm}|T{1.2cm}|K{2.2cm}|}
@@ -713,8 +715,6 @@ Skenario 3 membandingkan early fusion dengan late fusion pada model dan level ya
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Hasil uji Skenario 3]{Hasil uji Skenario 3. Selisih adalah macro-F1 early fusion dikurangi late fusion (poin). Kolom seed searah berisi jumlah seed yang arahnya sama dengan rata-rata selisih. Nilai $p$ sudah dikoreksi Holm.}
-\label{tab:uji-s3}
 \end{table}
 
 Pada RoBERTa level semua, 6, dan 3, early fusion lebih baik dengan selisih 0,40, 0,52, dan 0,28 poin. Pada level 3, selisihnya juga setara, karena nilai $p$ TOST-nya 0,031. Artinya, sama seperti pada Skenario 1, selisihnya ada tetapi masih di bawah 0,5 poin. Pada level semua, selisih 0,40 poin tidak setara, karena nilai $p$ TOST-nya 0,30.
@@ -734,6 +734,8 @@ Tabel~\ref{tab:lr-s3} menunjukkan selisihnya jika kedua fusion memakai learning 
 
 \begin{table}[!htb]
 \centering
+\caption[Selisih early dan late fusion menurut learning rate]{Selisih macro-F1 data uji early fusion dikurangi late fusion (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua fusion memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
+\label{tab:lr-s3}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.9cm}|T{1.0cm}|T{1.9cm}|T{1.7cm}|T{1.7cm}|T{1.5cm}|T{1.5cm}|}
@@ -759,14 +761,14 @@ Tabel~\ref{tab:lr-s3} menunjukkan selisihnya jika kedua fusion memakai learning 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Selisih early dan late fusion menurut learning rate]{Selisih macro-F1 data uji early fusion dikurangi late fusion (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua fusion memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
-\label{tab:lr-s3}
 \end{table}
 
 Dari sisi biaya, early fusion selalu lebih murah, seperti pada Tabel~\ref{tab:biaya-s3}. Waktu training late fusion 1,63 sampai 1,94 kali early fusion, dan latensinya 1,75 sampai 2,07 kali. Memori GPU late fusion 1,51 sampai 1,67 kali pada level semua, 6, dan 3, tetapi hanya 1,07 dan 1,10 kali pada level 0.
 
 \begin{table}[!htb]
 \centering
+\caption[Biaya late fusion dibandingkan dengan early fusion]{Biaya late fusion dibandingkan dengan early fusion pada model dan level yang sama. Angka $\times$ adalah biaya late fusion dibagi biaya early fusion. Selisih skor adalah early fusion dikurangi late fusion.}
+\label{tab:biaya-s3}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.7cm}|T{0.9cm}|T{1.45cm}|T{1.45cm}|T{1.45cm}|T{1.45cm}|T{1.45cm}|T{1.45cm}|}
@@ -792,8 +794,6 @@ Dari sisi biaya, early fusion selalu lebih murah, seperti pada Tabel~\ref{tab:bi
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Biaya late fusion dibandingkan dengan early fusion]{Biaya late fusion dibandingkan dengan early fusion pada model dan level yang sama. Angka $\times$ adalah biaya late fusion dibagi biaya early fusion. Selisih skor adalah early fusion dikurangi late fusion.}
-\label{tab:biaya-s3}
 \end{table}
 
 Perbandingan seperti ini juga pernah dilakukan Kumar dan Anand~\cite{kumar2020transformers}. Mereka membandingkan konteks yang digabung dengan respons dalam satu input dengan konteks dan respons yang dibaca transformer terpisah, pada data Reddit dari SARC dan data Twitter. Dengan RoBERTa-large, cara terpisah lebih tinggi 0,61 poin F1 pada Reddit (68,10 dan 67,49), tetapi lebih rendah 0,17 poin pada Twitter (75,88 dan 76,05). Selisih yang kecil dan arah yang tidak tetap ini sejalan dengan hasil Skenario 3. Penelitian tersebut hanya memakai 4.400 data Reddit dan tidak menyebutkan jumlah run maupun uji statistik, sehingga yang dibandingkan hanya arahnya.
@@ -806,6 +806,8 @@ Skenario 4 membandingkan RoBERTa dengan DistilBERT pada input dan level yang sam
 
 \begin{table}[!htb]
 \centering
+\caption[Hasil uji Skenario 4]{Hasil uji Skenario 4. Selisih adalah macro-F1 RoBERTa dikurangi DistilBERT (poin). Kolom seed searah berisi jumlah seed yang arahnya sama dengan rata-rata selisih. Kolom lebih baik diisi jika t-test dan bootstrap menunjukkan selisih. Nilai $p$ sudah dikoreksi Holm. $^{*}$Level semua adalah uji tambahan dengan koreksi Holm tersendiri.}
+\label{tab:uji-s4}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.0cm}|K{2.3cm}|T{1.0cm}|T{2.1cm}|T{1.3cm}|T{1.3cm}|T{1.0cm}|T{1.6cm}|}
@@ -839,8 +841,6 @@ Skenario 4 membandingkan RoBERTa dengan DistilBERT pada input dan level yang sam
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Hasil uji Skenario 4]{Hasil uji Skenario 4. Selisih adalah macro-F1 RoBERTa dikurangi DistilBERT (poin). Kolom seed searah berisi jumlah seed yang arahnya sama dengan rata-rata selisih. Kolom lebih baik diisi jika t-test dan bootstrap menunjukkan selisih. Nilai $p$ sudah dikoreksi Holm. $^{*}$Level semua adalah uji tambahan dengan koreksi Holm tersendiri.}
-\label{tab:uji-s4}
 \end{table}
 
 Pada level 6 dan 3, RoBERTa lebih baik pada keenam perbandingan, dengan selisih 1,43 sampai 2,07 poin. Uji tambahan pada level semua memberi arah yang sama, dengan selisih 1,60 sampai 2,06 poin. Tidak ada yang setara. Selisih terbesar ada pada early fusion, yaitu 2,02 sampai 2,07 poin. Jika dihitung dalam persen, skor DistilBERT pada level semua, 6, dan 3 adalah 97,39\% sampai 98,18\% dari skor RoBERTa. Selisih ini tidak bisa dianggap hanya berasal dari jumlah layer, karena data dan cara pralatih, tokenizer, serta head kedua model juga berbeda, seperti pada Tabel~\ref{tab:beda-model}.
@@ -858,6 +858,8 @@ Dengan learning rate yang sama pada Tabel~\ref{tab:lr-s4}, arah kedua belas perb
 
 \begin{table}[!htb]
 \centering
+\caption[Selisih RoBERTa dan DistilBERT menurut learning rate]{Selisih macro-F1 data uji RoBERTa dikurangi DistilBERT (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua model memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
+\label{tab:lr-s4}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.0cm}|K{2.5cm}|T{1.8cm}|T{1.6cm}|T{1.6cm}|T{1.4cm}|T{1.4cm}|}
@@ -891,14 +893,14 @@ Dengan learning rate yang sama pada Tabel~\ref{tab:lr-s4}, arah kedua belas perb
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Selisih RoBERTa dan DistilBERT menurut learning rate]{Selisih macro-F1 data uji RoBERTa dikurangi DistilBERT (poin) menurut learning rate, seed 42--44. Pada kolom $2 \times 10^{-5}$ sampai $10^{-3}$, kedua model memakai learning rate yang sama. Level 0 dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ memakai run pembanding head.}
-\label{tab:lr-s4}
 \end{table}
 
 Biaya kedua model dibandingkan pada Tabel~\ref{tab:biaya-s4}. Latensi RoBERTa 1,93 sampai 2,10 kali DistilBERT di semua level. Saat model dipakai, data tetap melewati semua layer, termasuk yang dibekukan. Waktu training dan memori GPU bergantung pada level. Pada level semua, waktu training dan memori RoBERTa 1,93 sampai 1,96 kali DistilBERT. Pada level 6, waktu training hanya 1,30 sampai 1,38 kali dan memori 1,08 sampai 1,11 kali. Pada level 3, waktu training 1,45 sampai 1,53 kali dan memori 1,12 sampai 1,18 kali. Pada level 0, waktu training 1,73 sampai 1,82 kali dan memori 1,49 sampai 1,54 kali.
 
 \begin{table}[!htb]
 \centering
+\caption[Biaya RoBERTa dibandingkan dengan DistilBERT]{Biaya RoBERTa dibandingkan dengan DistilBERT pada input dan level yang sama. Angka $\times$ adalah biaya RoBERTa dibagi biaya DistilBERT. Selisih skor adalah RoBERTa dikurangi DistilBERT.}
+\label{tab:biaya-s4}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.0cm}|K{2.5cm}|T{1.5cm}|T{1.5cm}|T{1.5cm}|T{2.0cm}|T{1.6cm}|}
@@ -932,8 +934,6 @@ Biaya kedua model dibandingkan pada Tabel~\ref{tab:biaya-s4}. Latensi RoBERTa 1,
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Biaya RoBERTa dibandingkan dengan DistilBERT]{Biaya RoBERTa dibandingkan dengan DistilBERT pada input dan level yang sama. Angka $\times$ adalah biaya RoBERTa dibagi biaya DistilBERT. Selisih skor adalah RoBERTa dikurangi DistilBERT.}
-\label{tab:biaya-s4}
 \end{table}
 
 Perlu diingat bahwa pada level 6 kedua model tidak membekukan bagian yang sama. RoBERTa level 6 membekukan embedding dan 6 layer, sedangkan DistilBERT level 6 hanya membekukan embedding, seperti dijelaskan pada Subbab~\ref{sec:rq1}.
@@ -950,6 +950,8 @@ Keputusan ke-51 uji utama dirangkum pada Tabel~\ref{tab:ringkas-keputusan}. Seba
 
 \begin{table}[!htb]
 \centering
+\caption[Ringkasan keputusan uji utama]{Jumlah keputusan 51 uji utama menurut skenario. Uji tambahan tidak dimasukkan.}
+\label{tab:ringkas-keputusan}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.6cm}|T{1.7cm}|T{1.9cm}|T{2.1cm}|T{1.7cm}|T{2.4cm}|}
@@ -969,8 +971,6 @@ Skenario 4 & 9 & 9 & 0 & 0 & 0 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Ringkasan keputusan uji utama]{Jumlah keputusan 51 uji utama menurut skenario. Uji tambahan tidak dimasukkan.}
-\label{tab:ringkas-keputusan}
 \end{table}
 
 Pada 45 keputusan lebih baik, baik dari uji utama maupun uji tambahan, kelima seed selalu searah. Pada 2 keputusan lebih rendah, kelima seed juga searah. Jadi, tidak ada keputusan yang hanya didukung sebagian seed. Pada ke-47 keputusan itu, nilai $p$ Wilcoxon sebelum koreksi Holm juga selalu yang terkecil yang mungkin dengan lima seed, yaitu 0,031 pada uji satu arah dan 0,0625 pada uji dua arah, seperti pada Tabel~\ref{tab:alat-uji}. Pada uji dua arah, nilai ini tidak pernah bisa di bawah 0,05, sehingga yang dipakai sebagai pendukung adalah jumlah seed searah. Uji Shapiro-Wilk hanya menemukan 1 dari 51 perbandingan yang selisihnya menyimpang dari sebaran normal, yaitu RoBERTa comment saja level semua dengan level 3. Perbandingan ini tetap didukung kelima seed, dengan rentang bootstrap $[0{,}49;\ 0{,}78]$.
@@ -979,6 +979,8 @@ Pemeriksaan kedua adalah learning rate. Hasilnya dirangkum pada Tabel~\ref{tab:a
 
 \begin{table}[!htb]
 \centering
+\caption[Arah perbandingan menurut learning rate]{Arah perbandingan pada data uji seed 42--44 jika kedua konfigurasi memakai learning rate yang sama. Arah dianggap sama jika tanda selisihnya sama dengan selisih lima seed pada setiap learning rate yang dicoba. Rinciannya ada pada Tabel~\ref{tab:lr-sama-s1}, \ref{tab:lr-s2}, \ref{tab:lr-s3}, dan \ref{tab:lr-s4}.}
+\label{tab:arah-lr}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.5cm}|T{2.3cm}|T{1.5cm}|K{6.0cm}|}
@@ -998,14 +1000,14 @@ Skenario 4 (uji tambahan) & 3 & 3 & -- \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Arah perbandingan menurut learning rate]{Arah perbandingan pada data uji seed 42--44 jika kedua konfigurasi memakai learning rate yang sama. Arah dianggap sama jika tanda selisihnya sama dengan selisih lima seed pada setiap learning rate yang dicoba. Rinciannya ada pada Tabel~\ref{tab:lr-sama-s1}, \ref{tab:lr-s2}, \ref{tab:lr-s3}, dan \ref{tab:lr-s4}.}
-\label{tab:arah-lr}
 \end{table}
 
 Pemeriksaan ketiga adalah sisa penanda ``/s''. Seperti dijelaskan pada Subbab~\ref{sec:pembersihan}, masih ada 318 baris data uji (0,32\%) yang berupa potongan kalimat yang kehilangan ``/s'', dan 97,17\% di antaranya berlabel sarkas. Setelah baris ini dikeluarkan, macro-F1 ke-24 konfigurasi berubah $-0{,}07$ sampai $+0{,}09$ poin. Hasil ujinya ditunjukkan pada Tabel~\ref{tab:sisa-s-uji}. Keputusan 63 dari 64 uji tetap sama. Yang berubah hanya RoBERTa late fusion dengan comment saja pada level 0, yang tetap lebih baik dan sekarang juga setara, karena nilai $p$ TOST-nya turun dari 0,073 menjadi 0,0496.
 
 \begin{table}[!htb]
 \centering
+\caption[Keputusan uji tanpa sisa penanda ``/s'']{Keputusan uji setelah 318 baris sisa penanda ``/s'' dikeluarkan dari data uji. Kolom terakhir dihitung dengan kasus terburuk, yaitu ke-318 baris dianggap ditebak salah oleh satu konfigurasi dan benar oleh konfigurasi pembandingnya.}
+\label{tab:sisa-s-uji}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{4.2cm}|T{2.2cm}|T{2.6cm}|T{3.4cm}|}
@@ -1029,8 +1031,6 @@ Uji Friedman & 6 & 6 & -- \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Keputusan uji tanpa sisa penanda ``/s'']{Keputusan uji setelah 318 baris sisa penanda ``/s'' dikeluarkan dari data uji. Kolom terakhir dihitung dengan kasus terburuk, yaitu ke-318 baris dianggap ditebak salah oleh satu konfigurasi dan benar oleh konfigurasi pembandingnya.}
-\label{tab:sisa-s-uji}
 \end{table}
 
 Kolom terakhir pada Tabel~\ref{tab:sisa-s-uji} memeriksa kemungkinan terburuk. Jika ke-318 baris dianggap ditebak salah oleh satu konfigurasi dan benar oleh pembandingnya, arah 45 dari 58 perbandingan tetap tidak mungkin berbalik. Pada 13 lainnya, arahnya bisa berbalik pada kasus terburuk, tetapi pada data sebenarnya tidak berbalik. Pengaruh sisa ``/s'' saat training sudah diuji pada Subbab~\ref{sec:pembersihan}, dan skornya setara dengan skor sebelumnya.
@@ -1041,6 +1041,8 @@ Pemeriksaan kelima adalah cara koreksi dan arah uji. Pada uji utama, koreksi Hol
 
 \begin{table}[!htb]
 \centering
+\caption[Keputusan menurut cara koreksi dan arah uji]{Jumlah keputusan 51 uji utama menurut cara koreksi dan arah uji. Satu perbandingan bisa terhitung pada kolom lebih baik dan setara sekaligus.}
+\label{tab:ketahanan-koreksi}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{5.2cm}|T{1.7cm}|T{1.5cm}|T{2.2cm}|T{2.0cm}|}
@@ -1058,8 +1060,6 @@ Keduanya sekaligus & 38 & 8 & 5 & 6 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Keputusan menurut cara koreksi dan arah uji]{Jumlah keputusan 51 uji utama menurut cara koreksi dan arah uji. Satu perbandingan bisa terhitung pada kolom lebih baik dan setara sekaligus.}
-\label{tab:ketahanan-koreksi}
 \end{table}
 
 Jadi, arah ke-40 perbandingan yang tidak setara tidak berubah oleh pemeriksaan learning rate, sisa ``/s'', dan baris data uji yang dipertanyakan. Dengan koreksi yang lebih ketat, keputusan lebih baik yang hilang hanya yang selisihnya paling besar 0,28 poin. Yang tidak tetap adalah arah selisih pada perbandingan yang setara. Pemeriksaan ini masih terbatas pada data SARC, training 3 epoch, dan dua kandidat learning rate untuk setiap level.
@@ -1071,6 +1071,8 @@ Data uji dibagi dengan dua cara. Pertama, menurut panjang comment, yaitu 1--3 ka
 
 \begin{table}[!htb]
 \centering
+\caption[Kenaikan karena parent comment per subkelompok]{Kenaikan macro-F1 dengan parent comment dibandingkan comment saja (poin, rata-rata lima seed) pada subkelompok data uji. Analisis ini tidak diuji secara statistik.}
+\label{tab:subkelompok}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.8cm}|T{1.0cm}|T{2.0cm}|T{2.0cm}|T{2.0cm}|T{2.0cm}|}
@@ -1120,8 +1122,6 @@ Data uji dibagi dengan dua cara. Pertama, menurut panjang comment, yaitu 1--3 ka
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Kenaikan karena parent comment per subkelompok]{Kenaikan macro-F1 dengan parent comment dibandingkan comment saja (poin, rata-rata lima seed) pada subkelompok data uji. Analisis ini tidak diuji secara statistik.}
-\label{tab:subkelompok}
 \end{table}
 
 Pada level semua, 6, dan 3, kenaikan terbesar ada pada comment berulang dengan label berbeda, yaitu 3,16 sampai 5,90 poin, lalu pada comment 1--3 kata, yaitu 2,39 sampai 3,62 poin. Pada seluruh data uji, kenaikannya 0,70 sampai 1,40 poin. Pada comment 4--10 kata, kenaikannya 0,67 sampai 1,53 poin, dan pada comment lebih dari 10 kata hanya 0,39 sampai 0,90 poin. Pada setiap kelompok, model, dan level ini, kelima seed naik.
@@ -1139,11 +1139,3 @@ Pada level 0, early fusion yang secara keseluruhan lebih rendah daripada comment
 
 Jadi, kenaikan karena parent comment paling besar pada comment pendek dan comment berulang dengan label berbeda. Hasil ini hanya gambaran. Penyebabnya tidak diuji, dan seperti dijelaskan pada Subbab~\ref{sec:rq2}, belum dapat dipastikan apakah kenaikannya berasal dari hubungan comment dengan parent comment atau dari isi parent comment sendiri.
 
-\section*{Ringkasan Bab}
-Dari 24 konfigurasi, skor tertinggi diperoleh RoBERTa early fusion level semua, yaitu macro-F1 79,38, dan skor terendah diperoleh DistilBERT early fusion level 0, yaitu 64,73. Dari 51 uji utama, 42 menunjukkan selisih, 7 hanya setara, dan 2 tidak dapat disimpulkan.
-
-Untuk Skenario 1, level 6 setara dengan level semua. Pada RoBERTa, level 6 menurunkan waktu training 35,0\% sampai 40,1\% dan memori GPU 47,1\% sampai 48,1\%. Level 3 menurunkan skor 0,25 sampai 0,64 poin, dan level 0 menurunkan skor 8 sampai 14 poin. Untuk Skenario 2, parent comment menaikkan skor 0,70 sampai 1,40 poin pada level semua, 6, dan 3. Pada level 0, early fusion justru lebih rendah daripada comment saja.
-
-Untuk Skenario 3, early fusion lebih baik pada RoBERTa level semua, 6, dan 3, sedangkan pada DistilBERT keduanya setara pada level semua dan 6, dan late fusion lebih tinggi 0,32 poin pada level 3. Pada level 0, late fusion lebih baik. Early fusion selalu lebih murah. Late fusion memerlukan waktu training 1,63 sampai 1,94 kali dan latensi 1,75 sampai 2,07 kali early fusion. Untuk Skenario 4, RoBERTa lebih baik 1,43 sampai 2,07 poin pada level 6 dan 3, dan skor DistilBERT 97,39\% sampai 98,18\% dari skor RoBERTa, dengan latensi sekitar setengahnya.
-
-Arah perbandingan yang tidak setara tidak berubah ketika learning rate diganti, sisa penanda ``/s'' dikeluarkan, atau baris data uji yang dipertanyakan dikeluarkan. Yang tidak tetap adalah arah selisih pada perbandingan yang setara. Jika koreksi diperketat, keputusan lebih baik yang hilang hanya yang selisihnya paling besar 0,28 poin. Arah hasil Skenario 2 dan 4 sejalan dengan Dubey dkk.~\cite{dubey2025unpacking,dubey2026efficient}, walaupun besarnya tidak dapat dibandingkan langsung. Asal manfaat parent comment belum dapat dipastikan, karena model yang hanya membaca parent comment tidak diuji. Semua hasil ini berlaku untuk data SARC, training 3 epoch, dan satu GPU RTX 5070 Ti.

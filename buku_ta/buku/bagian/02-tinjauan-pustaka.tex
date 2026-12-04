@@ -20,12 +20,38 @@ Pada penelitian ini, deteksi sarkasme dirumuskan sebagai klasifikasi dua kelas. 
 \label{sec:transformer}
 Transformer adalah arsitektur jaringan saraf yang diperkenalkan Vaswani dkk.~\cite{vaswani2017attention} untuk penerjemahan mesin. Arsitektur ini hanya memakai mekanisme attention, tanpa jaringan berulang (RNN) maupun konvolusi. Transformer asli terdiri dari encoder yang membaca teks masukan dan decoder yang menghasilkan teks keluaran, masing-masing berupa tumpukan layer yang sama. Lin dkk.~\cite{lin2022survey} mencatat bahwa transformer kemudian menjadi arsitektur utama di bidang pemrosesan bahasa alami, terutama untuk model pralatih.
 
-Bagian utama transformer adalah self-attention, yaitu attention yang menghubungkan setiap token dengan token lain dalam teks yang sama~\cite{vaswani2017attention}. Setiap token diubah menjadi tiga vektor, yaitu query, key, dan value. Query satu token dibandingkan dengan key semua token untuk menentukan seberapa besar perhatian yang diberikan ke token tersebut. Hasilnya dipakai untuk menjumlahkan value dengan bobot. Vaswani dkk.~\cite{vaswani2017attention} menuliskannya sebagai
-\begin{equation}
-\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^{\top}}{\sqrt{d_k}}\right) V
-\label{eq:attention}
-\end{equation}
-dengan $Q$, $K$, dan $V$ adalah kumpulan query, key, dan value semua token, $d_k$ panjang vektor key, dan softmax mengubah nilai perbandingan menjadi bobot yang jumlahnya 1. Pembagian dengan $\sqrt{d_k}$ menjaga nilai perbandingan agar tidak terlalu besar. Hitungan ini dilakukan beberapa kali secara paralel dengan bobot berbeda, yang disebut multi-head attention, lalu hasilnya digabung~\cite{vaswani2017attention}. Dengan cara ini, arti setiap token diperbarui menurut kata-kata di sekitarnya.
+Transformer yang dipakai oleh BERT, RoBERTa, dan DistilBERT hanya memakai bagian encoder, yang susunannya ditunjukkan pada Gambar~\ref{fig:encoder}. Teks lebih dulu dipecah menjadi token, lalu setiap token diubah menjadi deretan angka (embedding) yang juga memuat posisinya di dalam kalimat. Deretan angka ini kemudian melewati beberapa layer encoder yang sama. Setiap layer terdiri dari dua bagian, yaitu self-attention dan feed-forward, dan setiap bagian diikuti penjumlahan dengan masukannya (residual) lalu normalisasi~\cite{vaswani2017attention}.
+
+\begin{figure}[!htb]
+\centering
+\begin{singlespace}
+\begin{tikzpicture}[
+  kotak/.style={draw=black, thick, fill=white, rectangle, align=center, font=\footnotesize, text width=4.4cm, minimum height=0.8cm},
+  norm/.style={kotak, fill=gray!15, minimum height=0.6cm},
+  ujung/.style={kotak, draw=none, fill=none},
+  panah/.style={-{Stealth[length=2mm]}, thick},
+  node distance=4.5mm]
+\node[ujung] (in) {Token input\\\scriptsize(misalnya \texttt{<s> Yeah , I ... </s>})};
+\node[kotak, above=of in] (emb) {Embedding token + posisi};
+\node[kotak, above=9mm of emb, fill=gray!8] (att) {\textbf{Multi-head self-attention}\\\scriptsize setiap token memperhatikan token lain};
+\node[norm, above=of att] (n1) {Penjumlahan (residual) dan normalisasi};
+\node[kotak, above=of n1, fill=gray!8] (ff) {\textbf{Feed-forward}\\\scriptsize setiap token diolah sendiri};
+\node[norm, above=of ff] (n2) {Penjumlahan (residual) dan normalisasi};
+\node[ujung, above=9mm of n2] (out) {Representasi setiap token\\\scriptsize(token pertama dipakai head klasifikasi)};
+\begin{scope}[on background layer]
+\node[draw=gray!70, dashed, rounded corners=3pt, fill=gray!4, inner sep=8pt, fit=(att)(n1)(ff)(n2)] (layer) {};
+\end{scope}
+\node[font=\footnotesize, align=left, anchor=west] at ([xshift=2mm]layer.east) {layer encoder,\\diulang $N$ kali\\(RoBERTa: 12,\\DistilBERT: 6)};
+\draw[panah] (in) -- (emb); \draw[panah] (emb) -- (att); \draw[panah] (att) -- (n1); \draw[panah] (n1) -- (ff); \draw[panah] (ff) -- (n2); \draw[panah] (n2) -- (out);
+\draw[panah] ([yshift=-4.5mm]att.south) -| ([xshift=-5mm]att.west) |- (n1.west);
+\draw[panah] ([yshift=-2.25mm]ff.south) -| ([xshift=-5mm]ff.west) |- (n2.west);
+\end{tikzpicture}
+\end{singlespace}
+\caption[Susunan encoder transformer]{Susunan encoder transformer pada BERT, RoBERTa, dan DistilBERT, disederhanakan dari Vaswani dkk.~\cite{vaswani2017attention}. Garis di sebelah kiri adalah jalur residual.}
+\label{fig:encoder}
+\end{figure}
+
+Self-attention adalah bagian yang menghubungkan setiap token dengan token lain dalam teks yang sama~\cite{vaswani2017attention}. Setiap token diubah menjadi tiga vektor, yaitu query, key, dan value. Query satu token dibandingkan dengan key semua token untuk menentukan seberapa besar perhatian yang diberikan ke token tersebut, lalu hasilnya dipakai untuk menjumlahkan value dengan bobot. Hitungan ini dilakukan beberapa kali secara paralel dengan bobot berbeda, yang disebut multi-head attention, lalu hasilnya digabung~\cite{vaswani2017attention}. Dengan cara ini, arti setiap token diperbarui menurut kata-kata di sekitarnya. Sebagai gambaran, pada kalimat ``Oh sure, because spending hours in traffic \ldots{} is everyone's idea of a perfect morning'' dari Zhang dkk.~\cite{zhang2025enhancing}, kata ``perfect'' dapat dibaca bersama ``traffic'' dan ``hours'' di kalimat yang sama, bukan berdiri sendiri.
 
 BERT~\cite{devlin2019bert} hanya memakai bagian encoder transformer. Cara pakainya terdiri dari dua tahap, yaitu pralatih (\textit{pre-training}) dan fine-tuning. Pada pralatih, model dilatih dengan teks tanpa label, yaitu BooksCorpus dan Wikipedia berbahasa Inggris. Salah satu tugasnya adalah \textit{masked language model}, yaitu menebak kata yang sengaja ditutup berdasarkan kata di kiri dan kanannya. Pada fine-tuning, model yang sudah dipralatih dilatih lagi dengan data berlabel untuk tugas tertentu, cukup dengan menambahkan satu layer keluaran. Untuk klasifikasi, keluaran dari token pertama \texttt{[CLS]} yang dipakai~\cite{devlin2019bert}. Min dkk.~\cite{min2023recent} menyebut pola pralatih lalu fine-tuning ini sebagai salah satu cara utama memakai model bahasa pralatih.
 
@@ -40,7 +66,7 @@ Konteks adalah informasi di luar teks yang sedang ditebak labelnya. Pada SARC, s
 
 Beberapa penelitian melaporkan bahwa konteks percakapan menaikkan skor. Dubey dkk.~\cite{dubey2025unpacking} melaporkan F1 pada SARC naik dari 68,2 menjadi 75 setelah konteks parent ditambahkan. Kumar dan Anand~\cite{kumar2020transformers} mendapat F1 63,83 pada data Reddit jika model hanya membaca respons, sedangkan semua model yang juga membaca konteks mencapai 66,47 sampai 69,11. Hasilnya tidak selalu begitu. Zhang dkk.~\cite{zhang2025enhancing} mencatat ada penelitian yang justru mendapat hasil terbaik di Reddit tanpa konteks. Karena itu, pengaruh parent comment perlu diuji langsung, dan ini menjadi Skenario~2.
 
-Ada dua cara memberikan konteks ke model transformer. Cara pertama adalah menggabungkan keduanya menjadi satu input. BERT memang dirancang untuk menerima satu kalimat atau dua kalimat yang digabung dalam satu input, dengan token \texttt{[SEP]} sebagai pemisah~\cite{devlin2019bert}. Karena self-attention pada Persamaan~\eqref{eq:attention} menghubungkan semua token dalam satu input, token comment bisa langsung memperhatikan token parent comment di setiap layer. Kekurangannya, input menjadi lebih panjang. Kumar dan Anand~\cite{kumar2020transformers} juga menduga bahwa jika konteksnya jauh lebih panjang daripada respons, gabungannya akan didominasi konteks.
+Ada dua cara memberikan konteks ke model transformer. Cara pertama adalah menggabungkan keduanya menjadi satu input. BERT memang dirancang untuk menerima satu kalimat atau dua kalimat yang digabung dalam satu input, dengan token \texttt{[SEP]} sebagai pemisah~\cite{devlin2019bert}. Karena self-attention pada Gambar~\ref{fig:encoder} menghubungkan semua token dalam satu input, token comment bisa langsung memperhatikan token parent comment di setiap layer. Kekurangannya, input menjadi lebih panjang. Kumar dan Anand~\cite{kumar2020transformers} juga menduga bahwa jika konteksnya jauh lebih panjang daripada respons, gabungannya akan didominasi konteks.
 
 Cara kedua adalah membaca kedua teks secara terpisah, lalu menggabungkan ringkasannya sebelum head. Kumar dan Anand~\cite{kumar2020transformers} memakai cara ini dengan dua transformer terpisah, sehingga setiap teks mendapat ringkasan yang ukurannya sama. Untuk menggabungkan dua ringkasan kalimat, Conneau dkk.~\cite{conneau2017infersent} memakai tiga bentuk sekaligus, yaitu kedua vektor yang disambung, hasil kali per angka, dan selisih mutlaknya. Dengan cara ini, head bisa melihat isi kedua teks dan sekaligus seberapa mirip keduanya. Kekurangannya, encoder harus dijalankan dua kali, dan token kedua teks tidak saling memperhatikan sebelum sampai di head.
 
@@ -79,6 +105,8 @@ Penelitian deteksi sarkasme dengan transformer yang paling dekat dengan peneliti
 
 \begin{table}[!htb]
 \centering
+\caption[Penelitian terkait deteksi sarkasme dengan transformer]{Penelitian terkait deteksi sarkasme dengan transformer. ``Tidak disebutkan'' berarti hal itu tidak ditemukan dalam paper tersebut.}
+\label{tab:terkait}
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}
 \begin{tabular}{|K{1.75cm}|K{2.15cm}|K{1.85cm}|K{1.75cm}|K{1.85cm}|K{1.75cm}|K{1.9cm}|}
@@ -100,8 +128,6 @@ Jim\'enez dkk.~\cite{jimenez2026bert} & iSarcasmEval, Sarcasm Corpus V2 & BERT, 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Penelitian terkait deteksi sarkasme dengan transformer]{Penelitian terkait deteksi sarkasme dengan transformer. ``Tidak disebutkan'' berarti hal itu tidak ditemukan dalam paper tersebut.}
-\label{tab:terkait}
 \end{table}
 
 Dubey dkk.~\cite{dubey2025unpacking,dubey2026efficient} membandingkan RoBERTa dan DistilBERT pada SARC beserta biayanya. Mereka melaporkan bahwa konteks menaikkan F1 dan bahwa DistilBERT lebih cepat dengan F1 yang sedikit lebih rendah. Zhang dkk.~\cite{zhang2025enhancing} membandingkan BERT dengan model bahasa besar pada SARC, dan Jim\'enez dkk.~\cite{jimenez2026bert} membandingkan lima model turunan BERT pada dua data sarkasme lain, termasuk pemakaian memori dan waktu training. Kumar dan Anand~\cite{kumar2020transformers} membandingkan konteks yang digabung dan yang dibaca terpisah. Prakash~\cite{prakash2025sarcasm} memakai data judul berita, sehingga tidak dimasukkan ke tabel.
@@ -112,7 +138,3 @@ Pembekuan layer dan cara lain untuk menghemat fine-tuning sudah diteliti pada tu
 
 Posisi penelitian ini ada pada celah tersebut. Penelitian ini tidak mengusulkan arsitektur baru. Yang dilakukan adalah membandingkan pilihan yang sudah ada, yaitu level pembekuan layer, cara memakai parent comment, dan ukuran model, pada data SARC yang sama, dengan pengaturan training yang sama, dan biaya yang diukur di perangkat yang sama. Setiap perbandingan diuji dengan lima seed, termasuk uji kesetaraan, agar selisih kecil tidak langsung dianggap sebagai perbedaan.
 
-\section*{Ringkasan Bab}
-Sarkasme adalah ironi verbal yang maknanya berlawanan dengan arti harfiahnya, dan sulit dikenali dari teks karena bergantung pada konteks. Deteksinya berkembang dari aturan dan ciri manual ke deep learning, lalu ke model transformer seperti BERT, RoBERTa, dan DistilBERT yang dipralatih lalu di-fine-tune. Konteks percakapan dapat diberikan dengan menggabungkan comment dan parent comment dalam satu input (early fusion) atau membacanya terpisah lalu menggabungkan hasilnya (late fusion).
-
-Fine-tuning penuh mahal, sehingga ada cara yang hanya melatih sebagian parameter, termasuk pembekuan layer. Pembekuan menghemat biaya training, sedangkan model ringkas seperti DistilBERT juga menghemat biaya prediksi. Karena skor deep learning berubah menurut seed, perbandingan model perlu beberapa run, uji berpasangan, koreksi uji berganda, dan uji kesetaraan. Penelitian terdahulu yang ditinjau sudah membandingkan RoBERTa dan DistilBERT serta pengaruh konteks pada sarkasme, tetapi belum menguji pembekuan layer dan belum menggabungkan ketiga faktor tersebut dengan uji statistik pada data yang sama.

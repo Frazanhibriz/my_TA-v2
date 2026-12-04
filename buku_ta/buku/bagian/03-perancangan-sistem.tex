@@ -112,6 +112,8 @@ Berkas yang dipakai berisi 1.010.826 pasangan comment dan parent comment, dengan
 
 \begin{table}[!htb]
 \centering
+\caption{Kolom pada berkas SARC dan contoh isinya.}
+\label{tab:kolom-sarc}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|m{2.65cm}|K{4.25cm}|K{3.85cm}|K{2.05cm}|}
@@ -141,8 +143,6 @@ Berkas yang dipakai berisi 1.010.826 pasangan comment dan parent comment, dengan
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Kolom pada berkas SARC dan contoh isinya.}
-\label{tab:kolom-sarc}
 \end{table}
 
 Model hanya membaca kolom \texttt{comment} dan \texttt{parent\_comment}, karena penelitian ini ingin melihat sejauh mana sarkasme dikenali dari teks saja. Nama akun tidak ditampilkan di buku ini, tidak diberikan ke model, dan hanya dipakai untuk memeriksa pembagian data. Subreddit dan skor hanya dipakai untuk eksplorasi. Pembagian data latih dan uji dibuat sendiri pada Subbab~\ref{sec:pembagian}, sehingga skornya tidak bisa dibandingkan langsung dengan penelitian lain yang membagi SARC dengan cara berbeda.
@@ -151,6 +151,8 @@ Label yang diambil otomatis tidak selalu benar. Khodak dkk.~\cite{khodak2018sarc
 
 \begin{table}[!htb]
 \centering
+\caption[Perkiraan jumlah label keliru]{Perkiraan jumlah label keliru, dihitung dari persentase Khodak dkk.~\cite{khodak2018sarc}.}
+\label{tab:label-keliru}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{3.8cm}|N{1.8cm}|N{3.4cm}|N{3.4cm}|}
@@ -164,8 +166,6 @@ Proporsi asli Reddit & 2,5 & kurang dari 1 & sekitar 20 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Perkiraan jumlah label keliru]{Perkiraan jumlah label keliru, dihitung dari persentase Khodak dkk.~\cite{khodak2018sarc}.}
-\label{tab:label-keliru}
 \end{table}
 
 Data yang seimbang juga berbeda dengan kondisi asli Reddit. Menurut Khodak dkk.~\cite{khodak2018sarc}, comment sarkas di Reddit hanya sekitar 0,25\%, sedangkan halaman Kaggle menyebut rasio sebenarnya sekitar 1:100. Kedua angka itu sama-sama menunjukkan bahwa sarkas jauh lebih jarang daripada data yang dipakai di sini. Akibatnya, skor pada penelitian ini berguna untuk membandingkan konfigurasi, bukan untuk memperkirakan performa pada kondisi asli. Proporsi label di setiap tahap persiapan data ditunjukkan pada Gambar~\ref{fig:keseimbangan}, dan di semua tahap label sarkas tetap berkisar 49,40\% sampai 50,39\%. Tahap ``setelah dibersihkan'' adalah data setelah comment kosong, pasangan kembar, pasangan dengan label bertentangan, dan potongan kalimat sisa ``/s'' dibuang, seperti dijelaskan pada Subbab~\ref{sec:pembersihan}.
@@ -181,6 +181,8 @@ Kualitas data mentah juga diperiksa langsung, seperti pada Tabel~\ref{tab:audit}
 
 \begin{table}[H]
 \centering
+\caption{Hasil pemeriksaan kualitas data mentah.}
+\label{tab:audit}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{8.6cm}|N{2.2cm}|N{1.7cm}|}
@@ -210,8 +212,6 @@ Kolom \texttt{ups} bernilai di bawah $-1$ & 41.127 & 4,069 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Hasil pemeriksaan kualitas data mentah.}
-\label{tab:audit}
 \end{table}
 
 Ada satu cacat data yang baru ditemukan setelah training selesai. Sebagian comment ternyata adalah potongan kalimat yang kehilangan ``/s'', misalnya ``Needs the'', dan hampir semuanya berlabel sarkas. Pembersihan awal hanya menangkap sebagian bentuknya, sehingga masih tersisa 318 baris di data uji (0,32\%). Bentuk cacat ini, cara mencarinya, dan pengaruhnya dijelaskan pada Subbab~\ref{sec:pembersihan} dan \ref{sec:keandalan}.
@@ -224,6 +224,8 @@ Panjang comment sarkas dan bukan sarkas hampir sama jika dilihat dari rata-rata 
 
 \begin{table}[!htb]
 \centering
+\caption{Statistik jumlah kata pada data mentah.}
+\label{tab:panjang-teks}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.75cm}|K{2.15cm}|N{1.45cm}|N{1.45cm}|N{2cm}|N{1.1cm}|N{1.9cm}|}
@@ -245,8 +247,6 @@ Panjang comment sarkas dan bukan sarkas hampir sama jika dilihat dari rata-rata 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Statistik jumlah kata pada data mentah.}
-\label{tab:panjang-teks}
 \end{table}
 
 \begin{figure}[!htb]
@@ -271,6 +271,8 @@ Kata tertentu memang lebih sering muncul pada comment sarkas, tetapi jarang dipa
 
 \begin{table}[!htb]
 \centering
+\caption{Persentase comment yang memuat kata tertentu pada seluruh data bersih.}
+\label{tab:kata}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.9cm}|N{2.4cm}|N{2.6cm}|N{2.6cm}|N{2.9cm}|}
@@ -298,14 +300,14 @@ game & 1,63 & 1,42 & 1,14 & 52,91 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Persentase comment yang memuat kata tertentu pada seluruh data bersih.}
-\label{tab:kata}
 \end{table}
 
 Kata penanda saja tidak cukup untuk menebak sarkasme. Enam kata teratas dijadikan aturan sederhana pada Tabel~\ref{tab:aturan}, yaitu comment ditebak sarkas jika memuat salah satunya. Pada data uji, aturan ini hanya mencapai macro-F1 46,66, sedangkan konfigurasi terendah pada penelitian ini mencapai 64,73. Model berbasis hitungan kata yang dilatih, seperti TF-IDF, tidak diuji sebagai pembanding.
 
 \begin{table}[!htb]
 \centering
+\caption{Skor aturan sederhana pada data uji.}
+\label{tab:aturan}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{6.9cm}|N{2cm}|N{1.8cm}|N{1.8cm}|}
@@ -323,8 +325,6 @@ Sarkas jika memuat yeah, right, sure, obviously, totally, atau clearly & 10,51 &
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Skor aturan sederhana pada data uji.}
-\label{tab:aturan}
 \end{table}
 
 \subsection{Hubungan Comment dan Parent Comment}
@@ -335,6 +335,8 @@ Sentimen dihitung dengan VADER~\cite{hutto2014vader}, alat berbasis kamus dan at
 
 \begin{table}[!htb]
 \centering
+\caption{Contoh skor VADER.}
+\label{tab:vader}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{4.2cm}|N{1.8cm}|K{1.8cm}|K{4.8cm}|}
@@ -356,8 +358,6 @@ That's a terrible idea. & $-0{,}4767$ & negatif & comment di data \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Contoh skor VADER.}
-\label{tab:vader}
 \end{table}
 
 Perbedaan hubungan comment dan parent comment antara kedua label ada, tetapi kecil. Pada Gambar~\ref{fig:hubungan}, korelasi Spearman panjang comment dan panjang parent comment adalah 0,148 pada sarkas dan 0,240 pada bukan sarkas, dan korelasi sentimennya 0,058 dan 0,106. Korelasi 0 berarti tidak berhubungan, dan 1 berarti keduanya selalu naik bersama. Rata-rata proporsi kata comment yang juga ada di parent comment adalah 0,137 dan 0,151, dan median selisih sentimennya 0,419 dan 0,380. Garis kecil di ujung batang adalah selang kepercayaan 95\% dari 200 kali pengambilan ulang (bootstrap), dan selang kedua label tidak bertumpang tindih. Namun, pengambilan ulangnya per baris, sehingga baris yang berbagi parent comment dianggap terpisah, dan dengan data sebesar ini perbedaan kecil pun mudah terlihat.
@@ -394,13 +394,17 @@ Semua temuan eksplorasi dirangkum pada Tabel~\ref{tab:ringkas-eda}, baik yang me
 \begin{singlespace}
 \gayatabel
 \begin{longtable}{|T{0.7cm}|K{4.6cm}|K{3.1cm}|K{4.9cm}|}
+\caption{Ringkasan temuan eksplorasi data, termasuk kekurangan data.}\label{tab:ringkas-eda} \\
+\hline
+\kepala
+\textbf{No.} & \textbf{Temuan} & \textbf{Bukti} & \textbf{Akibat bagi penelitian} \\
+\hline
+\endfirsthead
 \hline
 \kepala
 \textbf{No.} & \textbf{Temuan} & \textbf{Bukti} & \textbf{Akibat bagi penelitian} \\
 \hline
 \endhead
-\caption{Ringkasan temuan eksplorasi data, termasuk kekurangan data.}\label{tab:ringkas-eda}
-\endlastfoot
 1 & Label diambil otomatis dan sebagian bisa keliru & 1,0\% dan 2,0\% pada sampel Khodak dkk.; berkas ini tidak diperiksa ulang & skor dibaca sebagai perbandingan antarkonfigurasi, bukan kebenaran mutlak \\
 \hline
 2 & Masih ada sisa potongan ``/s'', dan ini baru ditemukan setelah training & 318 baris data uji (0,32\%) & dampaknya diperiksa pada Subbab~\ref{sec:pembersihan} dan \ref{sec:keandalan} \\
@@ -432,6 +436,8 @@ Comment dan parent comment dibersihkan dengan lima langkah pada Tabel~\ref{tab:l
 
 \begin{table}[!htb]
 \centering
+\caption{Langkah pembersihan teks dan jumlah teks mentah yang terkena.}
+\label{tab:langkah-bersih}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|T{0.7cm}|K{4.3cm}|K{3.9cm}|N{1.8cm}|N{1.75cm}|}
@@ -451,14 +457,14 @@ Comment dan parent comment dibersihkan dengan lima langkah pada Tabel~\ref{tab:l
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Langkah pembersihan teks dan jumlah teks mentah yang terkena.}
-\label{tab:langkah-bersih}
 \end{table}
 
 Setelah dibersihkan, teks yang kembar dicari dengan bantuan kunci pembanding. Kunci ini dibuat dengan mengubah semua huruf menjadi huruf kecil, mengganti karakter selain huruf, angka, dan garis bawah dengan spasi, lalu merapikan spasi yang berlebih. Jika teksnya hanya berisi simbol, kuncinya adalah teks itu sendiri. Dua baris dianggap kembar jika kunci comment dan kunci parent comment-nya sama, seperti contoh pada Tabel~\ref{tab:kunci}. Kunci ini hanya dipakai untuk mencari teks kembar. Yang dibaca model tetap teks aslinya.
 
 \begin{table}[!htb]
 \centering
+\caption[Contoh kunci pembanding]{Contoh kunci pembanding. Dua baris pertama adalah contoh dari data, dua baris terakhir menunjukkan batas aturannya.}
+\label{tab:kunci}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{4.1cm}|K{3cm}|K{2.4cm}|K{3.1cm}|}
@@ -476,8 +482,6 @@ Setelah dibersihkan, teks yang kembar dicari dengan bantuan kunci pembanding. Ku
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Contoh kunci pembanding]{Contoh kunci pembanding. Dua baris pertama adalah contoh dari data, dua baris terakhir menunjukkan batas aturannya.}
-\label{tab:kunci}
 \end{table}
 
 Kekurangan cara ini, salah ketik dan kalimat yang maknanya sama tetapi katanya berbeda tidak terdeteksi sebagai kembar.
@@ -486,6 +490,8 @@ Jumlah baris yang dibuang pada setiap tahap ada di Tabel~\ref{tab:baris-dibuang}
 
 \begin{table}[!htb]
 \centering
+\caption{Jumlah baris yang dibuang pada setiap tahap.}
+\label{tab:baris-dibuang}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{7.2cm}|N{2.2cm}|N{2.6cm}|}
@@ -507,8 +513,6 @@ Potongan kalimat yang kehilangan ``/s'' & 8.599 & 1.000.864 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Jumlah baris yang dibuang pada setiap tahap.}
-\label{tab:baris-dibuang}
 \end{table}
 
 Baris yang paling banyak dibuang adalah potongan kalimat yang kehilangan ``/s''. Di Reddit ada orang yang menulis ``/s'' untuk mengingatkan orang lain, misalnya ``you forgot the /s'' (kamu lupa menulis /s). Contoh ini juga disebut Khodak dkk.~\cite{khodak2018sarc}. Comment seperti ini ikut berlabel sarkas, dan setelah ``/s'' dihapus, yang tersisa hanya ``you forgot the''. Di data mentah ada 1.911 comment yang persis seperti itu, dan semuanya berlabel sarkas. Jika tidak dibuang, model bisa menebak label dari potongan kalimatnya saja.
@@ -517,6 +521,8 @@ Potongan ini dicari dengan pola teks, yaitu comment paling panjang delapan kata 
 
 \begin{table}[!htb]
 \centering
+\caption{Lima bentuk potongan kalimat yang paling sering dibuang, menurut kunci pembanding.}
+\label{tab:bentuk-s}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|T{1cm}|K{5.5cm}|N{2.2cm}|N{3.2cm}|}
@@ -536,8 +542,6 @@ Potongan ini dicari dengan pola teks, yaitu comment paling panjang delapan kata 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Lima bentuk potongan kalimat yang paling sering dibuang, menurut kunci pembanding.}
-\label{tab:bentuk-s}
 \end{table}
 
 Ketepatan pola ini belum diperiksa manual pada sampel yang lebih besar. Bentuk lain seperti ``Needs the'' juga tidak tertangkap dan baru ditemukan setelah training selesai. Dengan aturan yang lebih luas, sisanya diperkirakan 2.984 baris data latih (0,37\%), 336 baris data validasi (0,34\%), dan 318 baris data uji (0,32\%), dengan 93,75\% sampai 97,17\% berlabel sarkas. Khodak dkk.~\cite{khodak2018sarc} juga menyatakan bahwa tidak ada aturan sederhana yang bisa menghilangkan semua label keliru. Pengaruhnya pada skor data uji diperiksa di Bab~\ref{bab:hasil}. Pengaruhnya saat training diuji pada early fusion level semua, yaitu dengan membuang 2.984 baris itu dari data latih lalu melatih ulang dengan lima seed. Skor data uji tanpa sisa ``/s'' berubah $+0{,}05$ poin pada RoBERTa dan $-0{,}06$ poin pada DistilBERT, dan keduanya setara dengan skor sebelumnya menurut uji TOST pada Subbab~\ref{sec:rancang-uji} dengan batas 0,5 poin. Pada 318 baris sisa itu sendiri, accuracy turun dari 97,61\% menjadi 96,16\% pada RoBERTa dan dari 97,30\% menjadi 85,85\% pada DistilBERT. Konfigurasi lain tidak diuji.
@@ -577,6 +581,8 @@ Terbentuk 904.074 kelompok. Yang terbesar berisi 36.065 baris (3,60\% data, 31,5
 
 \begin{table}[!htb]
 \centering
+\caption{Hasil pembagian data.}
+\label{tab:pembagian}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.2cm}|N{2cm}|N{1.8cm}|N{2cm}|N{1.7cm}|N{2.4cm}|}
@@ -592,8 +598,6 @@ Uji & 99.973 & 9,99 & 93.787 & 50,39 & 9 / 14 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Hasil pembagian data.}
-\label{tab:pembagian}
 \end{table}
 
 Setelah dibagi, data diperiksa lagi untuk memastikan tidak ada isi yang sama di dua bagian data. Yang dicek adalah pasangan yang persis sama, pasangan dengan kunci yang sama, nomor baris asli, kunci comment, kunci parent comment, dan nomor kelompok. Hasilnya nol untuk latih dan validasi, latih dan uji, serta validasi dan uji. Kalimat yang mirip tetapi tidak sama menurut kunci masih bisa berada di dua bagian. Pembagian juga tidak menurut waktu atau subreddit, sehingga topik yang sama bisa muncul di data latih dan data uji.
@@ -602,6 +606,8 @@ Masih ada teks yang berganti peran, yaitu menjadi comment di data uji tetapi men
 
 \begin{table}[!htb]
 \centering
+\caption{Jumlah teks data uji yang berganti peran di data latih.}
+\label{tab:ganti-peran}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{5.4cm}|N{2.3cm}|N{2cm}|N{2.9cm}|}
@@ -615,8 +621,6 @@ Parent comment uji yang sama dengan comment latih & 1.336 & 1,34 & 620 (0,62\%) 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Jumlah teks data uji yang berganti peran di data latih.}
-\label{tab:ganti-peran}
 \end{table}
 
 Pembagian juga tidak dilakukan menurut akun. Ada 68.019 akun yang menulis comment di data latih dan juga di data uji, dan 92.705 dari 99.973 comment uji (92,73\%) ditulis oleh akun yang juga ada di data latih. Nama akun tidak diberikan ke model, tetapi gaya menulis orang yang sama bisa muncul di keduanya.
@@ -625,6 +629,8 @@ Untuk melihat pengaruhnya, baris tersebut dikeluarkan dari data uji, lalu skor 1
 
 \begin{table}[!htb]
 \centering
+\caption[Skor data uji setelah baris tertentu dikeluarkan]{Perubahan macro-F1 24 konfigurasi setelah baris tertentu dikeluarkan dari data uji.}
+\label{tab:uji-keluar}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{4.4cm}|N{1.4cm}|N{1.5cm}|N{3.1cm}|N{1.9cm}|}
@@ -640,8 +646,6 @@ Input yang terpotong & 1.032 & 98.941 & $-0{,}02$ sampai $+0{,}07$ & 51 dari 51 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Skor data uji setelah baris tertentu dikeluarkan]{Perubahan macro-F1 24 konfigurasi setelah baris tertentu dikeluarkan dari data uji.}
-\label{tab:uji-keluar}
 \end{table}
 
 \subsection{Tokenisasi}
@@ -652,6 +656,8 @@ Contoh token dari baris pertama data ada di Tabel~\ref{tab:contoh-token}. Tanda 
 
 \begin{table}[!htb]
 \centering
+\caption{Contoh token untuk tiga strategi input. Bagian tengah parent comment disingkat dengan tanda titik-titik.}
+\label{tab:contoh-token}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.3cm}|K{5.3cm}|K{5.3cm}|}
@@ -669,14 +675,14 @@ Late fusion, comment & \texttt{<s> NC \.Gand \.GNH . </s>} & \texttt{[CLS] NC an
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Contoh token untuk tiga strategi input. Bagian tengah parent comment disingkat dengan tanda titik-titik.}
-\label{tab:contoh-token}
 \end{table}
 
 Satu input paling panjang 256 token. Jika lebih, akhir parent comment dipotong lebih dulu, sama seperti pengaturan \texttt{only\_first} pada pustaka Transformers~\cite{wolf2020transformers} yang dipakai untuk tokenisasi. Sekitar 99\% data tidak terpotong, dan skor data uji tanpa input terpotong hampir sama, seperti pada Tabel~\ref{tab:uji-keluar}. Di ketiga bagian data, pasangan yang terpotong hanya 0,82\%--0,87\% pada RoBERTa dan 0,96\%--1,03\% pada DistilBERT. Comment yang ikut terpotong di data latih hanya 48 (RoBERTa) dan 51 (DistilBERT). Rincian panjang token data latih ada di Tabel~\ref{tab:panjang-token}. P95 dan P99 berarti 95\% dan 99\% data tidak lebih panjang dari angka tersebut.
 
 \begin{table}[!htb]
 \centering
+\caption{Panjang teks data latih dalam token sebelum dipotong.}
+\label{tab:panjang-token}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.1cm}|K{4.2cm}|N{1.5cm}|N{1.2cm}|N{1.2cm}|N{2cm}|}
@@ -698,8 +704,6 @@ Satu input paling panjang 256 token. Jika lebih, akhir parent comment dipotong l
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Panjang teks data latih dalam token sebelum dipotong.}
-\label{tab:panjang-token}
 \end{table}
 
 Pada late fusion, parent comment sebenarnya masih bisa dibaca lebih panjang karena tidak berbagi tempat dengan comment. Namun, potongannya tetap disamakan dengan early fusion, supaya teks yang dibaca kedua strategi sama persis dan yang berbeda hanya cara menggabungkannya.
@@ -716,6 +720,8 @@ Dua model yang dibandingkan adalah RoBERTa~\cite{liu2019roberta} versi \texttt{r
 
 \begin{table}[!htb]
 \centering
+\caption[Perbedaan RoBERTa dan DistilBERT]{Perbedaan RoBERTa dan DistilBERT. Total parameter untuk comment saja dan early fusion.}
+\label{tab:beda-model}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.9cm}|K{5.1cm}|K{5.1cm}|}
@@ -743,8 +749,6 @@ Total parameter & 124.647.170 & 65.783.042 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Perbedaan RoBERTa dan DistilBERT]{Perbedaan RoBERTa dan DistilBERT. Total parameter untuk comment saja dan early fusion.}
-\label{tab:beda-model}
 \end{table}
 
 Karena perbedaannya lebih dari satu, selisih hasil kedua model tidak bisa dianggap hanya berasal dari jumlah layer. Yang dibandingkan adalah kedua model sebagaimana tersedia.
@@ -880,6 +884,8 @@ Pada level 6, 3, dan 0, jumlah parameter yang dilatih di kedua model sama. Penye
 
 \begin{table}[!htb]
 \centering
+\caption[Parameter satu layer]{Parameter satu layer, sama untuk RoBERTa dan DistilBERT. Angka 4 adalah query, key, value, dan keluaran.}
+\label{tab:satu-layer}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{3.2cm}|K{6.6cm}|N{2.9cm}|}
@@ -897,8 +903,6 @@ Satu layer & & 7.087.872 \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Parameter satu layer]{Parameter satu layer, sama untuk RoBERTa dan DistilBERT. Angka 4 adalah query, key, value, dan keluaran.}
-\label{tab:satu-layer}
 \end{table}
 
 Jadi, pada comment saja dan early fusion, level 6 melatih $6 \times 7.087.872 + 592.130 = 43.119.362$ parameter, level 3 melatih $3 \times 7.087.872 + 592.130 = 21.855.746$ parameter, dan level 0 hanya melatih 592.130 parameter head. Pada level semua, jumlahnya berbeda karena embedding dan jumlah layer kedua model berbeda. Embedding RoBERTa berisi $50.265 \times 768 + 514 \times 768 + 768 + 1.536 = 39.000.576$ parameter, yaitu untuk token, posisi, tipe token, dan normalisasi. Embedding DistilBERT berisi $28.996 \times 768 + 512 \times 768 + 1.536 = 22.663.680$ parameter.
@@ -907,6 +911,8 @@ Ringkasannya ada di Tabel~\ref{tab:param-latih}. Walaupun jumlah yang dilatih sa
 
 \begin{table}[!htb]
 \centering
+\caption{Parameter yang dilatih pada setiap level (juta) dan persentasenya.}
+\label{tab:param-latih}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{1.3cm}|N{2.75cm}|N{2.7cm}|N{2.75cm}|N{2.7cm}|}
@@ -924,8 +930,6 @@ Semua & 124,65 (100\%) & 126,42 (100\%) & 65,78 (100\%) & 67,55 (100\%) \\
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Parameter yang dilatih pada setiap level (juta) dan persentasenya.}
-\label{tab:param-latih}
 \end{table}
 
 Angka pada Tabel~\ref{tab:param-latih} cocok dengan catatan training, kecuali RoBERTa late fusion level semua yang tercatat 127,01 juta. Selisih 590.592 parameter berasal dari pooler, yaitu satu layer linear tambahan bawaan RoBERTa untuk token pertama. Bagian ini ikut terhitung, tetapi tidak dipakai dan bobotnya tidak berubah. Pembekuan hanya dicoba dari layer bawah, dengan level yang sama sejak awal sampai akhir training. Urutan pembekuan lain tidak diuji.
@@ -940,6 +944,8 @@ Semua konfigurasi dilatih di satu komputer dengan pengaturan pada Tabel~\ref{tab
 
 \begin{table}[!htb]
 \centering
+\caption{Pengaturan training untuk semua konfigurasi.}
+\label{tab:atur-training}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{3.1cm}|K{3.6cm}|K{6.4cm}|}
@@ -965,8 +971,6 @@ Presisi & BF16 & sebagian hitungan memakai angka 16 bit, bukan 32 bit, agar lebi
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Pengaturan training untuk semua konfigurasi.}
-\label{tab:atur-training}
 \end{table}
 
 Batch 32, AdamW dengan weight decay 0,01, dan learning rate yang naik lalu turun juga dipakai Ardakani dkk.~\cite{ardakani2024slimfit}. Ukuran batch 32 juga termasuk yang disarankan Devlin dkk.~\cite{devlin2019bert} untuk fine-tuning BERT, yaitu 16 atau 32. Pengaturan ini tidak dicari lagi, karena yang dicari hanya learning rate.
@@ -999,6 +1003,8 @@ Sebagai pembanding, head juga dilatih dengan $2 \times 10^{-5}$ dan $3 \times 10
 
 \begin{table}[!htb]
 \centering
+\caption[Skor validasi level 0 dengan empat learning rate]{Rata-rata $\pm$ simpangan baku macro-F1 validasi level 0 dengan empat learning rate (seed 42--44).}
+\label{tab:head-lr}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2cm}|K{2.3cm}|T{1.95cm}|T{1.95cm}|T{1.95cm}|T{1.95cm}|}
@@ -1020,8 +1026,6 @@ Sebagai pembanding, head juga dilatih dengan $2 \times 10^{-5}$ dan $3 \times 10
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Skor validasi level 0 dengan empat learning rate]{Rata-rata $\pm$ simpangan baku macro-F1 validasi level 0 dengan empat learning rate (seed 42--44).}
-\label{tab:head-lr}
 \end{table}
 
 Setiap konfigurasi akhirnya dilatih dengan lima seed. Seed adalah angka awal yang mengatur proses acak, yaitu bobot awal head, urutan data latih, dan dropout. Dengan seed berbeda, skor konfigurasi yang sama bisa berbeda, sehingga satu run saja tidak cukup untuk menyimpulkan. Seed yang sama juga tidak menjamin skor yang persis sama sampai angka terakhir, karena mode deterministik PyTorch tidak diaktifkan. Jumlah lima juga dipakai penelitian sejenis. Dubey dkk.~\cite{dubey2026efficient} memakai lima seed dan paired t-test untuk deteksi sarkasme, Ben Zaken dkk.~\cite{benzaken2022bitfit} melaporkan rata-rata dan simpangan baku lima seed, dan Liu dkk.~\cite{liu2019roberta} memakai median lima seed.
@@ -1059,6 +1063,8 @@ Contohnya RoBERTa early fusion level 6. Pada fase 1, rata-rata skor validasinya 
 
 \begin{table}[!htb]
 \centering
+\caption[Skor validasi kedua kandidat learning rate]{Rata-rata $\pm$ simpangan baku macro-F1 validasi kedua kandidat learning rate pada fase 1. Kandidat kecil dan besar adalah $2 \times 10^{-5}$ dan $3 \times 10^{-5}$, atau $10^{-4}$ dan $10^{-3}$ pada level 0. Yang berlatar abu-abu adalah yang dipilih.}
+\label{tab:lr-terpilih}
 \begin{singlespace}
 \gayatabel
 \scriptsize
@@ -1089,8 +1095,6 @@ Contohnya RoBERTa early fusion level 6. Pada fase 1, rata-rata skor validasinya 
 \hline
 \end{tabular}
 \end{singlespace}
-\caption[Skor validasi kedua kandidat learning rate]{Rata-rata $\pm$ simpangan baku macro-F1 validasi kedua kandidat learning rate pada fase 1. Kandidat kecil dan besar adalah $2 \times 10^{-5}$ dan $3 \times 10^{-5}$, atau $10^{-4}$ dan $10^{-3}$ pada level 0. Yang berlatar abu-abu adalah yang dipilih.}
-\label{tab:lr-terpilih}
 \end{table}
 
 Fase 2 diperlukan karena seed 42--44 ikut menentukan learning rate, sehingga skornya bisa tampak lebih bagus. Seed 45 dan 46 tidak ikut memilih. Pada data uji, rata-rata skor seed 42--44 hanya 0,003 poin lebih tinggi daripada seed 45 dan 46 ($p = 0{,}841$), jadi pemilihan learning rate tidak terlihat menguntungkan seed 42--44.
@@ -1118,6 +1122,8 @@ Biaya komputasi diukur seperti pada Tabel~\ref{tab:ukuran-biaya} di komputer yan
 
 \begin{table}[!htb]
 \centering
+\caption{Ukuran biaya komputasi.}
+\label{tab:ukuran-biaya}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{3.4cm}|K{9.9cm}|}
@@ -1135,14 +1141,14 @@ Jumlah parameter & total dan yang dilatih, seperti pada Tabel~\ref{tab:param-lat
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Ukuran biaya komputasi.}
-\label{tab:ukuran-biaya}
 \end{table}
 
 Untuk menjawab keempat rumusan masalah, direncanakan 51 perbandingan dalam empat skenario pada Tabel~\ref{tab:rancang-uji}. Pada Skenario 1 dan 2, yang diuji hanya satu arah, yaitu A lebih tinggi daripada B. Dugaan Skenario 1 adalah skor turun jika lebih sedikit layer yang dilatih. Dugaan Skenario 2 berasal dari Dubey dkk.~\cite{dubey2025unpacking}, yang melaporkan F1 naik setelah konteks percakapan ditambahkan. Kelemahan uji satu arah adalah tidak bisa menyatakan A lebih rendah. Keputusan jika Skenario 1 dan 2 diuji dua arah diperiksa pada Subbab~\ref{sec:keandalan}. Pada Skenario 3 dan 4, yang diuji dua arah, yaitu A lebih tinggi atau lebih rendah. Skenario 4 memakai level 6, 3, dan 0 karena jumlah parameter yang dilatih sama di kedua model.
 
 \begin{table}[!htb]
 \centering
+\caption{Perbandingan yang direncanakan.}
+\label{tab:rancang-uji}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|T{1.6cm}|K{4.9cm}|K{4.2cm}|N{2cm}|}
@@ -1160,14 +1166,14 @@ Untuk menjawab keempat rumusan masalah, direncanakan 51 perbandingan dalam empat
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Perbandingan yang direncanakan.}
-\label{tab:rancang-uji}
 \end{table}
 
 Setiap perbandingan konfigurasi A dan B diuji dengan beberapa cara pada Tabel~\ref{tab:alat-uji}. Skor A dan B dipasangkan menurut seed, misalnya A seed 42 dengan B seed 42, sehingga ada lima selisih. Selisih inilah yang diuji. Hasil uji dinyatakan dengan nilai $p$, yaitu peluang mendapat selisih sebesar itu atau lebih besar jika sebenarnya A dan B tidak berbeda. Makin kecil nilai $p$, makin sulit selisih itu dianggap kebetulan. Batas yang dipakai 0,05.
 
 \begin{table}[!htb]
 \centering
+\caption{Cara pengujian.}
+\label{tab:alat-uji}
 \begin{singlespace}
 \gayatabel
 \begin{tabular}{|K{2.7cm}|K{10.5cm}|}
@@ -1189,8 +1195,6 @@ Koreksi Holm & makin banyak uji, makin besar peluang ada yang tampak nyata secar
 \hline
 \end{tabular}
 \end{singlespace}
-\caption{Cara pengujian.}
-\label{tab:alat-uji}
 \end{table}
 
 Paired t-test dan bootstrap dibahas Dror dkk.~\cite{dror2018hitchhiker} sebagai cara membandingkan model bahasa, dan TOST mengikuti Lakens~\cite{lakens2017equivalence}. T-test memperhitungkan perbedaan antarseed, sedangkan bootstrap memperhitungkan pilihan data uji. T-test mengandaikan selisihnya tersebar normal. Pemeriksaan dengan uji Shapiro-Wilk menemukan 1 dari 51 perbandingan yang menyimpang. Namun, pemeriksaan seperti ini lemah pada sampel kecil, dan Dem\v{s}ar~\cite{demsar2006statistical} mengingatkan bahwa t-test pada sampel kecil memerlukan selisih yang normal. Karena itu, jumlah seed yang searah dan hasil Wilcoxon ikut diperiksa.
@@ -1207,11 +1211,3 @@ Satu perbandingan bisa masuk dua keputusan pertama, yaitu jika selisihnya ada te
 
 Setelah skor data uji dilihat, pengujiannya ditambah. TOST yang semula hanya direncanakan untuk Skenario 1 dan sebagian Skenario 3 dijalankan untuk ke-51 perbandingan. Selain itu, ada 7 uji tambahan, yaitu arah sebaliknya pada level 0 untuk Skenario 2 (4 uji) dan RoBERTa dengan DistilBERT pada level semua untuk Skenario 4 (3 uji). Uji tambahan ini diberi koreksi Holm tersendiri dan dilaporkan terpisah dari uji utama.
 
-\section*{Ringkasan Bab}
-Penelitian ini memakai data SARC dari Reddit, yang berisi comment, parent comment, dan label sarkas. Setelah dibersihkan, tersisa 1.000.864 pasangan yang hampir seimbang. Data dibagi menjadi data latih, validasi, dan uji per kelompok, sehingga comment yang sama tidak menjadi comment di dua bagian, begitu juga parent comment.
-
-Yang dibandingkan adalah dua model (RoBERTa dan DistilBERT), tiga strategi input (comment saja, early fusion, dan late fusion), dan empat level pembekuan (semua, 6, 3, dan 0). Kombinasinya menghasilkan 24 konfigurasi. Pada level 6, 3, dan 0, jumlah parameter yang dilatih di kedua model sama untuk strategi input yang sama.
-
-Setiap konfigurasi dilatih 3 epoch. Learning rate dipilih dari dua kandidat dengan data validasi, lalu setiap konfigurasi dinilai dari lima seed. Skor data uji baru dihitung setelah learning rate dikunci. Hasilnya dibandingkan dengan macro-F1 dan biaya komputasi, dan 51 perbandingan yang direncanakan diuji secara statistik.
-
-Beberapa hal perlu diingat saat membaca hasilnya pada Bab~\ref{bab:hasil}. Label diambil otomatis dari penanda ``/s'', dan masih ada sedikit potongan kalimat yang kehilangan penanda itu. Sebagian besar comment uji ditulis oleh akun yang juga ada di data latih, dan model yang hanya membaca parent comment tidak diuji. Kandidat learning rate hanya dua, dan training lebih dari 3 epoch tidak diuji. Rancangan ini juga disusun setelah hasil eksperimen awal dilihat.
