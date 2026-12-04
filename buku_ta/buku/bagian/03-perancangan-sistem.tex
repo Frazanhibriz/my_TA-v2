@@ -3,58 +3,66 @@
 
 \section{Gambaran Umum Sistem}
 \label{sec:gambaran-sistem}
-Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah comment di Reddit bersifat sarkas atau tidak. Alurnya ditunjukkan pada Gambar~\ref{fig:alur-penelitian}.
+Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah comment di Reddit bersifat sarkas atau tidak. Perbandingannya melibatkan tiga faktor, yaitu model, strategi input, dan level pembekuan layer. Seluruh langkah penelitian, dari data mentah sampai hasil, ditunjukkan pada Gambar~\ref{fig:alur-penelitian}.
 
 \begin{figure}[!htb]
 \centering
 \begin{singlespace}
 \begin{tikzpicture}[
-  node distance=5mm,
-  dasar/.style={draw=black, thick, fill=gray!8, align=center, font=\footnotesize, inner sep=2pt,
+  node distance=4.5mm,
+  dasar/.style={draw=black, thick, fill=white, align=center, font=\footnotesize, inner sep=2pt,
                 execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  proses/.style={dasar, rectangle, text width=4.5cm, minimum height=1.0cm},
-  io/.style={dasar, trapezium, trapezium left angle=78, trapezium right angle=102, trapezium stretches body,
-             text width=4.1cm, minimum height=1.0cm},
-  simpan/.style={dasar, cylinder, shape border rotate=90, aspect=0.12, text width=4.4cm, minimum height=1.2cm},
-  putusan/.style={dasar, diamond, aspect=2.0, text width=2.5cm, inner sep=0pt},
-  ujung/.style={dasar, rounded rectangle, minimum width=2.4cm, minimum height=0.65cm, fill=gray!25},
+  proses/.style={dasar, rectangle, text width=3.3cm, minimum height=0.95cm},
+  io/.style={dasar, trapezium, trapezium left angle=76, trapezium right angle=104, trapezium stretches body,
+             text width=2.9cm, minimum height=0.95cm},
+  simpan/.style={dasar, cylinder, shape border rotate=90, aspect=0.13, text width=3.2cm, minimum height=1.15cm},
+  putusan/.style={dasar, diamond, aspect=1.6, text width=2.0cm, inner sep=0pt},
+  ujung/.style={dasar, rounded rectangle, minimum width=2.0cm, minimum height=0.6cm, fill=gray!25},
   panah/.style={-{Stealth[length=2mm]}, thick},
-  garis/.style={thick},
-  ket/.style={font=\scriptsize}]
-% kolom kiri: data dan persiapan
-\node[ujung]  (mulai) {Mulai};
-\node[io,     below=of mulai] (s1) {\textbf{1. Data mentah SARC}\\1.010.826 pasangan};
-\node[proses, below=of s1] (s2) {\textbf{2. Pembersihan data}\\tersisa 1.000.864 pasangan};
-\node[simpan, below=of s2] (s3) {\textbf{3. Pembagian data}\\latih 800.788, validasi 100.103,\\uji 99.973};
-\node[proses, below=of s3] (s4) {\textbf{4. Tokenisasi}\\2 model $\times$ 3 input, paling panjang 256 token};
-\node[proses, below=of s4] (s5) {\textbf{5. Pilot dan penetapan epoch}\\24 konfigurasi, 20.000 data;\\ditetapkan 3 epoch};
-% kolom kanan: training dan pengujian
-\node[proses] (s6) at ([xshift=6.75cm]mulai.south |- s1) {\textbf{6. Training fase 1}\\144 run (2 learning rate, seed 42--44)};
-\node[proses, below=of s6] (sp) {\textbf{Pilih learning rate}\\yang macro-F1 validasinya tertinggi, lalu kunci};
-\node[proses, below=of sp] (s7) {\textbf{7. Training fase 2}\\48 run (seed 45--46)};
-\node[putusan, below=of s7] (dc) {Konfigurasi final sudah dikunci di git?};
-\node[proses, below=9mm of dc] (s8) {\textbf{8. Evaluasi data uji}\\120 run final, uji statistik};
-\node[io,     below=of s8] (s9) {\textbf{9. Hasil dan analisis}\\jawaban rumusan masalah};
-\node[ujung,  below=of s9] (selesai) {Selesai};
-\node[ujung, right=9mm of dc, minimum width=1.5cm, font=\scriptsize] (henti) {Berhenti};
-% panah kolom kiri
-\draw[panah] (mulai) -- (s1); \draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3);
-\draw[panah] (s3) -- (s4); \draw[panah] (s4) -- (s5);
-\draw[panah] (s5.east) -- ++(0.95,0) |- (s6.west);
-% keputusan B
-\draw[panah] (s6) -- (sp); \draw[panah] (sp) -- (s7);
-% keputusan C
-\draw[panah] (s7) -- (dc);
-\draw[panah] (dc.east) -- node[ket, above] {Tidak} (henti.west);
-\draw[panah] (dc.south) -- node[ket, right] {Ya: buka data uji} (s8.north);
-\draw[panah] (s8) -- (s9); \draw[panah] (s9) -- (selesai);
+  ket/.style={font=\scriptsize},
+  tahap/.style={draw=gray!70, dashed, rounded corners=3pt, fill=gray!6, inner sep=7pt},
+  judul/.style={font=\footnotesize\bfseries, anchor=south}]
+% tahap A
+\node[ujung] (mulai) {Mulai};
+\node[io,     below=of mulai] (s1) {\textbf{1. Data mentah}\\1.010.826 pasangan};
+\node[proses, below=of s1] (s2) {\textbf{2. Pembersihan}\\sisa 1.000.864 pasangan};
+\node[simpan, below=of s2] (s3) {\textbf{3. Pembagian data}\\latih, validasi, uji};
+\node[proses, below=of s3] (s4) {\textbf{4. Tokenisasi}\\teks diubah menjadi token};
+% tahap B
+\node[proses] (s5) at ([xshift=4.55cm]s1) {\textbf{5. Pilot}\\menetapkan 3 epoch};
+\node[proses, below=of s5] (s6) {\textbf{6. Training fase 1}\\2 learning rate, 3 seed};
+\node[proses, below=of s6] (s7) {\textbf{7. Pilih learning rate}\\skor validasi tertinggi};
+\node[proses, below=of s7] (s8) {\textbf{8. Training fase 2}\\2 seed baru};
+% tahap C
+\node[putusan] (d) at ([xshift=4.55cm]s5.north |- s6) {Pilihan sudah dikunci?};
+\node[proses, below=8mm of d] (s9) {\textbf{9. Evaluasi data uji}\\skor dan uji statistik};
+\node[io,     below=of s9] (s10) {\textbf{10. Hasil}\\jawaban rumusan masalah};
+\node[ujung,  below=of s10] (selesai) {Selesai};
+\node[ujung, above=6mm of d, font=\scriptsize, minimum width=1.6cm] (henti) {Berhenti};
+% bingkai tahap
+\begin{scope}[on background layer]
+\node[tahap, fit=(mulai)(s1)(s2)(s3)(s4)] (ta) {};
+\node[tahap, fit=(s5)(s6)(s7)(s8)] (tb) {};
+\node[tahap, fit=(henti)(d)(s9)(s10)(selesai)] (tc) {};
+\end{scope}
+\node[judul] at (ta.north) {A. Persiapan data};
+\node[judul] at (tb.north) {B. Training};
+\node[judul] at (tc.north) {C. Pengujian};
+% panah
+\draw[panah] (mulai) -- (s1); \draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3); \draw[panah] (s3) -- (s4);
+\draw[panah] (s4.east) -- ++(0.35,0) |- (s5.west);
+\draw[panah] (s5) -- (s6); \draw[panah] (s6) -- (s7); \draw[panah] (s7) -- (s8);
+\draw[panah] (s8.east) -- ++(0.35,0) |- (d.west);
+\draw[panah] (d.north) -- node[ket, right] {Tidak} (henti.south);
+\draw[panah] (d.south) -- node[ket, right] {Ya} (s9.north);
+\draw[panah] (s9) -- (s10); \draw[panah] (s10) -- (selesai);
 \end{tikzpicture}
 
 \vspace{3mm}
 \begin{tikzpicture}[
-  dasar/.style={draw=black, thick, fill=gray!8},
+  dasar/.style={draw=black, thick, fill=white},
   ket/.style={font=\scriptsize, anchor=west}]
-\node[dasar, rounded rectangle, minimum width=0.8cm, minimum height=0.35cm, fill=gray!25] (k1) at (0,0) {};
+\node[dasar, rounded rectangle, minimum width=0.8cm, minimum height=0.35cm, fill=gray!25] at (0,0) {};
 \node[ket] at (0.5,0) {mulai/selesai};
 \node[dasar, trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=0.8cm, minimum height=0.35cm] at (2.9,0) {};
 \node[ket] at (3.55,0) {data masuk/hasil};
@@ -66,19 +74,25 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 \node[ket] at (11.25,0) {data tersimpan};
 \end{tikzpicture}
 \end{singlespace}
-\caption{Alur penelitian dari data mentah sampai analisis.}
+\caption{Alur penelitian dari data mentah sampai hasil.}
 \label{fig:alur-penelitian}
 \end{figure}
 
-Faktor yang dibandingkan ada tiga, yaitu model, strategi input, dan level pembekuan layer. Modelnya RoBERTa dan DistilBERT. Strategi input menentukan teks apa yang dibaca model dan bagaimana cara membacanya:
+Gambar~\ref{fig:alur-penelitian} dibaca dari kiri ke kanan dalam tiga tahap. Tahap A menyiapkan data, tahap B melatih model, dan tahap C menguji model. Di dalam setiap tahap, langkahnya dibaca dari atas ke bawah sesuai nomornya. Bentuk kotak menunjukkan jenis langkahnya, yaitu jajar genjang untuk data yang masuk dan hasil, persegi panjang untuk proses, tabung untuk data yang disimpan, dan belah ketupat untuk keputusan.
+
+Tahap A mengubah data mentah menjadi data yang siap dibaca model. Data mentah SARC berisi 1.010.826 pasangan comment dan parent comment. Setelah dibersihkan, tersisa 1.000.864 pasangan, yang kemudian dibagi menjadi data latih, validasi, dan uji. Teks di ketiga bagian data itu lalu diubah menjadi token, yaitu potongan kata yang bisa dibaca model. Tahap ini dijelaskan pada Subbab~\ref{sec:dataset} dan \ref{sec:prapemrosesan}.
+
+Tahap B melatih 24 konfigurasi, yaitu kombinasi 2 model, 3 strategi input, dan 4 level pembekuan. Pilot dengan data kecil dijalankan lebih dulu untuk memeriksa kode dan memperkirakan lama training, dan dari perkiraan itu ditetapkan 3 epoch. Pada training fase 1, setiap konfigurasi dilatih dengan dua kandidat learning rate dan tiga seed. Learning rate yang skor validasinya lebih tinggi dipilih, lalu dipakai lagi pada training fase 2 dengan dua seed baru, sehingga setiap konfigurasi punya lima run. Konfigurasi dijelaskan pada Subbab~\ref{sec:model}, dan training pada Subbab~\ref{sec:training}.
+
+Tahap C menilai model dengan data uji. Sebelum data uji dibuka, ada satu pemeriksaan, yaitu apakah pilihan learning rate sudah dikunci di git dan tidak berubah. Jika belum, proses berhenti dan data uji tidak dibuka. Jika sudah, 120 run final dinilai dengan data uji dan hasilnya diuji secara statistik untuk menjawab rumusan masalah. Cara pengujiannya dijelaskan pada Subbab~\ref{sec:rancang-uji}, dan hasilnya pada Bab~\ref{bab:hasil}.
+
+Tiga faktor yang dibandingkan pada tahap B perlu dijelaskan sejak awal. Faktor pertama adalah model, yaitu RoBERTa dan DistilBERT. Faktor kedua adalah strategi input, yang menentukan teks apa yang dibaca model dan bagaimana cara membacanya:
 \begin{itemize}
 \item \textit{comment saja}, model hanya membaca comment;
 \item \textit{early fusion}, comment dan parent comment (komentar yang dibalas) digabung menjadi satu teks lalu dibaca sekaligus;
 \item \textit{late fusion}, comment dan parent comment dibaca terpisah lalu hasilnya digabung.
 \end{itemize}
-Level pembekuan menunjukkan berapa layer teratas yang dilatih, yaitu semua layer, 6, 3, atau 0.
-
-Kombinasi ketiganya menghasilkan 24 konfigurasi ($2 \times 3 \times 4$). Setiap konfigurasi dilatih beberapa kali, dan satu kali training disebut satu run. Simbol pada Gambar~\ref{fig:alur-penelitian} mengikuti bentuk diagram alir yang umum: jajar genjang untuk data masuk dan hasil, persegi panjang untuk proses, tabung untuk data yang disimpan, dan belah ketupat untuk keputusan. Jumlah epoch ditetapkan setelah pilot, yaitu 3 epoch, seperti dijelaskan pada Subbab~\ref{sec:atur-training}. Pada fase 1, setiap konfigurasi dilatih dengan dua kandidat learning rate. Untuk setiap konfigurasi, dipilih learning rate yang rata-rata macro-F1 validasinya lebih tinggi, lalu dikunci dan dipakai pada fase 2. Satu-satunya keputusan dalam alur ini adalah pemeriksaan sebelum evaluasi. Data uji baru dibuka setelah konfigurasi final tersimpan di git dan dipastikan tidak berubah. Jika belum, evaluasi berhenti dan data uji tidak dibuka. Rinciannya ada pada Subbab~\ref{sec:atur-training} dan \ref{sec:pilih-lr}. Data (langkah 1) dijelaskan pada Subbab~\ref{sec:dataset}, persiapan data (langkah 2--4) pada Subbab~\ref{sec:prapemrosesan}, model, strategi input, dan pembekuan yang membentuk 24 konfigurasi pada Subbab~\ref{sec:model}, pilot, training, dan pengujian (langkah 5--8) pada Subbab~\ref{sec:training}, dan hasilnya (langkah 9) pada Bab~\ref{bab:hasil}.
+Faktor ketiga adalah level pembekuan, yaitu berapa layer teratas yang ikut dilatih: semua layer, 6, 3, atau 0. Kombinasi ketiganya menghasilkan $2 \times 3 \times 4 = 24$ konfigurasi, dan satu kali training satu konfigurasi dengan satu seed disebut satu run.
 
 \section{Dataset SARC dan Eksplorasi Data}
 \label{sec:dataset}
