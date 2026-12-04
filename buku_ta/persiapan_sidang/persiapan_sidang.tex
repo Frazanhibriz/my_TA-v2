@@ -293,10 +293,12 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti \path{data/training_v2/keputusan_epoch.json} (diputuskan 4 November 2026 00.40); notebook 08 sel 3 (\texttt{MAX\_JAM = 145}) dan sel 12 (\texttt{epochs = 4 if total["jam\_4\_epoch"] <= MAX\_JAM else 3}); kolom \texttt{epochs} di \path{data/training_v2/full/runs.csv} bernilai 3 pada 192 baris; total \texttt{train\_min\_total} 149,5 jam (notebook \path{rancangan_pengujian} sel 12).
 \end{tanyarawan}
 
-\begin{tanyarawan}{Apa saja keputusan pada diagram alir Gambar 3.1, dan apa buktinya?}
-\inti Dua. (1) Learning rate: per konfigurasi dipakai kandidat dengan rata-rata macro-F1 validasi lebih tinggi, lalu dikunci di \path{final_configs.csv}. (2) Data uji baru dibuka jika konfigurasi final sudah di-commit dan tidak berubah; jika belum, notebook evaluasi berhenti dengan error.
+\begin{tanyarawan}{Bagaimana learning rate dipilih, dan apa satu-satunya keputusan di Gambar 3.1?}
+\inti Di fase 1 setiap konfigurasi dilatih dengan dua learning rate ($2 \times 10^{-5}$ dan $3 \times 10^{-5}$, atau $10^{-4}$ dan $10^{-3}$ pada level 0), masing-masing seed 42--44. Yang rata-rata macro-F1 validasinya lebih tinggi dipakai dan dikunci; hasilnya 11 konfigurasi memakai nilai yang lebih kecil dan 13 yang lebih besar. Satu-satunya keputusan di diagram adalah pemeriksaan sebelum evaluasi: data uji hanya dibuka jika konfigurasi final sudah di-commit dan tidak berubah.
 
-\bukti (1) notebook 08 sel 15, fungsi \texttt{buat\_tabel\_a()} (\texttt{idxmax} macro-F1 rata-rata) dan \texttt{kunci()}; sel 17 menjalankan 144 run, mengunci, lalu 48 run ulangan. (2) notebook 09 sel 3, dua \texttt{assert} terhadap git; keluarannya mencetak commit \texttt{876afcec} (10 November 2026 14.17).
+\jelas Contoh: RoBERTa early fusion level 6 mendapat 79,38 dengan $2 \times 10^{-5}$ dan 79,46 dengan $3 \times 10^{-5}$, jadi dipakai $3 \times 10^{-5}$.
+
+\bukti Notebook 08 sel 15 (\texttt{buat\_tabel\_a()}, \texttt{idxmax}) dan sel 17 (144 run, \texttt{kunci()}, 48 run); \path{final_configs.csv}; notebook 09 sel 3 (dua \texttt{assert} git, commit \texttt{876afcec}).
 \end{tanyarawan}
 
 \subbab{3.2}{Dataset SARC dan Eksplorasi Data}

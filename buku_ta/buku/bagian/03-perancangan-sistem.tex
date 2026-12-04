@@ -30,8 +30,8 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 \node[proses, below=of s4] (s5) {\textbf{5. Pilot dan penetapan epoch}\\24 konfigurasi, 20.000 data;\\ditetapkan 3 epoch};
 % kolom kanan: training dan pengujian
 \node[proses] (s6) at ([xshift=6.75cm]mulai.south |- s1) {\textbf{6. Training fase 1}\\144 run (2 learning rate, seed 42--44)};
-\node[putusan, below=of s6] (db) {Macro-F1 validasi kandidat kecil lebih tinggi?};
-\node[proses, below=9mm of db] (s7) {\textbf{7. Training fase 2}\\learning rate dikunci, 48 run (seed 45--46)};
+\node[proses, below=of s6] (sp) {\textbf{Pilih learning rate}\\yang macro-F1 validasinya tertinggi, lalu kunci};
+\node[proses, below=of sp] (s7) {\textbf{7. Training fase 2}\\48 run (seed 45--46)};
 \node[putusan, below=of s7] (dc) {Konfigurasi final sudah dikunci di git?};
 \node[proses, below=9mm of dc] (s8) {\textbf{8. Evaluasi data uji}\\120 run final, uji statistik};
 \node[io,     below=of s8] (s9) {\textbf{9. Hasil dan analisis}\\jawaban rumusan masalah};
@@ -42,10 +42,7 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 \draw[panah] (s3) -- (s4); \draw[panah] (s4) -- (s5);
 \draw[panah] (s5.east) -- ++(0.95,0) |- (s6.west);
 % keputusan B
-\draw[panah] (s6) -- (db);
-\draw[panah] (db.south) -- node[ket, right] {Ya: kandidat kecil} (s7.north);
-\draw[garis] (db.east) -- node[ket, above] {Tidak} ++(0.45,0) coordinate (cb);
-\draw[panah] (cb) |- node[ket, right, pos=0.25, align=left] {kandidat\\besar} (s7.east);
+\draw[panah] (s6) -- (sp); \draw[panah] (sp) -- (s7);
 % keputusan C
 \draw[panah] (s7) -- (dc);
 \draw[panah] (dc.east) -- node[ket, above] {Tidak} (henti.west);
@@ -81,7 +78,7 @@ Faktor yang dibandingkan ada tiga, yaitu model, strategi input, dan level pembek
 \end{itemize}
 Level pembekuan menunjukkan berapa layer teratas yang dilatih, yaitu semua layer, 6, 3, atau 0.
 
-Kombinasi ketiganya menghasilkan 24 konfigurasi ($2 \times 3 \times 4$). Setiap konfigurasi dilatih beberapa kali, dan satu kali training disebut satu run. Simbol pada Gambar~\ref{fig:alur-penelitian} mengikuti bentuk diagram alir yang umum: jajar genjang untuk data masuk dan hasil, persegi panjang untuk proses, tabung untuk data yang disimpan, dan belah ketupat untuk keputusan. Jumlah epoch ditetapkan setelah pilot, yaitu 3 epoch, seperti dijelaskan pada Subbab~\ref{sec:atur-training}. Alur ini memiliki dua keputusan. Pertama, learning rate setiap konfigurasi dipilih dari kandidat yang rata-rata macro-F1 validasinya lebih tinggi, lalu dikunci. Kedua, data uji baru dibuka setelah konfigurasi final tersimpan di git dan dipastikan tidak berubah. Jika belum, evaluasi berhenti dan data uji tidak dibuka. Rinciannya ada pada Subbab~\ref{sec:atur-training} dan \ref{sec:pilih-lr}. Data (langkah 1) dijelaskan pada Subbab~\ref{sec:dataset}, persiapan data (langkah 2--4) pada Subbab~\ref{sec:prapemrosesan}, model, strategi input, dan pembekuan yang membentuk 24 konfigurasi pada Subbab~\ref{sec:model}, pilot, training, dan pengujian (langkah 5--8) pada Subbab~\ref{sec:training}, dan hasilnya (langkah 9) pada Bab~\ref{bab:hasil}.
+Kombinasi ketiganya menghasilkan 24 konfigurasi ($2 \times 3 \times 4$). Setiap konfigurasi dilatih beberapa kali, dan satu kali training disebut satu run. Simbol pada Gambar~\ref{fig:alur-penelitian} mengikuti bentuk diagram alir yang umum: jajar genjang untuk data masuk dan hasil, persegi panjang untuk proses, tabung untuk data yang disimpan, dan belah ketupat untuk keputusan. Jumlah epoch ditetapkan setelah pilot, yaitu 3 epoch, seperti dijelaskan pada Subbab~\ref{sec:atur-training}. Pada fase 1, setiap konfigurasi dilatih dengan dua kandidat learning rate. Untuk setiap konfigurasi, dipilih learning rate yang rata-rata macro-F1 validasinya lebih tinggi, lalu dikunci dan dipakai pada fase 2. Satu-satunya keputusan dalam alur ini adalah pemeriksaan sebelum evaluasi. Data uji baru dibuka setelah konfigurasi final tersimpan di git dan dipastikan tidak berubah. Jika belum, evaluasi berhenti dan data uji tidak dibuka. Rinciannya ada pada Subbab~\ref{sec:atur-training} dan \ref{sec:pilih-lr}. Data (langkah 1) dijelaskan pada Subbab~\ref{sec:dataset}, persiapan data (langkah 2--4) pada Subbab~\ref{sec:prapemrosesan}, model, strategi input, dan pembekuan yang membentuk 24 konfigurasi pada Subbab~\ref{sec:model}, pilot, training, dan pengujian (langkah 5--8) pada Subbab~\ref{sec:training}, dan hasilnya (langkah 9) pada Bab~\ref{bab:hasil}.
 
 \section{Dataset SARC dan Eksplorasi Data}
 \label{sec:dataset}
