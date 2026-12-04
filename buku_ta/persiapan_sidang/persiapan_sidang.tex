@@ -287,12 +287,16 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \end{tanya}
 
 %==============================================================
+\begin{tanyarawan}{Training memakai 3 atau 4 epoch? Angka 216,7, 164,5, dan 149,5 jam itu apa?}
+\inti 3 epoch, untuk semua 192 run. 216,7 jam adalah perkiraan dari pilot jika 4 epoch, 164,5 jam perkiraan jika 3 epoch, dan 149,5 jam waktu training yang benar-benar terjadi dengan 3 epoch. Aturan yang ditulis sebelum training: 4 epoch hanya jika perkiraannya paling lama 145 jam.
+
+\bukti \path{data/training_v2/keputusan_epoch.json} (diputuskan 4 November 2026 00.40); notebook 08 sel 3 (\texttt{MAX\_JAM = 145}) dan sel 12 (\texttt{epochs = 4 if total["jam\_4\_epoch"] <= MAX\_JAM else 3}); kolom \texttt{epochs} di \path{data/training_v2/full/runs.csv} bernilai 3 pada 192 baris; total \texttt{train\_min\_total} 149,5 jam (notebook \path{rancangan_pengujian} sel 12).
+\end{tanyarawan}
+
 \begin{tanyarawan}{Apa saja keputusan pada diagram alir Gambar 3.1, dan apa buktinya?}
-\inti Ada tiga. (A) Jumlah epoch: aturan tertulis memakai 4 epoch jika perkiraan dari pilot paling lama 145 jam; perkiraannya 216,7 jam, jadi 3 epoch. (B) Learning rate: per konfigurasi dipakai kandidat dengan rata-rata macro-F1 validasi lebih tinggi, lalu dikunci di \path{final_configs.csv}. (C) Data uji baru dibuka jika konfigurasi final sudah di-commit dan tidak berubah; jika belum, notebook evaluasi berhenti dengan error.
+\inti Dua. (1) Learning rate: per konfigurasi dipakai kandidat dengan rata-rata macro-F1 validasi lebih tinggi, lalu dikunci di \path{final_configs.csv}. (2) Data uji baru dibuka jika konfigurasi final sudah di-commit dan tidak berubah; jika belum, notebook evaluasi berhenti dengan error.
 
-\jelas ``Kandidat kecil'' adalah $2 \times 10^{-5}$ (atau $10^{-4}$ pada level 0), ``kandidat besar'' $3 \times 10^{-5}$ (atau $10^{-3}$).
-
-\bukti (A) \path{keputusan_epoch.json}, notebook 08 bagian 4 (diputuskan 4 November 2026). (B) notebook 08 bagian 5 dan 8. (C) notebook 09 bagian 1, commit \texttt{876afcec}.
+\bukti (1) notebook 08 sel 15, fungsi \texttt{buat\_tabel\_a()} (\texttt{idxmax} macro-F1 rata-rata) dan \texttt{kunci()}; sel 17 menjalankan 144 run, mengunci, lalu 48 run ulangan. (2) notebook 09 sel 3, dua \texttt{assert} terhadap git; keluarannya mencetak commit \texttt{876afcec} (10 November 2026 14.17).
 \end{tanyarawan}
 
 \subbab{3.2}{Dataset SARC dan Eksplorasi Data}

@@ -27,8 +27,7 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 \node[proses, below=of s1] (s2) {\textbf{2. Pembersihan data}\\tersisa 1.000.864 pasangan};
 \node[simpan, below=of s2] (s3) {\textbf{3. Pembagian data}\\latih 800.788, validasi 100.103,\\uji 99.973};
 \node[proses, below=of s3] (s4) {\textbf{4. Tokenisasi}\\2 model $\times$ 3 input, paling panjang 256 token};
-\node[proses, below=of s4] (s5) {\textbf{5. Pilot}\\24 konfigurasi, 20.000 data, 1 epoch};
-\node[putusan, below=of s5] (da) {Perkiraan 4 epoch paling lama 145 jam?};
+\node[proses, below=of s4] (s5) {\textbf{5. Pilot dan penetapan epoch}\\24 konfigurasi, 20.000 data;\\ditetapkan 3 epoch};
 % kolom kanan: training dan pengujian
 \node[proses] (s6) at ([xshift=6.75cm]mulai.south |- s1) {\textbf{6. Training fase 1}\\144 run (2 learning rate, seed 42--44)};
 \node[putusan, below=of s6] (db) {Macro-F1 validasi kandidat kecil lebih tinggi?};
@@ -40,12 +39,8 @@ Penelitian ini membandingkan RoBERTa dan DistilBERT dalam menebak apakah sebuah 
 \node[ujung, right=9mm of dc, minimum width=1.5cm, font=\scriptsize] (henti) {Berhenti};
 % panah kolom kiri
 \draw[panah] (mulai) -- (s1); \draw[panah] (s1) -- (s2); \draw[panah] (s2) -- (s3);
-\draw[panah] (s3) -- (s4); \draw[panah] (s4) -- (s5); \draw[panah] (s5) -- (da);
-% keputusan A: kedua cabang menuju training fase 1
-\coordinate (jalur) at ([xshift=1.35cm]s5.east);
-\draw[garis] (da.east) -- node[ket, above, align=center] {Tidak:\\3 epoch} (da.east -| jalur);
-\draw[garis] (da.south) -- ++(0,-0.35) node[ket, right, pos=0.5] {Ya: 4 epoch} -| (jalur);
-\draw[panah] (jalur |- da.south) |- (s6.west);
+\draw[panah] (s3) -- (s4); \draw[panah] (s4) -- (s5);
+\draw[panah] (s5.east) -- ++(0.95,0) |- (s6.west);
 % keputusan B
 \draw[panah] (s6) -- (db);
 \draw[panah] (db.south) -- node[ket, right] {Ya: kandidat kecil} (s7.north);
@@ -86,7 +81,7 @@ Faktor yang dibandingkan ada tiga, yaitu model, strategi input, dan level pembek
 \end{itemize}
 Level pembekuan menunjukkan berapa layer teratas yang dilatih, yaitu semua layer, 6, 3, atau 0.
 
-Kombinasi ketiganya menghasilkan 24 konfigurasi ($2 \times 3 \times 4$). Setiap konfigurasi dilatih beberapa kali, dan satu kali training disebut satu run. Simbol pada Gambar~\ref{fig:alur-penelitian} mengikuti bentuk diagram alir yang umum: jajar genjang untuk data masuk dan hasil, persegi panjang untuk proses, tabung untuk data yang disimpan, dan belah ketupat untuk keputusan. Alur ini memiliki tiga keputusan. Pertama, jumlah epoch ditentukan dari perkiraan waktu hasil pilot, yaitu 4 epoch jika seluruh training diperkirakan paling lama 145 jam dan 3 epoch jika lebih. Perkiraannya 216,7 jam, sehingga dipakai 3 epoch. Kedua, learning rate setiap konfigurasi dipilih dari kandidat yang rata-rata macro-F1 validasinya lebih tinggi, lalu dikunci. Ketiga, data uji baru dibuka setelah konfigurasi final tersimpan di git dan dipastikan tidak berubah. Jika belum, evaluasi berhenti dan data uji tidak dibuka. Rinciannya ada pada Subbab~\ref{sec:atur-training} dan \ref{sec:pilih-lr}. Data (langkah 1) dijelaskan pada Subbab~\ref{sec:dataset}, persiapan data (langkah 2--4) pada Subbab~\ref{sec:prapemrosesan}, model, strategi input, dan pembekuan yang membentuk 24 konfigurasi pada Subbab~\ref{sec:model}, pilot, training, dan pengujian (langkah 5--8) pada Subbab~\ref{sec:training}, dan hasilnya (langkah 9) pada Bab~\ref{bab:hasil}.
+Kombinasi ketiganya menghasilkan 24 konfigurasi ($2 \times 3 \times 4$). Setiap konfigurasi dilatih beberapa kali, dan satu kali training disebut satu run. Simbol pada Gambar~\ref{fig:alur-penelitian} mengikuti bentuk diagram alir yang umum: jajar genjang untuk data masuk dan hasil, persegi panjang untuk proses, tabung untuk data yang disimpan, dan belah ketupat untuk keputusan. Jumlah epoch ditetapkan setelah pilot, yaitu 3 epoch, seperti dijelaskan pada Subbab~\ref{sec:atur-training}. Alur ini memiliki dua keputusan. Pertama, learning rate setiap konfigurasi dipilih dari kandidat yang rata-rata macro-F1 validasinya lebih tinggi, lalu dikunci. Kedua, data uji baru dibuka setelah konfigurasi final tersimpan di git dan dipastikan tidak berubah. Jika belum, evaluasi berhenti dan data uji tidak dibuka. Rinciannya ada pada Subbab~\ref{sec:atur-training} dan \ref{sec:pilih-lr}. Data (langkah 1) dijelaskan pada Subbab~\ref{sec:dataset}, persiapan data (langkah 2--4) pada Subbab~\ref{sec:prapemrosesan}, model, strategi input, dan pembekuan yang membentuk 24 konfigurasi pada Subbab~\ref{sec:model}, pilot, training, dan pengujian (langkah 5--8) pada Subbab~\ref{sec:training}, dan hasilnya (langkah 9) pada Bab~\ref{bab:hasil}.
 
 \section{Dataset SARC dan Eksplorasi Data}
 \label{sec:dataset}
@@ -942,7 +937,7 @@ Perubahan learning rate selama training ditunjukkan pada Gambar~\ref{fig:jadwal-
 \label{fig:jadwal-lr}
 \end{figure}
 
-Sebelum training, ke-24 konfigurasi dicoba dulu dengan 20.000 data latih, 1.000 data validasi, dan 1 epoch (pilot) untuk memeriksa kode dan memperkirakan lama training. Aturan yang ditulis sebelum training adalah memakai 4 epoch jika seluruh training diperkirakan paling lama 145 jam, dan 3 epoch jika lebih. Perkiraan dari pilot adalah 216,7 jam untuk 4 epoch, sehingga setiap konfigurasi dilatih 3 epoch. Jumlah ini dipilih karena keterbatasan waktu, sebab 192 run dengan 3 epoch saja memerlukan 149,5 jam. Sajjad dkk.~\cite{sajjad2023dropping} dan Ardakani dkk.~\cite{ardakani2024slimfit} juga melatih model sejenis selama 3 epoch, dan Sajjad dkk.~\cite{sajjad2023dropping} tidak menemukan manfaat dari epoch yang lebih banyak pada tugas mereka. Devlin dkk.~\cite{devlin2019bert} juga menyarankan 2, 3, atau 4 epoch untuk fine-tuning BERT. Pada penelitian ini, skor validasi di Gambar~\ref{fig:kurva-epoch} naik paling banyak dari epoch 1 ke epoch 2. Pada fase 1, setiap level dengan satu kandidat learning rate terdiri dari 18 run (6 konfigurasi dan 3 seed). Dari epoch 2 ke 3, level semua sudah datar. Level 6 naik rata-rata 0,11 dan 0,15 poin pada kedua kandidat, tetapi hanya 9 dan 11 dari 18 run yang naik. Level 3 naik 0,27 dan 0,32 poin, dan level 0 naik 0,36 dan 1,05 poin, dengan 16 sampai 18 dari 18 run naik. Jadi skor level 6, 3, dan 0 mungkin masih bisa naik jika dilatih lebih lama, terutama level 3 dan 0. Hal ini tidak diuji. Model yang dipakai adalah model dari epoch dengan macro-F1 validasi tertinggi.
+Sebelum training, ke-24 konfigurasi dicoba dulu dengan 20.000 data latih, 1.000 data validasi, dan 1 epoch (pilot) untuk memeriksa kode dan memperkirakan lama training. Aturan yang ditulis sebelum training adalah memakai 4 epoch jika seluruh training diperkirakan paling lama 145 jam, dan 3 epoch jika lebih. Perkiraan dari pilot adalah 216,7 jam untuk 4 epoch dan 164,5 jam untuk 3 epoch, sehingga setiap konfigurasi dilatih 3 epoch. Waktu training sebenarnya untuk 192 run dengan 3 epoch adalah 149,5 jam. Sajjad dkk.~\cite{sajjad2023dropping} dan Ardakani dkk.~\cite{ardakani2024slimfit} juga melatih model sejenis selama 3 epoch, dan Sajjad dkk.~\cite{sajjad2023dropping} tidak menemukan manfaat dari epoch yang lebih banyak pada tugas mereka. Devlin dkk.~\cite{devlin2019bert} juga menyarankan 2, 3, atau 4 epoch untuk fine-tuning BERT. Pada penelitian ini, skor validasi di Gambar~\ref{fig:kurva-epoch} naik paling banyak dari epoch 1 ke epoch 2. Pada fase 1, setiap level dengan satu kandidat learning rate terdiri dari 18 run (6 konfigurasi dan 3 seed). Dari epoch 2 ke 3, level semua sudah datar. Level 6 naik rata-rata 0,11 dan 0,15 poin pada kedua kandidat, tetapi hanya 9 dan 11 dari 18 run yang naik. Level 3 naik 0,27 dan 0,32 poin, dan level 0 naik 0,36 dan 1,05 poin, dengan 16 sampai 18 dari 18 run naik. Jadi skor level 6, 3, dan 0 mungkin masih bisa naik jika dilatih lebih lama, terutama level 3 dan 0. Hal ini tidak diuji. Model yang dipakai adalah model dari epoch dengan macro-F1 validasi tertinggi.
 
 \begin{figure}[!htb]
 \centering
