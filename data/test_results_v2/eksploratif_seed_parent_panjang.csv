@@ -1,0 +1,5 @@
+model,cara,kelompok_kecil,kelompok_besar,seed_turun_lebih_besar_di_kelompok_besar
+distilbert,grup_parent,parent <= 14 kata,parent > 14 kata,5/5
+distilbert,grup_rasio,rasio <= 1.66667,rasio > 1.66667,5/5
+roberta,grup_parent,parent <= 14 kata,parent > 14 kata,5/5
+roberta,grup_rasio,rasio <= 1.66667,rasio > 1.66667,5/5

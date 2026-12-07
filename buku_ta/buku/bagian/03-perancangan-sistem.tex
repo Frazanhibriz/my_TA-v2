@@ -708,7 +708,7 @@ Satu input paling panjang 256 token. Jika lebih, akhir parent comment dipotong l
 \end{singlespace}
 \end{table}
 
-Pada late fusion, parent comment sebenarnya masih bisa dibaca lebih panjang karena tidak berbagi tempat dengan comment. Namun, potongannya tetap disamakan dengan early fusion, supaya teks yang dibaca kedua strategi sama persis dan yang berbeda hanya cara menggabungkannya.
+Pada late fusion, parent comment sebenarnya masih bisa dibaca lebih panjang karena tidak berbagi tempat dengan comment. Namun, potongannya tetap disamakan dengan early fusion, supaya teks yang dibaca kedua strategi sama persis dan yang berbeda hanya cara menggabungkannya. Comment saja juga memakai potongan comment yang sama, sehingga teks comment pada ketiga input tidak berbeda. Kesamaan ini dicek untuk setiap baris di ketiga bagian data.
 
 Hasil tokenisasi kemudian dicek. Tidak ada input yang lebih dari 256 token. Pada 20.000 sampel data latih yang comment-nya tidak terpotong, hasilnya sama persis dengan tokenizer bawaan kedua model. Token yang tidak dikenal 0\% pada RoBERTa dan 0,001\% pada DistilBERT.
 

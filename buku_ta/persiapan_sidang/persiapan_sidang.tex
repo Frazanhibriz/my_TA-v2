@@ -1338,4 +1338,50 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti \path{src/training.py}, fungsi \texttt{measure\_latency}; kolom \texttt{latency\_bs1\_p50\_ms}.
 \end{tanya}
 
+\begin{tanya}{Mengapa level 0 turun jauh? Bukan karena learning rate-nya berbeda?}
+\inti Level 0 memang memakai learning rate lebih besar ($10^{-3}$, atau $10^{-4}$ pada DistilBERT late fusion). Namun, head yang dilatih dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ lebih rendah di validasi (18 dari 18 pasangan), dan dengan learning rate yang sama level semua tetap lebih tinggi 9,19 sampai 15,07 poin di data uji. Jadi penurunannya tidak hilang ketika learning rate disamakan.
+
+\akui Hanya berlaku untuk 3 epoch dan learning rate yang dicoba. Skor level 0 masih naik di epoch 3. Apa yang tidak ditangkap encoder beku tidak bisa diperiksa karena bobot model tidak disimpan.
+
+\bukti Subbab 3.5.2 (Tabel head-lr), Lampiran C, \path{data/training_v2/full/final_configs.csv}; \path{src/training.py} menghapus checkpoint setelah evaluasi.
+\end{tanya}
+
+\begin{tanya}{Pada level 0, kelas mana yang paling turun?}
+\inti Keempat ukuran turun pada keenam kombinasi model dan input, dan yang paling dalam selalu recall sarkas (10,11 sampai 20,86 poin). Model level 0 hanya menebak sarkas pada 45,48\% sampai 47,36\% data uji, padahal yang sebenarnya 50,39\%.
+
+\akui Analisis ini dibuat setelah skor uji dilihat dan tidak diuji statistik. Ini gambaran bagian skor yang turun, bukan penyebabnya.
+
+\bukti Tabel D.1; \path{data/test_results_v2/eksploratif_per_kelas.csv} dan \path{eksploratif_selisih_per_kelas.csv}.
+\end{tanya}
+
+\begin{tanya}{Parent comment menaikkan skor lewat apa?}
+\inti Pada level semua, 6, dan 3, recall sarkas naik 1,60 sampai 3,06 poin dan precision bukan sarkas naik 1,24 sampai 2,41 poin, sedangkan dua ukuran lainnya hanya berubah $-0{,}97$ sampai $+0{,}76$. Artinya lebih sedikit comment sarkas yang terlewat.
+
+\akui Belum diketahui apakah ini karena hubungan comment dan parent comment atau isi parent comment sendiri, karena model parent saja tidak diuji. Pada late fusion, ukuran head juga berbeda, dan learning rate berbeda pada RoBERTa late level 6 serta DistilBERT late level 0.
+
+\bukti Subbab 4.3.2; Tabel D.1; \path{final_configs.csv}.
+\end{tanya}
+
+\begin{tanya}{Mengapa early fusion level 0 lebih rendah daripada comment saja?}
+\inti Kumar dan Anand (2020, hlm.~90, Subbab 4.2.2) menduga gabungan teks didominasi konteks jika konteks lebih panjang. Data mendukung sebagian: penurunan lebih besar pada parent lebih dari 14 kata (RoBERTa $-3{,}06$ vs $-1{,}14$; DistilBERT $-4{,}47$ vs $-2{,}86$), dan arahnya sama pada kelima seed.
+
+\akui Early fusion tetap turun pada parent pendek, dan kedua kelompok juga berbeda skor comment saja-nya (68,42 vs 66,07). Hitungan per seed ditambahkan setelah rata-ratanya dilihat. Jadi panjang parent bukan satu-satunya faktor dan penyebab sebenarnya belum diketahui.
+
+\bukti Tabel D.2; \path{data/test_results_v2/eksploratif_panjang_parent.csv}, \path{eksploratif_seed_parent_panjang.csv}; aturan ditulis sebelum dihitung di \path{eksploratif_tambahan.ipynb} (commit 098a132e).
+\end{tanya}
+
+\begin{tanya}{Late fusion dua kali lebih mahal?}
+\inti Encoder memang dijalankan dua kali (\texttt{LateFusionClassifier.forward}), tetapi yang terukur tidak tepat dua kali: waktu training naik 67,1\% sampai 100,7\% dan latensi 72,9\% sampai 105,9\% dibanding comment saja.
+
+\bukti \path{src/training.py}; \path{data/processed/tables/bab4_biaya.csv}; Tabel 4.13.
+\end{tanya}
+
+\begin{tanya}{Kalau layer dibekukan, apakah prediksi jadi lebih cepat?}
+\inti Tidak secara hitungan, karena layer beku tetap dijalankan saat prediksi. Latensi terukur berubah sedikit ke dua arah: comment saja dan early fusion turun 3,8\% sampai 5,0\%, late fusion naik 8,2\% sampai 10,2\% dari level semua ke level 0.
+
+\akui Penyebab perubahan kecil ini tidak diuji.
+
+\bukti \path{data/test_results_v2/latensi_semua_ke_level0.csv}; Subbab 4.2.2.
+\end{tanya}
+
 \end{document}
