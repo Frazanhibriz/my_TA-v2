@@ -106,7 +106,7 @@ Data penelitian ini diunduh dari Kaggle, bukan langsung dari pembuat aslinya. Be
 
 SARC sendiri dibuat oleh Khodak dkk.~\cite{khodak2018sarc} dari comment berbahasa Inggris di Reddit, forum diskusi yang terbagi menjadi banyak komunitas bernama subreddit. Menurut mereka, SARC berisi 1,3 juta pernyataan sarkas, sepuluh kali lebih banyak daripada data sarkasme sebelumnya. Setiap comment dilengkapi informasi penulis, topik, dan percakapan, termasuk komentar yang dibalasnya (parent comment). SARC tersedia dalam versi seimbang dan versi tidak seimbang. Data ini dipilih karena besar dan setiap comment punya parent comment, yang diperlukan untuk menguji strategi input.
 
-Label SARC tidak dibuat oleh pembaca yang ditugaskan, tetapi oleh penulis comment itu sendiri. Pengguna Reddit biasa menambahkan ``/s'' di akhir comment yang menyindir, misalnya ``Wah, idenya brilian sekali /s''. Comment seperti ini diberi label sarkas, lalu ``/s'' dihapus dari teksnya agar model tidak menebak label dari tanda tersebut. Khodak dkk.~\cite{khodak2018sarc} hanya mengambil penulis yang pernah memakai ``/s'' dan hanya comment yang ``/s''-nya ada di akhir, supaya tanda itu memang berarti sindiran.
+Label SARC tidak dibuat oleh pembaca yang ditugaskan, tetapi oleh penulis comment itu sendiri. Pengguna Reddit biasa menambahkan ``/s'' di akhir comment yang menyindir. Comment seperti ini diberi label sarkas, lalu ``/s'' dihapus dari teksnya agar model tidak menebak label dari tanda tersebut. Contohnya, di data terdapat comment ``Gravity is just a theory!'' yang membalas ``What is surprisingly NOT scientifically proven?''. Comment ini berlabel sarkas, dan teksnya sudah tidak memuat ``/s''. Khodak dkk.~\cite{khodak2018sarc} hanya mengambil penulis yang pernah memakai ``/s'' dan hanya comment yang ``/s''-nya ada di akhir, supaya tanda itu memang berarti sindiran.
 
 Berkas yang dipakai berisi 1.010.826 pasangan comment dan parent comment, dengan 505.413 sarkas dan 505.413 bukan sarkas. Data berasal dari 14.878 subreddit dan 256.561 akun, dari Januari 2009 sampai Desember 2016. Jumlah ini lebih kecil daripada angka 1,3 juta pada paper Khodak dkk.~\cite{khodak2018sarc} dan pada subjudul halaman Kaggle, sehingga ukuran data penelitian ini tidak sama dengan ukuran SARC lengkap. Kolom berkasnya ditunjukkan pada Tabel~\ref{tab:kolom-sarc}.
 
@@ -335,7 +335,7 @@ Sentimen dihitung dengan VADER~\cite{hutto2014vader}, alat berbasis kamus dan at
 
 \begin{table}[!htb]
 \centering
-\caption{Contoh skor VADER.}
+\caption{Contoh skor VADER pada comment di data.}
 \label{tab:vader}
 \begin{singlespace}
 \gayatabel
@@ -344,17 +344,17 @@ Sentimen dihitung dengan VADER~\cite{hutto2014vader}, alat berbasis kamus dan at
 \kepala
 \textbf{Teks} & \textbf{Skor} & \textbf{Kategori} & \textbf{Keterangan} \\
 \hline
-good & 0,4404 & positif & kata positif \\
+Good. & 0,4404 & positif & kata positif \\
 \hline
-GOOD!!! & 0,5826 & positif & diperkuat kapital dan tanda seru \\
+Good! & 0,4926 & positif & diperkuat tanda seru \\
 \hline
-not good & $-0{,}3412$ & negatif & dibalik kata ingkar \\
+That's not good. & $-0{,}3412$ & negatif & dibalik kata ingkar \\
 \hline
-You're super smart & 0,7650 & positif & comment di data, berlabel sarkas \\
+You're super smart & 0,7650 & positif & berlabel sarkas \\
 \hline
-NC and NH. & 0,0000 & netral & comment di data \\
+NC and NH. & 0,0000 & netral & tidak ada kata bersentimen \\
 \hline
-That's a terrible idea. & $-0{,}4767$ & negatif & comment di data \\
+That's a terrible idea. & $-0{,}4767$ & negatif & kata negatif \\
 \hline
 \end{tabular}
 \end{singlespace}
@@ -554,28 +554,30 @@ Secara keseluruhan dibuang 9.962 baris (0,99\%), sehingga tersisa 1.000.864 pasa
 \label{sec:pembagian}
 Data dibagi sekitar 80\%, 10\%, dan 10\%. Data latih dipakai untuk melatih model, data validasi untuk memilih learning rate dan epoch, dan data uji untuk mengukur hasil akhir.
 
-Comment pendek seperti ``Yes.'' bisa membalas banyak parent comment, dan satu parent comment bisa punya beberapa balasan. Jika baris dibagi acak, teks yang sama bisa masuk ke data latih sekaligus data uji. Untuk mencegahnya, baris yang kunci comment atau kunci parent comment-nya sama digabung menjadi satu kelompok, dan satu kelompok selalu masuk ke bagian data yang sama. Pada Gambar~\ref{fig:kelompok}, ``Yes.'' membalas parent A dan B, lalu parent B juga dibalas ``No.'', sehingga ketiga baris itu menjadi satu kelompok.
+Comment pendek bisa membalas banyak parent comment, dan satu parent comment bisa punya beberapa balasan. Jika baris dibagi acak, teks yang sama bisa masuk ke data latih sekaligus data uji. Untuk mencegahnya, baris yang kunci comment atau kunci parent comment-nya sama digabung menjadi satu kelompok, dan satu kelompok selalu masuk ke bagian data yang sama. Gambar~\ref{fig:kelompok} menunjukkan satu kelompok dari data. Parent comment ``What is your nationality?'' dibalas ``Totally not Canadian.'' dan ``German''. Comment ``German.'' juga membalas ``Isn't the Queen Scottish?''. Karena ``German'' dan ``German.'' punya kunci yang sama, yaitu \texttt{german}, ketiga baris tersambung menjadi satu kelompok, dan ketiganya masuk ke data uji.
 
 \begin{figure}[!htb]
 \centering
 \begin{singlespace}
 \begin{tikzpicture}[
-  teks/.style={rectangle, rounded corners=2pt, draw=black, thick, fill=gray!8, minimum width=2.3cm,
+  teks/.style={rectangle, rounded corners=2pt, draw=black, thick, fill=gray!8, minimum width=2.9cm,
                minimum height=0.8cm, align=center, font=\footnotesize},
   bagian/.style={rectangle, draw=black, thick, fill=gray!20, text width=3cm, minimum height=1.2cm, align=center, font=\footnotesize},
   hubung/.style={thick}, panah/.style={-{Stealth[length=2mm]}, thick}]
-\node[teks] (pa) at (0,1.2) {Parent A};
-\node[teks] (pb) at (0,0)   {Parent B};
-\node[teks] (y)  at (4,1.2) {``Yes.''};
-\node[teks] (n)  at (4,0)   {``No.''};
-\draw[hubung] (pa) -- (y); \draw[hubung] (pb) -- (y); \draw[hubung] (pb) -- (n);
-\draw[dashed, thick] (-1.5,-0.7) rectangle (5.5,1.95);
-\node[font=\footnotesize] at (2,2.2) {satu kelompok (3 baris)};
-\node[bagian] (b) at (8.6,0.6) {masuk ke satu bagian data yang sama};
-\draw[panah] (5.5,0.6) -- (b);
+\node[teks] (pa) at (0,1.2) {``What is your\\nationality?''};
+\node[teks] (pb) at (0,-0.4) {``Isn't the Queen\\Scottish?''};
+\node[teks] (c1) at (4.6,2.0) {``Totally not\\Canadian.'' (sarkas)};
+\node[teks] (c2) at (4.6,0.4) {``German'' dan\\``German.''\\(kunci \texttt{german})};
+\draw[hubung] (pa) -- (c1); \draw[hubung] (pa) -- (c2); \draw[hubung] (pb) -- (c2);
+\node[font=\scriptsize, anchor=south] at (0,1.85) {parent comment};
+\node[font=\scriptsize, anchor=south] at (4.6,2.65) {comment};
+\draw[dashed, thick] (-1.7,-1.15) rectangle (6.6,3.05);
+\node[font=\footnotesize] at (2.45,3.3) {satu kelompok (3 baris)};
+\node[bagian] (b) at (9.4,0.9) {ketiganya masuk ke data uji};
+\draw[panah] (6.6,0.9) -- (b);
 \end{tikzpicture}
 \end{singlespace}
-\caption[Contoh pengelompokan comment dan parent comment]{Contoh pengelompokan comment dan parent comment yang saling terhubung. Setiap garis adalah satu baris data.}
+\caption[Contoh pengelompokan comment dan parent comment]{Contoh pengelompokan comment dan parent comment yang saling terhubung, diambil dari data. Setiap garis adalah satu baris data.}
 \label{fig:kelompok}
 \end{figure}
 

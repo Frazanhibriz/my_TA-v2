@@ -1,0 +1,8 @@
+bagian_buku,raw_idx,label,parent,comment,keterangan
+3.2.1 contoh sarkas,112518,1,What is surprisingly NOT scientifically proven?,Gravity is just a theory!,
+Tabel VADER,705,0,,Good.,VADER 0.4404
+Tabel VADER,86558,0,,Good!,VADER 0.4926
+Tabel VADER,58790,0,,That's not good.,VADER -0.3412
+Gambar pengelompokan,18319,1,What is your nationality?,Totally not Canadian.,bagian=test; kunci comment='totally not canadian'; kunci parent='what is your nationality'
+Gambar pengelompokan,424322,0,What is your nationality?,German,bagian=test; kunci comment='german'; kunci parent='what is your nationality'
+Gambar pengelompokan,571422,0,Isn't the Queen Scottish?,German.,bagian=test; kunci comment='german'; kunci parent='isn t the queen scottish'
