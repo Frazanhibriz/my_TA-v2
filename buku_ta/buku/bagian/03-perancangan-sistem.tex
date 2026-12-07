@@ -434,9 +434,11 @@ Data mentah belum bisa langsung dipakai model. Teksnya perlu dibersihkan, dan ba
 \label{sec:pembersihan}
 Comment dan parent comment dibersihkan dengan lima langkah pada Tabel~\ref{tab:langkah-bersih}. Kode HTML diubah dua kali karena sebagian tersimpan dua lapis, misalnya \texttt{\&amp;gt;}. Huruf kapital, tanda baca, dan \textit{mention} dibiarkan, kata umum tidak dibuang, dan kata tidak diubah ke bentuk dasarnya. Pada data akhir, teks yang berubah hanya 2.942 comment (0,29\%) dan 7.282 parent comment.
 
+Pembersihan ini juga punya kekurangan. Pola URL menghapus semua kata yang diawali ``www.'', termasuk yang bukan alamat situs. Contohnya, parent comment ``WWW.Working!! Starting this October'' menjadi ``Starting this October'', dan comment ``www.shrink4men.com'' menjadi kosong sehingga ikut dibuang. Jumlah kasus seperti ini tidak dihitung, tetapi teks yang terkena langkah URL hanya 99 comment dan 136 parent comment.
+
 \begin{table}[!htb]
 \centering
-\caption{Langkah pembersihan teks dan jumlah teks mentah yang terkena.}
+\caption[Langkah pembersihan teks]{Langkah pembersihan teks dan jumlah teks mentah yang terkena. Contoh diambil dari data mentah.}
 \label{tab:langkah-bersih}
 \begin{singlespace}
 \gayatabel
@@ -445,15 +447,15 @@ Comment dan parent comment dibersihkan dengan lima langkah pada Tabel~\ref{tab:l
 \kepala
 \textbf{No.} & \textbf{Langkah} & \textbf{Contoh} & \textbf{Comment} & \textbf{Parent comment} \\
 \hline
-1 & Mengubah kode HTML ke karakter aslinya & \texttt{S\&amp;W} menjadi \texttt{S\&W} & 2.859 & 7.209 \\
+1 & Mengubah kode HTML ke karakter aslinya & \texttt{AT\&amp;T} menjadi \texttt{AT\&T} & 2.859 & 7.209 \\
 \hline
-2 & Mengganti tautan Markdown dengan teksnya & \texttt{[link](http://...)} menjadi \texttt{link} & 88 & 102 \\
+2 & Mengganti tautan Markdown dengan teksnya & \texttt{[Here ya go](\allowbreak https://\allowbreak www.fbi.gov)} menjadi \texttt{Here ya go} & 88 & 102 \\
 \hline
-3 & Menghapus URL & \texttt{lihat https://...} menjadi \texttt{lihat} & 99 & 136 \\
+3 & Menghapus URL & \texttt{980 cove rd, gore VA http://www.\allowbreak covecampground.com} menjadi \texttt{980 cove rd, gore VA} & 99 & 136 \\
 \hline
-4 & Menghapus tag HTML & \texttt{<b>bold</b>} menjadi \texttt{bold} & 0 & 0 \\
+4 & Menghapus tag HTML seperti \texttt{<b>} & tidak ditemukan di data & 0 & 0 \\
 \hline
-5 & Merapikan spasi berlebih & \texttt{oh~~~great} menjadi \texttt{oh great} & 36 & 133 \\
+5 & Merapikan spasi berlebih & spasi di akhir \texttt{log into your router then go to this link} dihapus & 36 & 133 \\
 \hline
 \end{tabular}
 \end{singlespace}
@@ -463,7 +465,7 @@ Setelah dibersihkan, teks yang kembar dicari dengan bantuan kunci pembanding. Ku
 
 \begin{table}[!htb]
 \centering
-\caption[Contoh kunci pembanding]{Contoh kunci pembanding. Dua baris pertama adalah contoh dari data, dua baris terakhir menunjukkan batas aturannya.}
+\caption[Contoh kunci pembanding]{Contoh kunci pembanding. Semua teks ada di data mentah. Dua baris terakhir menunjukkan batas aturannya.}
 \label{tab:kunci}
 \begin{singlespace}
 \gayatabel
@@ -484,7 +486,7 @@ Setelah dibersihkan, teks yang kembar dicari dengan bantuan kunci pembanding. Ku
 \end{singlespace}
 \end{table}
 
-Kekurangan cara ini, salah ketik dan kalimat yang maknanya sama tetapi katanya berbeda tidak terdeteksi sebagai kembar.
+Cara ini punya kekurangan, seperti terlihat pada baris terakhir Tabel~\ref{tab:kunci}. ``I don't get it.'' dan ``i dont get it'' dianggap berbeda karena tanda petik diganti spasi, sehingga kuncinya berbeda. Salah ketik dan kalimat yang maknanya sama tetapi katanya berbeda juga tidak terdeteksi sebagai kembar.
 
 Jumlah baris yang dibuang pada setiap tahap ada di Tabel~\ref{tab:baris-dibuang}. Pasangan kembar yang labelnya berbeda dibuang semua karena label yang benar tidak diketahui, sedangkan pasangan kembar yang labelnya sama disisakan satu.
 
@@ -965,9 +967,9 @@ Batas gradien & 1,0 & jika perubahan yang diminta terlalu besar, ukurannya dikec
 \hline
 Loss & cross-entropy & nilainya makin besar jika peluang untuk label yang benar makin kecil \\
 \hline
-Susunan batch & panjang teks berdekatan & data diacak, lalu di setiap 50 batch teks yang panjangnya mirip dikumpulkan. Teks yang lebih pendek ditambah token kosong sampai sama panjang dalam satu batch \\
+Susunan batch & panjang teks berdekatan & data diacak, lalu di setiap 50 batch teks yang panjangnya mirip dikumpulkan, dan urutan batch diacak lagi. Teks yang lebih pendek ditambah token kosong sampai sama panjang dalam satu batch \\
 \hline
-Presisi & BF16 & sebagian hitungan memakai angka 16 bit, bukan 32 bit, agar lebih cepat dan hemat memori \\
+Presisi & BF16 & sebagian hitungan memakai angka 16 bit, bukan 32 bit, agar lebih cepat dan hemat memori. Hitungan di luar BF16 boleh memakai TF32 \\
 \hline
 \end{tabular}
 \end{singlespace}
@@ -1130,7 +1132,7 @@ Waktu training & menit per epoch, tanpa waktu validasi \\
 \hline
 Memori GPU & memori terbesar yang dialokasikan PyTorch saat training (GB, $10^9$ byte), tidak termasuk memori yang dipakai sistem \\
 \hline
-Latensi & median waktu memproses satu data di GPU, dari 1.000 data validasi acak, dengan BF16. Sepuluh data pertama dipakai untuk pemanasan dan tidak dihitung. Waktu tokenisasi tidak termasuk (milidetik) \\
+Latensi & median waktu memproses satu data di GPU, dari 1.000 data validasi acak, dengan BF16. Sebelum diukur, sepuluh data pertama dijalankan sekali sebagai pemanasan dan waktunya tidak dihitung, lalu ke-1.000 data diukur satu per satu. Waktu tokenisasi tidak termasuk (milidetik) \\
 \hline
 Jumlah parameter & total dan yang dilatih, seperti pada Tabel~\ref{tab:param-latih} \\
 \hline

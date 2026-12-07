@@ -1324,4 +1324,18 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Treviso dkk.\ (2023), Bagian 8 (hlm.\ 835--837).
 \end{tanya}
 
+\begin{tanya}{Apakah contoh di tabel pembersihan itu dari data asli?}
+\inti Ya. Setiap contoh diambil dari berkas mentah dengan pola yang sama persis dengan \texttt{02\_preprocessing}, misalnya \texttt{AT\&amp;T} (comment baris 963) dan \texttt{[Here ya go](https://www.fbi.gov)} (baris 174187). Tag HTML tidak pernah ditemukan di data.
+
+\akui Pola URL juga menghapus kata yang hanya diawali ``www.'', misalnya ``WWW.Working!!''. Jumlah kasus seperti ini tidak dihitung, tetapi langkah URL hanya mengenai 99 comment dan 136 parent comment.
+
+\bukti \path{experiments/notebooks/gambar_buku.ipynb} bagian 12; \path{data/processed/tables/contoh_asli_pembersihan.csv}.
+\end{tanya}
+
+\begin{tanya}{Bagaimana latensi diukur persisnya?}
+\inti Dari 1.000 data validasi acak (seed 42), sepuluh data pertama dijalankan sekali sebagai pemanasan, lalu ke-1.000 data diukur satu per satu di GPU dengan BF16 dan sinkronisasi CUDA. Yang dilaporkan adalah median-nya. Tokenisasi tidak ikut diukur.
+
+\bukti \path{src/training.py}, fungsi \texttt{measure\_latency}; kolom \texttt{latency\_bs1\_p50\_ms}.
+\end{tanya}
+
 \end{document}
