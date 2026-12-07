@@ -1310,4 +1310,18 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Sajjad dkk.\ (2023), hlm.\ 8.
 \end{tanya}
 
+\begin{tanya}{Data Anda seimbang, mengapa tidak pakai accuracy saja?}
+\inti Pada data seimbang accuracy dan macro-F1 memang berdekatan, tetapi macro-F1 memberi bobot sama pada kedua kelas sehingga kelemahan pada salah satu kelas tetap terlihat. Ilustrasi di Subbab 2.5.1 memakai rasio 0,25\% dari Khodak dkk.: model yang selalu menebak bukan sarkas punya accuracy 99,75\% tetapi macro-F1 49,94.
+
+\akui Angka 99,75 dan 49,94 adalah hitungan ilustrasi, bukan hasil eksperimen.
+
+\bukti Khodak dkk.\ (2018), hlm.\ 2 (proporsi sarkasme 0,25\%); kelas positif = sarkas (\texttt{pos\_label=1}) di kode evaluasi.
+\end{tanya}
+
+\begin{tanya}{Mengapa performa dan biaya tidak digabung menjadi satu skor?}
+\inti Menurut Treviso dkk.\ (2023), ukuran biaya bisa saling bertentangan, biaya training dan prediksi harus dinilai terpisah, dan model kecil maupun besar bisa sama-sama layak tergantung kebutuhan. Karena itu keduanya dilaporkan berdampingan.
+
+\bukti Treviso dkk.\ (2023), Bagian 8 (hlm.\ 835--837).
+\end{tanya}
+
 \end{document}

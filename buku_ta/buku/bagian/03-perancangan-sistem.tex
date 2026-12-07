@@ -1111,12 +1111,7 @@ Model dari eksperimen awal tidak dipakai. Semua model di buku ini dilatih dari b
 
 \subsection{Rancangan Pengujian}
 \label{sec:rancang-uji}
-Performa diukur pada data uji dengan accuracy, precision, recall, F1, dan macro-F1. Ukuran utamanya macro-F1, yaitu rata-rata F1 kelas sarkas dan F1 kelas bukan sarkas:
-\begin{equation}
-\text{Macro-F1} = \frac{1}{2}\left(\frac{2P_sR_s}{P_s+R_s} + \frac{2P_bR_b}{P_b+R_b}\right)
-\label{eq:macrof1}
-\end{equation}
-dengan $P$ precision, $R$ recall, $s$ kelas sarkas, dan $b$ kelas bukan sarkas. Skor ditulis dari 0 sampai 100.
+Performa diukur pada data uji dengan accuracy, precision, recall, F1, dan macro-F1. Ukuran utamanya macro-F1, yaitu rata-rata F1 kelas sarkas dan F1 kelas bukan sarkas, dengan rumus pada Persamaan~\eqref{eq:acc} sampai \eqref{eq:macrof1} di Subbab~\ref{sec:ukuran-performa}. Kelas sarkas dianggap kelas positif saat menghitung precision, recall, dan F1. Skor ditulis dari 0 sampai 100.
 
 Biaya komputasi diukur seperti pada Tabel~\ref{tab:ukuran-biaya} di komputer yang sama. Setiap angka adalah rata-rata lima seed dan tidak diuji secara statistik. Karena hanya diukur di satu GPU, angkanya bisa berbeda di perangkat lain. Pemakaian listrik tidak diukur.
 
