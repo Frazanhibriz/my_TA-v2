@@ -40,18 +40,18 @@ Keterkaitan setiap tujuan dengan pengujian dan kesimpulannya ditunjukkan pada Ta
 \label{tab:tujuan}
 \begin{singlespace}
 \gayatabel
-\begin{tabular}{|T{0.8cm}|K{4.2cm}|K{3.6cm}|K{4.6cm}|}
+\begin{tabular}{|T{0.8cm}|K{3.8cm}|K{3.5cm}|K{4.6cm}|}
 \hline
 \kepala
 \textbf{No.} & \textbf{Tujuan} & \textbf{Pengujian} & \textbf{Kesimpulan}\\
 \hline
 1 & Mengetahui pengaruh jumlah layer yang dibekukan terhadap macro-F1 dan biaya training & Skenario 1: level semua dengan level 6, 3, dan 0 (Subbab~\ref{sec:rq1}) & Level 6 setara dengan level semua dengan biaya training lebih kecil; level 3 dan 0 menurunkan skor \\
 \hline
-2 & Mengetahui pengaruh parent comment terhadap macro-F1 dan biayanya & Skenario 2: early dan late fusion dengan comment saja (Subbab~\ref{sec:rq2}) & Parent comment menaikkan skor pada level semua, 6, dan 3 \\
+2 & Mengetahui pengaruh parent comment terhadap macro-F1 dan biayanya & Skenario 2: early dan late fusion dengan comment saja (Subbab~\ref{sec:rq2}) & Parent comment menaikkan skor pada level semua, 6, dan 3; pada level 0, early fusion justru lebih rendah \\
 \hline
-3 & Menentukan strategi yang lebih baik antara early fusion dan late fusion & Skenario 3: early fusion dengan late fusion (Subbab~\ref{sec:rq3}) & Hasilnya bergantung pada model dan level; early fusion selalu lebih murah \\
+3 & Menentukan strategi yang lebih baik antara early fusion dan late fusion & Skenario 3: early fusion dengan late fusion (Subbab~\ref{sec:rq3}) & Hasilnya bergantung pada model dan level; late fusion lebih baik pada level 0; early fusion selalu lebih murah \\
 \hline
-4 & Membandingkan macro-F1 dan biaya RoBERTa dan DistilBERT & Skenario 4: RoBERTa dengan DistilBERT (Subbab~\ref{sec:rq4}) & RoBERTa lebih tinggi 1,43 sampai 2,07 poin; latensi DistilBERT sekitar setengahnya \\
+4 & Membandingkan macro-F1 dan biaya RoBERTa dan DistilBERT & Skenario 4: RoBERTa dengan DistilBERT (Subbab~\ref{sec:rq4}) & RoBERTa lebih tinggi 1,43 sampai 2,07 poin pada level 6 dan 3; level 0 tidak searah; latensi DistilBERT sekitar setengahnya \\
 \hline
 \end{tabular}
 \end{singlespace}

@@ -1405,3 +1405,178 @@ DistilBERT & 0 & Late & 67,25 & $-0{,}27$ & 69,51 & $-0{,}02$ & $-0{,}40$ & $+0{
 \hline
 \end{longtable}
 \end{singlespace}
+
+\clearpage
+\phantomsection
+\section*{Lampiran E. Hasil Uji Statistik Lengkap}
+\addcontentsline{toc}{section}{Lampiran E. Hasil Uji Statistik Lengkap}
+\setcounter{table}{0}\renewcommand{\thetable}{E.\arabic{table}}\renewcommand{\theHtable}{E.\arabic{table}}
+Lampiran ini memuat hasil 51 uji utama dan 7 uji tambahan yang dirangkum pada Subbab~\ref{sec:rq1} sampai \ref{sec:keandalan}. Selisih adalah rata-rata macro-F1 lima seed konfigurasi A dikurangi konfigurasi B (poin). Kolom arah menunjukkan hipotesis alternatif t-test dan Wilcoxon, yaitu A lebih tinggi ($>$), A lebih rendah ($<$), atau A berbeda dari B ($\neq$). Nilai $p$ t-test, Wilcoxon, dan Shapiro adalah nilai sebelum koreksi. Koreksi Holm dihitung per skenario, dan uji tambahan dikoreksi tersendiri.
+
+Dengan lima seed, nilai $p$ Wilcoxon paling kecil 0,031 pada uji satu arah dan 0,0625 pada uji dua arah, seperti dijelaskan pada Subbab~\ref{sec:keandalan}. Karena itu, pada 15 uji dua arah Skenario 3 dan 4, nilai $p$ Wilcoxon 0,0625 walaupun kelima seed searah. Uji Shapiro-Wilk memeriksa apakah kelima selisih menyimpang dari sebaran normal. TOST memakai batas $\pm 0{,}5$ poin. Pada uji tambahan Skenario 2, TOST tidak dihitung karena yang diuji hanya arah lebih rendah.
+
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|K{2.15cm}|K{2.15cm}|T{0.75cm}|T{0.95cm}|T{1.0cm}|T{1.0cm}|T{1.3cm}|T{1.1cm}|T{1.0cm}|T{0.95cm}|}
+\caption[Hasil 51 uji utama]{Hasil 51 uji utama.}\label{tab:uji-lengkap} \\
+\hline
+\kepala
+\textbf{Konfigurasi A} & \textbf{Konfigurasi B} & \textbf{Arah} & \textbf{Selisih A$-$B} & \textbf{$p$ t-test} & \textbf{$p$ t-test Holm} & \textbf{$p$ Wilcoxon} & \textbf{$p$ Shapiro} & \textbf{$p$ TOST} & \textbf{$p$ TOST Holm} \\
+\hline
+\endfirsthead
+\hline
+\kepala
+\textbf{Konfigurasi A} & \textbf{Konfigurasi B} & \textbf{Arah} & \textbf{Selisih A$-$B} & \textbf{$p$ t-test} & \textbf{$p$ t-test Holm} & \textbf{$p$ Wilcoxon} & \textbf{$p$ Shapiro} & \textbf{$p$ TOST} & \textbf{$p$ TOST Holm} \\
+\hline
+\endhead
+\endfoot
+\endlastfoot
+\multicolumn{10}{|l|}{\textbf{Skenario 1: level semua dengan level 6, 3, dan 0}} \\
+\hline
+RoBERTa, comment saja, level semua & RoBERTa, comment saja, level 6 & $>$ & $0{,}13$ & 0,008 & 0,039 & 0,031 & 0,968 & $<$0,001 & 0,002 \\
+\hline
+RoBERTa, comment saja, level semua & RoBERTa, comment saja, level 3 & $>$ & $0{,}63$ & $<$0,001 & $<$0,001 & 0,031 & 0,028 & 0,997 & 1,000 \\
+\hline
+RoBERTa, comment saja, level semua & RoBERTa, comment saja, level 0 & $>$ & $10{,}85$ & $<$0,001 & $<$0,001 & 0,031 & 0,657 & 1,000 & 1,000 \\
+\hline
+RoBERTa, early fusion, level semua & RoBERTa, early fusion, level 6 & $>$ & $0{,}03$ & 0,271 & 0,888 & 0,312 & 0,616 & $<$0,001 & 0,005 \\
+\hline
+RoBERTa, early fusion, level semua & RoBERTa, early fusion, level 3 & $>$ & $0{,}64$ & $<$0,001 & 0,002 & 0,031 & 0,982 & 0,967 & 1,000 \\
+\hline
+RoBERTa, early fusion, level semua & RoBERTa, early fusion, level 0 & $>$ & $14{,}21$ & $<$0,001 & $<$0,001 & 0,031 & 0,801 & 1,000 & 1,000 \\
+\hline
+RoBERTa, late fusion, level semua & RoBERTa, late fusion, level 6 & $>$ & $0{,}16$ & 0,004 & 0,027 & 0,031 & 0,555 & $<$0,001 & 0,003 \\
+\hline
+RoBERTa, late fusion, level semua & RoBERTa, late fusion, level 3 & $>$ & $0{,}52$ & $<$0,001 & $<$0,001 & 0,031 & 0,379 & 0,737 & 1,000 \\
+\hline
+RoBERTa, late fusion, level semua & RoBERTa, late fusion, level 0 & $>$ & $11{,}42$ & $<$0,001 & $<$0,001 & 0,031 & 0,562 & 1,000 & 1,000 \\
+\hline
+DistilBERT, comment saja, level semua & DistilBERT, comment saja, level 6 & $>$ & $0{,}02$ & 0,222 & 0,888 & 0,219 & 0,492 & $<$0,001 & $<$0,001 \\
+\hline
+DistilBERT, comment saja, level semua & DistilBERT, comment saja, level 3 & $>$ & $0{,}47$ & $<$0,001 & 0,002 & 0,031 & 0,902 & 0,245 & 1,000 \\
+\hline
+DistilBERT, comment saja, level semua & DistilBERT, comment saja, level 0 & $>$ & $8{,}13$ & $<$0,001 & $<$0,001 & 0,031 & 0,749 & 1,000 & 1,000 \\
+\hline
+DistilBERT, early fusion, level semua & DistilBERT, early fusion, level 6 & $>$ & $0{,}04$ & 0,263 & 0,888 & 0,219 & 0,515 & $<$0,001 & 0,007 \\
+\hline
+DistilBERT, early fusion, level semua & DistilBERT, early fusion, level 3 & $>$ & $0{,}60$ & $<$0,001 & $<$0,001 & 0,031 & 0,617 & 0,963 & 1,000 \\
+\hline
+DistilBERT, early fusion, level semua & DistilBERT, early fusion, level 0 & $>$ & $12{,}58$ & $<$0,001 & $<$0,001 & 0,031 & 0,812 & 1,000 & 1,000 \\
+\hline
+DistilBERT, late fusion, level semua & DistilBERT, late fusion, level 6 & $>$ & $-0{,}03$ & 0,641 & 0,888 & 0,500 & 0,083 & 0,001 & 0,019 \\
+\hline
+DistilBERT, late fusion, level semua & DistilBERT, late fusion, level 3 & $>$ & $0{,}25$ & 0,007 & 0,039 & 0,031 & 0,688 & 0,006 & 0,077 \\
+\hline
+DistilBERT, late fusion, level semua & DistilBERT, late fusion, level 0 & $>$ & $9{,}08$ & $<$0,001 & $<$0,001 & 0,031 & 0,452 & 1,000 & 1,000 \\
+\hline
+\multicolumn{10}{|l|}{\textbf{Skenario 2: dengan parent comment dengan comment saja}} \\
+\hline
+RoBERTa, early fusion, level semua & RoBERTa, comment saja, level semua & $>$ & $1{,}31$ & $<$0,001 & $<$0,001 & 0,031 & 0,907 & 1,000 & 1,000 \\
+\hline
+RoBERTa, late fusion, level semua & RoBERTa, comment saja, level semua & $>$ & $0{,}91$ & $<$0,001 & $<$0,001 & 0,031 & 0,405 & 1,000 & 1,000 \\
+\hline
+RoBERTa, early fusion, level 6 & RoBERTa, comment saja, level 6 & $>$ & $1{,}40$ & $<$0,001 & $<$0,001 & 0,031 & 0,255 & 1,000 & 1,000 \\
+\hline
+RoBERTa, late fusion, level 6 & RoBERTa, comment saja, level 6 & $>$ & $0{,}88$ & $<$0,001 & $<$0,001 & 0,031 & 0,869 & 1,000 & 1,000 \\
+\hline
+RoBERTa, early fusion, level 3 & RoBERTa, comment saja, level 3 & $>$ & $1{,}30$ & $<$0,001 & $<$0,001 & 0,031 & 0,278 & 1,000 & 1,000 \\
+\hline
+RoBERTa, late fusion, level 3 & RoBERTa, comment saja, level 3 & $>$ & $1{,}02$ & $<$0,001 & $<$0,001 & 0,031 & 0,598 & 1,000 & 1,000 \\
+\hline
+RoBERTa, early fusion, level 0 & RoBERTa, comment saja, level 0 & $>$ & $-2{,}05$ & 1,000 & 1,000 & 1,000 & 0,576 & 1,000 & 1,000 \\
+\hline
+RoBERTa, late fusion, level 0 & RoBERTa, comment saja, level 0 & $>$ & $0{,}35$ & $<$0,001 & $<$0,001 & 0,031 & 0,941 & 0,005 & 0,073 \\
+\hline
+DistilBERT, early fusion, level semua & DistilBERT, comment saja, level semua & $>$ & $0{,}84$ & $<$0,001 & $<$0,001 & 0,031 & 0,601 & 0,996 & 1,000 \\
+\hline
+DistilBERT, late fusion, level semua & DistilBERT, comment saja, level semua & $>$ & $0{,}81$ & $<$0,001 & $<$0,001 & 0,031 & 0,433 & 0,997 & 1,000 \\
+\hline
+DistilBERT, early fusion, level 6 & DistilBERT, comment saja, level 6 & $>$ & $0{,}82$ & $<$0,001 & $<$0,001 & 0,031 & 0,926 & 0,997 & 1,000 \\
+\hline
+DistilBERT, late fusion, level 6 & DistilBERT, comment saja, level 6 & $>$ & $0{,}86$ & $<$0,001 & $<$0,001 & 0,031 & 0,670 & 0,997 & 1,000 \\
+\hline
+DistilBERT, early fusion, level 3 & DistilBERT, comment saja, level 3 & $>$ & $0{,}70$ & $<$0,001 & $<$0,001 & 0,031 & 0,057 & 0,990 & 1,000 \\
+\hline
+DistilBERT, late fusion, level 3 & DistilBERT, comment saja, level 3 & $>$ & $1{,}02$ & $<$0,001 & $<$0,001 & 0,031 & 0,408 & 1,000 & 1,000 \\
+\hline
+DistilBERT, early fusion, level 0 & DistilBERT, comment saja, level 0 & $>$ & $-3{,}62$ & 1,000 & 1,000 & 1,000 & 0,776 & 1,000 & 1,000 \\
+\hline
+DistilBERT, late fusion, level 0 & DistilBERT, comment saja, level 0 & $>$ & $-0{,}15$ & 0,993 & 1,000 & 1,000 & 0,589 & $<$0,001 & 0,004 \\
+\hline
+\multicolumn{10}{|l|}{\textbf{Skenario 3: early fusion dengan late fusion}} \\
+\hline
+RoBERTa, early fusion, level semua & RoBERTa, late fusion, level semua & $\neq$ & $0{,}40$ & 0,002 & 0,009 & 0,0625 & 0,995 & 0,076 & 0,303 \\
+\hline
+RoBERTa, early fusion, level 6 & RoBERTa, late fusion, level 6 & $\neq$ & $0{,}52$ & $<$0,001 & $<$0,001 & 0,0625 & 0,066 & 0,799 & 1,000 \\
+\hline
+RoBERTa, early fusion, level 3 & RoBERTa, late fusion, level 3 & $\neq$ & $0{,}28$ & 0,006 & 0,017 & 0,0625 & 0,851 & 0,006 & 0,031 \\
+\hline
+RoBERTa, early fusion, level 0 & RoBERTa, late fusion, level 0 & $\neq$ & $-2{,}40$ & $<$0,001 & $<$0,001 & 0,0625 & 0,947 & 1,000 & 1,000 \\
+\hline
+DistilBERT, early fusion, level semua & DistilBERT, late fusion, level semua & $\neq$ & $0{,}03$ & 0,583 & 1,000 & 0,625 & 0,133 & $<$0,001 & 0,004 \\
+\hline
+DistilBERT, early fusion, level 6 & DistilBERT, late fusion, level 6 & $\neq$ & $-0{,}03$ & 0,629 & 1,000 & 1,000 & 0,179 & $<$0,001 & 0,006 \\
+\hline
+DistilBERT, early fusion, level 3 & DistilBERT, late fusion, level 3 & $\neq$ & $-0{,}32$ & 0,001 & 0,007 & 0,0625 & 0,467 & 0,005 & 0,031 \\
+\hline
+DistilBERT, early fusion, level 0 & DistilBERT, late fusion, level 0 & $\neq$ & $-3{,}47$ & $<$0,001 & $<$0,001 & 0,0625 & 0,053 & 1,000 & 1,000 \\
+\hline
+\multicolumn{10}{|l|}{\textbf{Skenario 4: RoBERTa dengan DistilBERT}} \\
+\hline
+RoBERTa, comment saja, level 6 & DistilBERT, comment saja, level 6 & $\neq$ & $1{,}49$ & $<$0,001 & $<$0,001 & 0,0625 & 0,936 & 1,000 & 1,000 \\
+\hline
+RoBERTa, comment saja, level 3 & DistilBERT, comment saja, level 3 & $\neq$ & $1{,}43$ & $<$0,001 & $<$0,001 & 0,0625 & 0,372 & 1,000 & 1,000 \\
+\hline
+RoBERTa, comment saja, level 0 & DistilBERT, comment saja, level 0 & $\neq$ & $-1{,}13$ & $<$0,001 & $<$0,001 & 0,0625 & 0,749 & 1,000 & 1,000 \\
+\hline
+RoBERTa, early fusion, level 6 & DistilBERT, early fusion, level 6 & $\neq$ & $2{,}07$ & $<$0,001 & $<$0,001 & 0,0625 & 0,455 & 1,000 & 1,000 \\
+\hline
+RoBERTa, early fusion, level 3 & DistilBERT, early fusion, level 3 & $\neq$ & $2{,}02$ & $<$0,001 & $<$0,001 & 0,0625 & 0,357 & 1,000 & 1,000 \\
+\hline
+RoBERTa, early fusion, level 0 & DistilBERT, early fusion, level 0 & $\neq$ & $0{,}44$ & 0,001 & 0,001 & 0,0625 & 0,221 & 0,152 & 1,000 \\
+\hline
+RoBERTa, late fusion, level 6 & DistilBERT, late fusion, level 6 & $\neq$ & $1{,}52$ & $<$0,001 & $<$0,001 & 0,0625 & 0,305 & 1,000 & 1,000 \\
+\hline
+RoBERTa, late fusion, level 3 & DistilBERT, late fusion, level 3 & $\neq$ & $1{,}43$ & $<$0,001 & $<$0,001 & 0,0625 & 0,531 & 1,000 & 1,000 \\
+\hline
+RoBERTa, late fusion, level 0 & DistilBERT, late fusion, level 0 & $\neq$ & $-0{,}63$ & $<$0,001 & $<$0,001 & 0,0625 & 0,423 & 0,996 & 1,000 \\
+\hline
+\end{longtable}
+\end{singlespace}
+
+\begin{singlespace}
+\gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{|K{2.15cm}|K{2.15cm}|T{0.75cm}|T{0.95cm}|T{1.0cm}|T{1.0cm}|T{1.3cm}|T{1.1cm}|T{1.0cm}|T{0.95cm}|}
+\caption[Hasil 7 uji tambahan]{Hasil 7 uji tambahan yang ditambahkan setelah skor data uji dilihat.}\label{tab:uji-tambahan-lengkap} \\
+\hline
+\kepala
+\textbf{Konfigurasi A} & \textbf{Konfigurasi B} & \textbf{Arah} & \textbf{Selisih A$-$B} & \textbf{$p$ t-test} & \textbf{$p$ t-test Holm} & \textbf{$p$ Wilcoxon} & \textbf{$p$ Shapiro} & \textbf{$p$ TOST} & \textbf{$p$ TOST Holm} \\
+\hline
+\endfirsthead
+\hline
+\kepala
+\textbf{Konfigurasi A} & \textbf{Konfigurasi B} & \textbf{Arah} & \textbf{Selisih A$-$B} & \textbf{$p$ t-test} & \textbf{$p$ t-test Holm} & \textbf{$p$ Wilcoxon} & \textbf{$p$ Shapiro} & \textbf{$p$ TOST} & \textbf{$p$ TOST Holm} \\
+\hline
+\endhead
+\endfoot
+\endlastfoot
+\multicolumn{10}{|l|}{\textbf{Skenario 2, level 0: apakah dengan parent comment lebih rendah}} \\
+\hline
+RoBERTa, early fusion, level 0 & RoBERTa, comment saja, level 0 & $<$ & $-2{,}05$ & $<$0,001 & $<$0,001 & 0,031 & 0,576 & -- & -- \\
+\hline
+RoBERTa, late fusion, level 0 & RoBERTa, comment saja, level 0 & $<$ & $0{,}35$ & 1,000 & 1,000 & 1,000 & 0,941 & -- & -- \\
+\hline
+DistilBERT, early fusion, level 0 & DistilBERT, comment saja, level 0 & $<$ & $-3{,}62$ & $<$0,001 & $<$0,001 & 0,031 & 0,776 & -- & -- \\
+\hline
+DistilBERT, late fusion, level 0 & DistilBERT, comment saja, level 0 & $<$ & $-0{,}15$ & 0,007 & 0,014 & 0,031 & 0,589 & -- & -- \\
+\hline
+\multicolumn{10}{|l|}{\textbf{Skenario 4, level semua}} \\
+\hline
+RoBERTa, comment saja, level semua & DistilBERT, comment saja, level semua & $\neq$ & $1{,}60$ & $<$0,001 & $<$0,001 & 0,0625 & 0,630 & 1,000 & 1,000 \\
+\hline
+RoBERTa, early fusion, level semua & DistilBERT, early fusion, level semua & $\neq$ & $2{,}06$ & $<$0,001 & $<$0,001 & 0,0625 & 0,052 & 1,000 & 1,000 \\
+\hline
+RoBERTa, late fusion, level semua & DistilBERT, late fusion, level semua & $\neq$ & $1{,}70$ & $<$0,001 & $<$0,001 & 0,0625 & 0,237 & 1,000 & 1,000 \\
+\hline
+\end{longtable}
+\end{singlespace}
