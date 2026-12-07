@@ -583,6 +583,10 @@ Comment pendek bisa membalas banyak parent comment, dan satu parent comment bisa
 
 Terbentuk 904.074 kelompok. Yang terbesar berisi 36.065 baris (3,60\% data, 31,51\% sarkas) karena disatukan oleh balasan umum, misalnya ``Yes'' dan ``Thanks!''. Jika masuk ke data validasi atau uji, kelompok ini mengisi lebih dari sepertiganya. Karena itu, kelompok yang lebih besar dari 0,5\% data (5.004 baris) dimasukkan utuh ke data latih. Batas 0,5\% ini ditentukan sendiri. Kelompok lainnya dibagi acak dengan menjaga perbandingan label. Pembagiannya memakai seed 42, yaitu angka awal proses acak, agar hasilnya bisa diulang. Hasilnya ada di Tabel~\ref{tab:pembagian}.
 
+Data hanya dibagi satu kali, bukan dengan k-fold cross-validation. Pada k-fold, data dibagi menjadi k bagian, lalu training diulang k kali dengan bagian uji yang bergantian. Cara ini tidak dipakai karena dua alasan. Pertama, data validasi dan data uji masing-masing sudah berisi sekitar 100 ribu pasangan, sehingga skornya tidak bergantung pada sedikit baris saja. Kedua, 192 run dengan satu pembagian sudah memerlukan 149,5 jam training (Subbab~\ref{sec:atur-training}), dan 5-fold akan mengulang semuanya lima kali.
+
+Akibatnya, lima seed pada penelitian ini hanya mengukur naik turunnya skor karena proses training, yaitu bobot awal head, urutan data latih, dan dropout, bukan karena pilihan pembagian data. Bootstrap pada Subbab~\ref{sec:rancang-uji} memperhitungkan pilihan baris data uji, tetapi model tetap dilatih pada data latih yang sama. Jadi, apakah hasilnya sama jika data dibagi dengan seed lain belum diuji.
+
 \begin{table}[!htb]
 \centering
 \caption{Hasil pembagian data.}

@@ -1392,4 +1392,14 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Subbab 5.1; Tabel 4.4 dan 4.5 (skor), 4.7 (biaya), 4.11 (penghematan level), 4.17 (early vs late).
 \end{tanya}
 
+\begin{tanyarawan}{Mengapa tidak memakai k-fold cross-validation?}
+\inti Data dibagi satu kali (80/10/10) karena data validasi dan uji masing-masing sudah sekitar 100 ribu pasangan (100.103 dan 99.973), jadi skornya tidak bergantung pada sedikit baris. Selain itu, 192 run dengan satu pembagian sudah 149,5 jam training, dan 5-fold akan mengulang semuanya lima kali.
+
+\jelas K-fold = data dibagi k bagian, training diulang k kali dengan bagian uji bergantian. Itu berguna terutama kalau datanya kecil. Variasi yang diukur di penelitian ini datang dari lima seed (bobot awal head, urutan data, dropout) dan bootstrap (pilihan baris data uji).
+
+\akui Lima seed tidak mengukur pengaruh pilihan pembagian data, karena semua run memakai data latih yang sama. Apakah hasilnya sama dengan pembagian lain belum diuji.
+
+\bukti Subbab 3.3.2 dan Tabel 3.13 (pembagian data); 149,5 jam di Subbab 3.5.1.
+\end{tanyarawan}
+
 \end{document}
