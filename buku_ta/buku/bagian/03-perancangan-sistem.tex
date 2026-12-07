@@ -1051,19 +1051,49 @@ Lima seed itu dibagi ke dua fase seperti pada Gambar~\ref{fig:dua-fase}. Urutann
 \centering
 \begin{singlespace}
 \begin{tikzpicture}[
-  k/.style={rectangle, rounded corners=2pt, draw=black, thick, align=center, font=\footnotesize, minimum height=1.25cm, text width=3.6cm, fill=white,
-            execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
-  e/.style={k, fill=gray!20}, p/.style={-{Stealth[length=1.8mm]}, thick}]
-\node[e] (a) at (0,0) {\textbf{Fase 1}\\24 konfigurasi $\times$ 2 learning rate $\times$ 3 seed\\= 144 run};
-\node[k] (b) at (4.7,0) {pilih learning rate dengan rata-rata macro-F1 validasi tertinggi};
-\node[k] (c) at (9.4,0) {learning rate dikunci,\\72 run terpilih};
-\node[e] (d) at (9.4,-2.3) {\textbf{Fase 2}\\24 konfigurasi $\times$ 2 seed baru\\= 48 run};
-\node[k] (f) at (4.7,-2.3) {run final\\$72 + 48 = 120$};
-\node[k] (g) at (0,-2.3) {skor data uji dihitung};
-\draw[p] (a)--(b); \draw[p] (b)--(c); \draw[p] (c)--(d); \draw[p] (d)--(f); \draw[p] (f)--(g);
+  node distance=4.5mm,
+  dasar/.style={draw=black, thick, fill=white, align=center, font=\footnotesize, inner sep=2pt,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  proses/.style={dasar, rectangle, text width=3.5cm, minimum height=0.95cm},
+  io/.style={dasar, trapezium, trapezium left angle=76, trapezium right angle=104, trapezium stretches body,
+             text width=3.1cm, minimum height=0.95cm},
+  simpan/.style={dasar, cylinder, shape border rotate=90, aspect=0.13, text width=3.4cm, minimum height=1.15cm},
+  putusan/.style={dasar, diamond, aspect=1.7, text width=2.2cm, inner sep=0pt},
+  ujung/.style={dasar, rounded rectangle, minimum width=2.0cm, minimum height=0.6cm, fill=gray!25},
+  panah/.style={-{Stealth[length=2mm]}, thick},
+  ket/.style={font=\scriptsize},
+  tahap/.style={draw=gray!70, dashed, rounded corners=3pt, fill=gray!6, inner sep=7pt},
+  judul/.style={font=\footnotesize\bfseries, anchor=south}]
+% fase 1
+\node[ujung] (mulai) {Mulai};
+\node[io,      below=of mulai] (f1) {24 konfigurasi,\\2 kandidat learning rate};
+\node[proses,  below=of f1] (f2) {\textbf{Training fase 1}\\seed 42, 43, 44\\$24 \times 2 \times 3 = 144$ run};
+\node[putusan, below=of f2] (f3) {Skor validasi kandidat ini lebih tinggi?};
+\node[simpan,  below=6mm of f3] (f4) {\textbf{Learning rate terpilih}\\disimpan, tidak diubah lagi};
+\node[dasar, rectangle, text width=1.9cm, minimum height=0.95cm, fill=gray!10, left=7mm of f3] (buang) {72 run tidak dipakai};
+% fase 2
+\node[proses] (g1) at ([xshift=5.3cm]f1) {\textbf{Training fase 2}\\seed 45, 46 dengan learning rate terpilih\\$24 \times 2 = 48$ run};
+\node[proses,  below=of g1] (g2) {\textbf{Gabungkan run}\\$72 + 48 = 120$ run\\(5 seed per konfigurasi)};
+\node[proses,  below=of g2] (g3) {\textbf{Hitung skor data uji}\\dan uji statistik};
+\node[io,      below=of g3] (g4) {Skor data uji\\120 run};
+\node[ujung,   below=of g4] (selesai) {Selesai};
+% bingkai
+\begin{scope}[on background layer]
+\node[tahap, fit=(mulai)(f1)(f2)(f3)(f4)(buang)] (ta) {};
+\node[tahap, fit=(g1)(g2)(g3)(g4)(selesai)] (tb) {};
+\end{scope}
+\node[judul] at (ta.north) {A. Fase 1: memilih learning rate};
+\node[judul] at (tb.north) {B. Fase 2: menambah seed};
+% panah
+\draw[panah] (mulai) -- (f1); \draw[panah] (f1) -- (f2); \draw[panah] (f2) -- (f3);
+\draw[panah] (f3) -- node[ket, right] {Ya} (f4);
+\draw[panah] (f3) -- node[ket, above, pos=0.55] {Tidak} (buang);
+\path (ta.east) -- (tb.west) coordinate[midway] (gab);
+\draw[panah] (f4.east) -- (f4.east -| gab) |- (g1.west);
+\draw[panah] (g1) -- (g2); \draw[panah] (g2) -- (g3); \draw[panah] (g3) -- (g4); \draw[panah] (g4) -- (selesai);
 \end{tikzpicture}
 \end{singlespace}
-\caption{Dua fase training. Fase 1 memakai seed 42, 43, dan 44, fase 2 memakai seed 45 dan 46.}
+\caption[Alur dua fase training]{Alur dua fase training. Bentuk kotak sama dengan Gambar~\ref{fig:alur-penelitian}. Pemilihan dilakukan untuk setiap konfigurasi, sehingga dari 144 run fase 1 ada 72 run yang dipakai dan 72 run yang tidak dipakai.}
 \label{fig:dua-fase}
 \end{figure}
 
