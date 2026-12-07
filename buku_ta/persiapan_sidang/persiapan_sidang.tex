@@ -1384,4 +1384,12 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti \path{data/test_results_v2/latensi_semua_ke_level0.csv}; Subbab 4.2.2.
 \end{tanya}
 
+\begin{tanya}{Jadi konfigurasi mana yang Anda sarankan?}
+\inti Tergantung kebutuhan. Untuk skor tertinggi: RoBERTa early fusion level 6 (79,35, setara level semua 79,38, waktu training 40,0\% lebih singkat). Untuk latensi rendah: DistilBERT early fusion level semua (77,32, 8,08 ms vs 16,15 ms). Level 0 hanya layak jika biaya training menjadi batasan utama.
+
+\akui Berlaku untuk SARC, 3 epoch, satu GPU RTX 5070 Ti. Keputusan setara berarti selisih kecil, arahnya bisa berbalik jika learning rate diganti.
+
+\bukti Subbab 5.1; Tabel 4.4 dan 4.5 (skor), 4.7 (biaya), 4.11 (penghematan level), 4.17 (early vs late).
+\end{tanya}
+
 \end{document}
