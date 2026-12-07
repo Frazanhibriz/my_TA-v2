@@ -1,0 +1,601 @@
+model,input,level,seed,cara,kelompok,macro_f1
+roberta,comment,all,42,semua data,semua data,78.08297415211096
+roberta,comment,all,42,grup_parent,parent <= 14 kata,76.64316603035024
+roberta,comment,all,42,grup_parent,parent > 14 kata,79.63396214422336
+roberta,comment,all,42,grup_rasio,rasio <= 1.66667,78.64123272973109
+roberta,comment,all,42,grup_rasio,rasio > 1.66667,77.49258872365854
+roberta,comment,all,43,semua data,semua data,78.05588292850132
+roberta,comment,all,43,grup_parent,parent <= 14 kata,76.71440493875117
+roberta,comment,all,43,grup_parent,parent > 14 kata,79.50444531385727
+roberta,comment,all,43,grup_rasio,rasio <= 1.66667,78.67175704018794
+roberta,comment,all,43,grup_rasio,rasio > 1.66667,77.41007709906363
+roberta,comment,all,44,semua data,semua data,78.12329200704626
+roberta,comment,all,44,grup_parent,parent <= 14 kata,76.56077155563901
+roberta,comment,all,44,grup_parent,parent > 14 kata,79.8137619485545
+roberta,comment,all,44,grup_rasio,rasio <= 1.66667,78.63101906920573
+roberta,comment,all,44,grup_rasio,rasio > 1.66667,77.58765928398739
+roberta,comment,all,45,semua data,semua data,78.06652860977185
+roberta,comment,all,45,grup_parent,parent <= 14 kata,76.612620198633
+roberta,comment,all,45,grup_parent,parent > 14 kata,79.63742512948082
+roberta,comment,all,45,grup_rasio,rasio <= 1.66667,78.58706165522335
+roberta,comment,all,45,grup_rasio,rasio > 1.66667,77.51833814682038
+roberta,comment,all,46,semua data,semua data,78.05091749323839
+roberta,comment,all,46,grup_parent,parent <= 14 kata,76.65854293639573
+roberta,comment,all,46,grup_parent,parent > 14 kata,79.55571360968457
+roberta,comment,all,46,grup_rasio,rasio <= 1.66667,78.69344099815905
+roberta,comment,all,46,grup_rasio,rasio > 1.66667,77.37551577882475
+roberta,comment,6,42,semua data,semua data,77.8598447919159
+roberta,comment,6,42,grup_parent,parent <= 14 kata,76.37813102838909
+roberta,comment,6,42,grup_parent,parent > 14 kata,79.45899313024346
+roberta,comment,6,42,grup_rasio,rasio <= 1.66667,78.53917049495858
+roberta,comment,6,42,grup_rasio,rasio > 1.66667,77.14324822813248
+roberta,comment,6,43,semua data,semua data,77.92327318890119
+roberta,comment,6,43,grup_parent,parent <= 14 kata,76.552331079573
+roberta,comment,6,43,grup_parent,parent > 14 kata,79.40127617062433
+roberta,comment,6,43,grup_rasio,rasio <= 1.66667,78.70994977560744
+roberta,comment,6,43,grup_rasio,rasio > 1.66667,77.09621009490013
+roberta,comment,6,44,semua data,semua data,77.97723147425904
+roberta,comment,6,44,grup_parent,parent <= 14 kata,76.56650155262525
+roberta,comment,6,44,grup_parent,parent > 14 kata,79.49513636726222
+roberta,comment,6,44,grup_rasio,rasio <= 1.66667,78.68978438021364
+roberta,comment,6,44,grup_rasio,rasio > 1.66667,77.22584238964569
+roberta,comment,6,45,semua data,semua data,77.97303717361437
+roberta,comment,6,45,grup_parent,parent <= 14 kata,76.62793887642586
+roberta,comment,6,45,grup_parent,parent > 14 kata,79.42250151719527
+roberta,comment,6,45,grup_rasio,rasio <= 1.66667,78.81084567293054
+roberta,comment,6,45,grup_rasio,rasio > 1.66667,77.09420084193856
+roberta,comment,6,46,semua data,semua data,78.01594286482924
+roberta,comment,6,46,grup_parent,parent <= 14 kata,76.65714082496685
+roberta,comment,6,46,grup_parent,parent > 14 kata,79.47840995572251
+roberta,comment,6,46,grup_rasio,rasio <= 1.66667,78.79827771817602
+roberta,comment,6,46,grup_rasio,rasio > 1.66667,77.19308317821502
+roberta,comment,3,42,semua data,semua data,77.35588264321325
+roberta,comment,3,42,grup_parent,parent <= 14 kata,75.83107693265015
+roberta,comment,3,42,grup_parent,parent > 14 kata,78.9984999042089
+roberta,comment,3,42,grup_rasio,rasio <= 1.66667,77.94560098236931
+roberta,comment,3,42,grup_rasio,rasio > 1.66667,76.73447838384482
+roberta,comment,3,43,semua data,semua data,77.43687212457748
+roberta,comment,3,43,grup_parent,parent <= 14 kata,75.94084243002064
+roberta,comment,3,43,grup_parent,parent > 14 kata,79.0503765730904
+roberta,comment,3,43,grup_rasio,rasio <= 1.66667,78.15403142867356
+roberta,comment,3,43,grup_rasio,rasio > 1.66667,76.68185538440689
+roberta,comment,3,44,semua data,semua data,77.53322670371192
+roberta,comment,3,44,grup_parent,parent <= 14 kata,76.06096066069713
+roberta,comment,3,44,grup_parent,parent > 14 kata,79.11944316202144
+roberta,comment,3,44,grup_rasio,rasio <= 1.66667,78.29489502266694
+roberta,comment,3,44,grup_rasio,rasio > 1.66667,76.73056388265569
+roberta,comment,3,45,semua data,semua data,77.44739752163747
+roberta,comment,3,45,grup_parent,parent <= 14 kata,75.90754564823825
+roberta,comment,3,45,grup_parent,parent > 14 kata,79.10605540397844
+roberta,comment,3,45,grup_rasio,rasio <= 1.66667,78.07722559994119
+roberta,comment,3,45,grup_rasio,rasio > 1.66667,76.78386628266794
+roberta,comment,3,46,semua data,semua data,77.43902329230328
+roberta,comment,3,46,grup_parent,parent <= 14 kata,75.95290219193409
+roberta,comment,3,46,grup_parent,parent > 14 kata,79.03956103330555
+roberta,comment,3,46,grup_rasio,rasio <= 1.66667,78.19644740703339
+roberta,comment,3,46,grup_rasio,rasio > 1.66667,76.6433459714313
+roberta,comment,0,42,semua data,semua data,67.22575175030569
+roberta,comment,0,42,grup_parent,parent <= 14 kata,66.02934946489216
+roberta,comment,0,42,grup_parent,parent > 14 kata,68.48314151615678
+roberta,comment,0,42,grup_rasio,rasio <= 1.66667,67.65299474241007
+roberta,comment,0,42,grup_rasio,rasio > 1.66667,66.7309013157736
+roberta,comment,0,43,semua data,semua data,67.22857870883716
+roberta,comment,0,43,grup_parent,parent <= 14 kata,66.08117348158846
+roberta,comment,0,43,grup_parent,parent > 14 kata,68.42773421907779
+roberta,comment,0,43,grup_rasio,rasio <= 1.66667,67.68674288992007
+roberta,comment,0,43,grup_rasio,rasio > 1.66667,66.69744547224221
+roberta,comment,0,44,semua data,semua data,67.16380605423169
+roberta,comment,0,44,grup_parent,parent <= 14 kata,66.01138829226257
+roberta,comment,0,44,grup_parent,parent > 14 kata,68.37010199965549
+roberta,comment,0,44,grup_rasio,rasio <= 1.66667,67.5921528002031
+roberta,comment,0,44,grup_rasio,rasio > 1.66667,66.66264327380165
+roberta,comment,0,45,semua data,semua data,67.29728721506687
+roberta,comment,0,45,grup_parent,parent <= 14 kata,66.21235726943004
+roberta,comment,0,45,grup_parent,parent > 14 kata,68.42792503743563
+roberta,comment,0,45,grup_rasio,rasio <= 1.66667,67.60493220298622
+roberta,comment,0,45,grup_rasio,rasio > 1.66667,66.92017317032554
+roberta,comment,0,46,semua data,semua data,67.19663095930267
+roberta,comment,0,46,grup_parent,parent <= 14 kata,66.03142131708333
+roberta,comment,0,46,grup_parent,parent > 14 kata,68.41493099409948
+roberta,comment,0,46,grup_rasio,rasio <= 1.66667,67.58045309437641
+roberta,comment,0,46,grup_rasio,rasio > 1.66667,66.74293989633779
+roberta,early,all,42,semua data,semua data,79.30009665193947
+roberta,early,all,42,grup_parent,parent <= 14 kata,77.81873539524999
+roberta,early,all,42,grup_parent,parent > 14 kata,80.90294633425046
+roberta,early,all,42,grup_rasio,rasio <= 1.66667,79.62390999975285
+roberta,early,all,42,grup_rasio,rasio > 1.66667,78.9623642520073
+roberta,early,all,43,semua data,semua data,79.52482835946724
+roberta,early,all,43,grup_parent,parent <= 14 kata,78.00679396314113
+roberta,early,all,43,grup_parent,parent > 14 kata,81.16526456413284
+roberta,early,all,43,grup_rasio,rasio <= 1.66667,79.8535824760541
+roberta,early,all,43,grup_rasio,rasio > 1.66667,79.18280661754073
+roberta,early,all,44,semua data,semua data,79.42835438854242
+roberta,early,all,44,grup_parent,parent <= 14 kata,77.99746222666852
+roberta,early,all,44,grup_parent,parent > 14 kata,80.97497854440034
+roberta,early,all,44,grup_rasio,rasio <= 1.66667,79.70058653968357
+roberta,early,all,44,grup_rasio,rasio > 1.66667,79.14384169349948
+roberta,early,all,45,semua data,semua data,79.21870577050643
+roberta,early,all,45,grup_parent,parent <= 14 kata,77.73441753908068
+roberta,early,all,45,grup_parent,parent > 14 kata,80.82184822347966
+roberta,early,all,45,grup_rasio,rasio <= 1.66667,79.69763951746451
+roberta,early,all,45,grup_rasio,rasio > 1.66667,78.7209560835729
+roberta,early,all,46,semua data,semua data,79.44310368828684
+roberta,early,all,46,grup_parent,parent <= 14 kata,78.04056434840774
+roberta,early,all,46,grup_parent,parent > 14 kata,80.9548057679703
+roberta,early,all,46,grup_rasio,rasio <= 1.66667,79.89485952716925
+roberta,early,all,46,grup_rasio,rasio > 1.66667,78.97315199186964
+roberta,early,6,42,semua data,semua data,79.22602814441233
+roberta,early,6,42,grup_parent,parent <= 14 kata,77.76060611373904
+roberta,early,6,42,grup_parent,parent > 14 kata,80.80862285715207
+roberta,early,6,42,grup_rasio,rasio <= 1.66667,79.6019425311507
+roberta,early,6,42,grup_rasio,rasio > 1.66667,78.83284444521703
+roberta,early,6,43,semua data,semua data,79.37671302723287
+roberta,early,6,43,grup_parent,parent <= 14 kata,77.91125846938962
+roberta,early,6,43,grup_parent,parent > 14 kata,80.95608980533531
+roberta,early,6,43,grup_rasio,rasio <= 1.66667,79.79353375149819
+roberta,early,6,43,grup_rasio,rasio > 1.66667,78.94285612048313
+roberta,early,6,44,semua data,semua data,79.43665739770857
+roberta,early,6,44,grup_parent,parent <= 14 kata,78.06796569740317
+roberta,early,6,44,grup_parent,parent > 14 kata,80.91067025151462
+roberta,early,6,44,grup_rasio,rasio <= 1.66667,79.91539778785183
+roberta,early,6,44,grup_rasio,rasio > 1.66667,78.93750168631558
+roberta,early,6,45,semua data,semua data,79.35372744772208
+roberta,early,6,45,grup_parent,parent <= 14 kata,77.82082607693937
+roberta,early,6,45,grup_parent,parent > 14 kata,81.00559978925918
+roberta,early,6,45,grup_rasio,rasio <= 1.66667,79.72193888082329
+roberta,early,6,45,grup_rasio,rasio > 1.66667,78.96971201993657
+roberta,early,6,46,semua data,semua data,79.35962603733657
+roberta,early,6,46,grup_parent,parent <= 14 kata,77.93558594827519
+roberta,early,6,46,grup_parent,parent > 14 kata,80.89423006970574
+roberta,early,6,46,grup_rasio,rasio <= 1.66667,79.75898491618251
+roberta,early,6,46,grup_rasio,rasio > 1.66667,78.94348392227987
+roberta,early,3,42,semua data,semua data,78.70865561305001
+roberta,early,3,42,grup_parent,parent <= 14 kata,77.39482924516898
+roberta,early,3,42,grup_parent,parent > 14 kata,80.12327504829537
+roberta,early,3,42,grup_rasio,rasio <= 1.66667,79.13667377539815
+roberta,early,3,42,grup_rasio,rasio > 1.66667,78.26226657970305
+roberta,early,3,43,semua data,semua data,78.86628160502222
+roberta,early,3,43,grup_parent,parent <= 14 kata,77.49187235661843
+roberta,early,3,43,grup_parent,parent > 14 kata,80.34291524545513
+roberta,early,3,43,grup_rasio,rasio <= 1.66667,79.27336260843198
+roberta,early,3,43,grup_rasio,rasio > 1.66667,78.44206912334201
+roberta,early,3,44,semua data,semua data,78.6110817430185
+roberta,early,3,44,grup_parent,parent <= 14 kata,77.20738311957948
+roberta,early,3,44,grup_parent,parent > 14 kata,80.11768675280688
+roberta,early,3,44,grup_rasio,rasio <= 1.66667,79.10841352829065
+roberta,early,3,44,grup_rasio,rasio > 1.66667,78.09332733519878
+roberta,early,3,45,semua data,semua data,78.75127947284184
+roberta,early,3,45,grup_parent,parent <= 14 kata,77.36668894625659
+roberta,early,3,45,grup_parent,parent > 14 kata,80.23956364261335
+roberta,early,3,45,grup_rasio,rasio <= 1.66667,79.1580086713425
+roberta,early,3,45,grup_rasio,rasio > 1.66667,78.32756338805254
+roberta,early,3,46,semua data,semua data,78.75390456613741
+roberta,early,3,46,grup_parent,parent <= 14 kata,77.28570270556139
+roberta,early,3,46,grup_parent,parent > 14 kata,80.33014502074057
+roberta,early,3,46,grup_rasio,rasio <= 1.66667,79.04559214462141
+roberta,early,3,46,grup_rasio,rasio > 1.66667,78.45024455483451
+roberta,early,0,42,semua data,semua data,65.23451632834019
+roberta,early,0,42,grup_parent,parent <= 14 kata,65.04405522294834
+roberta,early,0,42,grup_parent,parent > 14 kata,65.37807593663526
+roberta,early,0,42,grup_rasio,rasio <= 1.66667,66.00882529334508
+roberta,early,0,42,grup_rasio,rasio > 1.66667,64.38234188092417
+roberta,early,0,43,semua data,semua data,65.14630142871398
+roberta,early,0,43,grup_parent,parent <= 14 kata,64.86305423740876
+roberta,early,0,43,grup_parent,parent > 14 kata,65.3709658652214
+roberta,early,0,43,grup_rasio,rasio <= 1.66667,65.89720244674197
+roberta,early,0,43,grup_rasio,rasio > 1.66667,64.32351805176751
+roberta,early,0,44,semua data,semua data,65.21554040931106
+roberta,early,0,44,grup_parent,parent <= 14 kata,64.99787650626243
+roberta,early,0,44,grup_parent,parent > 14 kata,65.38511587197715
+roberta,early,0,44,grup_rasio,rasio <= 1.66667,65.94913591137413
+roberta,early,0,44,grup_rasio,rasio > 1.66667,64.4048559083441
+roberta,early,0,45,semua data,semua data,65.27828242670387
+roberta,early,0,45,grup_parent,parent <= 14 kata,65.05444204982847
+roberta,early,0,45,grup_parent,parent > 14 kata,65.45264672562513
+roberta,early,0,45,grup_rasio,rasio <= 1.66667,66.03778881330679
+roberta,early,0,45,grup_rasio,rasio > 1.66667,64.44296463214488
+roberta,early,0,46,semua data,semua data,64.98636056879296
+roberta,early,0,46,grup_parent,parent <= 14 kata,64.69472860924579
+roberta,early,0,46,grup_parent,parent > 14 kata,65.2245445052514
+roberta,early,0,46,grup_rasio,rasio <= 1.66667,65.81269043179549
+roberta,early,0,46,grup_rasio,rasio > 1.66667,64.08185502047583
+roberta,late,all,42,semua data,semua data,78.91066606229701
+roberta,late,all,42,grup_parent,parent <= 14 kata,77.45515019543244
+roberta,late,all,42,grup_parent,parent > 14 kata,80.48728957488129
+roberta,late,all,42,grup_rasio,rasio <= 1.66667,79.35265342312849
+roberta,late,all,42,grup_rasio,rasio > 1.66667,78.44922846614652
+roberta,late,all,43,semua data,semua data,78.96138950426943
+roberta,late,all,43,grup_parent,parent <= 14 kata,77.54321684957503
+roberta,late,all,43,grup_parent,parent > 14 kata,80.49154507703959
+roberta,late,all,43,grup_rasio,rasio <= 1.66667,79.27782645303742
+roberta,late,all,43,grup_rasio,rasio > 1.66667,78.63071559294899
+roberta,late,all,44,semua data,semua data,78.95754643127277
+roberta,late,all,44,grup_parent,parent <= 14 kata,77.4861758361559
+roberta,late,all,44,grup_parent,parent > 14 kata,80.54721471866515
+roberta,late,all,44,grup_rasio,rasio <= 1.66667,79.23344586487362
+roberta,late,all,44,grup_rasio,rasio > 1.66667,78.66739033813239
+roberta,late,all,45,semua data,semua data,78.99703119111008
+roberta,late,all,45,grup_parent,parent <= 14 kata,77.54319082605987
+roberta,late,all,45,grup_parent,parent > 14 kata,80.56715965063921
+roberta,late,all,45,grup_rasio,rasio <= 1.66667,79.43410663087568
+roberta,late,all,45,grup_rasio,rasio > 1.66667,78.54022905054725
+roberta,late,all,46,semua data,semua data,79.09962092454784
+roberta,late,all,46,grup_parent,parent <= 14 kata,77.59557361008432
+roberta,late,all,46,grup_parent,parent > 14 kata,80.72452447275032
+roberta,late,all,46,grup_rasio,rasio <= 1.66667,79.47367075478068
+roberta,late,all,46,grup_rasio,rasio > 1.66667,78.70897144921815
+roberta,late,6,42,semua data,semua data,78.74082185482045
+roberta,late,6,42,grup_parent,parent <= 14 kata,77.38050986605636
+roberta,late,6,42,grup_parent,parent > 14 kata,80.21056782695155
+roberta,late,6,42,grup_rasio,rasio <= 1.66667,79.22904977323257
+roberta,late,6,42,grup_rasio,rasio > 1.66667,78.23057070524042
+roberta,late,6,43,semua data,semua data,78.88025659878993
+roberta,late,6,43,grup_parent,parent <= 14 kata,77.40280989779087
+roberta,late,6,43,grup_parent,parent > 14 kata,80.47273840075594
+roberta,late,6,43,grup_rasio,rasio <= 1.66667,79.29139876550023
+roberta,late,6,43,grup_rasio,rasio > 1.66667,78.45018147139618
+roberta,late,6,44,semua data,semua data,78.83248133883897
+roberta,late,6,44,grup_parent,parent <= 14 kata,77.36970113069562
+roberta,late,6,44,grup_parent,parent > 14 kata,80.40879133636172
+roberta,late,6,44,grup_rasio,rasio <= 1.66667,79.32831548681456
+roberta,late,6,44,grup_rasio,rasio > 1.66667,78.31325721133886
+roberta,late,6,45,semua data,semua data,78.86290237687936
+roberta,late,6,45,grup_parent,parent <= 14 kata,77.4187127646029
+roberta,late,6,45,grup_parent,parent > 14 kata,80.41940467330429
+roberta,late,6,45,grup_rasio,rasio <= 1.66667,79.38371132534746
+roberta,late,6,45,grup_rasio,rasio > 1.66667,78.31973289446917
+roberta,late,6,46,semua data,semua data,78.83316902323483
+roberta,late,6,46,grup_parent,parent <= 14 kata,77.34457863257124
+roberta,late,6,46,grup_parent,parent > 14 kata,80.43785313646323
+roberta,late,6,46,grup_rasio,rasio <= 1.66667,79.15429333602935
+roberta,late,6,46,grup_rasio,rasio > 1.66667,78.49611760829612
+roberta,late,3,42,semua data,semua data,78.47342816460308
+roberta,late,3,42,grup_parent,parent <= 14 kata,77.01870277471892
+roberta,late,3,42,grup_parent,parent > 14 kata,80.0450922552101
+roberta,late,3,42,grup_rasio,rasio <= 1.66667,78.97239646611709
+roberta,late,3,42,grup_rasio,rasio > 1.66667,77.95059530824844
+roberta,late,3,43,semua data,semua data,78.45242167238686
+roberta,late,3,43,grup_parent,parent <= 14 kata,77.00460310712552
+roberta,late,3,43,grup_parent,parent > 14 kata,80.01165644790915
+roberta,late,3,43,grup_rasio,rasio <= 1.66667,78.89596931430167
+roberta,late,3,43,grup_rasio,rasio > 1.66667,77.98932872035213
+roberta,late,3,44,semua data,semua data,78.48809779488688
+roberta,late,3,44,grup_parent,parent <= 14 kata,77.06516951272393
+roberta,late,3,44,grup_parent,parent > 14 kata,80.01918540060544
+roberta,late,3,44,grup_rasio,rasio <= 1.66667,79.04470565590935
+roberta,late,3,44,grup_rasio,rasio > 1.66667,77.90687783615131
+roberta,late,3,45,semua data,semua data,78.39317433422471
+roberta,late,3,45,grup_parent,parent <= 14 kata,76.92430046686958
+roberta,late,3,45,grup_parent,parent > 14 kata,79.97784455660269
+roberta,late,3,45,grup_rasio,rasio <= 1.66667,78.85368380596958
+roberta,late,3,45,grup_rasio,rasio > 1.66667,77.9118874848098
+roberta,late,3,46,semua data,semua data,78.50313659412537
+roberta,late,3,46,grup_parent,parent <= 14 kata,76.97419622886355
+roberta,late,3,46,grup_parent,parent > 14 kata,80.15017792798922
+roberta,late,3,46,grup_rasio,rasio <= 1.66667,78.97359960607372
+roberta,late,3,46,grup_rasio,rasio > 1.66667,78.01186370085212
+roberta,late,0,42,semua data,semua data,67.59645645809475
+roberta,late,0,42,grup_parent,parent <= 14 kata,66.44431385032816
+roberta,late,0,42,grup_parent,parent > 14 kata,68.761743286667
+roberta,late,0,42,grup_rasio,rasio <= 1.66667,67.80635075872826
+roberta,late,0,42,grup_rasio,rasio > 1.66667,67.36439980655221
+roberta,late,0,43,semua data,semua data,67.56923652797211
+roberta,late,0,43,grup_parent,parent <= 14 kata,66.39982704600297
+roberta,late,0,43,grup_parent,parent > 14 kata,68.77751561631578
+roberta,late,0,43,grup_rasio,rasio <= 1.66667,67.76012898754395
+roberta,late,0,43,grup_rasio,rasio > 1.66667,67.35436030429148
+roberta,late,0,44,semua data,semua data,67.61589187912787
+roberta,late,0,44,grup_parent,parent <= 14 kata,66.34201704592569
+roberta,late,0,44,grup_parent,parent > 14 kata,68.91298822736351
+roberta,late,0,44,grup_rasio,rasio <= 1.66667,67.87542264061392
+roberta,late,0,44,grup_rasio,rasio > 1.66667,67.3338825170898
+roberta,late,0,45,semua data,semua data,67.54766882276688
+roberta,late,0,45,grup_parent,parent <= 14 kata,66.33062347404987
+roberta,late,0,45,grup_parent,parent > 14 kata,68.79499697840672
+roberta,late,0,45,grup_rasio,rasio <= 1.66667,67.77527087812432
+roberta,late,0,45,grup_rasio,rasio > 1.66667,67.29732765861954
+roberta,late,0,46,semua data,semua data,67.52137980162338
+roberta,late,0,46,grup_parent,parent <= 14 kata,66.19783348058527
+roberta,late,0,46,grup_parent,parent > 14 kata,68.86200776880081
+roberta,late,0,46,grup_rasio,rasio <= 1.66667,67.71964598349297
+roberta,late,0,46,grup_rasio,rasio > 1.66667,67.302025389028
+distilbert,comment,all,42,semua data,semua data,76.48653868981074
+distilbert,comment,all,42,grup_parent,parent <= 14 kata,75.18114692710886
+distilbert,comment,all,42,grup_parent,parent > 14 kata,77.88644033592746
+distilbert,comment,all,42,grup_rasio,rasio <= 1.66667,77.01842295365715
+distilbert,comment,all,42,grup_rasio,rasio > 1.66667,75.92492428944489
+distilbert,comment,all,43,semua data,semua data,76.42295918287424
+distilbert,comment,all,43,grup_parent,parent <= 14 kata,75.03714612625609
+distilbert,comment,all,43,grup_parent,parent > 14 kata,77.91624567051569
+distilbert,comment,all,43,grup_rasio,rasio <= 1.66667,76.86550792420492
+distilbert,comment,all,43,grup_rasio,rasio > 1.66667,75.94840217551706
+distilbert,comment,all,44,semua data,semua data,76.53447231705795
+distilbert,comment,all,44,grup_parent,parent <= 14 kata,75.19711902384452
+distilbert,comment,all,44,grup_parent,parent > 14 kata,77.97630537117165
+distilbert,comment,all,44,grup_rasio,rasio <= 1.66667,77.09927292688256
+distilbert,comment,all,44,grup_rasio,rasio > 1.66667,75.94032689674721
+distilbert,comment,all,45,semua data,semua data,76.40626704344848
+distilbert,comment,all,45,grup_parent,parent <= 14 kata,75.08224046509484
+distilbert,comment,all,45,grup_parent,parent > 14 kata,77.82905709818831
+distilbert,comment,all,45,grup_rasio,rasio <= 1.66667,76.85042637262099
+distilbert,comment,all,45,grup_rasio,rasio > 1.66667,75.92627562765375
+distilbert,comment,all,46,semua data,semua data,76.54764505322115
+distilbert,comment,all,46,grup_parent,parent <= 14 kata,75.28717031325738
+distilbert,comment,all,46,grup_parent,parent > 14 kata,77.89921265517462
+distilbert,comment,all,46,grup_rasio,rasio <= 1.66667,77.21124052200332
+distilbert,comment,all,46,grup_rasio,rasio > 1.66667,75.85026513863986
+distilbert,comment,6,42,semua data,semua data,76.37235595382381
+distilbert,comment,6,42,grup_parent,parent <= 14 kata,75.07280653951199
+distilbert,comment,6,42,grup_parent,parent > 14 kata,77.76756463176356
+distilbert,comment,6,42,grup_rasio,rasio <= 1.66667,76.80430269157404
+distilbert,comment,6,42,grup_rasio,rasio > 1.66667,75.91347135808842
+distilbert,comment,6,43,semua data,semua data,76.41148715150636
+distilbert,comment,6,43,grup_parent,parent <= 14 kata,75.0889481754313
+distilbert,comment,6,43,grup_parent,parent > 14 kata,77.83528587191057
+distilbert,comment,6,43,grup_rasio,rasio <= 1.66667,76.9521146086353
+distilbert,comment,6,43,grup_rasio,rasio > 1.66667,75.8336671424302
+distilbert,comment,6,44,semua data,semua data,76.51162849790309
+distilbert,comment,6,44,grup_parent,parent <= 14 kata,75.14695594092157
+distilbert,comment,6,44,grup_parent,parent > 14 kata,77.98234497333507
+distilbert,comment,6,44,grup_rasio,rasio <= 1.66667,76.98063305924667
+distilbert,comment,6,44,grup_rasio,rasio > 1.66667,76.01613494610132
+distilbert,comment,6,45,semua data,semua data,76.38351025013068
+distilbert,comment,6,45,grup_parent,parent <= 14 kata,75.08310024912028
+distilbert,comment,6,45,grup_parent,parent > 14 kata,77.77896049406611
+distilbert,comment,6,45,grup_rasio,rasio <= 1.66667,76.82741784385297
+distilbert,comment,6,45,grup_rasio,rasio > 1.66667,75.9035653272092
+distilbert,comment,6,46,semua data,semua data,76.60381690129245
+distilbert,comment,6,46,grup_parent,parent <= 14 kata,75.3733117449667
+distilbert,comment,6,46,grup_parent,parent > 14 kata,77.9219191474052
+distilbert,comment,6,46,grup_rasio,rasio <= 1.66667,77.22171706380018
+distilbert,comment,6,46,grup_rasio,rasio > 1.66667,75.95384508973
+distilbert,comment,3,42,semua data,semua data,75.87350900288111
+distilbert,comment,3,42,grup_parent,parent <= 14 kata,74.37277277622944
+distilbert,comment,3,42,grup_parent,parent > 14 kata,77.48297448704858
+distilbert,comment,3,42,grup_rasio,rasio <= 1.66667,76.38117368425974
+distilbert,comment,3,42,grup_rasio,rasio > 1.66667,75.33604678239682
+distilbert,comment,3,43,semua data,semua data,75.98847376117479
+distilbert,comment,3,43,grup_parent,parent <= 14 kata,74.6120227211127
+distilbert,comment,3,43,grup_parent,parent > 14 kata,77.47128104719631
+distilbert,comment,3,43,grup_rasio,rasio <= 1.66667,76.60054602537755
+distilbert,comment,3,43,grup_rasio,rasio > 1.66667,75.34211654854764
+distilbert,comment,3,44,semua data,semua data,76.08156205794731
+distilbert,comment,3,44,grup_parent,parent <= 14 kata,74.57376458056972
+distilbert,comment,3,44,grup_parent,parent > 14 kata,77.70605653986807
+distilbert,comment,3,44,grup_rasio,rasio <= 1.66667,76.53649162827296
+distilbert,comment,3,44,grup_rasio,rasio > 1.66667,75.59912952346536
+distilbert,comment,3,45,semua data,semua data,76.07249659825295
+distilbert,comment,3,45,grup_parent,parent <= 14 kata,74.66096595824396
+distilbert,comment,3,45,grup_parent,parent > 14 kata,77.59155007162741
+distilbert,comment,3,45,grup_rasio,rasio <= 1.66667,76.57248084418953
+distilbert,comment,3,45,grup_rasio,rasio > 1.66667,75.54123554890684
+distilbert,comment,3,46,semua data,semua data,76.0534812619164
+distilbert,comment,3,46,grup_parent,parent <= 14 kata,74.70596887737868
+distilbert,comment,3,46,grup_parent,parent > 14 kata,77.50479507996963
+distilbert,comment,3,46,grup_rasio,rasio <= 1.66667,76.61393553698585
+distilbert,comment,3,46,grup_rasio,rasio > 1.66667,75.45967968260811
+distilbert,comment,0,42,semua data,semua data,68.36920662271656
+distilbert,comment,0,42,grup_parent,parent <= 14 kata,67.28699950751562
+distilbert,comment,0,42,grup_parent,parent > 14 kata,69.5125572166166
+distilbert,comment,0,42,grup_rasio,rasio <= 1.66667,68.916046965666
+distilbert,comment,0,42,grup_rasio,rasio > 1.66667,67.7649865807177
+distilbert,comment,0,43,semua data,semua data,68.27055189327714
+distilbert,comment,0,43,grup_parent,parent <= 14 kata,67.159471317817
+distilbert,comment,0,43,grup_parent,parent > 14 kata,69.43925217064321
+distilbert,comment,0,43,grup_rasio,rasio <= 1.66667,68.62740764566729
+distilbert,comment,0,43,grup_rasio,rasio > 1.66667,67.85317395599846
+distilbert,comment,0,44,semua data,semua data,68.40459325034469
+distilbert,comment,0,44,grup_parent,parent <= 14 kata,67.31726018969243
+distilbert,comment,0,44,grup_parent,parent > 14 kata,69.54537137906705
+distilbert,comment,0,44,grup_rasio,rasio <= 1.66667,68.93089199461919
+distilbert,comment,0,44,grup_rasio,rasio > 1.66667,67.8142972931544
+distilbert,comment,0,45,semua data,semua data,68.41087773492023
+distilbert,comment,0,45,grup_parent,parent <= 14 kata,67.27091510612702
+distilbert,comment,0,45,grup_parent,parent > 14 kata,69.61207279296437
+distilbert,comment,0,45,grup_rasio,rasio <= 1.66667,68.8786124670515
+distilbert,comment,0,45,grup_rasio,rasio > 1.66667,67.87614504643881
+distilbert,comment,0,46,semua data,semua data,68.29803839374941
+distilbert,comment,0,46,grup_parent,parent <= 14 kata,67.19880850876329
+distilbert,comment,0,46,grup_parent,parent > 14 kata,69.45479737485383
+distilbert,comment,0,46,grup_rasio,rasio <= 1.66667,68.84442434339768
+distilbert,comment,0,46,grup_rasio,rasio > 1.66667,67.68661253339279
+distilbert,early,all,42,semua data,semua data,77.32093145058907
+distilbert,early,all,42,grup_parent,parent <= 14 kata,76.10289676420126
+distilbert,early,all,42,grup_parent,parent > 14 kata,78.63035974228161
+distilbert,early,all,42,grup_rasio,rasio <= 1.66667,77.74490914847681
+distilbert,early,all,42,grup_rasio,rasio > 1.66667,76.87919230851132
+distilbert,early,all,43,semua data,semua data,77.49998192752288
+distilbert,early,all,43,grup_parent,parent <= 14 kata,76.20337985069736
+distilbert,early,all,43,grup_parent,parent > 14 kata,78.899445477316
+distilbert,early,all,43,grup_rasio,rasio <= 1.66667,77.86258348913357
+distilbert,early,all,43,grup_rasio,rasio > 1.66667,77.11827590394277
+distilbert,early,all,44,semua data,semua data,77.18299294010794
+distilbert,early,all,44,grup_parent,parent <= 14 kata,75.84440944831294
+distilbert,early,all,44,grup_parent,parent > 14 kata,78.62691995807336
+distilbert,early,all,44,grup_rasio,rasio <= 1.66667,77.55743050883477
+distilbert,early,all,44,grup_rasio,rasio > 1.66667,76.79009628995091
+distilbert,early,all,45,semua data,semua data,77.1951398543077
+distilbert,early,all,45,grup_parent,parent <= 14 kata,75.83451278915302
+distilbert,early,all,45,grup_parent,parent > 14 kata,78.65092716594349
+distilbert,early,all,45,grup_rasio,rasio <= 1.66667,77.56322720681273
+distilbert,early,all,45,grup_rasio,rasio > 1.66667,76.81070805649041
+distilbert,early,all,46,semua data,semua data,77.39175578467383
+distilbert,early,all,46,grup_parent,parent <= 14 kata,76.1175061328012
+distilbert,early,all,46,grup_parent,parent > 14 kata,78.75920172576129
+distilbert,early,all,46,grup_rasio,rasio <= 1.66667,77.74772626314024
+distilbert,early,all,46,grup_rasio,rasio > 1.66667,77.02074269530593
+distilbert,early,6,42,semua data,semua data,77.26309409589672
+distilbert,early,6,42,grup_parent,parent <= 14 kata,76.04612062594651
+distilbert,early,6,42,grup_parent,parent > 14 kata,78.57791013209166
+distilbert,early,6,42,grup_rasio,rasio <= 1.66667,77.6721444766643
+distilbert,early,6,42,grup_rasio,rasio > 1.66667,76.83319660960628
+distilbert,early,6,43,semua data,semua data,77.39788254521623
+distilbert,early,6,43,grup_parent,parent <= 14 kata,76.03342414003622
+distilbert,early,6,43,grup_parent,parent > 14 kata,78.8704816259971
+distilbert,early,6,43,grup_rasio,rasio <= 1.66667,77.72345911023497
+distilbert,early,6,43,grup_rasio,rasio > 1.66667,77.05502552465602
+distilbert,early,6,44,semua data,semua data,77.34234688290765
+distilbert,early,6,44,grup_parent,parent <= 14 kata,76.05139334211617
+distilbert,early,6,44,grup_parent,parent > 14 kata,78.73169185866914
+distilbert,early,6,44,grup_rasio,rasio <= 1.66667,77.6939946802847
+distilbert,early,6,44,grup_rasio,rasio > 1.66667,76.97362862211152
+distilbert,early,6,45,semua data,semua data,77.17064899144931
+distilbert,early,6,45,grup_parent,parent <= 14 kata,75.8546128911388
+distilbert,early,6,45,grup_parent,parent > 14 kata,78.5775647897886
+distilbert,early,6,45,grup_rasio,rasio <= 1.66667,77.56640472849669
+distilbert,early,6,45,grup_rasio,rasio > 1.66667,76.75774007849823
+distilbert,early,6,46,semua data,semua data,77.22752317995275
+distilbert,early,6,46,grup_parent,parent <= 14 kata,75.93024744156442
+distilbert,early,6,46,grup_parent,parent > 14 kata,78.62624096423129
+distilbert,early,6,46,grup_rasio,rasio <= 1.66667,77.63486456156872
+distilbert,early,6,46,grup_rasio,rasio > 1.66667,76.8005628496469
+distilbert,early,3,42,semua data,semua data,76.6993451765462
+distilbert,early,3,42,grup_parent,parent <= 14 kata,75.15265193135986
+distilbert,early,3,42,grup_parent,parent > 14 kata,78.3655903723368
+distilbert,early,3,42,grup_rasio,rasio <= 1.66667,76.90349130821255
+distilbert,early,3,42,grup_rasio,rasio > 1.66667,76.48102874772549
+distilbert,early,3,43,semua data,semua data,76.83647800642999
+distilbert,early,3,43,grup_parent,parent <= 14 kata,75.26407587648924
+distilbert,early,3,43,grup_parent,parent > 14 kata,78.53186089337657
+distilbert,early,3,43,grup_rasio,rasio <= 1.66667,77.21000732329001
+distilbert,early,3,43,grup_rasio,rasio > 1.66667,76.44508109113161
+distilbert,early,3,44,semua data,semua data,76.69556327322282
+distilbert,early,3,44,grup_parent,parent <= 14 kata,75.18801462888645
+distilbert,early,3,44,grup_parent,parent > 14 kata,78.31422951722666
+distilbert,early,3,44,grup_rasio,rasio <= 1.66667,77.04383002556551
+distilbert,early,3,44,grup_rasio,rasio > 1.66667,76.33078893525058
+distilbert,early,3,45,semua data,semua data,76.67303884820683
+distilbert,early,3,45,grup_parent,parent <= 14 kata,75.2156555504236
+distilbert,early,3,45,grup_parent,parent > 14 kata,78.23855271537809
+distilbert,early,3,45,grup_rasio,rasio <= 1.66667,77.02388680095551
+distilbert,early,3,45,grup_rasio,rasio > 1.66667,76.30466298216095
+distilbert,early,3,46,semua data,semua data,76.68626198620991
+distilbert,early,3,46,grup_parent,parent <= 14 kata,75.19500131242145
+distilbert,early,3,46,grup_parent,parent > 14 kata,78.29175015315653
+distilbert,early,3,46,grup_rasio,rasio <= 1.66667,76.90246645965811
+distilbert,early,3,46,grup_rasio,rasio > 1.66667,76.45727453181796
+distilbert,early,0,42,semua data,semua data,64.7148159490079
+distilbert,early,0,42,grup_parent,parent <= 14 kata,64.38859829360659
+distilbert,early,0,42,grup_parent,parent > 14 kata,65.00305017115488
+distilbert,early,0,42,grup_rasio,rasio <= 1.66667,65.51793109626473
+distilbert,early,0,42,grup_rasio,rasio > 1.66667,63.86677009867887
+distilbert,early,0,43,semua data,semua data,64.6844371317322
+distilbert,early,0,43,grup_parent,parent <= 14 kata,64.37881913752494
+distilbert,early,0,43,grup_parent,parent > 14 kata,64.96294520492685
+distilbert,early,0,43,grup_rasio,rasio <= 1.66667,65.5529531046987
+distilbert,early,0,43,grup_rasio,rasio > 1.66667,63.767478840944214
+distilbert,early,0,44,semua data,semua data,64.78578509474498
+distilbert,early,0,44,grup_parent,parent <= 14 kata,64.45272272003817
+distilbert,early,0,44,grup_parent,parent > 14 kata,65.0850519664149
+distilbert,early,0,44,grup_rasio,rasio <= 1.66667,65.65700046826957
+distilbert,early,0,44,grup_rasio,rasio > 1.66667,63.86678931383546
+distilbert,early,0,45,semua data,semua data,64.7411484641018
+distilbert,early,0,45,grup_parent,parent <= 14 kata,64.32008867420414
+distilbert,early,0,45,grup_parent,parent > 14 kata,65.12037872900368
+distilbert,early,0,45,grup_rasio,rasio <= 1.66667,65.36796070404122
+distilbert,early,0,45,grup_rasio,rasio > 1.66667,64.07729698288821
+distilbert,early,0,46,semua data,semua data,64.73987181704366
+distilbert,early,0,46,grup_parent,parent <= 14 kata,64.40582095311186
+distilbert,early,0,46,grup_parent,parent > 14 kata,65.02423470156748
+distilbert,early,0,46,grup_rasio,rasio <= 1.66667,65.59987839877913
+distilbert,early,0,46,grup_rasio,rasio > 1.66667,63.83488650874882
+distilbert,late,all,42,semua data,semua data,77.26677506790251
+distilbert,late,all,42,grup_parent,parent <= 14 kata,75.8866895828082
+distilbert,late,all,42,grup_parent,parent > 14 kata,78.75053855108504
+distilbert,late,all,42,grup_rasio,rasio <= 1.66667,77.63768890474235
+distilbert,late,all,42,grup_rasio,rasio > 1.66667,76.87788465571077
+distilbert,late,all,43,semua data,semua data,77.43260263795844
+distilbert,late,all,43,grup_parent,parent <= 14 kata,76.05919516979871
+distilbert,late,all,43,grup_parent,parent > 14 kata,78.92078117414329
+distilbert,late,all,43,grup_rasio,rasio <= 1.66667,77.7358475931323
+distilbert,late,all,43,grup_rasio,rasio > 1.66667,77.11182350366869
+distilbert,late,all,44,semua data,semua data,77.35733152769124
+distilbert,late,all,44,grup_parent,parent <= 14 kata,75.96357234780281
+distilbert,late,all,44,grup_parent,parent > 14 kata,78.8634090910976
+distilbert,late,all,44,grup_rasio,rasio <= 1.66667,77.69263047082868
+distilbert,late,all,44,grup_rasio,rasio > 1.66667,77.00061228834397
+distilbert,late,all,45,semua data,semua data,77.1369871016296
+distilbert,late,all,45,grup_parent,parent <= 14 kata,75.98360027131767
+distilbert,late,all,45,grup_parent,parent > 14 kata,78.36554506889306
+distilbert,late,all,45,grup_rasio,rasio <= 1.66667,77.60275642670467
+distilbert,late,all,45,grup_rasio,rasio > 1.66667,76.65035481615296
+distilbert,late,all,46,semua data,semua data,77.23205010902954
+distilbert,late,all,46,grup_parent,parent <= 14 kata,75.82722625170274
+distilbert,late,all,46,grup_parent,parent > 14 kata,78.74799266781389
+distilbert,late,all,46,grup_rasio,rasio <= 1.66667,77.64934986474734
+distilbert,late,all,46,grup_rasio,rasio > 1.66667,76.79766408321929
+distilbert,late,6,42,semua data,semua data,77.18679133349046
+distilbert,late,6,42,grup_parent,parent <= 14 kata,75.76258103491232
+distilbert,late,6,42,grup_parent,parent > 14 kata,78.71666291045425
+distilbert,late,6,42,grup_rasio,rasio <= 1.66667,77.44221166050566
+distilbert,late,6,42,grup_rasio,rasio > 1.66667,76.91890402245308
+distilbert,late,6,43,semua data,semua data,77.37722532978356
+distilbert,late,6,43,grup_parent,parent <= 14 kata,75.96433897347848
+distilbert,late,6,43,grup_parent,parent > 14 kata,78.9065743793723
+distilbert,late,6,43,grup_rasio,rasio <= 1.66667,77.68463036341656
+distilbert,late,6,43,grup_rasio,rasio > 1.66667,77.05214685629079
+distilbert,late,6,44,semua data,semua data,77.27023065340953
+distilbert,late,6,44,grup_parent,parent <= 14 kata,75.81375546438677
+distilbert,late,6,44,grup_parent,parent > 14 kata,78.8454909392438
+distilbert,late,6,44,grup_rasio,rasio <= 1.66667,77.48433784620059
+distilbert,late,6,44,grup_rasio,rasio > 1.66667,77.03646210372719
+distilbert,late,6,45,semua data,semua data,77.43186890354718
+distilbert,late,6,45,grup_parent,parent <= 14 kata,76.14749812708389
+distilbert,late,6,45,grup_parent,parent > 14 kata,78.8149384945887
+distilbert,late,6,45,grup_rasio,rasio <= 1.66667,77.85862583525439
+distilbert,late,6,45,grup_rasio,rasio > 1.66667,76.98611524181042
+distilbert,late,6,46,semua data,semua data,77.29997164289831
+distilbert,late,6,46,grup_parent,parent <= 14 kata,75.97801524066855
+distilbert,late,6,46,grup_parent,parent > 14 kata,78.72244063630882
+distilbert,late,6,46,grup_rasio,rasio <= 1.66667,77.76559574912734
+distilbert,late,6,46,grup_rasio,rasio > 1.66667,76.81569647452181
+distilbert,late,3,42,semua data,semua data,77.00674802179077
+distilbert,late,3,42,grup_parent,parent <= 14 kata,75.47801044352904
+distilbert,late,3,42,grup_parent,parent > 14 kata,78.65184679050121
+distilbert,late,3,42,grup_rasio,rasio <= 1.66667,77.34876532915291
+distilbert,late,3,42,grup_rasio,rasio > 1.66667,76.64616616685784
+distilbert,late,3,43,semua data,semua data,77.00974820055215
+distilbert,late,3,43,grup_parent,parent <= 14 kata,75.56110534460936
+distilbert,late,3,43,grup_parent,parent > 14 kata,78.57232801327669
+distilbert,late,3,43,grup_rasio,rasio <= 1.66667,77.39892305098246
+distilbert,late,3,43,grup_rasio,rasio > 1.66667,76.60102409396943
+distilbert,late,3,44,semua data,semua data,77.03677963472
+distilbert,late,3,44,grup_parent,parent <= 14 kata,75.67156058105675
+distilbert,late,3,44,grup_parent,parent > 14 kata,78.50292506138024
+distilbert,late,3,44,grup_rasio,rasio <= 1.66667,77.60154028971633
+distilbert,late,3,44,grup_rasio,rasio > 1.66667,76.44598678932293
+distilbert,late,3,45,semua data,semua data,77.02878306587844
+distilbert,late,3,45,grup_parent,parent <= 14 kata,75.46652737843733
+distilbert,late,3,45,grup_parent,parent > 14 kata,78.71054641129298
+distilbert,late,3,45,grup_rasio,rasio <= 1.66667,77.28413540588598
+distilbert,late,3,45,grup_rasio,rasio > 1.66667,76.76056076461073
+distilbert,late,3,46,semua data,semua data,77.09780843387118
+distilbert,late,3,46,grup_parent,parent <= 14 kata,75.67373410547246
+distilbert,late,3,46,grup_parent,parent > 14 kata,78.62923292419532
+distilbert,late,3,46,grup_rasio,rasio <= 1.66667,77.57232507105414
+distilbert,late,3,46,grup_rasio,rasio > 1.66667,76.60090666753491
+distilbert,late,0,42,semua data,semua data,68.23232197350193
+distilbert,late,0,42,grup_parent,parent <= 14 kata,67.01921848354503
+distilbert,late,0,42,grup_parent,parent > 14 kata,69.51010303393335
+distilbert,late,0,42,grup_rasio,rasio <= 1.66667,68.49396125267448
+distilbert,late,0,42,grup_rasio,rasio > 1.66667,67.94705658560632
+distilbert,late,0,43,semua data,semua data,68.20042553835928
+distilbert,late,0,43,grup_parent,parent <= 14 kata,66.99228709935133
+distilbert,late,0,43,grup_parent,parent > 14 kata,69.47893652829026
+distilbert,late,0,43,grup_rasio,rasio <= 1.66667,68.4214089509088
+distilbert,late,0,43,grup_rasio,rasio > 1.66667,67.95573209403194
+distilbert,late,0,44,semua data,semua data,68.14919291284858
+distilbert,late,0,44,grup_parent,parent <= 14 kata,66.84851707029038
+distilbert,late,0,44,grup_parent,parent > 14 kata,69.5152478834948
+distilbert,late,0,44,grup_rasio,rasio <= 1.66667,68.29127686161156
+distilbert,late,0,44,grup_rasio,rasio > 1.66667,67.98927153948328
+distilbert,late,0,45,semua data,semua data,68.22328311894414
+distilbert,late,0,45,grup_parent,parent <= 14 kata,67.03440797883233
+distilbert,late,0,45,grup_parent,parent > 14 kata,69.47059622335863
+distilbert,late,0,45,grup_rasio,rasio <= 1.66667,68.47800770918542
+distilbert,late,0,45,grup_rasio,rasio > 1.66667,67.94194599680716
+distilbert,late,0,46,semua data,semua data,68.2187711169206
+distilbert,late,0,46,grup_parent,parent <= 14 kata,66.99495863746083
+distilbert,late,0,46,grup_parent,parent > 14 kata,69.5051602939551
+distilbert,late,0,46,grup_rasio,rasio <= 1.66667,68.49445491618656
+distilbert,late,0,46,grup_rasio,rasio > 1.66667,67.91883829320136
