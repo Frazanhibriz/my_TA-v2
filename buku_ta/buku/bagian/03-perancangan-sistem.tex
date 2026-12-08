@@ -269,7 +269,9 @@ Persentase sarkas berbeda cukup jauh antarsubreddit, dan pada Gambar~\ref{fig:su
 
 Skor dan hari posting hampir tidak membedakan kedua label, karena median skor kedua label sama-sama 2, dan comment dengan skor positif ada 84,0\% pada sarkas dan 91,1\% pada bukan sarkas. Persentase sarkas per hari posting juga hanya berkisar 48,5\% sampai 50,2\% (waktu UTC), sehingga kedua kolom ini, yang juga tidak dibaca model, tidak dibahas lebih jauh.
 
-Kata tertentu memang lebih sering muncul pada comment sarkas, tetapi jarang dipakai. Tabel~\ref{tab:kata} menghitung persentase comment yang memuat sembilan kata contoh, yang dipilih dari kata yang paling menonjol pada wordcloud di notebook eksplorasi, bukan dari pengurutan semua kata. Setiap comment dihitung satu kali, karena ada comment spam yang mengulang satu kata sampai 1.342 kali. Misalnya, hampir 90\% comment yang memuat ``obviously'' berlabel sarkas, tetapi hanya 1,85\% comment sarkas yang memuat kata itu.
+Kata tertentu memang lebih sering muncul pada comment sarkas, tetapi jarang dipakai. Tabel~\ref{tab:kata} menghitung persentase comment yang memuat sembilan kata contoh, yang dipilih dari kata yang paling menonjol pada wordcloud di notebook eksplorasi, bukan dari pengurutan semua kata. Setiap comment dihitung satu kali, karena ada comment spam yang mengulang satu kata sampai 1.342 kali. Kolom kedua dan ketiga tabel itu adalah persentase comment yang memuat kata tersebut di antara comment sarkas dan di antara comment bukan sarkas, kolom perbandingan adalah hasil bagi keduanya, dan kolom terakhir adalah persentase comment pemuat kata itu yang berlabel sarkas. Misalnya, ``obviously'' 9,13 kali lebih sering muncul pada comment sarkas dan hampir 90\% comment yang memuatnya berlabel sarkas, tetapi hanya 1,85\% comment sarkas yang memakai kata itu.
+
+Kata penanda saja tidak cukup untuk menebak sarkasme. Enam kata teratas dijadikan aturan sederhana pada Tabel~\ref{tab:aturan}, yaitu comment ditebak sarkas jika memuat salah satunya, dan pada data uji aturan ini hanya mencapai macro-F1 46,66, sedangkan konfigurasi terendah pada penelitian ini mencapai 64,73. Rincian hitungan kedua tabel ada pada Lampiran F. Model berbasis hitungan kata yang dilatih, seperti TF-IDF, tidak diuji sebagai pembanding.
 
 \begin{table}[!htb]
 \centering
@@ -304,8 +306,6 @@ game & 1,63 & 1,42 & 1,14 & 52,91 \\
 \end{singlespace}
 \end{table}
 
-Kata penanda saja tidak cukup untuk menebak sarkasme. Enam kata teratas dijadikan aturan sederhana pada Tabel~\ref{tab:aturan}, yaitu comment ditebak sarkas jika memuat salah satunya, dan pada data uji aturan ini hanya mencapai macro-F1 46,66, sedangkan konfigurasi terendah pada penelitian ini mencapai 64,73. Model berbasis hitungan kata yang dilatih, seperti TF-IDF, tidak diuji sebagai pembanding.
-
 \begin{table}[!htb]
 \centering
 \caption{Skor aturan sederhana pada data uji.}
@@ -329,6 +329,7 @@ Sarkas jika memuat yeah, right, sure, obviously, totally, atau clearly & 10,51 &
 \end{singlespace}
 \end{table}
 
+\FloatBarrier   % Tabel kata penanda dan aturan sederhana tetap di Subbab 3.2.2
 \subsection{Hubungan Comment dan Parent Comment}
 \label{sec:hubungan-parent}
 Sarkasme kadang baru terasa setelah komentar yang dibalas ikut dibaca, sehingga hubungan comment dan parent comment perlu diperiksa dari panjangnya, kata yang sama, dan sentimennya pada seluruh 1.000.864 pasangan bersih. Hasilnya menunjukkan bahwa hubungan itu ada, tetapi lemah.

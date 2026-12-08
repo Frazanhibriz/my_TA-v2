@@ -1579,3 +1579,72 @@ RoBERTa, late fusion, level semua & DistilBERT, late fusion, level semua & $\neq
 \hline
 \end{longtable}
 \end{singlespace}
+
+\clearpage
+\phantomsection
+\section*{Lampiran F. Rincian Hitungan Tabel Kata Penanda dan Aturan Sederhana}
+\addcontentsline{toc}{section}{Lampiran F. Rincian Hitungan Tabel Kata Penanda dan Aturan Sederhana}
+\setcounter{table}{0}\renewcommand{\thetable}{F.\arabic{table}}\renewcommand{\theHtable}{F.\arabic{table}}
+Lampiran ini memuat angka mentah di balik Tabel~\ref{tab:kata} dan Tabel~\ref{tab:aturan}, sehingga setiap persentase dan skornya dapat dihitung ulang. Angka Tabel~\ref{tab:kata} dihitung di \path{gambar_buku.ipynb} bagian 2, dan angka Tabel~\ref{tab:aturan} di \path{rancangan_pengujian.ipynb} bagian 13, yang juga mencetak seluruh rincian pada lampiran ini.
+
+Tabel~\ref{tab:kata-rinci} dihitung dari seluruh 1.000.864 pasangan bersih, yaitu 496.362 comment sarkas dan 504.502 comment bukan sarkas, memakai teks comment sebelum dibersihkan. Huruf besar dan kecil dianggap sama, yang dicocokkan hanya kata utuh, dan satu comment dihitung sekali walaupun katanya muncul berulang. Sebagai contoh, ``obviously'' dimuat 9.164 comment sarkas (9.164 / 496.362 = 1,85\%) dan 1.020 comment bukan sarkas (1.020 / 504.502 = 0,20\%), sehingga perbandingannya 1,8462 / 0,2022 = 9,13 kali, dan dari 10.184 comment yang memuatnya, 9.164 atau 89,98\% berlabel sarkas.
+
+\begin{table}[!htb]
+\centering
+\caption[Jumlah comment yang memuat kata penanda]{Jumlah comment yang memuat kata penanda pada seluruh data bersih, dasar hitungan Tabel~\ref{tab:kata}.}
+\label{tab:kata-rinci}
+\begin{singlespace}
+\gayatabel\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|K{1.55cm}|N{1.6cm}|N{1.4cm}|N{1.7cm}|N{1.4cm}|N{2.45cm}|N{1.6cm}|}
+\hline
+\kepala
+\textbf{Kata} & \textbf{Comment sarkas yang memuat} & \textbf{\% dari 496.362} & \textbf{Comment bukan sarkas yang memuat} & \textbf{\% dari 504.502} & \textbf{Perbandingan (kali)} & \textbf{\% berlabel sarkas} \\
+\hline
+obviously & 9.164 & 1,85 & 1.020 & 0,20 & 9,13 & 89,98 \\
+\hline
+totally & 7.931 & 1,60 & 1.078 & 0,21 & 7,48 & 88,03 \\
+\hline
+clearly & 6.448 & 1,30 & 888 & 0,18 & 7,38 & 87,90 \\
+\hline
+yeah & 32.158 & 6,48 & 8.740 & 1,73 & 3,74 & 78,63 \\
+\hline
+right & 15.017 & 3,03 & 7.937 & 1,57 & 1,92 & 65,42 \\
+\hline
+sure & 12.322 & 2,48 & 6.932 & 1,37 & 1,81 & 64,00 \\
+\hline
+people & 20.152 & 4,06 & 14.642 & 2,90 & 1,40 & 57,92 \\
+\hline
+know & 14.242 & 2,87 & 11.222 & 2,22 & 1,29 & 55,93 \\
+\hline
+game & 8.075 & 1,63 & 7.187 & 1,42 & 1,14 & 52,91 \\
+\hline
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+Tabel~\ref{tab:aturan-rinci} dihitung pada 99.973 baris data uji, yaitu 50.377 sarkas dan 49.596 bukan sarkas, memakai teks comment yang sudah dibersihkan, dengan cara mencocokkan kata yang sama seperti Tabel~\ref{tab:kata-rinci}. TP adalah comment sarkas yang ditebak sarkas, FP comment bukan sarkas yang ditebak sarkas, FN comment sarkas yang ditebak bukan sarkas, dan TN comment bukan sarkas yang ditebak bukan sarkas. Accuracy adalah (TP + TN) / 99.973, F1 sarkas adalah 2TP / (2TP + FP + FN), F1 bukan sarkas adalah 2TN / (2TN + FN + FP), dan macro-F1 adalah rata-rata kedua F1, sama seperti cara menilai model pada Subbab~\ref{sec:evaluasi}.
+
+\begin{table}[!htb]
+\centering
+\caption[Rincian tebakan aturan sederhana]{Rincian tebakan aturan sederhana pada data uji, dasar hitungan Tabel~\ref{tab:aturan}.}
+\label{tab:aturan-rinci}
+\begin{singlespace}
+\gayatabel\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|K{2.8cm}|N{1.0cm}|N{1.0cm}|N{1.0cm}|N{1.0cm}|N{1.7cm}|N{1.0cm}|N{1.25cm}|N{1.25cm}|}
+\hline
+\kepala
+\textbf{Aturan} & \textbf{TP} & \textbf{FP} & \textbf{FN} & \textbf{TN} & \textbf{Accuracy} & \textbf{F1 sarkas} & \textbf{F1 bukan sarkas} & \textbf{Macro-F1} \\
+\hline
+Selalu menebak bukan sarkas & 0 & 0 & 50.377 & 49.596 & 49,61 & 0,00 & 66,32 & 33,16 \\
+\hline
+Selalu menebak sarkas & 50.377 & 49.596 & 0 & 0 & 50,39 & 67,01 & 0,00 & 33,51 \\
+\hline
+Sarkas jika memuat obviously, totally, atau clearly & 2.426 & 335 & 47.951 & 49.261 & 51,70 & 9,13 & 67,11 & 38,12 \\
+\hline
+Sarkas jika memuat yeah, right, sure, obviously, totally, atau clearly & 7.855 & 2.656 & 42.522 & 46.940 & 54,81 & 25,80 & 67,51 & 46,66 \\
+\hline
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+Aturan enam kata menebak sarkas pada 7.855 + 2.656 = 10.511 comment (10,51\%) dan benar pada 7.855 di antaranya, tetapi melewatkan 42.522 comment sarkas yang tidak memuat satu pun kata tersebut, sehingga F1 sarkasnya hanya 25,80. Ada dua hal yang perlu diperhatikan dalam membaca kedua tabel. Pertama, kata pada aturan dipilih dari Tabel~\ref{tab:kata}, yang dihitung dari seluruh data bersih termasuk data uji, sehingga aturan ini sedikit diuntungkan, dan skor yang sebenarnya pada data yang belum pernah dilihat bisa sedikit lebih rendah. Kedua, Tabel~\ref{tab:kata} memakai teks sebelum dibersihkan, sedangkan Tabel~\ref{tab:aturan} memakai teks sesudah dibersihkan, tetapi pembersihan hanya mengubah 2.942 dari 1.000.864 comment (0,29\%), sehingga perbedaan ini sangat kecil.
