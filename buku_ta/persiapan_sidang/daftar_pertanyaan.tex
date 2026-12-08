@@ -114,6 +114,7 @@ Variasi antar-seed & simpangan baku 0,03--0,13 poin & \texttt{03:1243}\\\hline
 \par\smallskip{\bfseries Maksud tersembunyi.}\ integritas.
 \par\smallskip{\bfseries Jawaban.}\ Benar, eksperimen awal ada dan skor ujinya sudah dilihat. Itu saya tulis terang (\texttt{03:1146}). Eksperimen awal dibuang karena split-nya bocor: 4,45\% baris uji punya parent yang sama dengan data latih. Untuk eksperimen di buku, rencana analisis di-commit sebelum data uji dibuka (\texttt{8acb8adf}), learning rate dikunci otomatis (\texttt{876afcec}), dan 10.071 pasangan uji yang pernah jadi uji eksperimen awal sudah saya keluarkan dan hitung ulang: berubah $-$0,05 sampai +0,07, urutan tetap (\texttt{03:1148}).
 \par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Jadi rancangan dipengaruhi hasil lama?'' $\rightarrow$ Ya, dan itu tidak bisa dihilangkan. Itu saya akui di kalimat terakhir \texttt{03:1148}.
+\par\smallskip{\bfseries Kalau dikejar lagi (2).}\ ``Ada percobaan lain sebelum itu?'' $\rightarrow$ Ada, percobaan skenario kecil 18 run pada subset 200.000 pasangan (40.000 latih, 20.000 validasi). Percobaan itu hanya dinilai dengan data validasi dan data ujinya tidak dibuka (\texttt{03:1146}; \texttt{rancangan\_pengujian.ipynb} bagian 18).
 \par\smallskip{\bfseries Jangan bilang.}\ ``Eksperimen awal tidak ada hubungannya.''
 \end{kotak}
 \section*{5. Arsitektur model}\addcontentsline{toc}{subsection}{5. Arsitektur model}
@@ -214,7 +215,7 @@ Variasi antar-seed & simpangan baku 0,03--0,13 poin & \texttt{03:1243}\\\hline
 \end{kotak}
 \begin{kotak}{oranye}{Q-US-7. ``Apakah Anda pernah menghitung hasilnya dengan tiga seed saja?''\quad\normalfont\small [Sedang (tinggi kalau penguji membuka folder \texttt{data/test\_results\_v2})]}
 \par\smallskip{\bfseries Maksud tersembunyi.}\ apakah jumlah seed dipilih setelah melihat hasil.
-\par\smallskip{\bfseries Jawaban.}\ Ya, dan saya akui terbuka. Setelah data uji dibuka, analisis dengan seed 42--44 sempat dihitung (\texttt{uji\_statistik\_3seed\_lengkap.csv}). Dengan tiga seed, 12 dari 51 perbandingan tidak dapat disimpulkan, dan arah 48 dari 51 sama dengan hasil lima seed. Hasil akhir tetap memakai lima seed karena itu yang ditetapkan di rencana analisis sebelum data uji dibuka (\texttt{RENCANA\_ANALISIS.md} bagian 4, butir 6).
+\par\smallskip{\bfseries Jawaban.}\ Ya, dan saya akui terbuka. Setelah data uji dibuka, analisis dengan seed 42--44 sempat dihitung (\texttt{uji\_statistik\_3seed\_lengkap.csv}). Dengan tiga seed, 12 dari 51 perbandingan tidak dapat disimpulkan, dibandingkan 2 dengan lima seed, dan arah 48 dari 51 sama; tiga yang berbeda semuanya setara dengan lima seed. Ini sudah saya tulis di Subbab 3.5.4 (\texttt{rancangan\_pengujian.ipynb} bagian 17). Hasil akhir tetap memakai lima seed karena itu yang ditetapkan di rencana analisis sebelum data uji dibuka (\texttt{RENCANA\_ANALISIS.md} bagian 4, butir 6).
 \par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Jadi lima seed dipilih karena hasilnya lebih bagus?'' $\rightarrow$ Tidak. Lima seed sudah ada di rencana yang di-commit sebelum data uji dibuka (\texttt{8acb8adf}). Yang sempat menyimpang justru analisis tiga seed, dan itu dikembalikan ke rencana.
 \par\smallskip{\bfseries Jangan bilang.}\ ``Saya tidak pernah melihat hasil tiga seed.''
 \end{kotak}
