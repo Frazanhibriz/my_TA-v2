@@ -19,7 +19,7 @@
 \usepackage{flafter}                                          % tabel/gambar tidak muncul sebelum disebut
 \usepackage{placeins}                                         % tabel/gambar tidak keluar dari subbabnya
 \AddToHook{cmd/section/before}{\FloatBarrier}
-\AddToHook{cmd/subsection/before}{\FloatBarrier}
+% \AddToHook{cmd/subsection/before}{\FloatBarrier}   % dimatikan 8 Des: menyisakan ruang kosong; dicek tidak ada tabel/gambar yang melewati subbabnya
 \usepackage{amsmath,amssymb}
 \usepackage{array,multirow,booktabs,hhline,longtable}
 \usepackage[table]{xcolor}
