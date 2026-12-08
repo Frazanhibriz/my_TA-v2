@@ -1,0 +1,9 @@
+model,level,2,3
+distilbert,0,0,15
+distilbert,3,1,14
+distilbert,6,11,4
+distilbert,all,15,0
+roberta,0,1,14
+roberta,3,0,15
+roberta,6,0,15
+roberta,all,1,14

@@ -861,7 +861,7 @@ Skenario 4 membandingkan RoBERTa dengan DistilBERT pada input dan level yang sam
 \end{singlespace}
 \end{table}
 
-Pada level 6 dan 3, RoBERTa lebih baik pada keenam perbandingan, dengan selisih 1,43 sampai 2,07 poin. Uji tambahan pada level semua memberi arah yang sama, dengan selisih 1,60 sampai 2,06 poin. Tidak ada yang setara. Selisih terbesar ada pada early fusion, yaitu 2,02 sampai 2,07 poin. Jika dihitung dalam persen, skor DistilBERT pada level semua, 6, dan 3 adalah 97,39\% sampai 98,18\% dari skor RoBERTa. Selisih ini tidak bisa dianggap hanya berasal dari jumlah layer, karena data dan cara pralatih, tokenizer, serta head kedua model juga berbeda, seperti pada Tabel~\ref{tab:beda-model}.
+Pada level 6 dan 3, RoBERTa lebih baik pada keenam perbandingan, dengan selisih 1,43 sampai 2,07 poin. Uji tambahan pada level semua memberi arah yang sama, dengan selisih 1,60 sampai 2,06 poin. Tidak ada yang setara. Selisih terbesar ada pada early fusion, yaitu 2,02 sampai 2,07 poin. Jika dihitung dalam persen, skor DistilBERT pada level semua, 6, dan 3 adalah 97,39\% sampai 98,18\% dari skor RoBERTa. Selisih ini tidak bisa dianggap hanya berasal dari jumlah layer, karena data dan cara pralatih, tokenizer, serta head kedua model juga berbeda, seperti pada Tabel~\ref{tab:beda-model}. Selain itu, skor validasi RoBERTa masih naik pada epoch terakhir, sedangkan DistilBERT level semua sudah turun setelah epoch 2 (Subbab~\ref{sec:atur-training}). Jadi besar selisih kedua model belum tentu sama jika jumlah epoch ditambah.
 
 \begin{figure}[!htb]
 \centering

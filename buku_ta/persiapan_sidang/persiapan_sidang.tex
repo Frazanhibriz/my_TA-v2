@@ -1247,11 +1247,11 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \end{tanyarawan}
 
 \begin{tanyarawan}{Level 6 masih naik di epoch ketiga. Apakah kesimpulan setara dengan level semua bisa berubah jika epoch ditambah?}
-\inti Bisa saja, dan itu tidak diuji. Yang diketahui: level semua sudah datar, sedangkan level 6 hanya naik 0,11--0,15 poin dan hanya pada 9--11 dari 18 run.
+\inti Bisa saja, dan itu tidak diuji. Angka gabungannya kecil, tetapi arah kedua model berlawanan. RoBERTa masih naik di level semua (0,26--0,32 poin) dan level 6 (0,36 poin), dan 58 dari 60 run final RoBERTa terbaik di epoch 3. DistilBERT level semua dan level 6 sudah turun. Karena RoBERTa level semua dan level 6 naik dengan besar yang mirip, selisih keduanya kemungkinan tidak banyak berubah, tetapi itu belum diuji.
 
 \akui Kesimpulan level 6, 3, dan 0 berlaku untuk 3 epoch, dan ini ditulis di 4.3.1 dan 4.3.5.
 
-\bukti Subbab 3.5.1, \path{bab4_naik_epoch.csv}.
+\bukti Subbab 3.5.1, \path{naik_epoch_per_model.csv}, \path{epoch_terbaik_final.csv} (\path{rancangan_pengujian.ipynb} bagian 16).
 \end{tanyarawan}
 
 \begin{tanyarawan}{Di Bab 3 disebut Wilcoxon ikut diperiksa. Hasilnya mana?}
