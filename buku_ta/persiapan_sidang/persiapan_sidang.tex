@@ -1402,4 +1402,18 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Subbab 3.3.2 dan Tabel 3.13 (pembagian data); 149,5 jam di Subbab 3.5.1.
 \end{tanyarawan}
 
+\begin{tanyarawan}{Dubey dkk. 2026 sudah meneliti efisiensi. Apa bedanya dengan penelitian ini?}
+\inti Dubey dkk. menghemat biaya dengan model ringkas (DistilBERT), kuantisasi INT8, dan distilasi, lalu mengukur latensi di CPU dan ponsel. Mereka tidak menguji pembekuan layer dan memakai subset 7.370 data. Penelitian ini menguji pembekuan layer, dua cara memakai parent comment, dan ukuran model pada 1.000.864 pasangan.
+
+\akui Kuantisasi dan distilasi tidak diuji di penelitian ini.
+
+\bukti Tabel 2.1 dan Subbab 2.6; Dubey dkk. 2026, Tabel 3 (DistilBERT + INT8, DistilBERT + KD).
+\end{tanyarawan}
+
+\begin{tanya}{Mengapa ``GOOD'' skornya sama dengan ``Good.''? Bukankah huruf kapital memperkuat?}
+\inti Menurut paper VADER (Hutto dan Gilbert 2014, hlm.~6), huruf kapital hanya menaikkan skor jika kata itu muncul bersama kata lain yang tidak kapital. ``GOOD'' berdiri sendiri, jadi tidak ada penguatan.
+
+\bukti Subbab 3.2.3 dan Tabel 3.7; \path{gambar_buku.ipynb} bagian 13.
+\end{tanya}
+
 \end{document}

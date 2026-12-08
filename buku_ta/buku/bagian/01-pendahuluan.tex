@@ -5,7 +5,7 @@
 \label{sec:latar}
 Banyak opini di media sosial disampaikan dalam bentuk teks, dan analisis sentimen dikembangkan untuk membaca reaksi pengguna terhadap suatu hal~\cite{jimenez2026bert}. Salah satu hal yang sering mengecoh analisis ini adalah sarkasme, yaitu ucapan yang maksudnya berlawanan dengan arti harfiahnya~\cite{prakash2025sarcasm}. Zhang dkk.~\cite{zhang2025enhancing} memberi contoh kalimat ``Oh sure, because spending hours in traffic just to get to work is everyone's idea of a perfect morning'', yang terdengar senang padahal penulisnya kesal karena macet. Kalimat seperti ini dapat membuat analisis sentimen salah membaca maksud penulisnya~\cite{zhang2025enhancing}. Karena itu, deteksi sarkasme dibutuhkan pada analisis sentimen dan analisis opini~\cite{dubey2025unpacking}, juga pada tugas lain seperti moderasi konten~\cite{zhang2025enhancing}.
 
-Masalahnya, sarkasme sulit dikenali dari teks. Teks tidak membawa nada suara dan ekspresi wajah, dan maknanya sering bergantung pada konteks~\cite{prakash2025sarcasm,jimenez2026bert}. Di forum seperti Reddit, salah satu konteks yang tersedia adalah komentar yang dibalas, atau parent comment, dan data Self-Annotated Reddit Corpus (SARC) menyediakan pasangan comment dan parent comment dalam jumlah besar~\cite{khodak2018sarc}. Namun, manfaat konteks ini tidak selalu sama. Ada penelitian yang melaporkan skor naik setelah konteks ditambahkan~\cite{dubey2025unpacking,kumar2020transformers}, tetapi ada juga yang mendapat hasil terbaik di Reddit tanpa konteks~\cite{zhang2025enhancing}.
+Masalahnya, sarkasme sulit dikenali dari teks. Teks tidak membawa nada suara dan ekspresi wajah, dan maknanya sering bergantung pada konteks~\cite{prakash2025sarcasm,jimenez2026bert}. Di forum seperti Reddit, salah satu konteks yang tersedia adalah komentar yang dibalas, atau parent comment, dan data Self-Annotated Reddit Corpus (SARC) menyediakan pasangan comment dan parent comment dalam jumlah besar~\cite{khodak2018sarc}. Namun, manfaat konteks ini tidak selalu sama. Ada penelitian yang melaporkan skor naik setelah konteks ditambahkan~\cite{dubey2025unpacking,kumar2020transformers}, tetapi Zhang dkk.~\cite{zhang2025enhancing} juga mencatat ada penelitian yang mendapat hasil terbaik di Reddit tanpa konteks.
 
 Masalah kedua adalah biaya. Model berbasis transformer seperti BERT dan RoBERTa memperbaiki pemahaman konteks pada deteksi sarkasme~\cite{zhang2025enhancing}, tetapi melatih ulang seluruh model (fine-tuning penuh) memerlukan biaya komputasi yang besar~\cite{treviso2023efficient,han2024peft}. Menambahkan parent comment juga menambah biaya, karena input menjadi lebih panjang atau model harus membaca dua teks. Akibatnya, pengembang sistem dihadapkan pada tiga pertanyaan: apakah semua layer perlu dilatih, apakah parent comment perlu dipakai dan dengan cara apa, dan apakah model besar benar-benar diperlukan.
 
@@ -28,9 +28,9 @@ Rumusan masalah penelitian ini adalah sebagai berikut.
 Tujuan penelitian ini, sesuai urutan rumusan masalah, adalah sebagai berikut. Semua skor diukur pada data uji sebagai rata-rata lima seed.
 \begin{enumerate}
 \item Mengukur selisih macro-F1 antara level semua dengan level 6, 3, dan 0, serta persentase penurunan waktu training dan memori GPU, lalu menentukan dengan uji statistik apakah level semua lebih baik, setara dalam batas $\pm 0{,}5$ poin, atau tidak dapat disimpulkan.
-\item Mengukur kenaikan macro-F1 dari early fusion dan late fusion dibandingkan comment saja pada setiap model dan level, serta persentase tambahan waktu training, memori GPU, dan latensi.
+\item Mengukur kenaikan macro-F1 dari early fusion dan late fusion dibandingkan comment saja pada setiap model dan level, serta persentase tambahan waktu training, memori GPU, dan latensi, lalu menentukan dengan uji statistik apakah skor dengan parent comment lebih tinggi.
 \item Mengukur selisih macro-F1 antara early fusion dan late fusion serta rasio waktu training, memori GPU, dan latensi keduanya, lalu menentukan strategi yang lebih baik atau setara.
-\item Mengukur selisih macro-F1 antara RoBERTa dan DistilBERT pada level 6, 3, dan 0, serta rasio waktu training, memori GPU, dan latensi keduanya.
+\item Mengukur selisih macro-F1 antara RoBERTa dan DistilBERT pada level 6, 3, dan 0, serta rasio waktu training, memori GPU, dan latensi keduanya, lalu menentukan dengan uji statistik model yang lebih baik atau apakah keduanya setara.
 \end{enumerate}
 Keterkaitan setiap tujuan dengan pengujian dan kesimpulannya ditunjukkan pada Tabel~\ref{tab:tujuan}.
 
@@ -45,7 +45,7 @@ Keterkaitan setiap tujuan dengan pengujian dan kesimpulannya ditunjukkan pada Ta
 \kepala
 \textbf{No.} & \textbf{Tujuan} & \textbf{Pengujian} & \textbf{Kesimpulan}\\
 \hline
-1 & Mengetahui pengaruh jumlah layer yang dibekukan terhadap macro-F1 dan biaya training & Skenario 1: level semua dengan level 6, 3, dan 0 (Subbab~\ref{sec:rq1}) & Level 6 setara dengan level semua dengan biaya training lebih kecil; level 3 dan 0 menurunkan skor \\
+1 & Mengetahui pengaruh jumlah layer yang dibekukan terhadap macro-F1 dan biaya training & Skenario 1: level semua dengan level 6, 3, dan 0 (Subbab~\ref{sec:rq1}) & Level 6 setara dengan level semua dengan biaya training lebih kecil, walau pada dua perbandingan RoBERTa level semua masih sedikit lebih tinggi; level 3 dan 0 menurunkan skor \\
 \hline
 2 & Mengetahui pengaruh parent comment terhadap macro-F1 dan biayanya & Skenario 2: early dan late fusion dengan comment saja (Subbab~\ref{sec:rq2}) & Parent comment menaikkan skor pada level semua, 6, dan 3; pada level 0, early fusion justru lebih rendah \\
 \hline
