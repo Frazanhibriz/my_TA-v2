@@ -1,7 +1,7 @@
 \judulawal{ABSTRAK}
 {\small % abstrak 11 pt, paling banyak 200 kata, tanpa sitasi
-\isi{Abstrak bahasa Indonesia, paling banyak 200 kata: apa masalahnya, mengapa penting, bagaimana solusinya, dan hasil utama. Ditulis paling akhir.}
+Sarkasme membuat analisis sentimen di media sosial salah membaca maksud penulis, sehingga deteksi sarkasme diperlukan. Masalahnya, sarkasme sulit dikenali tanpa konteks, sedangkan melatih seluruh layer model transformer dan menambahkan parent comment sebagai konteks menambah biaya komputasi. Penelitian ini membandingkan RoBERTa dan DistilBERT, tiga strategi input (comment saja, early fusion, dan late fusion), serta empat level pembekuan layer pada 1.000.864 pasangan comment dan parent comment dari SARC. Setiap konfigurasi dilatih dengan lima seed, lalu diuji dengan paired t-test, bootstrap, uji kesetaraan TOST, dan koreksi Holm. Hasilnya, melatih hanya 6 layer teratas memberi macro-F1 yang setara dengan melatih semua layer dalam batas 0,5 poin, dengan waktu training RoBERTa 35,0\% sampai 40,1\% lebih singkat. Parent comment menaikkan macro-F1 0,70 sampai 1,40 poin selama paling sedikit tiga layer teratas ikut dilatih, tetapi early fusion menurunkan skor saat seluruh encoder dibekukan. RoBERTa lebih tinggi 1,43 sampai 2,07 poin daripada DistilBERT saat jumlah layer yang dilatih sama, yaitu 6 atau 3 layer, sedangkan latensi DistilBERT sekitar setengahnya. Macro-F1 tertinggi, 79,38, diperoleh RoBERTa early fusion. Jadi, pembekuan layer bawah dapat menekan biaya training dengan selisih skor yang kecil, dan early fusion menjadi cara yang lebih murah memakai parent comment selama encoder tidak dibekukan seluruhnya.
 
 \vspace{0.5cm}
-\noindent\textbf{Kata Kunci:} \isi{maksimal enam kata kunci, huruf kecil kecuali singkatan}
+\noindent\textbf{Kata Kunci:} early fusion, RoBERTa, parent comment, DistilBERT, sarkasme, pembekuan layer
 }
