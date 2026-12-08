@@ -773,9 +773,9 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \end{tanyarawan}
 
 \begin{tanyarawan}{Mengapa hanya 3 epoch? Bukankah modelnya belum selesai belajar?}
-\inti Karena waktu. Level semua sudah datar di epoch ketiga, level 6 naik sedikit, sedangkan level 3 dan level 0 masih naik.
+\inti Karena aturan waktu yang ditulis sebelum training. RoBERTa memang masih naik di epoch ketiga pada semua level (58 dari 60 run final terbaik di epoch 3), sedangkan DistilBERT level semua dan level 6 sudah turun setelah epoch 2.
 
-\jelas 192 run memerlukan 149,5 jam. Sajjad dkk.\ dan Ardakani dkk.\ juga memakai 3 epoch, dan Devlin dkk.\ (BERT, Lampiran A.3) menyarankan 2, 3, atau 4 epoch. Dari epoch 2 ke 3 pada data validasi fase 1: level semua $-0{,}02$ sampai 0,00 poin, level 6 naik 0,11--0,15 poin (hanya 9--11 dari 18 run naik), level 3 naik 0,27--0,32 poin, dan level 0 naik 0,36--1,05 poin (16--18 dari 18 run naik).
+\jelas 192 run memerlukan 149,5 jam. Sajjad dkk.\ dan Ardakani dkk.\ juga memakai 3 epoch, dan Devlin dkk.\ (BERT, Lampiran A.3) menyarankan 2, 3, atau 4 epoch. Dari epoch 2 ke 3 pada data validasi fase 1, angka gabungan level semua $-0{,}02$ sampai 0,00 poin dan level 6 naik 0,11--0,15 poin, tetapi per model RoBERTa level semua naik 0,26--0,32 dan DistilBERT turun 0,26--0,37 (\path{naik_epoch_per_model.csv}); level 3 naik 0,27--0,32 poin, dan level 0 naik 0,36--1,05 poin (16--18 dari 18 run naik).
 
 \akui Training lebih lama tidak diuji. Rencana analisis awalnya menyediakan pilihan 4 epoch jika perkiraan waktunya di bawah 145 jam, tetapi perkiraannya 216,7 jam. Perkiraan 3 epoch (164,5 jam) juga di atas batas itu. 91 dari 120 run final terbaik di epoch ketiga.
 

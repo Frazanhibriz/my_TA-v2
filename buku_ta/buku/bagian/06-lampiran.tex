@@ -4,7 +4,7 @@
 \section*{Lampiran A. Skor Setiap Run}
 \addcontentsline{toc}{section}{Lampiran A. Skor Setiap Run}
 \setcounter{table}{0}\renewcommand{\thetable}{A.\arabic{table}}\renewcommand{\theHtable}{A.\arabic{table}}
-Lampiran ini memuat skor data uji 192 run fase 1 dan fase 2. Seed 42--44 berasal dari fase 1 dan seed 45--46 dari fase 2. Kolom epoch berisi epoch dengan macro-F1 validasi tertinggi. Baris abu-abu adalah learning rate terpilih.
+Lampiran ini memuat skor data uji 192 run fase 1 dan fase 2, dengan seed 42--44 dari fase 1 dan seed 45--46 dari fase 2. Kolom epoch berisi epoch dengan macro-F1 validasi tertinggi, dan baris abu-abu adalah learning rate terpilih.
 
 
 \begin{singlespace}
@@ -553,7 +553,7 @@ Late & 0 & $10^{-3}$ & 44 & 3 & 68,22 & 67,91 & 70,02 & 63,50 & 66,60 & 67,86 \\
 \section*{Lampiran B. Biaya Komputasi Setiap Run}
 \addcontentsline{toc}{section}{Lampiran B. Biaya Komputasi Setiap Run}
 \setcounter{table}{0}\renewcommand{\thetable}{B.\arabic{table}}\renewcommand{\theHtable}{B.\arabic{table}}
-Lampiran ini memuat biaya komputasi 192 run yang sama. Baris abu-abu adalah learning rate terpilih.
+Lampiran ini memuat biaya komputasi 192 run yang sama, dengan baris abu-abu sebagai learning rate terpilih.
 
 
 \begin{singlespace}
@@ -1102,7 +1102,7 @@ Late & 0 & $10^{-3}$ & 44 & 9,19 & 0,51 & 15,16 \\
 \section*{Lampiran C. Skor Run Pembanding}
 \addcontentsline{toc}{section}{Lampiran C. Skor Run Pembanding}
 \setcounter{table}{0}\renewcommand{\thetable}{C.\arabic{table}}\renewcommand{\theHtable}{C.\arabic{table}}
-Lampiran ini memuat 58 run pembanding pada Tabel~\ref{tab:jumlah-run}. Skornya dihitung pada seluruh data uji.
+Lampiran ini memuat 58 run pembanding pada Tabel~\ref{tab:jumlah-run}, yang skornya dihitung pada seluruh data uji.
 
 
 \begin{singlespace}
@@ -1283,7 +1283,7 @@ DistilBERT & Semua & $2 \times 10^{-5}$ & 46 & 2 & 77,54 & 77,20 & 78,43 & 75,52
 \section*{Lampiran D. Analisis Tambahan Setelah Skor Data Uji Dilihat}
 \addcontentsline{toc}{section}{Lampiran D. Analisis Tambahan Setelah Skor Data Uji Dilihat}
 \setcounter{table}{0}\renewcommand{\thetable}{D.\arabic{table}}\renewcommand{\theHtable}{D.\arabic{table}}
-Lampiran ini memuat angka lengkap dua analisis tambahan pada Subbab~\ref{sec:eksploratif}. Kedua analisis dibuat setelah skor data uji dilihat dan tidak diuji secara statistik. Semua angka adalah rata-rata lima seed dari 120 run final. Data uji berisi 99.973 baris dengan 50,39\% berlabel sarkas.
+Lampiran ini memuat angka lengkap dua analisis tambahan pada Subbab~\ref{sec:eksploratif}, yang dibuat setelah skor data uji dilihat dan tidak diuji secara statistik. Semua angka adalah rata-rata lima seed dari 120 run final pada data uji yang berisi 99.973 baris dengan 50,39\% berlabel sarkas.
 
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
@@ -1353,7 +1353,7 @@ DistilBERT & Late & 0 & 69,67 & 65,42 & 66,92 & 71,07 & 47,32 & 68,20 \\
 \end{singlespace}
 
 \clearpage
-Pada Tabel~\ref{tab:panjang-parent}, parent pendek berarti paling banyak 14 kata (52.088 baris, 49,66\% sarkas) dan parent panjang lebih dari 14 kata (47.885 baris, 51,19\% sarkas). Rasio kecil berarti panjang parent comment dibagi panjang comment paling besar 1,67 (50.933 baris) dan rasio besar lebih dari 1,67 (49.040 baris). Selisih adalah macro-F1 dengan parent comment dikurangi comment saja. Pada early fusion level 0, penurunan pada parent panjang dan rasio besar lebih besar pada kelima seed di kedua model. Hitungan per seed ini ditambahkan setelah hasil rata-ratanya dilihat dan tidak termasuk aturan yang ditulis sebelum menghitung.
+Pada Tabel~\ref{tab:panjang-parent}, parent pendek berarti paling banyak 14 kata (52.088 baris, 49,66\% sarkas) dan parent panjang lebih dari 14 kata (47.885 baris, 51,19\% sarkas), sedangkan rasio kecil berarti panjang parent comment dibagi panjang comment paling besar 1,67 (50.933 baris) dan rasio besar lebih dari 1,67 (49.040 baris). Selisih adalah macro-F1 dengan parent comment dikurangi comment saja. Pada early fusion level 0, penurunan pada parent panjang dan rasio besar lebih besar pada kelima seed di kedua model, tetapi hitungan per seed ini ditambahkan setelah hasil rata-ratanya dilihat dan tidak termasuk aturan yang ditulis sebelum menghitung.
 
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
@@ -1413,7 +1413,7 @@ DistilBERT & 0 & Late & 67,25 & $-0{,}27$ & 69,51 & $-0{,}02$ & $-0{,}40$ & $+0{
 \setcounter{table}{0}\renewcommand{\thetable}{E.\arabic{table}}\renewcommand{\theHtable}{E.\arabic{table}}
 Lampiran ini memuat hasil 51 uji utama dan 7 uji tambahan yang dirangkum pada Subbab~\ref{sec:rq1} sampai \ref{sec:keandalan}. Selisih adalah rata-rata macro-F1 lima seed konfigurasi A dikurangi konfigurasi B (poin). Kolom arah menunjukkan hipotesis alternatif t-test dan Wilcoxon, yaitu A lebih tinggi ($>$), A lebih rendah ($<$), atau A berbeda dari B ($\neq$). Nilai $p$ t-test, Wilcoxon, dan Shapiro adalah nilai sebelum koreksi. Koreksi Holm dihitung per skenario, dan uji tambahan dikoreksi tersendiri.
 
-Dengan lima seed, nilai $p$ Wilcoxon paling kecil 0,031 pada uji satu arah dan 0,0625 pada uji dua arah, seperti dijelaskan pada Subbab~\ref{sec:keandalan}. Karena itu, pada 15 uji dua arah Skenario 3 dan 4, nilai $p$ Wilcoxon 0,0625 walaupun kelima seed searah. Uji Shapiro-Wilk memeriksa apakah kelima selisih menyimpang dari sebaran normal. TOST memakai batas $\pm 0{,}5$ poin. Pada uji tambahan Skenario 2, TOST tidak dihitung karena yang diuji hanya arah lebih rendah.
+Dengan lima seed, nilai $p$ Wilcoxon paling kecil 0,031 pada uji satu arah dan 0,0625 pada uji dua arah, seperti dijelaskan pada Subbab~\ref{sec:keandalan}, sehingga pada 15 uji dua arah Skenario 3 dan 4 nilai $p$ Wilcoxon 0,0625 walaupun kelima seed searah. Uji Shapiro-Wilk memeriksa apakah kelima selisih menyimpang dari sebaran normal, sedangkan TOST memakai batas $\pm 0{,}5$ poin dan tidak dihitung pada uji tambahan Skenario 2 karena yang diuji hanya arah lebih rendah.
 
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.0}
