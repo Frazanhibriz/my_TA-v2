@@ -1416,4 +1416,12 @@ Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputas
 \bukti Subbab 3.2.3 dan Tabel 3.7; \path{gambar_buku.ipynb} bagian 13.
 \end{tanya}
 
+\begin{tanya}{Ada contoh nyata parent comment membantu atau mengganggu?}
+\inti Ada. Pada RoBERTa level semua, 1.058 baris uji salah ditebak comment saja di kelima seed tetapi benar ditebak early fusion, dan 660 baris sebaliknya. Contohnya ``9Gag'' yang membalas ``What is going to replace Reddit?'' (sarkas). Pada level 0, yang terganggu lebih banyak: 9.581 baris dibandingkan 7.697.
+
+\akui Contoh diambil acak dengan aturan yang di-commit sebelum dihitung, tetapi setelah skor dilihat. Contoh hanya gambaran, bukan bukti. Alasan model tidak bisa diperiksa karena bobot tidak disimpan.
+
+\bukti Subbab 4.3.6, Tabel 4.26 dan 4.27; \path{eksploratif_tambahan.ipynb} bagian terakhir; commit aturan \texttt{6f3263c8}.
+\end{tanya}
+
 \end{document}

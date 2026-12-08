@@ -1158,7 +1158,61 @@ Pada level 0, early fusion yang secara keseluruhan lebih rendah daripada comment
 
 Jadi, kenaikan karena parent comment paling besar pada comment pendek dan comment berulang dengan label berbeda. Hasil ini hanya gambaran. Penyebabnya tidak diuji, dan seperti dijelaskan pada Subbab~\ref{sec:rq2}, belum dapat dipastikan apakah kenaikannya berasal dari hubungan comment dengan parent comment atau dari isi parent comment sendiri.
 
-Selain itu, ada dua analisis tambahan yang dibuat setelah skor data uji dilihat, yaitu precision dan recall per kelas, serta selisih fusion dengan comment saja menurut panjang parent comment. Keduanya tidak ada dalam rencana analisis awal. Aturannya ditulis dan disimpan sebelum dihitung, tetapi setelah skor keseluruhan diketahui, sehingga hasilnya hanya dipakai untuk menjelaskan hasil pada Subbab~\ref{sec:rq1} sampai \ref{sec:rq3}, bukan untuk menarik kesimpulan baru. Keduanya juga tidak diuji secara statistik.
+Selain itu, ada tiga analisis tambahan yang dibuat setelah skor data uji dilihat, yaitu precision dan recall per kelas, selisih fusion dengan comment saja menurut panjang parent comment, dan contoh baris data uji. Ketiganya tidak ada dalam rencana analisis awal. Aturannya ditulis dan disimpan sebelum dihitung, tetapi setelah skor keseluruhan diketahui, sehingga hasilnya hanya dipakai untuk menjelaskan hasil pada Subbab~\ref{sec:rq1} sampai \ref{sec:rq3}, bukan untuk menarik kesimpulan baru. Ketiganya juga tidak diuji secara statistik.
 
-Analisis pertama menghitung precision dan recall kelas sarkas dan kelas bukan sarkas, serta persentase data uji yang ditebak sarkas, untuk ke-24 konfigurasi. Analisis kedua membagi data uji menurut median panjang parent comment, yaitu 14 kata, dan menurut median perbandingan panjang parent comment dengan comment, yaitu 1,67. Panjang dihitung dalam kata dari teks yang sudah dibersihkan. Kelompok parent comment pendek berisi 52.088 baris dan kelompok panjang 47.885 baris. Hasil kedua analisis sudah dibahas pada Subbab~\ref{sec:rq1} sampai \ref{sec:rq3}, dan angka lengkapnya ada pada Lampiran D.
+Analisis pertama menghitung precision dan recall kelas sarkas dan kelas bukan sarkas, serta persentase data uji yang ditebak sarkas, untuk ke-24 konfigurasi. Analisis kedua membagi data uji menurut median panjang parent comment, yaitu 14 kata, dan menurut median perbandingan panjang parent comment dengan comment, yaitu 1,67. Panjang dihitung dalam kata dari teks yang sudah dibersihkan. Kelompok parent comment pendek berisi 52.088 baris dan kelompok panjang 47.885 baris. Hasil kedua analisis ini sudah dibahas pada Subbab~\ref{sec:rq1} sampai \ref{sec:rq3}, dan angka lengkapnya ada pada Lampiran D.
+
+Analisis ketiga memakai RoBERTa comment saja dan early fusion. Satu baris dianggap benar di kelima seed jika kelima seed menebak labelnya dengan benar, dan salah di kelima seed jika kelima seed keliru. Hitungannya ditunjukkan pada Tabel~\ref{tab:contoh-hitungan}. Pada level semua, 1.058 baris (1,06\%) salah ditebak comment saja di kelima seed tetapi benar ditebak early fusion di kelima seed, sedangkan kebalikannya ada 660 baris (0,66\%). Pada level 0, kebalikannya justru lebih banyak, yaitu 9.581 baris (9,58\%) dibandingkan 7.697 baris (7,70\%). Jadi, parent comment bisa membantu dan bisa mengganggu pada baris yang berbeda, dan arah totalnya sama dengan selisih skor pada Subbab~\ref{sec:rq2}.
+
+\begin{table}[!htb]
+\centering
+\caption[Baris data uji yang tebakannya berubah karena parent comment]{Jumlah baris data uji RoBERTa yang tebakannya berubah karena parent comment di kelima seed.}
+\label{tab:contoh-hitungan}
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|T{1.2cm}|K{6.6cm}|N{2.0cm}|N{2.4cm}|}
+\hline
+\kepala
+\textbf{Level} & \textbf{Kelompok} & \textbf{Baris} & \textbf{\% data uji} \\
+\hline
+semua & comment saja salah, early fusion benar & 1.058 & 1,06 \\
+\hline
+semua & comment saja benar, early fusion salah & 660 & 0,66 \\
+\hline
+0 & comment saja salah, early fusion benar & 7.697 & 7,70 \\
+\hline
+0 & comment saja benar, early fusion salah & 9.581 & 9,58 \\
+\hline
+\end{tabular}
+\end{singlespace}
+\end{table}
+
+Contoh barisnya ditunjukkan pada Tabel~\ref{tab:contoh-data}. Contoh diambil acak dengan seed 42 dari baris yang comment-nya paling banyak 15 kata dan parent comment-nya paling banyak 25 kata. Satu baris dilewati karena memuat kata kasar. Contoh ini hanya gambaran, bukan bukti. Dua dari tiga contoh level semua berupa comment yang sangat pendek, yaitu ``9Gag'' dan deretan titik, yang sulit ditebak tanpa melihat apa yang dibalasnya. Pada contoh level 0, comment saja menebak dengan benar, tetapi early fusion salah. Alasan model menebak seperti itu tidak dapat diperiksa, karena bobot model tidak disimpan.
+
+\begin{table}[!htb]
+\centering
+\caption[Contoh baris data uji yang tebakannya berubah]{Contoh baris data uji RoBERTa yang tebakannya berubah karena parent comment di kelima seed. Label 1 berarti sarkas.}
+\label{tab:contoh-data}
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{2.4cm}|K{5.0cm}|K{4.2cm}|T{1.2cm}|}
+\hline
+\kepala
+\textbf{Kelompok} & \textbf{Parent comment} & \textbf{Comment} & \textbf{Label} \\
+\hline
+\multirow{3}{2.4cm}{Level semua: comment saja salah, early fusion benar} & What is going to replace Reddit? & 9Gag & 1 \\
+\cline{2-4}
+ & Can't open app & .......... & 0 \\
+\cline{2-4}
+ & They argue that it's a choking hazard. Of course, this is where safety pins come in... & For when you bite off a little more hijab than you can chew. & 1 \\
+\hline
+\multirow{3}{2.4cm}{Level 0: comment saja benar, early fusion salah} & Personnally, It will be iOS Nope until a jailbreak is released & iOS nein nein nein & 0 \\
+\cline{2-4}
+ & not sure where this is, but i want to be there & It's definitely Delta Halo & 1 \\
+\cline{2-4}
+ & Ren and Stimpy ``sawing wood'' & Oh noes the poor children. & 1 \\
+\hline
+\end{tabular}
+\end{singlespace}
+\end{table}
 
