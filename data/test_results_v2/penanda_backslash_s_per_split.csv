@@ -1,0 +1,9 @@
+split,kolom,jumlah_baris,berisi_bs,berisi_bs_sarkas,berisi_garis_miring_s
+mentah,comment,1010826,12,4,0
+mentah,parent_comment,1010826,40,36,0
+latih,comment_clean,800788,10,2,0
+latih,parent_clean,800788,31,27,0
+validasi,comment_clean,100103,1,1,0
+validasi,parent_clean,100103,2,2,0
+uji,comment_clean,99973,1,1,0
+uji,parent_clean,99973,6,6,0

@@ -1,0 +1,13 @@
+raw_idx,label,comment_clean,split,penanda_sindiran,alasan_bukan_penanda
+15453,0,I am a millenial therefore i believe if i say I am colorblind racism is solved \s,latih,True,
+201111,0,all software releases can be predicted with linear extrapolation \s,latih,True,
+292496,0,"There's no way it looks good, edited \s",latih,True,
+295080,1,"`The regular expression was: ^[\s\u200c]+|[\s\u200c]+$ Which is intended to trim unicode space from start and end of a line.` See, this is why you use tabs.",uji,False,kode regex
+322284,0,I blame kool-aid man for hiding the fac\s in august.,latih,False,salah ketik fac\s
+376700,0,Muscovite pls \s,latih,True,
+475587,0,These guys are ruthless... \s,latih,True,
+479539,0,Thank god the media spent as much time on that as they did on this and issues like it that are totally fabricated \s,latih,True,
+560640,1,I feel like Shaw deserves better \s you forgot Fellaini ST card,validasi,True,
+590136,0,Maybe it's time to put Sid on the trade block \s,latih,True,
+703471,1,"i guess that real life footage might be a bit weird as the peasants would say \s ""Its not Cinematic"" and YouTube is the #1 place to watch pirated movies from",latih,True,
+948665,1,He really has a folksy style.... \s I bet the theologians love it,latih,True,
