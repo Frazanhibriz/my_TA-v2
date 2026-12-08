@@ -1,0 +1,524 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[bahasa]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor,array,longtable,enumitem,url,needspace,textcomp}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,bookmarks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=3em
+\definecolor{biru}{HTML}{1F4E79}\definecolor{merah}{HTML}{A61C1C}\definecolor{oranye}{HTML}{B45F06}\definecolor{abu}{HTML}{6B6B6B}
+\newtcolorbox{kotak}[2]{enhanced,breakable,colback=white,colframe=#1,colbacktitle=#1,fonttitle=\bfseries\raggedright,title={#2},boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before skip=7pt,after skip=7pt}
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{biru} Daftar Kemungkinan Pertanyaan Sidang\par}\medskip
+Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputasi RoBERTa dan DistilBERT untuk Deteksi Sarkasme\par\end{center}
+
+\textbf{Isi dokumen.} Bagian A berisi bank pertanyaan per kategori dengan perkiraan seberapa mungkin ditanyakan, maksud penguji, jawaban, lanjutan, dan kalimat yang jangan diucapkan. Bagian B berisi 10 pertanyaan latihan tanpa jawaban. Bagian C adalah daftar semua pertanyaan di \texttt{persiapan\_sidang.pdf}, yang berisi jawaban lengkap per subbab buku.
+
+\textbf{Warna kotak.} \textcolor{merah}{\bfseries Merah}: sangat tinggi atau tinggi. \textcolor{oranye}{\bfseries Oranye}: sedang. \textcolor{abu}{\bfseries Abu-abu}: rendah. Singkatan lokasi seperti \texttt{03:586} berarti \texttt{buku\_ta/buku/bagian/03-...tex} baris 586.
+
+\textbf{Prinsip menjawab.} Jawab hanya dengan data penelitian ini. Hasil yang jelek atau tidak sesuai dugaan tetap disampaikan apa adanya. Jika sesuatu tidak diuji, katakan tidak diuji.
+
+{\setcounter{tocdepth}{2}\renewcommand{\contentsname}{Daftar Isi}\tableofcontents}
+\clearpage
+\addcontentsline{toc}{section}{A. Bank pertanyaan per kategori}{\Large\bfseries\color{biru}A.\quad Bank pertanyaan per kategori\par}
+Singkatan lokasi: \texttt{01:} sampai \texttt{06:} = \texttt{buku\_ta/buku/bagian/0X-*.tex:baris}; CSV = \texttt{data/processed/tables/}.
+
+Semua jawaban hanya memakai data penelitian ini. Kalau datanya tidak mendukung, jawabannya mengakui itu.
+
+\section*{Kartu angka (hafalkan)}\addcontentsline{toc}{subsection}{Kartu angka (hafalkan)}
+{\small\begin{longtable}{|p{3.2cm}|p{8.6cm}|p{3.6cm}|}\hline
+\textbf{Hal} & \textbf{Angka} & \textbf{Sumber}\\\hline
+Data & 1.010.826 mentah $\rightarrow$ 1.000.864 bersih; latih 800.788 / validasi 100.103 / uji 99.973 & \texttt{02\_preprocessing.ipynb} sel 31\\\hline
+Desain & 2 model $\times$ 3 input $\times$ 4 level = 24 konfigurasi; 192 run (149,5 jam); 120 run final (5 seed) & \texttt{03:586}, \texttt{bab4\_jumlah\_run.csv}\\\hline
+Skor terbaik & RoBERTa early fusion level semua 79,38; level 6 79,35 & \texttt{bab4\_skor.csv}\\\hline
+Skenario 1 & semua $-$ level 6: $-$0,03 sampai 0,16 (setara); level 3: 0,25--0,64; level 0: 8,13--14,21 & \texttt{bab4\_skenario1.csv}\\\hline
+Hemat level 6 (RoBERTa) & waktu 35,0--40,1\%, memori 47,1--48,1\%; DistilBERT waktu 7,4--11,4\% & \texttt{bab4\_hemat\_pembekuan.csv}\\\hline
+Skenario 2 & parent +0,70 sampai +1,40 (level semua/6/3); level 0 early $-$2,05 / $-$3,62 & \texttt{bab4\_skenario2.csv}\\\hline
+Biaya parent & early +2,8--4,3\% waktu; late +67,1--100,7\% waktu, +72,9--105,9\% latensi & \texttt{bab4\_biaya\_parent.csv}\\\hline
+Skenario 3 & RoBERTa early lebih baik 0,28--0,52; level 0 late lebih baik 2,40 / 3,47 & \texttt{bab4\_skenario3.csv}\\\hline
+Skenario 4 & RoBERTa lebih tinggi 1,43--2,07 (level 6, 3); DistilBERT 97,39--98,18\% skor RoBERTa, latensi sekitar setengahnya & \texttt{bab4\_skenario4.csv}, \texttt{bab4\_biaya\_model.csv}\\\hline
+Variasi antar-seed & simpangan baku 0,03--0,13 poin & \texttt{03:1243}\\\hline
+\end{longtable}}
+\section*{1. Latar belakang \& motivasi}\addcontentsline{toc}{subsection}{1. Latar belakang \& motivasi}
+\begin{kotak}{merah}{Q-LB-1. ``Kenapa deteksi sarkasme penting? Apa hubungannya dengan biaya komputasi?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ apakah dua masalah di judul (performa dan biaya) benar-benar nyambung, atau cuma ditempel.
+\par\smallskip{\bfseries Jawaban.}\ Sarkasme membuat analisis sentimen salah membaca maksud penulis (Zhang dkk., \texttt{01:6}). Untuk mengenalinya, model perlu konteks, misalnya parent comment. Tetapi menambah konteks dan melatih model penuh itu mahal: di data saya, late fusion menambah waktu training 67--101\% (\texttt{bab4\_biaya\_parent.csv}). Jadi pertanyaannya praktis: konfigurasi mana yang skornya cukup dengan biaya paling kecil.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Mahal untuk siapa?'' $\rightarrow$ untuk pengembang dengan GPU terbatas. Di penelitian ini satu GPU RTX 5070 Ti (\texttt{01:Batasan}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Penelitian ini membuat sistem deteksi sarkasme yang efisien untuk industri.'' Yang dilakukan adalah perbandingan, bukan sistem siap pakai.
+\end{kotak}
+\begin{kotak}{merah}{Q-LB-2. ``Bukankah sudah banyak penelitian sarkasme dengan transformer? Apa yang belum?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ kebaruan, dan apakah tinjauan pustakanya jujur.
+\par\smallskip{\bfseries Jawaban.}\ Dari penelitian sarkasme di Tabel 2.1, belum ada yang menguji pembekuan layer. Dubey 2026 sudah meneliti efisiensi, tetapi dengan model ringkas, kuantisasi INT8, dan distilasi, pada subset 7.370 data (\texttt{02:158}, \texttt{02:174}). Yang baru di sini adalah menguji tiga pilihan sekaligus (pembekuan, cara memakai parent, ukuran model) pada data yang sama, dengan 5 seed dan uji kesetaraan.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Jadi kontribusinya cuma membandingkan?'' $\rightarrow$ Ya, dan itu ditulis terang: tidak mengusulkan arsitektur baru (\texttt{02:176}). Kontribusinya adalah bukti terukur kapan penghematan hanya menurunkan skor sedikit dan kapan menurunkannya banyak.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Belum ada yang meneliti efisiensi deteksi sarkasme.'' Dubey sudah.
+\end{kotak}
+\begin{kotak}{merah}{Q-LB-3. ``Data SARC seimbang 50:50, padahal di Reddit sarkasme cuma sekitar 0,25\%. Apa gunanya?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ validitas eksternal.
+\par\smallskip{\bfseries Jawaban.}\ Benar, dan itu batasan. Khodak menyebut sekitar 0,25\% (\texttt{03:171}). Berkas Kaggle yang saya pakai seimbang, jadi hasil saya berlaku untuk setting seimbang. Karena itu ukuran utamanya macro-F1, bukan accuracy. Pengujian pada proporsi asli ada di saran (\texttt{05:42}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Hasilnya pasti sama di data tidak seimbang.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-LB-4. ``Apa manfaat penelitian ini untuk Indonesia, padahal datanya bahasa Inggris?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ apakah kamu mengklaim lebih dari yang diuji.
+\par\smallskip{\bfseries Jawaban.}\ Manfaat langsungnya ada pada cara memilih konfigurasi: pembekuan layer dan early fusion bisa menekan biaya tanpa banyak menurunkan skor, setidaknya pada SARC. Apakah pola yang sama berlaku untuk bahasa Indonesia belum diuji, dan itu ada di saran (\texttt{05:42}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Hasil ini bisa langsung dipakai untuk komentar berbahasa Indonesia.''
+\end{kotak}
+\section*{2. Kebaruan \& posisi}\addcontentsline{toc}{subsection}{2. Kebaruan \& posisi}
+\begin{kotak}{merah}{Q-KB-1. ``Dubey 2026 juga membandingkan RoBERTa dan DistilBERT plus biayanya. Bedanya apa?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ apakah kamu benar-benar membaca paper pembanding.
+\par\smallskip{\bfseries Jawaban.}\ Dubey memakai subset 7.370 data, menguji model ringkas, INT8, dan distilasi, dan tidak menguji pembekuan layer. Ada juga ketidakkonsistenan di paper mereka: F1 SARC tertulis 95,6 di satu tabel dan 75,8 di tabel lain. Saya memakai 1.000.864 pasangan, menguji pembekuan dan dua cara fusion, dan semua perbandingan diuji dengan t-test, bootstrap, dan TOST.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Hasil Anda sejalan atau tidak?'' $\rightarrow$ arah RoBERTa > DistilBERT sejalan. Bedanya, di data mereka selisihnya tidak signifikan (p = 0,064), sedangkan di sini signifikan (\texttt{04:959}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Penelitian Dubey salah.'' Cukup sebut perbedaan setup.
+\end{kotak}
+\begin{kotak}{merah}{Q-KB-2. ``Kenapa skor Anda cuma sekitar 79, padahal paper lain di SARC sampai 95?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ apakah modelmu lemah, atau perbandingannya tidak adil.
+\par\smallskip{\bfseries Jawaban.}\ Skornya tidak bisa dibandingkan langsung (\texttt{02:172}). Yang berbeda: subset 7.370 data vs 1 juta, split 80/20 tanpa uji terpisah (Zhang), lowercase dan lematisasi, dan split saya dikelompokkan agar teks yang sama tidak bocor ke data uji. Di paper Dubey sendiri ada angka 95,6 dan 75,8 untuk SARC. Pembanding yang paling dekat adalah Kumar dan Anand di Reddit, dengan F1 63,83--69,11 (\texttt{02:71}).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Berarti 79 itu bagus?'' $\rightarrow$ Saya tidak mengklaim terbaik. Yang saya klaim hanya perbandingan antar-konfigurasi di setup yang sama.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Paper mereka bocor datanya.'' Itu tidak bisa dibuktikan.
+\end{kotak}
+\section*{3. Dataset \& prapemrosesan}\addcontentsline{toc}{subsection}{3. Dataset \& prapemrosesan}
+\begin{kotak}{merah}{Q-DS-1. ``Apa saja yang dibersihkan dan kenapa huruf kapital dipertahankan?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ apakah prapemrosesan punya alasan.
+\par\smallskip{\bfseries Jawaban.}\ Pembersihan ringan: entitas HTML, tautan, URL, tag HTML, spasi, baris kosong, label bertentangan, duplikat, dan sisa ``/s''. Totalnya 9.962 baris (0,99\%) dibuang (\texttt{03:551}). Kapital dan tanda baca dipertahankan karena Prakash menyebutnya sebagai ciri sarkasme (\texttt{03:392}), dan tokenizer kedua model peka huruf.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Sudah diuji manfaat kapitalnya?'' $\rightarrow$ Belum. Tertulis bahwa manfaatnya tidak diuji terpisah.
+\end{kotak}
+\begin{kotak}{merah}{Q-DS-2. ``Label SARC dari tag /s. Seberapa yakin labelnya benar?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ noise label.
+\par\smallskip{\bfseries Jawaban.}\ Khodak memeriksa manual 1.000 comment: 1,0\% label sarkas dan 2,0\% label bukan sarkas keliru (\texttt{03:150}). Di data saya masih ada sisa ``/s'' terpotong, sekitar 0,32\% data uji. Training ulang early fusion level semua tanpa sisa itu mengubah skor +0,05 dan $-$0,06 poin, dan keduanya setara menurut TOST (\texttt{03:549}).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Konfigurasi lain?'' $\rightarrow$ Tidak diuji. Itu ditulis (\texttt{03:549}, saran \texttt{05:44}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Labelnya bersih.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-DS-3. ``Kenapa parent comment saja? Kenapa tidak seluruh thread?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Berkas Kaggle hanya berisi comment dan parent-nya, tanpa ID thread (\texttt{RENCANA\_ANALISIS.md} bagian 2). Kumar dan Anand memakai seluruh percakapan, dan itu sudah saya bedakan di Bab 2 (\texttt{02:75}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-DS-4. ``Kenapa memakai berkas Kaggle, bukan SARC asli dari pembuatnya?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Berkas Kaggle \texttt{train-balanced-sarcasm.csv} adalah versi seimbang SARC yang menyediakan comment dan parent comment dalam satu tabel. Sumber dan versinya ditulis di catatan kaki (\texttt{03:105}). Ukurannya 1.010.826 pasangan, lebih kecil dari angka 1,3 juta pada paper Khodak, dan itu sudah saya jelaskan (\texttt{03:111}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-DS-5. ``Kenapa label tidak Anda periksa manual?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Satu juta pasangan tidak mungkin dicek satu per satu. Saya memakai perkiraan Khodak (1,0\% dan 2,0\% keliru) dan memeriksa sisa ``/s'' dengan pola teks. Ketepatan pola itu belum dicek manual pada sampel besar, dan itu tertulis sebagai keterbatasan (\texttt{03:549}).
+\end{kotak}
+\section*{4. Kebocoran data}\addcontentsline{toc}{subsection}{4. Kebocoran data}
+\begin{kotak}{merah}{Q-KBC-1. ``Bagaimana Anda menjamin parent comment yang sama tidak ada di train dan test?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ paham \emph{leakage} atau tidak, dan bisa membuktikan dari kode.
+\par\smallskip{\bfseries Jawaban.}\ Comment dan parent yang saling terhubung lewat kunci teks digabung menjadi satu kelompok dengan \emph{connected components} (\texttt{02\_preprocessing.ipynb} sel 22). Satu kelompok selalu masuk ke satu split. Setelah dibagi, ada \texttt{assert} bahwa irisan pasangan, comment, parent, \texttt{raw\_idx}, dan \texttt{group\_id} antar-split semuanya nol (sel 25). Contoh di Gambar 3.8: ``German'' dan ``German.'' satu kelompok di data uji.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Kenapa kelompok terbesar 36.065 baris ke train?'' $\rightarrow$ Kelompok itu disatukan oleh balasan umum seperti ``Yes''. Kalau masuk uji, ia mengisi lebih dari sepertiga data uji, jadi kelompok di atas 0,5\% (5.004 baris) dimasukkan ke train (\texttt{03:584}). Batas 0,5\% itu ditentukan sendiri.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Tidak ada kebocoran sama sekali.'' Kalimat yang mirip tetapi tidak sama kuncinya masih bisa di dua split (\texttt{03:611}).
+\end{kotak}
+\begin{kotak}{merah}{Q-KBC-2. ``Akun yang sama ada di train dan test? Model bisa hafal gaya orang.''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Ya, 92,73\% comment uji ditulis akun yang juga ada di data latih (\texttt{03:634}). Saya cek dengan mengeluarkannya: tersisa 7.268 baris, skor berubah $-$0,39 sampai +0,78, dan 48 dari 51 perbandingan tetap searah (\texttt{03:636}). Yang berbalik selisihnya semula paling besar 0,04. Pembagian per akun ada di saran (\texttt{05:39}).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Pengaruh saat training?'' $\rightarrow$ Tidak diuji, hanya di sisi data uji (\texttt{03:636}).
+\end{kotak}
+\begin{kotak}{merah}{Q-KBC-3. ``Anda pernah melihat skor uji eksperimen sebelumnya. Bukankah itu p-hacking?''\quad\normalfont\small [Tinggi (kalau penguji membaca Subbab 3.5.3)]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ integritas.
+\par\smallskip{\bfseries Jawaban.}\ Benar, eksperimen awal ada dan skor ujinya sudah dilihat. Itu saya tulis terang (\texttt{03:1146}). Eksperimen awal dibuang karena split-nya bocor: 4,45\% baris uji punya parent yang sama dengan data latih. Untuk eksperimen di buku, rencana analisis di-commit sebelum data uji dibuka (\texttt{8acb8adf}), learning rate dikunci otomatis (\texttt{876afcec}), dan 10.071 pasangan uji yang pernah jadi uji eksperimen awal sudah saya keluarkan dan hitung ulang: berubah $-$0,05 sampai +0,07, urutan tetap (\texttt{03:1148}).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Jadi rancangan dipengaruhi hasil lama?'' $\rightarrow$ Ya, dan itu tidak bisa dihilangkan. Itu saya akui di kalimat terakhir \texttt{03:1148}.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Eksperimen awal tidak ada hubungannya.''
+\end{kotak}
+\section*{5. Arsitektur model}\addcontentsline{toc}{subsection}{5. Arsitektur model}
+\begin{kotak}{merah}{Q-AM-1. ``Head RoBERTa dan DistilBERT beda. Adil tidak membandingkannya?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Head bawaan dipertahankan agar setiap model dipakai seperti aslinya (\texttt{03:806}). Besarnya sama, 592.130 parameter, tetapi bentuknya beda (tanh vs ReLU, dropout 10\% vs 20\%). Jadi perbedaan head ikut masuk ke Skenario 4 dan tidak diuji terpisah. Itu ditulis.
+\end{kotak}
+\begin{kotak}{oranye}{Q-AM-2. ``DistilBERT itu hasil distilasi BERT, bukan RoBERTa. Kenapa dibandingkan dengan RoBERTa?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ jebakan konsep.
+\par\smallskip{\bfseries Jawaban.}\ Benar, gurunya BERT. Karena itu selisihnya tidak hanya dari jumlah layer: data pralatih, tokenizer, dan head juga beda (\texttt{05:14}). Pilihan ini mengikuti pasangan yang dibandingkan Dubey. DistilRoBERTa ada di saran (\texttt{05:41}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``DistilBERT adalah versi kecil RoBERTa.''
+\end{kotak}
+\section*{6. Fusi konteks}\addcontentsline{toc}{subsection}{6. Fusi konteks}
+\begin{kotak}{merah}{Q-FK-1. ``Jelaskan beda early dan late fusion di implementasi Anda.''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Early fusion: parent dan comment digabung jadi satu input \texttt{<s> parent </s></s> comment </s>}, jadi token keduanya saling memperhatikan di setiap layer. Late fusion: encoder yang sama dijalankan dua kali, sekali untuk parent dan sekali untuk comment (\texttt{03:851}). Ringkasan token pertama keduanya digabung \texttt{[h\_x; h\_y; |h\_x$-$h\_y|; h\_x\textperiodcentered{}h\_y]} seperti Conneau, lalu masuk head (\texttt{src/training.py:110--141}). Potongan teksnya sama persis (\texttt{03\_tokenization.ipynb} sel 10).
+\end{kotak}
+\begin{kotak}{merah}{Q-FK-2. ``Kenapa early fusion turun di level 0, sedangkan late fusion tidak?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Penyebabnya belum pasti. Yang terukur: dugaan Kumar bahwa parent yang panjang mendominasi input hanya sebagian didukung. Penurunan early fusion lebih besar pada parent di atas median 14 kata, tetapi tetap turun pada parent pendek (Bab 4, Skenario 2; Lampiran D). Late fusion beda di dua hal sekaligus, cara membaca teks dan ukuran head (2,36 juta vs 0,59 juta parameter), jadi tidak bisa dipisahkan (\texttt{04:703}).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Kenapa tidak dicek attention-nya?'' $\rightarrow$ Bobot model tidak disimpan, jadi isi model tidak bisa diperiksa (\texttt{04:521}). Itu saran pertama (\texttt{05:29}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Karena parent mendominasi input.'' Itu dugaan, bukan temuan.
+\end{kotak}
+\begin{kotak}{merah}{Q-FK-3. ``Apakah naiknya skor karena model paham hubungan comment--parent, atau karena parent sendiri sudah memberi petunjuk?''\quad\normalfont\small [Tinggi (penguji yang paham)]}
+\par\smallskip{\bfseries Jawaban.}\ Tidak bisa dipastikan. Model yang hanya membaca parent tidak diuji (\texttt{02:79}, \texttt{05:30}). Pada data ini 950.127 dari 967.807 parent hanya punya satu balasan, jadi parent bisa saja membawa petunjuk label sendiri.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Model memahami konteks percakapan.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-FK-4. ``Ada contoh nyata parent membantu?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Pada RoBERTa level semua, 1.058 baris uji salah ditebak comment saja di kelima seed tetapi benar ditebak early fusion; kebalikannya 660 baris. Contohnya comment ``9Gag'' yang membalas ``What is going to replace Reddit?'' (Tabel 4.26--4.27). Di level 0 kebalikannya lebih banyak (9.581 vs 7.697).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Contohnya dipilih-pilih?'' $\rightarrow$ Diambil acak seed 42 dengan aturan yang di-commit sebelum dihitung (\texttt{6f3263c8}). Aturan SARA ditambah setelah contoh pertama dilihat, dan itu ditulis terbuka.
+\end{kotak}
+\begin{kotak}{merah}{Q-FK-5. ``Kenaikan pada late fusion itu karena parent comment, atau karena head-nya empat kali lebih besar?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ apakah kamu sadar perbandingan Skenario 2 untuk late fusion tidak murni satu faktor.
+\par\smallskip{\bfseries Jawaban.}\ Tidak bisa dipisahkan. Pada late fusion, yang berbeda dari comment saja adalah adanya parent comment \textbf{dan} head yang lebih besar (2.361.602 vs 592.130 parameter), dan pada RoBERTa late level 6 juga learning rate-nya (\texttt{04:529}). Yang murni karena parent hanya early fusion, karena head-nya sama.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Semua kenaikan pada late fusion berasal dari parent comment.''
+\end{kotak}
+\section*{7. Pembekuan layer}\addcontentsline{toc}{subsection}{7. Pembekuan layer}
+\begin{kotak}{merah}{Q-PL-1. ``Kenapa yang dibekukan layer bawah, bukan layer atas?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Sajjad dkk. menjelaskan layer bawah memodelkan hubungan kata yang berdekatan dan menjadi masukan penting bagi layer di atasnya, sedangkan layer atas lebih terarah ke tugas pralatih (\texttt{02:88}). Jadi layer bawah dipertahankan dan layer atas yang disesuaikan.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Sudah dibandingkan dengan membekukan layer atas?'' $\rightarrow$ Belum.
+\end{kotak}
+\begin{kotak}{merah}{Q-PL-2. ``Level 6 di RoBERTa dan DistilBERT itu sama atau tidak?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ jebakan definisi.
+\par\smallskip{\bfseries Jawaban.}\ Tidak sama maknanya. Di RoBERTa, level 6 membekukan embedding dan 6 dari 12 layer. Di DistilBERT, hanya embedding yang dibekukan karena modelnya memang 6 layer (\texttt{04:426}). Yang sama adalah jumlah parameter yang dilatih, 43,1 juta (Tabel \texttt{param-latih}, \texttt{03:923}). Karena itu penghematan DistilBERT di level 6 kecil, 7,4--11,4\%.
+\end{kotak}
+\begin{kotak}{merah}{Q-PL-3. ``Kenapa level 0 jatuh 8--14 poin? Bukan karena learning rate-nya beda?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Level 0 memakai $10^{-4}$/$10^{-3}$, karena head saja perlu learning rate lebih besar, mengikuti BitFit (\texttt{03:1008}). Kalau head dilatih dengan 2$\times$$10^{-5}$ atau 3$\times$$10^{-5}$, skornya justru lebih rendah di 18/18 pasangan (\texttt{03:1010}). Dengan learning rate yang sama pun, level semua tetap lebih tinggi 9,19--15,07 poin (\texttt{04:517}). Yang paling turun adalah recall sarkas, dan model level 0 menebak sarkas pada 45,48--47,36\% data, padahal sebenarnya 50,39\% (\texttt{04:519}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Karena encoder beku tidak bisa memahami sarkasme.'' Mekanismenya tidak diperiksa.
+\end{kotak}
+\begin{kotak}{merah}{Q-PL-4. ``Kalau dibekukan, kok latensi tidak turun?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Layer yang dibekukan tetap dijalankan saat prediksi. Yang hilang hanya gradien dan \emph{optimizer state} saat training. Latensi hanya berubah $-$5,0\% sampai +10,2\% (\texttt{05:8}); penyebab variasi kecil itu tidak diuji.
+\end{kotak}
+\section*{8. Setup training}\addcontentsline{toc}{subsection}{8. Setup training}
+\begin{kotak}{merah}{Q-ST-1. ``Kenapa cuma 3 epoch? RoBERTa Anda masih naik di epoch 3.''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ konvergensi dan keadilan.
+\par\smallskip{\bfseries Jawaban.}\ Jumlah epoch ditentukan aturan waktu yang ditulis sebelum training: 4 epoch kalau perkiraan $\le$ 145 jam; perkiraannya 216,7 jam, jadi 3 epoch (\texttt{03:995}; \texttt{08\_training\_v2.ipynb} sel 11). Benar, RoBERTa mencapai skor validasi terbaik di epoch 3 pada 58 dari 60 run final, sedangkan DistilBERT level semua sudah turun setelah epoch 2 (\texttt{bab4\_semua\_run.csv}, kolom \texttt{best\_epoch}). Jadi RoBERTa mungkin masih bisa naik. Karena RoBERTa yang masih naik, selisih RoBERTa vs DistilBERT kemungkinan tidak akan mengecil dengan epoch tambahan, tetapi itu belum diuji.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Rata-ratanya kan datar?'' $\rightarrow$ Rata-rata gabungan memang hampir nol, tetapi itu karena RoBERTa naik dan DistilBERT turun. Angka per model sudah saya tulis di Subbab 3.5.1 (\texttt{rancangan\_pengujian.ipynb} bagian 16).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Semua model sudah konvergen.''
+\end{kotak}
+\begin{kotak}{merah}{Q-ST-2. ``Learning rate tiap konfigurasi beda. Bukankah itu membuat perbandingan tidak adil?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Setiap konfigurasi mendapat jumlah kandidat, seed, dan aturan pilih yang sama, dan pilihannya dari validasi (\texttt{03:1142}). Saya cek: kalau semua memakai 2$\times$$10^{-5}$, arah 36/36 perbandingan level semua/6/3 sama; kalau semua 3$\times$$10^{-5}$, 29/36. Yang berbalik selisihnya paling besar 0,2 poin, dan itu terutama level semua vs level 6. Makanya kesimpulan level 6 dibaca ``selisihnya kecil'' (\texttt{05:8}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-ST-3. ``Bagaimana Anda tahu memilih learning rate dari seed 42--44 tidak membuat skornya terlalu bagus?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Itu alasan fase 2. Seed 45--46 tidak ikut memilih. Di data uji, rata-rata seed 42--44 hanya 0,003 lebih tinggi daripada seed 45--46 (p = 0,841) (\texttt{03:1138}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-ST-4. ``Kenapa model diambil dari epoch terbaik, bukan epoch terakhir?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Aturan ini ditulis di rencana analisis sebelum training: epoch terbaik dipilih dari macro-F1 validasi (\texttt{RENCANA\_ANALISIS.md} bagian 4). Epoch terakhir tidak diuji. Pada DistilBERT level semua, epoch terbaiknya memang epoch 2 di 15 dari 15 run final (\texttt{epoch\_terbaik\_final.csv}).
+\end{kotak}
+\begin{kotak}{abu}{Q-ST-5. ``Kenapa batch 32, warmup 10\%, weight decay 0,01?''\quad\normalfont\small [Rendah]}
+\par\smallskip{\bfseries Jawaban.}\ Batch 32 termasuk yang disarankan Devlin (16 atau 32). Batch 32, AdamW dengan weight decay 0,01, dan jadwal naik lalu turun juga dipakai Ardakani (\texttt{03:978}). Nilai lain tidak dicoba.
+\end{kotak}
+\section*{9. Metrik}\addcontentsline{toc}{subsection}{9. Metrik}
+\begin{kotak}{merah}{Q-MT-1. ``Kenapa macro-F1, bukan accuracy?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Macro-F1 memberi bobot sama ke kelas sarkas dan bukan sarkas, jadi kelemahan di salah satu kelas tetap terlihat (\texttt{02:114}). Data saya seimbang, jadi accuracy dan macro-F1 dekat, tetapi macro-F1 tetap dipilih sebelum data uji dibuka (\texttt{RENCANA\_ANALISIS.md} bagian 5).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Apa beda macro-F1 dengan F1 biasa di tabel?'' $\rightarrow$ F1 di tabel adalah F1 kelas sarkas saja. Macro-F1 adalah rata-rata F1 kedua kelas.
+\end{kotak}
+\begin{kotak}{abu}{Q-MT-2. ``Ambang prediksi 0,5 tidak dioptimasi?''\quad\normalfont\small [Rendah]}
+\par\smallskip{\bfseries Jawaban.}\ Tidak. Ambang 0,5 ditetapkan di rencana analisis (\texttt{RENCANA\_ANALISIS.md} bagian 5) agar semua konfigurasi diperlakukan sama. Menggeser ambang bisa mengubah precision dan recall, tetapi itu tidak diuji.
+\end{kotak}
+\section*{10. Uji statistik}\addcontentsline{toc}{subsection}{10. Uji statistik}
+\begin{kotak}{merah}{Q-US-1. ``Lima seed itu sedikit. Kenapa percaya t-test dengan n = 5?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Lima juga dipakai Dubey, BitFit, dan RoBERTa (\texttt{03:1039}). Saya tidak bergantung pada t-test saja: keputusan lebih baik harus didukung rentang bootstrap yang tidak memuat nol, dan semua 45 keputusan lebih baik searah di kelima seed (\texttt{04:994}). Shapiro-Wilk hanya menandai 1 dari 51 (\texttt{03:1233}), tetapi saya akui uji normalitas lemah pada n kecil.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Daya ujinya?'' $\rightarrow$ Tidak dihitung. Itu keterbatasan. Simpangan baku antar-seed hanya 0,03--0,13 poin (\texttt{03:1243}), dan keputusan lebih baik yang terkecil di data ini adalah 0,13 poin (RoBERTa comment saja, level semua vs 6; \texttt{bab4\_skenario1.csv}). Jadi selisih sekecil itu masih terdeteksi. [Terverifikasi]
+\par\smallskip{\bfseries Jangan bilang.}\ ``Lima seed sudah pasti cukup.''
+\end{kotak}
+\begin{kotak}{merah}{Q-US-2. ``Apa itu TOST, dan kenapa batasnya 0,5 poin?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ TOST menguji dua hal: selisih lebih besar dari $-$0,5 dan lebih kecil dari +0,5. Kalau keduanya terbukti, A dan B setara (Lakens, \texttt{02:132}). Batas 0,5 saya tentukan sendiri sebelum skor uji dihitung, dan tidak ada acuan baku (\texttt{03:1243}). Batas ini lebih besar dari variasi antar-seed (0,03--0,13). Hasilnya peka terhadap batas: 5, 11, dan 24 dari 51 pasangan setara pada batas 0,3, 0,5, dan 1,0.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Setara berarti sama persis.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-US-3. ``Kenapa Holm per skenario, bukan untuk 51 uji sekaligus?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Setiap skenario menjawab satu rumusan masalah. Kalau dikoreksi 51 sekaligus atau dibuat dua arah, keputusan yang hilang hanya yang selisihnya paling besar 0,28 poin (\texttt{04:1058}, \texttt{05:18}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-US-4. ``Effect size Anda apa?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Selisih rata-rata macro-F1 dalam poin, dengan rentang bootstrap 95\%. Ukuran baku seperti Cohen's d dan Kendall's W tidak dilaporkan; yang terakhir sudah saya ungkap di \texttt{03:1245}.
+\end{kotak}
+\begin{kotak}{oranye}{Q-US-5. ``Bootstrap Anda menghitung variasi apa?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Pilihan baris data uji, dengan model tetap. Yang diambil ulang adalah kelompok, bukan baris, karena baris satu kelompok saling terhubung (\texttt{03:1219}). Variasi training diukur oleh seed. Variasi pembagian data tidak diukur karena data hanya dibagi sekali (\texttt{03:586}).
+\end{kotak}
+\begin{kotak}{merah}{Q-US-6. ``Kenapa tidak k-fold?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Validasi dan uji masing-masing sekitar 100 ribu pasangan, dan 192 run satu split sudah 149,5 jam; 5-fold berarti lima kali lipat (\texttt{03:586}). Akibatnya, apakah hasilnya sama dengan pembagian lain belum diuji (\texttt{03:588}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-US-7. ``Apakah Anda pernah menghitung hasilnya dengan tiga seed saja?''\quad\normalfont\small [Sedang (tinggi kalau penguji membuka folder \texttt{data/test\_results\_v2})]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ apakah jumlah seed dipilih setelah melihat hasil.
+\par\smallskip{\bfseries Jawaban.}\ Ya, dan saya akui terbuka. Setelah data uji dibuka, analisis dengan seed 42--44 sempat dihitung (\texttt{uji\_statistik\_3seed\_lengkap.csv}). Dengan tiga seed, 12 dari 51 perbandingan tidak dapat disimpulkan, dan arah 48 dari 51 sama dengan hasil lima seed. Hasil akhir tetap memakai lima seed karena itu yang ditetapkan di rencana analisis sebelum data uji dibuka (\texttt{RENCANA\_ANALISIS.md} bagian 4, butir 6).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Jadi lima seed dipilih karena hasilnya lebih bagus?'' $\rightarrow$ Tidak. Lima seed sudah ada di rencana yang di-commit sebelum data uji dibuka (\texttt{8acb8adf}). Yang sempat menyimpang justru analisis tiga seed, dan itu dikembalikan ke rencana.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Saya tidak pernah melihat hasil tiga seed.''
+\end{kotak}
+\section*{11. Hasil \& interpretasi}\addcontentsline{toc}{subsection}{11. Hasil \& interpretasi}
+\begin{kotak}{merah}{Q-HI-1. ``Jadi rekomendasi Anda konfigurasi apa?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Tergantung kebutuhan (\texttt{05:20}). Skor tertinggi: RoBERTa early fusion level semua (79,38) atau level 6 (79,35, setara, waktu training 40,0\% lebih singkat). Latensi rendah: DistilBERT early fusion level semua (77,32, 8,08 ms vs 16,15 ms). Level 0 hanya layak kalau biaya training jadi batasan utama.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Level 6 selalu sama bagusnya.'' Pada RoBERTa comment saja dan late fusion, level semua masih lebih tinggi 0,13 dan 0,16 (\texttt{05:8}).
+\end{kotak}
+\begin{kotak}{merah}{Q-HI-2. ``Selisih 0,13 poin itu Anda sebut 'lebih baik'. Bermakna secara praktis?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Secara statistik lebih tinggi, dan sekaligus setara dalam batas 0,5. Jadi saya membacanya sebagai selisih yang kecil, bukan keunggulan yang berarti (\texttt{03:1243}, \texttt{05:18}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-HI-3. ``Comment jenis apa yang paling terbantu parent?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Comment 1--3 kata (+2,39 sampai +3,62) dan comment berulang dengan label berbeda (+3,16 sampai +5,90), dibandingkan seluruh data +0,70 sampai +1,40 (Tabel subkelompok, Subbab 4.3.6). Analisis ini direncanakan sebelum data uji dibuka, tetapi tidak diuji statistik.
+\end{kotak}
+\begin{kotak}{merah}{Q-HI-4. ``Hasil apa yang tidak sesuai dugaan Anda?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ kejujuran, dan apakah kamu bisa membahas hasil negatif.
+\par\smallskip{\bfseries Jawaban.}\ Ada beberapa. (1) Early fusion level 0 justru lebih rendah daripada comment saja ($-$2,05 dan $-$3,62). (2) Pada level 0, DistilBERT lebih baik daripada RoBERTa di comment saja dan late fusion. (3) Kenaikan karena parent comment jauh lebih kecil daripada laporan Dubey (0,70--1,40 vs 68,2 $\rightarrow$ 75). (4) RoBERTa ternyata masih naik di epoch 3. Semua sudah dilaporkan apa adanya di Bab 4.
+\end{kotak}
+\begin{kotak}{oranye}{Q-HI-5. ``Kenapa DistilBERT bisa lebih baik daripada RoBERTa di level 0?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Penyebabnya tidak diuji. Yang terukur hanya bahwa arahnya tetap di semua learning rate yang dicoba (\texttt{04:875}). Karena bobot tidak disimpan, isi model tidak bisa diperiksa.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Karena DistilBERT lebih efisien merepresentasikan teks.''
+\end{kotak}
+\section*{12. Efisiensi komputasi}\addcontentsline{toc}{subsection}{12. Efisiensi komputasi}
+\begin{kotak}{merah}{Q-EK-1. ``Bagaimana latensi diukur? Sekali saja?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Di setiap run: 1.000 data validasi acak, batch 1, BF16, 10 data pemanasan tidak dihitung, diambil median, tanpa tokenisasi (\texttt{03:1171}; \texttt{src/training.py:211--234}). Angka di buku adalah rata-rata 5 run. Diukur di satu GPU, jadi bisa beda di perangkat lain.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Kenapa tanpa tokenisasi?'' $\rightarrow$ Supaya yang diukur hanya model. Tokenisasi sama untuk semua level, tetapi untuk late fusion dua teks. Ini keterbatasan untuk pemakaian nyata.
+\end{kotak}
+\begin{kotak}{oranye}{Q-EK-2. ``Late fusion menjalankan encoder dua kali. Kenapa biayanya bukan pas 2$\times$?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Waktu training 1,63--1,94$\times$ dan latensi 1,75--2,07$\times$ early fusion (\texttt{bab4\_biaya\_fusion.csv}). Penyebab rincinya tidak diukur. Dugaan saya [Spekulatif]: ada bagian yang tidak ikut dua kali, misalnya pemuatan data dan langkah optimizer, dan panjang dua input terpisah tidak sama dengan satu input gabungan.
+\end{kotak}
+\begin{kotak}{oranye}{Q-EK-3. ``Memori GPU diukur pakai apa?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ \texttt{torch.cuda.max\_memory\_allocated}, puncak memori yang dialokasikan PyTorch saat training, tidak termasuk memori sistem (\texttt{03:1169}; \texttt{src/training.py:350}). Angkanya bisa lebih kecil daripada yang terlihat di \texttt{nvidia-smi}.
+\end{kotak}
+\begin{kotak}{abu}{Q-EK-4. ``Kenapa latensi late fusion malah naik saat layer dibekukan?''\quad\normalfont\small [Rendah]}
+\par\smallskip{\bfseries Jawaban.}\ Hitungannya sama di semua level, dan latensi late fusion naik 8,2--10,2\% dari level semua ke level 0 (\texttt{04:345}). Penyebab perubahan kecil ini tidak diuji. Latensi hanya diukur sekali per run.
+\end{kotak}
+\section*{13. Keterbatasan}\addcontentsline{toc}{subsection}{13. Keterbatasan}
+\begin{kotak}{merah}{Q-KT-1. ``Apa keterbatasan terbesar penelitian Anda?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Tiga. (1) Penyebab di dalam model tidak bisa diperiksa karena bobot tidak disimpan. (2) Hasil berlaku untuk SARC berbahasa Inggris yang seimbang, satu split, 3 epoch, dan satu GPU. (3) Beberapa perbandingan tidak murni satu faktor: head late fusion lebih besar, learning rate berbeda di sebagian perbandingan, dan RoBERTa vs DistilBERT berbeda pralatih. Semua ada di Bab 4 dan 5.
+\end{kotak}
+\begin{kotak}{oranye}{Q-KT-2. ``Kalau data dibagi dengan seed lain, apakah hasilnya sama?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Belum diuji, karena data hanya dibagi sekali. Lima seed hanya mengukur variasi training, dan bootstrap hanya mengukur pilihan baris data uji (\texttt{03:586}).
+\end{kotak}
+\section*{14. ``Kenapa tidak X?''}\addcontentsline{toc}{subsection}{14. ``Kenapa tidak X?''}
+\begin{kotak}{merah}{Q-KX-1. ``Kenapa tidak pakai LLM seperti GPT?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Fokus penelitian ini fine-tuning encoder dan biayanya. Zhang membandingkan BERT dengan GPT-3, Claude-2, dan Llama-2 di SARC (\texttt{02:170}). LLM ada di saran (\texttt{05:41}). Saya tidak bisa mengklaim apa pun tentang LLM dari data ini.
+\end{kotak}
+\begin{kotak}{merah}{Q-KX-2. ``Kenapa tidak LoRA atau BitFit?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Pembekuan layer dipilih karena paling sederhana dan belum diuji di sarkasme. LoRA, BitFit, dan adapter dibahas di Bab 2 dan menjadi saran (\texttt{05:40}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-KX-3. ``Kenapa tidak data bahasa Indonesia?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Butuh data berlabel besar dengan konteks percakapan. SARC menyediakan sejuta pasangan. Data Indonesia ada di saran (\texttt{05:42}). Hasil ini tidak boleh diklaim berlaku untuk bahasa Indonesia.
+\end{kotak}
+\begin{kotak}{oranye}{Q-KX-4. ``Kenapa tidak ada baseline sederhana seperti TF-IDF + SVM?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Tidak dilatih. Sebagai gambaran saja, aturan enam kata penanda hanya mencapai macro-F1 46,66 (\texttt{03:305}). TF-IDF yang dilatih ada di saran (\texttt{05:41}).
+\end{kotak}
+\section*{15. Implikasi praktis}\addcontentsline{toc}{subsection}{15. Implikasi praktis}
+\begin{kotak}{oranye}{Q-IP-1. ``Kalau saya perusahaan dengan GPU kecil, apa yang Anda sarankan?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Kalau batasannya memori training: RoBERTa level 6 menghemat memori 47,1--48,1\% dengan skor setara (\texttt{bab4\_hemat\_pembekuan.csv}). Kalau batasannya latensi: DistilBERT. Pakai parent lewat early fusion, karena tambahan biayanya hanya 2,8--4,3\% waktu training. Ingat, angka biaya ini dari satu GPU.
+\end{kotak}
+\section*{16. Pemahaman dasar (jebakan konsep)}\addcontentsline{toc}{subsection}{16. Pemahaman dasar (jebakan konsep)}
+\begin{kotak}{merah}{Q-PD-1. ``Apa arti nilai p 0,03?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Kalau sebenarnya A dan B tidak berbeda, peluang mendapat selisih sebesar ini atau lebih besar adalah 3\% (\texttt{03:1204}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Peluang hipotesis nol benar 3\%'' atau ``97\% yakin A lebih baik.''
+\end{kotak}
+\begin{kotak}{abu}{Q-PD-2. ``Token pertama yang dipakai head itu apa?''\quad\normalfont\small []}
+\par\smallskip{\bfseries Jawaban.}\ \texttt{[CLS]} di BERT/DistilBERT, \texttt{<s>} di RoBERTa. Vektor 768 angkanya dipakai head untuk klasifikasi (\texttt{03:781}).
+\end{kotak}
+\begin{kotak}{abu}{Q-PD-3. ``Kenapa membekukan layer menghemat memori training?''\quad\normalfont\small []}
+\par\smallskip{\bfseries Jawaban.}\ Parameter beku tidak punya gradien dan \emph{optimizer state}. AdamW menyimpan dua nilai per parameter yang dilatih (\texttt{02:82}, Ardakani). Secara umum, aktivasi layer beku di bagian bawah juga tidak perlu disimpan karena tidak ada gradien yang dihitung untuknya [Kemungkinan; tidak diukur terpisah di penelitian ini].
+\end{kotak}
+\begin{kotak}{abu}{Q-PD-4. ``Beda latensi dan throughput?''\quad\normalfont\small []}
+\par\smallskip{\bfseries Jawaban.}\ Latensi = waktu satu data (ms, batch 1). Throughput = data per detik dengan batch besar. Throughput diukur di kode tetapi tidak dilaporkan di buku (\texttt{03:1245}).
+\end{kotak}
+\begin{kotak}{abu}{Q-PD-5. ``Self-attention itu apa, dalam satu kalimat?''\quad\normalfont\small []}
+\par\smallskip{\bfseries Jawaban.}\ Setiap token membandingkan \emph{query}-nya dengan \emph{key} semua token, lalu menjumlahkan \emph{value} dengan bobot hasil perbandingan itu, sehingga artinya diperbarui menurut kata-kata di sekitarnya (\texttt{02:54}).
+\end{kotak}
+\begin{kotak}{oranye}{Q-PD-6. ``Apa bedanya fine-tuning dengan melatih model dari nol?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Fine-tuning mulai dari bobot yang sudah dipralatih pada teks besar, lalu dilatih lagi dengan data berlabel. Penelitian ini tidak melatih dari nol.
+\end{kotak}
+\begin{kotak}{oranye}{Q-PD-7. ``Apakah model Anda overfit?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Tanda overfit terlihat pada DistilBERT level semua, yang skor validasinya turun setelah epoch 2. Karena model diambil dari epoch terbaik di validasi, yang dipakai adalah epoch 2. Macro-F1 uji hanya 0,004--0,35 poin di bawah validasi (\texttt{04:247}).
+\end{kotak}
+\section*{17. Pribadi \& proses}\addcontentsline{toc}{subsection}{17. Pribadi \& proses}
+\begin{kotak}{merah}{Q-PP-1. ``Bagian mana yang Anda kerjakan sendiri?''\quad\normalfont\small [Sangat tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ keaslian dan pemahaman.
+\par\smallskip{\bfseries Jawaban.}\ \textbf{Harus kamu isi sendiri dengan jujur.} Saya tidak bisa menuliskannya untukmu. Kalau kamu memakai alat AI untuk menulis atau membuat kode, katakan dengan terbuka dan ikuti aturan deklarasi FIF (lihat catatan memori ``isu deklarasi Generative AI''). Tunjukkan bahwa kamu paham setiap keputusan: kenapa split dikelompokkan, kenapa dua fase, kenapa TOST.
+\par\smallskip{\bfseries Jangan bilang.}\ apa pun yang tidak benar tentang proses kerjamu.
+\end{kotak}
+\begin{kotak}{merah}{Q-PP-2. ``Apa yang paling sulit, dan apa yang akan Anda ubah kalau mengulang?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban yang didukung data.}\ Yang sulit adalah kebocoran di eksperimen awal (4,45\% baris uji, \texttt{03:1146}) sehingga split harus diulang. Kalau mengulang: simpan bobot model, latih lebih dari 3 epoch untuk RoBERTa, uji model yang hanya membaca parent, dan samakan ukuran head early vs late (\texttt{05:29--33}).
+\end{kotak}
+\begin{kotak}{merah}{Q-PP-3. ``Training-nya berapa lama dan di perangkat apa?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ 192 run utama memerlukan 149,5 jam di satu GPU NVIDIA RTX 5070 Ti, ditambah 58 run pembanding (\texttt{bab4\_jumlah\_run.csv}).
+\end{kotak}
+\begin{kotak}{merah}{Q-PP-4. ``Apakah Anda memakai alat AI seperti ChatGPT atau Claude?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Maksud tersembunyi.}\ kejujuran dan keaslian.
+\par\smallskip{\bfseries Jawaban.}\ \textbf{Jawab jujur sesuai yang kamu lakukan.} Lembar Orisinalitas di buku berbunyi ``bukan hasil Generative AI'', jadi pastikan dulu aturan FIF ke pembimbing agar jawabanmu dan pernyataan di buku tidak bertentangan.
+\par\smallskip{\bfseries Jangan bilang.}\ apa pun yang tidak benar.
+\end{kotak}
+\clearpage\addcontentsline{toc}{section}{B. Sepuluh pertanyaan latihan}{\Large\bfseries\color{biru}B.\quad Sepuluh pertanyaan latihan (tanpa jawaban)\par}\medskip
+Jawab dengan suara keras, maksimal 60 detik per pertanyaan, lalu cocokkan dengan Bagian A.
+\begin{enumerate}
+\item Ceritakan penelitian Anda dalam satu menit: masalahnya apa, apa yang Anda bandingkan, dan apa temuan utamanya.
+\item Anda menulis bahwa membekukan sampai level 6 ``setara'' dengan melatih semua layer. Pada DistilBERT, level 6 itu sebenarnya membekukan apa? Lalu apa yang sebenarnya dihemat?
+\item Skor terbaik Anda 79,38, sedangkan paper lain di SARC melaporkan sampai 95. Kenapa penguji harus percaya bahwa model Anda tidak lemah?
+\item Bagaimana Anda membuktikan, dari kode, bahwa parent comment yang sama tidak muncul di data latih dan data uji? Lalu, akun yang sama muncul di keduanya. Apa artinya untuk skor Anda?
+\item Anda hanya memakai lima seed. Jelaskan kenapa keputusan ``lebih baik'' dan ``setara'' Anda bisa dipercaya, dan kenapa batas setaranya 0,5 poin, bukan 0,3 atau 1,0.
+\item Di Lampiran A, RoBERTa hampir selalu mencapai skor terbaik di epoch 3, sedangkan di Bab 3 Anda menulis level semua ``sudah datar''. Mana yang benar, dan apa akibatnya bagi kesimpulan RoBERTa vs DistilBERT?
+\item Early fusion turun di level 0, tetapi late fusion tidak. Late fusion Anda punya head empat kali lebih besar dan cara membaca yang berbeda. Faktor mana yang menyebabkan perbedaannya? Kalau tidak tahu, kenapa tidak diuji?
+\item Parent comment menaikkan skor 0,70 sampai 1,40 poin. Bagaimana Anda tahu kenaikan itu karena model memahami hubungan comment dan parent, bukan karena parent sendiri sudah membocorkan labelnya?
+\item Anda mengaku pernah melihat skor data uji dari eksperimen awal sebelum menyusun rancangan ini. Kenapa hasil Anda bukan hasil ``mencari-cari sampai bagus''?
+\item Kalau besok ada perusahaan yang ingin memakai hasil Anda untuk moderasi komentar berbahasa Indonesia dengan proporsi sarkasme 1\%, apa yang boleh dan tidak boleh mereka ambil dari penelitian ini?
+\end{enumerate}
+\clearpage\addcontentsline{toc}{section}{C. Daftar pertanyaan di persiapan\_sidang.pdf}{\Large\bfseries\color{biru}C.\quad Daftar pertanyaan di persiapan\_sidang.pdf\par}\medskip
+Nomor di bawah sama dengan nomor kotak di \texttt{persiapan\_sidang.pdf}. Jawaban lengkapnya ada di dokumen itu.
+{\small\begin{longtable}{|p{1.1cm}|p{12.6cm}|p{1.3cm}|}\hline\textbf{No.} & \textbf{Pertanyaan} & \textbf{Rawan}\\\hline\endhead
+\multicolumn{3}{|l|}{\bfseries Bagian 1: Pendahuluan}\\\hline
+1-1 & Di proposal datanya sekitar 200.000 pasangan dan rumusan masalahnya tiga. Mengapa di buku berubah? & ya\\\hline
+1-2 & Apakah tujuan penelitian ini terukur? & ya\\\hline
+1-3 & Catatan kaki Kaggle menulis diakses 5 Oktober 2026, padahal eksplorasi data sudah ada di commit 30 September. Mana yang benar? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 5: Kesimpulan dan Saran}\\\hline
+5-1 & Jadi konfigurasi mana yang Anda sarankan? & ya\\\hline
+5-2 & Saran mana yang paling penting? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 2.1: Sarkasme dan Deteksi Sarkasme}\\\hline
+2.1-1 & Mengapa tidak membandingkan dengan metode lama seperti SVM atau TF-IDF? & ya\\\hline
+2.1-2 & Apa beda self-annotation dengan anotasi manual, dan mengapa dipilih? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 2.2: Transformer, BERT, RoBERTa, dan DistilBERT}\\\hline
+2.2-1 & Jelaskan rumus attention (Persamaan 2.1). & ya\\\hline
+2.2-2 & DistilBERT disebut mempertahankan 97\% kemampuan BERT. Hasil Anda 97,39--98,18\%. Apakah ini membuktikan klaim Sanh dkk.? & ya\\\hline
+2.2-3 & Apa beda RoBERTa dan BERT jika arsitekturnya sama? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 2.3: Konteks Percakapan: Early Fusion dan Late Fusion}\\\hline
+2.3-1 & Dari mana istilah early fusion dan late fusion? & ya\\\hline
+2.3-2 & Mengapa tidak memakai informasi penulis atau subreddit sebagai konteks, seperti Hao dkk.? & ya\\\hline
+2.3-3 & Apakah konteks selalu membantu deteksi sarkasme? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 2.4: Fine-tuning Efisien}\\\hline
+2.4-1 & Mengapa memilih pembekuan layer, bukan LoRA atau adapter yang lebih populer? & ya\\\hline
+2.4-2 & Mengapa yang dibekukan layer bawah, bukan layer atas? & ya\\\hline
+2.4-3 & Kalau pembekuan menghemat biaya, mengapa latensinya tidak turun? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 2.5: Evaluasi dan Uji Statistik}\\\hline
+2.5-1 & Mengapa tidak memakai uji ASO seperti saran Ulmer dkk.? & ya\\\hline
+2.5-2 & Mengapa perlu uji kesetaraan? Bukankah tidak signifikan berarti sama? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 2.6: Penelitian Terkait dan Posisi Penelitian}\\\hline
+2.6-1 & Skor Anda (79,38) jauh di bawah Dubey dkk.\ (F1 95,6) dan Zhang dkk.\ (0,917). Mengapa? & ya\\\hline
+2.6-2 & Apa kebaruan penelitian ini? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.1: Gambaran Umum Sistem}\\\hline
+3.1-1 & Data uji disebut ``disegel''. Apa buktinya? & ya\\\hline
+3.1-2 & Sebelumnya ada eksperimen awal yang skor ujinya sudah dilihat. Apakah hasil akhir terpengaruh? & ya\\\hline
+3.1-3 & DistilBERT adalah hasil distilasi BERT, bukan RoBERTa. Mengapa tidak memakai DistilRoBERTa? & ya\\\hline
+3.1-4 & Mengapa memakai lima seed, dan seed mana yang terbaik? & ya\\\hline
+3.1-5 & Seed 42--44 ikut memilih learning rate, lalu ikut dilaporkan. Bukankah skornya jadi terlalu optimis? & ya\\\hline
+3.1-6 & Learning rate setiap konfigurasi berbeda. Apakah perbandingannya adil? & ya\\\hline
+3.1-7 & DistilBERT hanya punya 6 layer. Apa beda ``semua layer'' dengan ``level 6''? & ya\\\hline
+3.1-8 & Ada 144 + 48 = 192 run. Mengapa yang dianalisis hanya 120? & \\\hline
+3.1-9 & Training memakai 3 atau 4 epoch? Angka 216,7, 164,5, dan 149,5 jam itu apa? & ya\\\hline
+3.1-10 & Bagaimana learning rate dipilih, dan apa satu-satunya keputusan di Gambar 3.1? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.2: Dataset SARC dan Eksplorasi Data}\\\hline
+3.2-1 & Data uji disegel, tetapi eksplorasi memakai seluruh data. Bukankah bertentangan? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.2.1: Sumber dan Kualitas Data}\\\hline
+3.2.1-1 & Labelnya otomatis dari tanda ``/s''. Mengapa kesalahannya disebut kecil? & ya\\\hline
+3.2.1-2 & Apakah tanda ``/s'' masih tersisa dan membocorkan jawaban? & ya\\\hline
+3.2.1-3 & Data dibuat seimbang, padahal di dunia nyata sarkasme jarang. Apa gunanya? & ya\\\hline
+3.2.1-4 & Di Tabel 3.1, score bernilai 2 tetapi ups dan downs sama-sama $-1$. Mengapa tidak cocok? & ya\\\hline
+3.2.1-5 & Mengapa memilih SARC? & \\\hline
+3.2.1-6 & Mengapa author, subreddit, dan skor tidak dipakai sebagai input? & \\\hline
+3.2.1-7 & Mengapa jumlah duplikat di Tabel 3.3 berbeda dengan jumlah yang dibuang di Tabel 3.11? & \\\hline
+3.2.1-8 & Mengapa hanya satu parent comment, bukan seluruh percakapan? & \\\hline
+3.2.1-9 & Apakah parent comment sendiri sudah membocorkan label? & ya\\\hline
+3.2.1-10 & Data Anda dari Kaggle atau dari Khodak dkk.? Mengapa jumlahnya 1.010.826, bukan 1,3 juta? & ya\\\hline
+3.2.1-11 & Khodak dkk.\ membuat data seimbang dengan satu balasan sarkas dan satu bukan sarkas per percakapan. Mengapa di data Anda 98,17\% parent hanya punya satu balasan? & ya\\\hline
+3.2.1-12 & Persentase sarkas berbeda per subreddit. Bukankah model bisa menebak dari topik? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.2.2: Karakteristik Teks}\\\hline
+3.2.2-1 & Comment sangat pendek berbeda (18,6\% dan 11,7\%). Bukankah panjang teks itu petunjuk? & \\\hline
+3.2.2-2 & Subreddit politik lebih banyak berisi sarkasme. Apakah model hanya menghafal topik? & \\\hline
+3.2.2-3 & Ada spam seperti ``JERRY JERRY''. Mengapa tidak dibuang? & \\\hline
+3.2.2-4 & Kata ``obviously'' hampir 90\% sarkas. Bukankah kata saja sudah cukup? & ya\\\hline
+3.2.2-5 & Hari posting dihitung memakai zona waktu apa? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.2.3: Hubungan Comment dan Parent Comment}\\\hline
+3.2.3-1 & Apa bukti bahwa ciri sederhana tidak cukup? & \\\hline
+3.2.3-2 & Kalau polanya selemah itu, mengapa parent comment tetap dipakai? & \\\hline
+3.2.3-3 & Apakah VADER cocok untuk teks sarkas, dan dari mana batas 0,05? & ya\\\hline
+3.2.3-4 & Korelasi 0,240 dan 0,148, apakah perbedaannya nyata? & \\\hline
+3.2.3-5 & Di notebook 01 ada sampel 25.000 per label. Mengapa buku memakai angka lain? & \\\hline
+3.2.3-6 & Mengapa huruf kapital dan tanda baca dipertahankan, padahal Prakash sendiri memakai lowercase? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.3.1: Prapemrosesan Data}\\\hline
+3.3.1-1 & Mengapa sisa ``/s'' baru ditemukan setelah training? Mengapa tidak dilatih ulang? & ya\\\hline
+3.3.1-2 & Mengapa baris yang cocok pola ``/s'' dibuang tanpa melihat label? & \\\hline
+3.3.1-3 & Khodak menyebut comment yang diakhiri ``/s'' dan mereka periksa memang sarkas. Mengapa di sini dianggap bermasalah? & \\\hline
+3.3.1-4 & Di notebook 01 jumlah URL 125 dan parent berkode HTML 7.208, tetapi di buku 99 dan 7.209. Mengapa? & \\\hline
+3.3.1-5 & Bagaimana persisnya kunci pembanding, dan apa kelemahannya? & ya\\\hline
+3.3.1-6 & Mengapa pasangan berlabel bertentangan dibuang semua, bukan diambil salah satu? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.3.2: Pembagian Data}\\\hline
+3.3.2-1 & Apakah yakin tidak ada kebocoran data? Bagaimana dengan akun yang sama? & ya\\\hline
+3.3.2-2 & Kelompok terbesar dimasukkan ke data latih. Bukankah itu membuat data uji lebih mudah atau tidak mewakili? & ya\\\hline
+3.3.2-3 & Mengapa dibagi per kelompok, bukan acak biasa? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.3.3: Tokenisasi}\\\hline
+3.3.3-1 & Mengapa batasnya 256 token, bukan 512? & \\\hline
+3.3.3-2 & Mengapa yang dipotong bagian akhir parent comment, bukan comment? & \\\hline
+3.3.3-3 & Late fusion sebenarnya bisa membaca parent lebih panjang. Mengapa dipotong sama dengan early fusion? & ya\\\hline
+3.3.3-4 & Tokenizer RoBERTa dan DistilBERT berbeda. Apakah perbandingannya adil? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.4: Model, Strategi Input, dan Pembekuan Layer}\\\hline
+3.4-1 & Apa saja perbedaan RoBERTa dan DistilBERT? & ya\\\hline
+3.4-2 & Mengapa head RoBERTa memakai tanh dan DistilBERT memakai ReLU? Bukankah tidak adil? & ya\\\hline
+3.4-3 & Dari mana tahu satu layer kedua model sama besar? & ya\\\hline
+3.4-4 & Jelaskan embedding, layer, dan head dengan bahasa sederhana. & \\\hline
+3.4-5 & Early fusion dan late fusion punya ukuran head yang berbeda. Apakah perbandingannya adil? & ya\\\hline
+3.4-6 & Mengapa menggabungkan dengan selisih dan perkalian? Mengapa bukan cara lain? & ya\\\hline
+3.4-7 & Level 6 melatih jumlah parameter yang sama, tetapi persentasenya 34,59\% dan 65,55\%. Apakah sebanding? & ya\\\hline
+3.4-8 & Mengapa RoBERTa late fusion di catatan training 127,01 juta, tetapi di buku 126,42 juta? & ya\\\hline
+3.4-9 & Mengapa self-attention tidak mengutip sumber aslinya (Vaswani dkk., 2017)? & \\\hline
+3.4-10 & Mengapa yang dibekukan layer bawah, dan mengapa levelnya semua, 6, 3, dan 0? & \\\hline
+3.4-11 & Apakah dropout pada layer beku tetap aktif? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3.5: Pengaturan Training dan Rancangan Pengujian}\\\hline
+3.5-1 & Apakah kesimpulan level 0 berubah jika head memakai learning rate yang sama dengan level lain? & ya\\\hline
+3.5-2 & Accuracy DistilBERT pada baris sisa ``/s'' turun dari 97,30\% menjadi 85,85\%. Bukankah berarti modelnya belajar dari kebocoran? & ya\\\hline
+3.5-3 & Mengapa kandidat learning rate hanya dua? & ya\\\hline
+3.5-4 & Mengapa hanya 3 epoch? Bukankah modelnya belum selesai belajar? & ya\\\hline
+3.5-5 & Ada uji yang ditambahkan setelah skor uji dilihat. Bukankah itu memilih-milih hasil? & ya\\\hline
+3.5-6 & Dengan lima seed, apakah t-test layak dipakai? & ya\\\hline
+3.5-7 & Dem\v{s}ar (2006) dan Rainio dkk.\ (2024) tidak menyarankan paired t-test. Mengapa tetap dipakai? & ya\\\hline
+3.5-8 & Uji Friedman memakai chi-square, padahal hanya 5 seed dan 4 level. Apakah sah? & ya\\\hline
+3.5-9 & Mengapa batas setara 0,5 poin? Apakah hasilnya berubah jika batasnya lain? & ya\\\hline
+3.5-10 & Mengapa Skenario 1 dan 2 satu arah? & \\\hline
+3.5-11 & Apa bedanya t-test dan bootstrap di sini? & \\\hline
+3.5-12 & Mengapa learning rate level 0 jauh lebih besar? Sudah dicoba yang kecil? & ya\\\hline
+3.5-13 & Mengapa biaya tidak diuji statistik? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 4.1: Skenario Percobaan}\\\hline
+4.1-1 & Katanya hanya satu faktor yang diubah, tetapi learning rate-nya juga berbeda. Bukankah bertentangan? & ya\\\hline
+4.1-2 & Mengapa ada run yang dilatih setelah skor uji dilihat? & \\\hline
+4.1-3 & Apakah saat membandingkan RoBERTa dan DistilBERT hanya modelnya yang berbeda? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 4.2: Hasil Percobaan}\\\hline
+4.2-1 & Konfigurasi mana yang terbaik? & ya\\\hline
+4.2-2 & Mengapa simpangan baku recall jauh lebih besar daripada macro-F1? & ya\\\hline
+4.2-3 & Mengapa skor data uji selalu lebih rendah daripada skor validasi? & ya\\\hline
+4.2-4 & Mengapa latensi late fusion naik ketika lebih banyak layer dibekukan? & ya\\\hline
+4.2-5 & Apakah biaya yang sama akan didapat pada perangkat lain? & \\\hline
+4.2-6 & Apakah learning rate terpilih selalu paling baik di data uji? & ya\\\hline
+4.2-7 & Mengapa simpangan baku ada yang dari lima seed dan ada yang dari tiga? & \\\hline
+4.2-8 & Apakah ada hasil training yang tidak ditampilkan? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 4.3.1: Pengaruh Pembekuan Layer}\\\hline
+4.3.1-1 & Level 6 disebut setara, tetapi pada dua perbandingan level semua lebih baik. Bukankah bertentangan? & ya\\\hline
+4.3.1-2 & Apakah kesimpulan level 6 bergantung pada learning rate? & ya\\\hline
+4.3.1-3 & Selisih 0,25 poin pada DistilBERT late fusion level 3 di bawah 0,5. Mengapa tidak setara? & ya\\\hline
+4.3.1-4 & Mengapa skor level 0 turun sampai 14 poin? & ya\\\hline
+4.3.1-5 & Apa manfaat praktis pembekuan? & \\\hline
+4.3.1-6 & Friedman menunjukkan apa, dan mengapa tidak cukup? & \\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 4.3.2: Pengaruh Parent Comment}\\\hline
+4.3.2-1 & Uji utama Skenario 2 hanya satu arah. Bagaimana bisa menyatakan early fusion level 0 lebih rendah? & ya\\\hline
+4.3.2-2 & DistilBERT late fusion level 0: $p$ arah sebaliknya 0,014, tetapi tidak disebut lebih rendah. Mengapa? & ya\\\hline
+4.3.2-3 & Apakah parent comment benar-benar membantu model memahami sarkasme? & ya\\\hline
+4.3.2-4 & Apakah kenaikan karena parent comment hanya kebetulan dari learning rate yang dipilih? & ya\\\hline
+4.3.2-5 & Mengapa early fusion hampir tidak menambah waktu training, padahal teksnya lebih panjang? & ya\\\hline
+4.3.2-6 & Mengapa early fusion level 0 lebih rendah daripada comment saja? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 4.3.3: Early Fusion dan Late Fusion}\\\hline
+4.3.3-1 & RoBERTa level 3 dan DistilBERT level 3 disebut lebih baik sekaligus setara. Bagaimana bisa? & ya\\\hline
+4.3.3-2 & Jadi mana yang lebih baik, early atau late fusion? & ya\\\hline
+4.3.3-3 & Banyak catatan ``t-test dan Wilcoxon beda keputusan''. Bukankah hasilnya meragukan? & ya\\\hline
+4.3.3-4 & Apakah hasil early lawan late bergantung pada learning rate? & ya\\\hline
+4.3.3-5 & Mengapa late fusion lebih baik pada level 0, tetapi tidak pada level lain di RoBERTa? & ya\\\hline
+4.3.3-6 & Apakah sudah ada penelitian lain yang membandingkan early dan late fusion untuk sarkasme? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 4.3.4: Performa dan Biaya RoBERTa dan DistilBERT}\\\hline
+4.3.4-1 & Mengapa uji utama Skenario 4 tidak memakai level semua? & ya\\\hline
+4.3.4-2 & Jadi lebih baik pakai RoBERTa atau DistilBERT? & ya\\\hline
+4.3.4-3 & Pada level 0, DistilBERT lebih baik pada comment saja dan late fusion, tetapi RoBERTa lebih baik pada early fusion. Mengapa? & ya\\\hline
+4.3.4-4 & Mengapa rasio waktu training RoBERTa terhadap DistilBERT pada level 6 hanya 1,30--1,38 kali? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 4.3.5: Keandalan Hasil}\\\hline
+4.3.5-1 & Seberapa yakin kesimpulan ``lebih baik'' di buku ini tidak kebetulan? & ya\\\hline
+4.3.5-2 & Bagian mana dari hasil yang paling rapuh? & ya\\\hline
+4.3.5-3 & Sisa ``/s'' berarti label bocor ke data uji. Bukankah hasilnya tidak sah? & ya\\\hline
+4.3.5-4 & Uji Shapiro-Wilk menemukan satu perbandingan yang tidak normal. Apakah t-test-nya masih bisa dipakai? & ya\\\hline
+4.3.5-5 & Koreksi Holm dihitung per skenario. Bukankah itu terlalu longgar? Bagaimana jika ke-51 uji dikoreksi sekaligus? & ya\\\hline
+4.3.5-6 & Uji satu arah pada Skenario 1 dan 2 memudahkan hasil menjadi signifikan. Bagaimana jika dua arah? & ya\\\hline
+4.3.5-7 & Bagaimana hasil Anda dibandingkan penelitian sebelumnya? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 4.3.6: Analisis Eksploratif}\\\hline
+4.3.6-1 & Analisis subkelompok dibuat setelah melihat hasil, bukan? & ya\\\hline
+4.3.6-2 & Apakah kenaikan besar pada comment pendek membuktikan model memakai konteks? & ya\\\hline
+4.3.6-3 & Apa itu comment berulang dengan label berbeda? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian 3--4: Celah dari pemeriksaan ulang Bab 3 dan 4}\\\hline
+3--4-1 & Kenaikan 0,7--1,4 poin karena parent comment itu kecil. Apa artinya secara nyata? & ya\\\hline
+3--4-2 & Head late fusion lebih besar. Bukankah perbandingan early dan late fusion jadi tidak adil? & ya\\\hline
+3--4-3 & Apakah RoBERTa lebih baik karena punya 12 layer? & ya\\\hline
+3--4-4 & Level 6 masih naik di epoch ketiga. Apakah kesimpulan setara dengan level semua bisa berubah jika epoch ditambah? & ya\\\hline
+3--4-5 & Di Bab 3 disebut Wilcoxon ikut diperiksa. Hasilnya mana? & ya\\\hline
+\multicolumn{3}{|l|}{\bfseries Bagian Lain: Pertanyaan umum dari penguji}\\\hline
+Lain-1 & Mengapa RoBERTa dan DistilBERT? Mengapa bukan model bahasa besar? & ya\\\hline
+Lain-2 & Mengapa tidak ada pembanding sederhana seperti TF-IDF? & ya\\\hline
+Lain-3 & Apa bukti rencana analisis dibuat sebelum hasilnya dilihat? & ya\\\hline
+Lain-4 & Skornya bisa dibandingkan dengan penelitian lain yang memakai SARC? & \\\hline
+Lain-5 & Apakah hasilnya bisa diulang persis sama? & \\\hline
+Lain-6 & Mengapa layer bawah yang dibekukan? & \\\hline
+Lain-7 & Data Anda seimbang, mengapa tidak pakai accuracy saja? & \\\hline
+Lain-8 & Mengapa performa dan biaya tidak digabung menjadi satu skor? & \\\hline
+Lain-9 & Apakah contoh di tabel pembersihan itu dari data asli? & \\\hline
+Lain-10 & Bagaimana latensi diukur persisnya? & \\\hline
+Lain-11 & Mengapa level 0 turun jauh? Bukan karena learning rate-nya berbeda? & \\\hline
+Lain-12 & Pada level 0, kelas mana yang paling turun? & \\\hline
+Lain-13 & Parent comment menaikkan skor lewat apa? & \\\hline
+Lain-14 & Mengapa early fusion level 0 lebih rendah daripada comment saja? & \\\hline
+Lain-15 & Late fusion dua kali lebih mahal? & \\\hline
+Lain-16 & Kalau layer dibekukan, apakah prediksi jadi lebih cepat? & \\\hline
+Lain-17 & Jadi konfigurasi mana yang Anda sarankan? & \\\hline
+Lain-18 & Mengapa tidak memakai k-fold cross-validation? & ya\\\hline
+Lain-19 & Dubey dkk. 2026 sudah meneliti efisiensi. Apa bedanya dengan penelitian ini? & ya\\\hline
+Lain-20 & Mengapa ``GOOD'' skornya sama dengan ``Good.''? Bukankah huruf kapital memperkuat? & \\\hline
+Lain-21 & Ada contoh nyata parent comment membantu atau mengganggu? & \\\hline
+\end{longtable}}
+\end{document}
