@@ -481,6 +481,132 @@ Untuk penelitian lanjut, saya menyarankan menyimpan bobot model untuk memeriksa 
   s.addNotes(`[±10 detik]
 Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masukan dan pertanyaan.`);
 
+  // =====================================================================
+  // ================= Slide jawaban pertanyaan (setelah Terima Kasih) ====
+  // =====================================================================
+  const { KATEGORI, QA } = require(path.join(__dirname, "data_jawaban.js"));
+  const WARNA_LVL = { t: "B03A2E", s: HEX.oranye, r: HEX.abu };
+  const NAMA_LVL = { t: "tinggi", s: "sedang", r: "rendah" };
+  const N_MATERI = 11, NO_INDEKS = 12, NO_KAT0 = 13;
+  const perKat = KATEGORI.map((_, k) => QA.filter((q) => q.kat === k));
+  const noJawab = []; // nomor slide setiap jawaban, urut kategori
+  let nomor = NO_KAT0 + KATEGORI.length;
+  perKat.forEach((daftar) => daftar.forEach((q) => { q.no = nomor++; noJawab.push(q); }));
+  const noKat = (k) => NO_KAT0 + k;
+
+  pres.defineSlideMaster({
+    title: "JAWAB",
+    background: { color: C.background1 },
+    objects: [
+      { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.62, w: 12.1, h: 0.95, fontFace: "Cambria", fontSize: 24, bold: true, color: C.text2, align: "left", valign: "middle", margin: 0 }, text: "" } },
+      { text: { text: "Falah Razan Hibrizi  ·  Jawaban pertanyaan", options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: C.accent6, margin: 0 } } },
+    ],
+    slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: C.accent6, align: "right" },
+  });
+  const tombol = (s, x, y, w, teks, ke, nama) =>
+    s.addText([{ text: teks, options: { hyperlink: { slide: ke, tooltip: teks }, color: HEX.navy, bold: true, fontSize: 12 } }],
+      { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.06, x, y, w, h: 0.34, fill: { color: HEX.tint }, line: { color: HEX.tint }, align: "center", valign: "middle", margin: 0, objectName: nama });
+
+  // ---------- indeks utama ----------
+  pres.addSection({ title: "Jawaban pertanyaan" });
+  s = pres.addSlide({ masterName: "ISI", sectionTitle: "Jawaban pertanyaan" });
+  s.addText("Daftar Pertanyaan", { placeholder: "title" });
+  s.addText("Klik kategori untuk melihat pertanyaannya. Setiap jawaban punya tombol kembali.", { x: 0.6, y: 1.12, w: 12.1, h: 0.35, fontSize: 14, color: HEX.redup, align: "center", margin: 0, isTextBox: true });
+  KATEGORI.forEach((nama, k) => {
+    const kol = k % 4, brs = Math.floor(k / 4);
+    const x = 0.6 + kol * 3.075, y = 1.65 + brs * 1.02;
+    const n = perKat[k].length, nt = perKat[k].filter((q) => q.lvl === "t").length;
+    s.addText([
+      { text: `${k + 1}. ${nama}`, options: { hyperlink: { slide: noKat(k), tooltip: nama }, bold: true, color: HEX.navy, fontSize: 14, breakLine: true } },
+      { text: `${n} pertanyaan · ${nt} sering ditanya`, options: { hyperlink: { slide: noKat(k), tooltip: nama }, color: HEX.redup, fontSize: 12 } },
+    ], { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y, w: 2.9, h: 0.88, fill: { color: HEX.tint }, line: { color: HEX.tint }, valign: "middle", margin: [4, 10, 4, 10], objectName: "kategori " + (k + 1) });
+  });
+  s.addNotes("Indeks jawaban. Klik kategori yang paling dekat dengan pertanyaan penguji, lalu klik pertanyaannya.");
+
+  // ---------- indeks per kategori ----------
+  KATEGORI.forEach((nama, k) => {
+    s = pres.addSlide({ masterName: "ISI", sectionTitle: "Jawaban pertanyaan" });
+    s.addText(`${k + 1}. ${nama}`, { placeholder: "title" });
+    tombol(s, 11.15, 0.12, 1.55, "⌂ Indeks", NO_INDEKS, "tombol indeks");
+    const daftar = perKat[k];
+    const tinggi = daftar.length > 9 ? 0.44 : 0.52;
+    daftar.forEach((q, j) => {
+      const y = 1.3 + j * (tinggi + 0.04);
+      s.addShape(pres.shapes.OVAL, { x: 0.6, y: y + (tinggi - 0.2) / 2, w: 0.2, h: 0.2, fill: { color: WARNA_LVL[q.lvl] }, line: { color: WARNA_LVL[q.lvl] }, objectName: "tanda " + q.no });
+      s.addText([{ text: q.q, options: { hyperlink: { slide: q.no, tooltip: "Buka jawaban" }, color: HEX.teks, fontSize: 14 } }],
+        { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.05, x: 0.95, y, w: 11.75, h: tinggi, fill: { color: HEX.tint }, line: { color: HEX.tint }, valign: "middle", margin: [2, 10, 2, 10], objectName: "pertanyaan " + q.no });
+    });
+    s.addText([
+      { text: "● ", options: { color: WARNA_LVL.t } }, { text: "sering ditanya   ", options: { color: HEX.redup } },
+      { text: "● ", options: { color: WARNA_LVL.s } }, { text: "sedang   ", options: { color: HEX.redup } },
+      { text: "● ", options: { color: WARNA_LVL.r } }, { text: "jarang", options: { color: HEX.redup } },
+    ], { x: 6.9, y: 7.05, w: 4.9, h: 0.3, fontSize: 10, align: "right", margin: 0, isTextBox: true });
+    s.addNotes(`Kategori ${k + 1}: ${nama}. Klik pertanyaan untuk membuka jawabannya.`);
+  });
+
+  // ---------- slide jawaban ----------
+  const ASPEK = { "selisih_pembekuan.png": 1728 / 1304, "selisih_parent.png": 1717 / 1616, "selisih_fusion.png": 1665 / 928, "selisih_model.png": 1798 / 1241,
+    "biaya.png": 2077 / 2042, "subkelompok_parent.png": 2140 / 970, "kurva_epoch.png": 2017 / 728, "skor_uji.png": 2077 / 1514 };
+  noJawab.forEach((q) => {
+    s = pres.addSlide({ masterName: "JAWAB", sectionTitle: "Jawaban pertanyaan" });
+    s.addText([{ text: `${q.kat + 1}. ${KATEGORI[q.kat]}`, options: { hyperlink: { slide: noKat(q.kat), tooltip: "Kembali ke kategori" }, color: HEX.redup, fontSize: 12, bold: true } },
+      { text: `   ·   kemungkinan ditanya: ${NAMA_LVL[q.lvl]}`, options: { color: WARNA_LVL[q.lvl], fontSize: 12 } }],
+      { x: 0.6, y: 0.17, w: 8.5, h: 0.3, margin: 0, isTextBox: true, objectName: "kategori" });
+    tombol(s, 9.55, 0.12, 1.5, "← Kategori", noKat(q.kat), "tombol kategori");
+    tombol(s, 11.2, 0.12, 1.5, "⌂ Indeks", NO_INDEKS, "tombol indeks");
+    s.addText(q.q, { placeholder: "title" });
+
+    const adaJujur = !!q.jujur;
+    const bawah = adaJujur ? 5.95 : 6.85;
+    const gambar = q.bukti.gambar;
+    const lebarKiri = gambar ? 5.0 : 6.55;
+    const xKanan = 0.6 + lebarKiri + 0.3, lebarKanan = 12.7 - xKanan;
+    const atas = 1.75;
+
+    if (q.isiSendiri) {
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: atas, w: lebarKiri, h: bawah - atas, rectRadius: 0.08, fill: { color: "FBEFE6" }, line: { color: HEX.oranye, width: 1.5 }, objectName: "isi sendiri" });
+    }
+    const pad = q.isiSendiri ? 0.2 : 0;
+    s.addText("Jawaban", { x: 0.6 + pad, y: atas + pad / 2, w: lebarKiri - 2 * pad, h: 0.35, fontSize: 13, bold: true, color: HEX.redup, margin: 0, isTextBox: true });
+    s.addText(poin(q.poin, 15), { x: 0.6 + pad, y: atas + 0.42 + pad / 2, w: lebarKiri - 2 * pad, h: bawah - atas - 0.45 - pad, valign: "top", margin: [0, 6, 0, 0], isTextBox: true, objectName: "poin jawaban" });
+
+    kartu(s, xKanan, atas, lebarKanan, bawah - atas, "kartu bukti");
+    s.addText("Bukti", { x: xKanan + 0.2, y: atas + 0.1, w: lebarKanan - 0.4, h: 0.32, fontSize: 13, bold: true, color: HEX.redup, margin: 0, isTextBox: true });
+    const ix = xKanan + 0.2, iy = atas + 0.5, iw = lebarKanan - 0.4, ih = bawah - atas - 0.65;
+    const b = q.bukti;
+    if (b.angka) {
+      const tinggiBaris = Math.min(1.3, ih / b.angka.length);
+      b.angka.forEach(([n, lbl], j) => {
+        const y = iy + j * tinggiBaris;
+        s.addText(n, { x: ix, y, w: iw, h: 0.55, fontFace: "Cambria", fontSize: 26, bold: true, color: j === 0 ? HEX.navy : HEX.biru, margin: 0, isTextBox: true });
+        if (lbl) s.addText(lbl, { x: ix, y: y + 0.55, w: iw, h: tinggiBaris - 0.6, fontSize: 13, color: HEX.teks, valign: "top", margin: 0, isTextBox: true });
+      });
+    } else if (b.tabel) {
+      const nk = b.tabel.kol.length;
+      const baris = [b.tabel.kol.map((t) => ({ text: t, options: { bold: true, color: HEX.putih, fill: { color: HEX.navy } } })),
+        ...b.tabel.baris.map((r) => r.map((t) => ({ text: t, options: { color: HEX.teks, fill: { color: HEX.putih } } })))];
+      const lebarKol = nk === 2 ? [iw * 0.62, iw * 0.38] : [iw * 0.42, iw * 0.29, iw * 0.29];
+      s.addTable(baris, { x: ix, y: iy, w: iw, colW: lebarKol, fontSize: 13, border: { type: "solid", pt: 0.75, color: "D5DAE3" }, margin: [3, 5, 3, 5], valign: "middle" });
+    } else if (gambar) {
+      const r = ASPEK[gambar];
+      let w = iw, h = iw / r;
+      if (h > ih) { h = ih; w = ih * r; }
+      s.addImage({ path: GBR + gambar, x: ix + (iw - w) / 2, y: iy, w, h, altText: "Grafik dari buku: " + gambar, objectName: "grafik bukti" });
+    } else if (b.kutip) {
+      s.addText(b.kutip, { x: ix, y: iy, w: iw, h: ih, fontSize: 15, italic: true, color: HEX.teks, valign: "top", margin: 0, isTextBox: true });
+    }
+
+    if (adaJujur) {
+      s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 6.1, w: 12.1, h: 0.78, rectRadius: 0.08, fill: { color: "FBEFE6" }, line: { color: "FBEFE6" }, objectName: "kotak catatan jujur" });
+      s.addShape(pres.shapes.OVAL, { x: 0.75, y: 6.26, w: 0.46, h: 0.46, fill: { color: HEX.oranye }, line: { color: HEX.oranye }, objectName: "lingkaran catatan jujur" });
+      s.addImage({ data: I.awas, x: 0.86, y: 6.37, w: 0.24, h: 0.24, altText: "catatan", objectName: "ikon catatan" });
+      s.addText([{ text: "Catatan jujur: ", options: { bold: true, color: HEX.navy } }, { text: q.jujur, options: { color: HEX.teks } }],
+        { x: 1.4, y: 6.1, w: 11.15, h: 0.78, fontSize: 13, valign: "middle", margin: 0, isTextBox: true, objectName: "catatan jujur" });
+    }
+    sumber(s, "Sumber: " + q.sumber);
+    s.addNotes(q.notes + "\n\n(Sumber: " + q.sumber + ")");
+  });
+
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
   console.log("Tersimpan:", OUT);
