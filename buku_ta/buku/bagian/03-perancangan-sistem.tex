@@ -363,14 +363,14 @@ That's a terrible idea. & $-0{,}4767$ & negatif & kata negatif \\
 \end{singlespace}
 \end{table}
 
+Perbedaan hubungan comment dan parent comment antara kedua label ada, tetapi kecil. Gambar~\ref{fig:hubungan}(a) dan (b) menunjukkan korelasi Spearman antara panjang dan sentimen comment dan parent comment pada setiap label. Korelasi panjang comment dan panjang parent comment adalah 0,148 pada sarkas dan 0,240 pada bukan sarkas, sedangkan korelasi sentimen keduanya 0,058 dan 0,106. Korelasi 0 berarti tidak berhubungan dan 1 berarti keduanya selalu naik bersama, sedangkan korelasi lain di kedua matriks berkisar $-0{,}030$ sampai 0,108, sehingga semuanya lemah. Rata-rata proporsi kata comment yang juga ada di parent comment adalah 0,137 dan 0,151, dan median selisih sentimennya 0,419 dan 0,380. Selang kepercayaan 95\% dari 200 kali pengambilan ulang (bootstrap) ditunjukkan dengan garis kecil di ujung batang, sedangkan pada kedua korelasi utama selangnya paling lebar $\pm 0{,}003$, dan selang kedua label tidak bertumpang tindih. Namun, pengambilan ulangnya per baris, sehingga baris yang berbagi parent comment dianggap terpisah, dan dengan data sebesar ini perbedaan kecil pun mudah terlihat.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{gambar/hubungan_parent}
 \caption[Hubungan comment dan parent comment]{Hubungan comment dan parent comment: korelasi Spearman panjang dan sentimen pada (a) sarkas dan (b) bukan sarkas, (c) rata-rata proporsi kata yang sama, dan (d) median selisih sentimen.}
 \label{fig:hubungan}
 \end{figure}
-
-Perbedaan hubungan comment dan parent comment antara kedua label ada, tetapi kecil. Gambar~\ref{fig:hubungan}(a) dan (b) menunjukkan korelasi Spearman antara panjang dan sentimen comment dan parent comment pada setiap label. Korelasi panjang comment dan panjang parent comment adalah 0,148 pada sarkas dan 0,240 pada bukan sarkas, sedangkan korelasi sentimen keduanya 0,058 dan 0,106. Korelasi 0 berarti tidak berhubungan dan 1 berarti keduanya selalu naik bersama, sedangkan korelasi lain di kedua matriks berkisar $-0{,}030$ sampai 0,108, sehingga semuanya lemah. Rata-rata proporsi kata comment yang juga ada di parent comment adalah 0,137 dan 0,151, dan median selisih sentimennya 0,419 dan 0,380. Selang kepercayaan 95\% dari 200 kali pengambilan ulang (bootstrap) ditunjukkan dengan garis kecil di ujung batang, sedangkan pada kedua korelasi utama selangnya paling lebar $\pm 0{,}003$, dan selang kedua label tidak bertumpang tindih. Namun, pengambilan ulangnya per baris, sehingga baris yang berbagi parent comment dianggap terpisah, dan dengan data sebesar ini perbedaan kecil pun mudah terlihat.
 
 Sentimen yang berlawanan sedikit menaikkan persentase sarkas, tetapi tidak cukup untuk menebaknya. Gambar~\ref{fig:kontras-sentimen} menunjukkan persentase sarkas untuk setiap kombinasi sentimen parent comment dan comment. Jika sentimen tidak berhubungan dengan sarkasme, setiap kotak akan berisi sekitar 50\%. Persentase tertinggi ada pada comment positif yang membalas parent comment negatif (58,3\%), dan terendah saat keduanya netral (41,8\%). Angka 58,3\% itu masih jauh dari cukup untuk menebak sarkasme hanya dari sentimen.
 
@@ -634,10 +634,6 @@ Parent comment uji yang sama dengan comment latih & 1.336 & 1,34 & 620 (0,62\%) 
 \end{singlespace}
 \end{table}
 
-Pembagian juga tidak dilakukan menurut akun, sehingga ada 68.019 akun yang menulis comment di data latih dan juga di data uji, dan 92.705 dari 99.973 comment uji (92,73\%) ditulis oleh akun yang juga ada di data latih. Nama akun tidak diberikan ke model, tetapi gaya menulis orang yang sama bisa muncul di keduanya.
-
-Untuk melihat pengaruhnya, baris tersebut dikeluarkan dari data uji, lalu skor 120 run dihitung ulang seperti pada Tabel~\ref{tab:uji-keluar}. Tanpa teks yang berganti peran, skor justru naik 0,08 sampai 0,18 poin, dan arah ke-51 perbandingan pada Subbab~\ref{sec:rancang-uji} tidak berubah. Tanpa akun yang sama, data uji tinggal 7.268 baris, skornya berubah $-0{,}39$ sampai $+0{,}78$ poin, dan arahnya tetap sama pada 48 perbandingan. Tiga yang berbalik adalah DistilBERT level semua dengan level 6 pada comment saja dan early fusion, serta DistilBERT early dengan late fusion pada level semua, yang selisihnya semula paling besar 0,04 poin. Jadi, tidak terlihat bahwa skor tinggi hanya karena akun yang sama, walaupun pemeriksaan ini hanya di sisi data uji dan pengaruhnya saat training tidak diuji.
-
 \begin{table}[!htb]
 \centering
 \caption[Skor data uji setelah baris tertentu dikeluarkan]{Perubahan macro-F1 24 konfigurasi setelah baris tertentu dikeluarkan dari data uji.}
@@ -659,6 +655,11 @@ Input yang terpotong & 1.032 & 98.941 & $-0{,}02$ sampai $+0{,}07$ & 51 dari 51 
 \end{singlespace}
 \end{table}
 
+Pembagian juga tidak dilakukan menurut akun, sehingga ada 68.019 akun yang menulis comment di data latih dan juga di data uji, dan 92.705 dari 99.973 comment uji (92,73\%) ditulis oleh akun yang juga ada di data latih. Nama akun tidak diberikan ke model, tetapi gaya menulis orang yang sama bisa muncul di keduanya.
+
+Untuk melihat pengaruhnya, baris tersebut dikeluarkan dari data uji, lalu skor 120 run dihitung ulang seperti pada Tabel~\ref{tab:uji-keluar}. Tanpa teks yang berganti peran, skor justru naik 0,08 sampai 0,18 poin, dan arah ke-51 perbandingan pada Subbab~\ref{sec:rancang-uji} tidak berubah. Tanpa akun yang sama, data uji tinggal 7.268 baris, skornya berubah $-0{,}39$ sampai $+0{,}78$ poin, dan arahnya tetap sama pada 48 perbandingan. Tiga yang berbalik adalah DistilBERT level semua dengan level 6 pada comment saja dan early fusion, serta DistilBERT early dengan late fusion pada level semua, yang selisihnya semula paling besar 0,04 poin. Jadi, tidak terlihat bahwa skor tinggi hanya karena akun yang sama, walaupun pemeriksaan ini hanya di sisi data uji dan pengaruhnya saat training tidak diuji.
+
+\FloatBarrier   % Tabel 3.15 tetap di Subbab 3.3.2
 \subsection{Tokenisasi}
 \label{sec:tokenisasi}
 Model membaca teks dalam bentuk token, yaitu kata atau potongan kata yang diganti dengan angka. RoBERTa memakai tokenizer \texttt{roberta-base} (50.265 token) dan DistilBERT memakai \texttt{distilbert-base-cased} (28.996 token), dan keduanya membedakan huruf besar dan kecil.
