@@ -10,8 +10,8 @@ const { applyTheme } = require(process.env.SKILL_DIR + "/scripts/apply_theme.js"
 const ROOT = "/Users/hibrizi/Project/TA";
 const GBR = ROOT + "/buku_ta/buku/gambar/";
 const OUT = process.argv[2];
-// Mode "kirim": slide sama persis, tetapi tanpa catatan pembicara, tanpa label "kemungkinan ditanya",
-// dan kategori simulasi penguji memakai nama serta judul netral (qNetral). Dipakai untuk file yang dikirim.
+// Mode "kirim": slide sama persis, tetapi tanpa catatan pembicara, tanpa label "kemungkinan ditanya", dan slide cadangan
+// disamarkan sebagai lampiran (judul topik dari data_lampiran.js, label netral). Dipakai untuk file yang dikirim.
 const KIRIM = process.argv[3] === "kirim";
 
 const THEME = {
@@ -485,14 +485,28 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
   // =====================================================================
   // ================= Slide jawaban pertanyaan (setelah Terima Kasih) ====
   // =====================================================================
-  const { KATEGORI, QA, KATEGORI_NETRAL } = require(path.join(__dirname, "data_jawaban.js"));
+  const { KATEGORI, QA } = require(path.join(__dirname, "data_jawaban.js"));
+  const { TOPIK, KATEGORI_LAMPIRAN, POIN_GANTI } = require(path.join(__dirname, "data_lampiran.js"));
+  if (TOPIK.length !== QA.length) throw new Error("jumlah topik tidak sama dengan QA");
+  const LBL = KIRIM ? { bagian: "Lampiran", jawab: "Ringkasan", jujur: "Batasan: " } : { bagian: "Jawaban pertanyaan", jawab: "Jawaban", jujur: "Catatan jujur: " };
   if (KIRIM) {
-    Object.entries(KATEGORI_NETRAL).forEach(([k, nama]) => { KATEGORI[k] = nama; });
-    QA.forEach((q) => { if (q.qNetral) q.q = q.qNetral; });
+    Object.entries(KATEGORI_LAMPIRAN).forEach(([k, nama]) => { KATEGORI[k] = nama; });
+    QA.forEach((q, i) => { q.q = TOPIK[i]; });
   }
   const RINGKAS = require(path.join(__dirname, "data_ringkas.js"));
   if (RINGKAS.length !== QA.length) throw new Error("jumlah ringkas tidak sama dengan QA");
   QA.forEach((q, i) => { q.poinLengkap = q.poin; q.poin = RINGKAS[i][0]; q.jujur = RINGKAS[i][1] || undefined; });
+  if (KIRIM) {
+    const R0 = new Set(Object.keys(POIN_GANTI)); const terpakai = new Set();
+    QA.forEach((q) => {
+      q.poin = q.poin.map((t) => {
+        if (POIN_GANTI[t]) { terpakai.add(t); return POIN_GANTI[t]; }
+        const m = t.match(/^(Betul|Benar|Ya), (.)/);
+        return m ? m[2].toUpperCase() + t.slice(m[0].length) : t;
+      });
+    });
+    R0.forEach((t) => { if (!terpakai.has(t)) throw new Error("POIN_GANTI tidak terpakai: " + t); });
+  }
   const WARNA_LVL = { t: "B03A2E", s: HEX.oranye, r: HEX.abu };
   const NAMA_LVL = { t: "tinggi", s: "sedang", r: "rendah" };
   const perKat = KATEGORI.map((_, k) => QA.filter((q) => q.kat === k));
@@ -504,18 +518,18 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
     background: { color: C.background1 },
     objects: [
       { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.62, w: 12.1, h: 0.95, fontFace: "Cambria", fontSize: 24, bold: true, color: C.text2, align: "left", valign: "middle", margin: 0 }, text: "" } },
-      { text: { text: "Falah Razan Hibrizi  ·  Jawaban pertanyaan", options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: C.accent6, margin: 0 } } },
+      { text: { text: "Falah Razan Hibrizi  ·  " + LBL.bagian, options: { x: 0.6, y: 7.05, w: 6, h: 0.3, fontSize: 10, color: C.accent6, margin: 0 } } },
     ],
     slideNumber: { x: 12.2, y: 7.05, w: 0.5, h: 0.3, fontSize: 10, color: C.accent6, align: "right" },
   });
 
-  pres.addSection({ title: "Jawaban pertanyaan" });
+  pres.addSection({ title: LBL.bagian });
 
   // ---------- slide jawaban ----------
   const ASPEK = { "selisih_pembekuan.png": 1728 / 1304, "selisih_parent.png": 1717 / 1616, "selisih_fusion.png": 1665 / 928, "selisih_model.png": 1798 / 1241,
     "biaya.png": 2077 / 2042, "subkelompok_parent.png": 2140 / 970, "kurva_epoch.png": 2017 / 728, "skor_uji.png": 2077 / 1514, "alur_pembagian.png": 1454 / 1143 };
   noJawab.forEach((q) => {
-    s = pres.addSlide({ masterName: "JAWAB", sectionTitle: "Jawaban pertanyaan" });
+    s = pres.addSlide({ masterName: "JAWAB", sectionTitle: LBL.bagian });
     s.addText([{ text: `${q.kat + 1}. ${KATEGORI[q.kat]}`, options: { color: HEX.redup, fontSize: 12, bold: true } },
       ...(KIRIM ? [] : [{ text: `   ·   kemungkinan ditanya: ${NAMA_LVL[q.lvl]}`, options: { color: WARNA_LVL[q.lvl], fontSize: 12 } }])],
       { x: 0.6, y: 0.17, w: 12.1, h: 0.3, margin: 0, isTextBox: true, objectName: "kategori" });
@@ -532,7 +546,7 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: atas, w: lebarKiri, h: bawah - atas, rectRadius: 0.08, fill: { color: "FBEFE6" }, line: { color: HEX.oranye, width: 1.5 }, objectName: "isi sendiri" });
     }
     const pad = q.isiSendiri ? 0.2 : 0;
-    s.addText("Jawaban", { x: 0.6 + pad, y: atas + pad / 2, w: lebarKiri - 2 * pad, h: 0.35, fontSize: 13, bold: true, color: HEX.redup, margin: 0, isTextBox: true });
+    s.addText(LBL.jawab, { x: 0.6 + pad, y: atas + pad / 2, w: lebarKiri - 2 * pad, h: 0.35, fontSize: 13, bold: true, color: HEX.redup, margin: 0, isTextBox: true });
     s.addText(poin(q.poin, 18), { x: 0.6 + pad, y: atas + 0.42 + pad / 2, w: lebarKiri - 2 * pad, h: bawah - atas - 0.45 - pad, valign: "top", margin: [0, 6, 0, 0], isTextBox: true, objectName: "poin jawaban" });
 
     kartu(s, xKanan, atas, lebarKanan, bawah - atas, "kartu bukti");
@@ -565,7 +579,7 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
       s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 6.1, w: 12.1, h: 0.78, rectRadius: 0.08, fill: { color: "FBEFE6" }, line: { color: "FBEFE6" }, objectName: "kotak catatan jujur" });
       s.addShape(pres.shapes.OVAL, { x: 0.75, y: 6.26, w: 0.46, h: 0.46, fill: { color: HEX.oranye }, line: { color: HEX.oranye }, objectName: "lingkaran catatan jujur" });
       s.addImage({ data: I.awas, x: 0.86, y: 6.37, w: 0.24, h: 0.24, altText: "catatan", objectName: "ikon catatan" });
-      s.addText([{ text: "Catatan jujur: ", options: { bold: true, color: HEX.navy } }, { text: q.jujur, options: { color: HEX.teks } }],
+      s.addText([{ text: LBL.jujur, options: { bold: true, color: HEX.navy } }, { text: q.jujur, options: { color: HEX.teks } }],
         { x: 1.4, y: 6.1, w: 11.15, h: 0.78, fontSize: 15, valign: "middle", margin: 0, isTextBox: true, objectName: "catatan jujur" });
     }
     sumber(s, "Sumber: " + q.sumber);
