@@ -466,11 +466,15 @@ Pembersihan ini juga punya kekurangan, karena pola URL menghapus semua kata yang
 \end{singlespace}
 \end{table}
 
-Setelah dibersihkan, teks yang kembar dicari dengan bantuan kunci pembanding, yang dibuat dengan mengubah semua huruf menjadi huruf kecil, mengganti karakter selain huruf, angka, dan garis bawah dengan spasi, lalu merapikan spasi yang berlebih, sedangkan teks yang hanya berisi simbol memakai teks itu sendiri sebagai kuncinya. Dua baris dianggap kembar jika kunci comment dan kunci parent comment-nya sama, seperti contoh pada Tabel~\ref{tab:kunci}. Kunci ini hanya dipakai untuk mencari teks kembar, sedangkan yang dibaca model tetap teks aslinya.
+Setelah dibersihkan, teks yang kembar dicari dengan bantuan kunci pembanding, yang dibuat dengan mengubah semua huruf menjadi huruf kecil, mengganti karakter selain huruf, angka, dan garis bawah dengan spasi, lalu merapikan spasi yang berlebih, sedangkan teks yang hanya berisi simbol memakai teks itu sendiri sebagai kuncinya. Dua baris dianggap kembar jika kunci comment dan kunci parent comment-nya sama, seperti dua baris pertama Tabel~\ref{tab:kunci}, sedangkan dua baris terakhirnya hanya membandingkan kunci comment untuk menunjukkan batas aturan ini. Kunci ini hanya dipakai untuk mencari teks kembar, sedangkan yang dibaca model tetap teks aslinya.
+
+Cara ini punya kekurangan, seperti terlihat pada baris terakhir Tabel~\ref{tab:kunci}. ``I don't get it.'' dan ``i dont get it'' dianggap berbeda karena tanda petik diganti spasi, sehingga kuncinya berbeda. Salah ketik dan kalimat yang maknanya sama tetapi katanya berbeda juga tidak terdeteksi sebagai kembar.
+
+Jumlah baris yang dibuang pada setiap tahap ada di Tabel~\ref{tab:baris-dibuang}. Pasangan kembar yang labelnya berbeda dibuang semua karena label yang benar tidak diketahui, sedangkan pasangan kembar yang labelnya sama disisakan satu.
 
 \begin{table}[!htb]
 \centering
-\caption[Contoh kunci pembanding]{Contoh kunci pembanding. Semua teks ada di data mentah. Dua baris pertama adalah pasangan comment dan parent comment yang kembar, sedangkan dua baris terakhir hanya membandingkan kunci comment untuk menunjukkan batas aturannya.}
+\caption[Contoh kunci pembanding]{Contoh kunci pembanding dari data mentah.}
 \label{tab:kunci}
 \begin{singlespace}
 \gayatabel\small\setlength{\tabcolsep}{4pt}
@@ -490,10 +494,6 @@ Setelah dibersihkan, teks yang kembar dicari dengan bantuan kunci pembanding, ya
 \end{tabular}
 \end{singlespace}
 \end{table}
-
-Cara ini punya kekurangan, seperti terlihat pada baris terakhir Tabel~\ref{tab:kunci}. ``I don't get it.'' dan ``i dont get it'' dianggap berbeda karena tanda petik diganti spasi, sehingga kuncinya berbeda. Salah ketik dan kalimat yang maknanya sama tetapi katanya berbeda juga tidak terdeteksi sebagai kembar.
-
-Jumlah baris yang dibuang pada setiap tahap ada di Tabel~\ref{tab:baris-dibuang}. Pasangan kembar yang labelnya berbeda dibuang semua karena label yang benar tidak diketahui, sedangkan pasangan kembar yang labelnya sama disisakan satu.
 
 \begin{table}[!htb]
 \centering
