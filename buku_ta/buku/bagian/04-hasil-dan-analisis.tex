@@ -68,7 +68,7 @@ Pada Skenario 4, biaya komputasi dilaporkan bersama performanya dan tidak diuji 
 
 Run yang dijalankan ditunjukkan pada Tabel~\ref{tab:jumlah-run}, dan hasil utama berasal dari 120 run, yaitu 72 run fase 1 dengan learning rate terpilih dan 48 run fase 2. Dua kelompok terakhir dilatih setelah skor data uji dilihat, sehingga keduanya hanya dipakai sebagai pembanding dan tidak mengubah hasil utama. Pembanding pertama dibahas pada Subbab~\ref{sec:pilih-lr} dan yang kedua pada Subbab~\ref{sec:keandalan}, sedangkan skor keduanya ada pada Lampiran C.
 
-Sebelum fase 1, dijalankan juga 25 run percobaan kecil dengan 20.000 data latih dan satu epoch untuk memeriksa kode dan memperkirakan lama training. Run ini tidak termasuk dalam Tabel~\ref{tab:jumlah-run} dan skornya tidak dipakai.
+Sebelum fase 1, dijalankan juga 25 run percobaan kecil, yaitu satu run untuk setiap 24 konfigurasi dan satu run pemanasan, dengan 20.000 data latih dan satu epoch untuk memeriksa kode dan memperkirakan lama training. Run ini tidak termasuk dalam Tabel~\ref{tab:jumlah-run} dan skornya tidak dipakai. Kode training juga otomatis menyimpan prediksi untuk 1.000 baris data uji dari setiap run ini, tetapi skornya tidak dihitung dan berkas prediksinya tidak pernah dibuka.
 
 \begin{table}[!htb]
 \centering

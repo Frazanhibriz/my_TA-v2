@@ -323,7 +323,7 @@ Setiap pertanyaan yang muncul saat kamu membaca buku dicatat di sini, lalu dicek
 \hline
 \textbf{No} & \textbf{Pertanyaanmu} & \textbf{Status} & \textbf{Di mana} \\
 \hline\endhead
-1 & Pembagian data sering dikira k-fold. Perlu ilustrasi? & sudah ada & Q-US-6, slide 75 (kini dengan Gambar 3.9) \\ \hline
+1 & Pembagian data sering dikira k-fold. Perlu ilustrasi? & sudah ada & Q-US-6, slide 80 (kini dengan Gambar 3.9) \\ \hline
 2 & Apakah pembagian data benar-benar tidak bocor? Mana buktinya? & sudah ada, diperbarui & Q-KBC-1 sampai 3, slide 43 (kini dengan Tabel 3.14, hasil nol), 44, 45, 47 \\ \hline
 3 & P95 dan P99 maksudnya apa? & baru di daftar; slide diperbarui & Q-BACA-1, slide 39 \\ \hline
 4 & Kunci pembanding itu apa? & sudah ada di bagian C (3.3.1-5), slide baru & Q-BACA-2, slide 35 \\ \hline
@@ -331,6 +331,13 @@ Setiap pertanyaan yang muncul saat kamu membaca buku dicatat di sini, lalu dicek
 6 & Buktinya apa kalau pasangannya dari Khodak dkk.? & baru (lanjutan no.~5) & Q-BACA-3, slide 34 \\ \hline
 7 & Bedanya tidak ada ID dengan kunci pembanding apa? & baru (lanjutan no.~4) & Q-BACA-2, slide 35 (catatan pembicara) \\ \hline
 8 & Teks yang berganti peran itu bukannya leakage? Bisa ditoleransi? Mana buktinya? & slide sudah ada, jawabannya dipertegas & Q-BACA-4, slide 47 \\ \hline
+9 & Level 6 itu 6 layer dibekukan atau 6 layer dilatih? (simulasi penguji) & baru; RM1 di Bab 1 diperjelas & Q-BACA-5, slide 59 \\ \hline
+10 & Layer yang dibekukan, kenapa dropout-nya tetap aktif? (simulasi penguji) & baru & Q-BACA-6, slide 63 \\ \hline
+11 & Late fusion DistilBERT level 0 unggul karena learning rate-nya beda? (simulasi penguji) & baru & Q-BACA-7, slide 67 \\ \hline
+12 & Sebenarnya berapa total run? Run pilot melihat data uji? (simulasi penguji) & baru; kalimat pilot di Subbab 4.1 diperjelas & Q-BACA-8, slide 69 \\ \hline
+13 & Kenapa uji utamanya 51? Dari mana 18, 16, 8, 9? (simulasi penguji) & baru & Q-BACA-9, slide 77 \\ \hline
+14 & Uji arah sebaliknya ditambahkan setelah hasil turun, bukankah menyesuaikan uji? (simulasi penguji) & baru & Q-BACA-10, slide 83 \\ \hline
+15 & Arah level semua dan level 6 bisa berbalik, jadi kesimpulan RM1 apa? (simulasi penguji) & baru & Q-BACA-11, slide 91 \\ \hline
 \end{longtable}
 
 \begin{kotak}{oranye}{Q-BACA-1. ``Apa arti P95 dan P99 pada Tabel 3.18?''\quad\normalfont\small [Sedang]}
@@ -353,6 +360,41 @@ Setiap pertanyaan yang muncul saat kamu membaca buku dicatat di sini, lalu dicek
 \par\smallskip{\bfseries Bukti bisa ditoleransi.}\ Jika 3.840 baris itu dikeluarkan, macro-F1 24 konfigurasi justru naik 0,08 sampai 0,18 poin, arah ke-51 perbandingan sama, dan urutan 24 konfigurasi hampir sama (Spearman 0,999) (Tabel 3.16, \texttt{rancangan\_pengujian.ipynb} sel 36, \texttt{uji\_tanpa\_baris\_dipertanyakan.csv}). Karena skor naik, model justru lebih sering salah di baris itu, bukan terbantu.
 \par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Kenapa tidak dicegah?'' $\rightarrow$ Mencegahnya berarti menggabungkan juga teks lintas peran ke satu kelompok, dan itu tidak dicoba. ``Pengaruh saat training?'' $\rightarrow$ Tidak diuji, karena pemeriksaan hanya di sisi data uji tanpa training ulang. ``Data validasi?'' $\rightarrow$ Hitungan cepat menunjukkan angka yang mirip (3,99\%), tetapi belum ada di notebook dan tidak ada di buku.
 \par\smallskip{\bfseries Jangan bilang.}\ ``Tidak ada kebocoran sama sekali.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-BACA-5. ``Level 6 itu artinya 6 layer dibekukan atau 6 layer dilatih?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Level adalah jumlah layer teratas yang tetap dilatih. Embedding dan layer di bawahnya dibekukan, sedangkan head selalu dilatih. RoBERTa level 6 membekukan embedding dan 6 layer bawah, sedangkan DistilBERT level 6 hanya membekukan embedding karena DistilBERT hanya punya 6 layer (Subbab 3.4.3, Gambar 3.12, Tabel 4.1).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Di rumusan masalah tertulis jumlah layer yang dibekukan?'' $\rightarrow$ Kalimat rumusan masalah 1 sudah diperjelas bahwa level menyatakan jumlah layer teratas yang tetap dilatih.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Level 6 berarti 6 layer dibekukan.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-BACA-6. ``Layer yang dibekukan, kenapa dropout di dalamnya tetap aktif?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Membekukan hanya menghentikan perubahan bobot: \texttt{freeze\_lower\_layers} di \texttt{src/training.py} hanya mengubah \texttt{requires\_grad} menjadi \texttt{False}. Saat training seluruh model memakai \texttt{model.train()}, jadi dropout aktif di semua layer, sedangkan saat evaluasi \texttt{model.eval()} mematikan dropout di semua layer, sehingga prediksi akhir tidak terpengaruh.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Kenapa tidak dimatikan?'' $\rightarrow$ Ini perilaku bawaan membekukan dengan \texttt{requires\_grad}, dan versi dengan dropout dimatikan di layer beku tidak diuji.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Layer beku sama sekali tidak berubah selama training.''
+\end{kotak}
+\begin{kotak}{merah}{Q-BACA-7. ``Learning rate DistilBERT late fusion level 0 berbeda sendiri. Bukankah keunggulannya karena learning rate?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Bukan. Saat early dan late fusion memakai learning rate yang sama, late fusion tetap lebih tinggi 3,46 ($2\times10^{-5}$), 3,46 ($3\times10^{-5}$), 3,48 ($10^{-4}$), dan 3,12 poin ($10^{-3}$), dibandingkan 3,47 poin dengan learning rate terpilih (Tabel 4.16). Learning rate dipilih dari data validasi dengan aturan yang sama untuk semua konfigurasi.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Seed-nya?'' $\rightarrow$ Kolom per learning rate memakai seed 42--44, karena hanya seed itu yang dilatih dengan kedua kandidat learning rate.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Learning rate tidak berpengaruh sama sekali.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-BACA-8. ``Sebenarnya berapa total run? Apakah run pilot melihat data uji?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Hasil utama berasal dari 120 run (24 konfigurasi $\times$ 5 seed dengan learning rate terpilih). Seluruh training ada 250 run, yaitu 192 run utama (144 fase 1 dan 48 fase 2) dan 58 run pembanding, selama 182,7 jam (Tabel 4.3). Sebelumnya ada 25 run pilot, yaitu satu untuk setiap 24 konfigurasi dan satu run pemanasan, dengan 20.000 data latih dan satu epoch, dan skornya tidak dipakai.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Pilot melihat data uji?'' $\rightarrow$ Kode training otomatis menyimpan prediksi 1.000 baris data uji, tetapi \texttt{runs.csv} tidak memuat skor uji dan tidak ada kode yang membuka 25 berkas itu (\texttt{hasil\_bab4.ipynb} sel 24, \texttt{bab4\_pilot\_prediksi\_uji.csv}).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Pilot sama sekali tidak menyentuh data uji.''
+\end{kotak}
+\begin{kotak}{merah}{Q-BACA-9. ``Kenapa uji utamanya 51? Dari mana angka 18, 16, 8, dan 9?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Setiap perbandingan hanya mengubah satu faktor. Skenario 1: 2 model $\times$ 3 input $\times$ 3 perbandingan level (semua dengan 6, 3, 0) = 18. Skenario 2: 2 model $\times$ 2 fusion $\times$ 4 level = 16. Skenario 3: 2 model $\times$ 4 level = 8. Skenario 4: 3 input $\times$ 3 level (6, 3, 0) = 9. Jumlahnya 51 (Subbab 4.1, Tabel 4.2, 4.21).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Level semua di Skenario 4?'' $\rightarrow$ Tidak masuk 51 karena jumlah parameter yang dilatih berbeda, dan diuji sebagai 3 uji tambahan. Di luar 51 juga ada 6 uji Friedman dan 7 uji tambahan yang dilaporkan terpisah.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Semua uji dikoreksi bersama dalam satu kelompok.''
+\end{kotak}
+\begin{kotak}{merah}{Q-BACA-10. ``Uji arah sebaliknya ditambahkan setelah hasilnya turun. Bukankah itu menyesuaikan uji dengan hasil?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Benar bahwa uji itu ditambahkan setelah skor uji dilihat, dan itu ditulis terbuka. Keputusan uji utamanya tidak diubah: early fusion level 0 tetap ``tidak dapat disimpulkan'' di Tabel 4.21. Tujuh uji tambahan (4 uji arah sebaliknya di level 0 dan 3 uji RoBERTa dengan DistilBERT di level semua) diberi koreksi Holm tersendiri, dilaporkan terpisah, dan ditandai bintang (Subbab 3.5.4, 4.3.5).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Jadi hasil level 0 tidak sah?'' $\rightarrow$ Angkanya tetap sama, yang berbeda hanya statusnya, yaitu berasal dari uji yang tidak direncanakan.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Uji itu memang sudah direncanakan.''
+\end{kotak}
+\begin{kotak}{merah}{Q-BACA-11. ``Arah level semua dan level 6 bisa berbalik saat learning rate diganti. Jadi kesimpulan rumusan masalah 1 apa?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Selisih level semua dengan level 6 kecil, di bawah 0,5 poin, sehingga level 6 bisa dipilih karena lebih murah. Pada Tabel 4.22, 13 dari 18 perbandingan Skenario 1 arahnya sama di semua learning rate, dan 5 yang berubah semuanya level semua dengan level 6 yang diputuskan setara. Level 3 dan 0 arahnya stabil, yaitu lebih rendah daripada level semua.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``RoBERTa comment saja dan late fusion dinyatakan lebih baik?'' $\rightarrow$ Ya, selisihnya 0,13 dan 0,16 poin, tetapi arahnya bisa berbalik jika learning rate diganti, jadi dibaca sebagai selisih kecil.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Level semua selalu lebih baik daripada level 6.''
 \end{kotak}
 
 \clearpage\addcontentsline{toc}{section}{B. Sepuluh pertanyaan latihan}{\Large\bfseries\color{biru}B.\quad Sepuluh pertanyaan latihan (tanpa jawaban)\par}\medskip
