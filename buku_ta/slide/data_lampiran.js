@@ -44,14 +44,14 @@ const TOPIK = [
   // 12. Hasil
   "Rekomendasi konfigurasi", "Kesimpulan level semua dan level 6", "Makna praktis selisih kecil",
   "Hasil yang berbeda dari dugaan", "Comment yang paling terbantu parent", "DistilBERT dan RoBERTa di level 0",
-  "Analisis setelah data uji dilihat", "Grafik pengaruh pembekuan layer", "Grafik pengaruh parent comment",
+  "Analisis pendukung", "Grafik pengaruh pembekuan layer", "Grafik pengaruh parent comment",
   "Grafik early dan late fusion", "Grafik RoBERTa dan DistilBERT",
   // 13. Biaya
   "Pengukuran latensi", "Biaya late fusion", "Pengukuran memori GPU", "Grafik biaya komputasi",
   "Latensi late fusion saat layer dibekukan",
   // 14. Keterbatasan
-  "Keterbatasan utama", "Kelemahan rancangan dan training ulang", "Pengulangan hasil",
-  "Pembagian data dengan seed lain", "Akses kode dan data", "Rencana yang tidak dilaporkan",
+  "Keterbatasan utama", "Pemeriksaan dampak tanpa training ulang", "Pengulangan hasil",
+  "Pembagian data dengan seed lain", "Akses kode dan data", "Perubahan dari rencana analisis",
   // 15. Pembanding lain
   "Large language model", "LoRA dan BitFit", "Data bahasa Indonesia", "Baseline TF-IDF",
   // 16. Implikasi
@@ -59,13 +59,13 @@ const TOPIK = [
   // 17. Proses
   "Kesulitan dan perbaikan", "Lama training dan perangkat",
   // 18. Validitas
-  "Kontribusi penelitian", "Batas klaim \"pengaruh\"", "Klaim yang paling lemah", "Keadilan Skenario 4",
-  "Learning rate dan penurunan level 0", "Epoch dan perbandingan model", "Pembekuan tanpa pembanding LoRA dan BitFit",
-  "Rumusan masalah 2 tanpa model parent saja", "Keandalan pemeriksaan akun yang sama",
-  "Teks berganti peran dan training ulang", "Label keliru dan selisih kecil", "Relevansi data seimbang",
-  "Daya uji lima seed", "Ketergantungan pada batas 0,5 poin", "Pemilihan keluarga uji Holm",
-  "Uji tambahan dan HARKing", "Eksperimen awal dan pilihan analisis", "Bukti rencana tidak diubah",
-  "Kekuatan klaim biaya", "Manfaat pembekuan tanpa penurunan latensi",
+  "Kontribusi penelitian", "Pengendalian faktor pembanding", "Kekuatan setiap kesimpulan", "Dasar perbandingan Skenario 4",
+  "Learning rate dan penurunan level 0", "Epoch dan perbandingan model", "Posisi pembekuan terhadap LoRA dan BitFit",
+  "Cakupan jawaban rumusan masalah 2", "Pemeriksaan akun yang sama",
+  "Dampak teks berganti peran", "Label keliru dan perbandingan berpasangan", "Relevansi data seimbang",
+  "Kecukupan lima seed", "Hasil pada batas setara lain", "Pemilihan keluarga uji Holm",
+  "Uji tambahan setelah data uji dibuka", "Eksperimen awal dan rancangan penelitian", "Riwayat penyimpanan rencana analisis",
+  "Cakupan pengukuran biaya", "Manfaat pembekuan tanpa penurunan latensi",
 ];
 const KATEGORI_LAMPIRAN = { 14: "Pembanding lain", 16: "Proses penelitian", 17: "Validitas rancangan dan kesimpulan" };
 // POIN_GANTI: poin yang bernada membalas pertanyaan diganti kalimat pernyataan dengan arti yang sama (hanya di file kirim).
