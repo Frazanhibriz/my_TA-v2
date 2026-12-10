@@ -1,0 +1,326 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[bahasa]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{xcolor,array,longtable,enumitem,url,needspace,textcomp,amssymb}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,bookmarks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=3em
+\definecolor{biru}{HTML}{1F4E79}\definecolor{merah}{HTML}{A61C1C}\definecolor{oranye}{HTML}{B45F06}\definecolor{abu}{HTML}{6B6B6B}\definecolor{hijau}{HTML}{2E6B30}
+% kotak per slide: #1 nomor dan judul, #2 durasi
+\newtcolorbox{slide}[2]{enhanced,breakable,colback=white,colframe=biru,colbacktitle=biru,fonttitle=\bfseries,title={#1\hfill\normalfont\small #2},boxrule=0.6pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=8pt,after skip=8pt}
+\newcommand{\layar}[1]{{\small\color{abu}\textbf{Di layar:} #1}\par}
+\newcommand{\aksi}[1]{{\color{oranye}\textbf{[#1]}}}
+\newcommand{\jeda}{{\color{abu}\,/\!/\,}}
+\newcommand{\tekan}[1]{\textbf{#1}}
+\newcommand{\transisi}[1]{\par\smallskip{\color{hijau}\textbf{Pindah slide:} \textit{#1}}\par}
+\newcommand{\singkat}[1]{\par{\small\color{merah}\textbf{Kalau mulai telat:} #1}\par}
+
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{biru} Naskah Presentasi Prasidang\par}\medskip
+Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputasi RoBERTa dan DistilBERT untuk Deteksi Sarkasme\par\medskip
+{\small Pasangan dari \texttt{slide\_prasidang.pptx} (slide 1--11) \quad·\quad 11 Desember 2026}\end{center}
+
+\section*{Cara memakai naskah ini}
+\begin{itemize}
+\item \tekan{Jangan dihafal kata per kata.} Baca keras-keras dua sampai tiga kali sambil menekan tombol slide, lalu latihan lagi hanya dengan melihat bagian yang \tekan{tebal}. Yang tebal adalah angka dan kalimat kunci yang harus keluar persis.
+\item \aksi{Tanda oranye} adalah aksi: menunjuk sesuatu di layar atau pindah slide. Tanda \jeda\ berarti berhenti sebentar, kira-kira satu tarikan napas, supaya penguji sempat membaca layar.
+\item Kalimat \textcolor{hijau}{\textbf{hijau}} di akhir setiap kotak adalah jembatan ke slide berikutnya, jadi ucapkan sambil menekan tombol.
+\item Kalimat \textcolor{merah}{\textbf{merah}} adalah bagian yang boleh dilewati kalau waktumu mulai telat dari patokan, atau penguji meminta presentasi dipersingkat.
+\item Semua angka di sini sama dengan angka di slide dan catatan pembicara, yang sumbernya dari buku TA (subbab disebut di pojok kanan bawah setiap slide). Jangan menambah angka di luar naskah saat presentasi.
+\end{itemize}
+
+\section*{Pembagian waktu}
+Batas presentasi \tekan{10 menit}. Naskah ini sekitar \tekan{9 menit 40 detik}, jadi ada cadangan sekitar 20 detik.
+
+\begin{center}
+\begin{tabular}{|c|p{6.4cm}|c|c|}
+\hline
+\textbf{Slide} & \textbf{Isi} & \textbf{Durasi} & \textbf{Sampai menit} \\ \hline
+1 & Judul dan perkenalan & 0:20 & 0:20 \\ \hline
+2 & Latar belakang & 1:00 & 1:20 \\ \hline
+3 & Rumusan masalah dan batasan & 0:45 & 2:05 \\ \hline
+4 & Data SARC & 0:50 & 2:55 \\ \hline
+5 & Rancangan percobaan & 1:20 & 4:15 \\ \hline
+6 & Hasil umum (grafik skor) & 0:45 & 5:00 \\ \hline
+7 & Rumusan 1 dan 2 & 1:30 & 6:30 \\ \hline
+8 & Rumusan 3 dan 4 & 1:20 & 7:50 \\ \hline
+9 & Keandalan dan keterbatasan & 0:50 & 8:40 \\ \hline
+10 & Kesimpulan dan saran & 0:50 & 9:30 \\ \hline
+11 & Terima kasih & 0:10 & 9:40 \\ \hline
+\end{tabular}
+\end{center}
+Patokan waktu saat presentasi: \tekan{menit ke-3} seharusnya sudah masuk slide 5, \tekan{menit ke-5} sudah masuk slide 7, dan \tekan{menit ke-8} sudah masuk slide 9. Kalau terlambat lebih dari 20 detik, mulai pakai bagian merah. Angka yang tidak diucapkan tetap terlihat di slide, dan bisa dijelaskan saat tanya jawab.
+
+\clearpage
+\section*{Naskah per slide}
+
+\begin{slide}{Slide 1 · Judul}{±20 detik}
+\layar{judul, nama, NIM, pembimbing.}
+Selamat pagi, Bapak dan Ibu penguji. \jeda\ Saya Falah Razan Hibrizi, NIM 103012300245, dengan pembimbing Bapak Agung Toto Wibowo. Judul tugas akhir saya adalah \tekan{Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputasi RoBERTa dan DistilBERT untuk Deteksi Sarkasme}.
+\transisi{``Saya mulai dari latar belakangnya.''}
+\end{slide}
+
+\begin{slide}{Slide 2 · Latar Belakang}{±1 menit}
+\layar{tiga kartu (sarkasme mengecoh, butuh konteks, biayanya besar), celah penelitian, kotak ``Penelitian ini''.}
+\aksi{tunjuk kartu 1} Sarkasme adalah ucapan yang maksudnya berlawanan dengan arti harfiahnya, misalnya kalimat yang terdengar senang padahal penulisnya kesal karena macet. Akibatnya \tekan{analisis sentimen bisa salah membaca maksudnya}. \jeda
+
+\aksi{tunjuk kartu 2} Untuk mengenalinya, model sering butuh konteks, dan di Reddit konteksnya adalah komentar yang dibalas, yaitu \tekan{parent comment}. \aksi{tunjuk kartu 3} Tetapi konteks dan fine-tuning penuh sama-sama menambah biaya. \jeda
+
+\aksi{tunjuk celah penelitian} Dubey dkk.\ membandingkan RoBERTa dan DistilBERT pada \tekan{7.370 data} tanpa pembekuan layer, sedangkan Kumar dan Anand membandingkan cara menggabungkan konteks pada \tekan{4.400 data} tanpa uji statistik. Dari penelitian yang saya tinjau, \tekan{belum ada yang menguji pembekuan layer} untuk deteksi sarkasme.
+
+\aksi{tunjuk kotak biru} Jadi penelitian ini \tekan{tidak mengusulkan model baru}, tetapi membandingkan ketiga pilihan itu sekaligus pada 1.000.864 pasangan data, dengan lima seed dan uji statistik.
+\singkat{celah cukup satu kalimat: ``penelitian sebelumnya memakai data kecil dan belum menguji pembekuan layer.''}
+\transisi{``Dari situ, ada empat rumusan masalah.''}
+\end{slide}
+
+\begin{slide}{Slide 3 · Rumusan Masalah dan Batasan}{±45 detik}
+\layar{empat kartu bernomor, keterangan lebih baik/setara/belum bisa disimpulkan, empat batasan dengan ikon.}
+\aksi{tunjuk kartu 1} Pertama, pengaruh pembekuan layer, dengan level semua, 6, 3, dan 0 yang menyatakan \tekan{jumlah layer teratas yang tetap dilatih}. \aksi{kartu 2} Kedua, pengaruh menambahkan parent comment. \aksi{kartu 3} Ketiga, perbandingan early fusion dan late fusion. \aksi{kartu 4} Keempat, perbandingan RoBERTa dan DistilBERT pada jumlah parameter yang dilatih sama. Semuanya dilihat dari macro-F1 dan biaya komputasi. \jeda
+
+\aksi{tunjuk baris keterangan} Setiap perbandingan diputuskan dengan uji statistik menjadi \tekan{lebih baik}, \tekan{setara} jika selisihnya di bawah 0,5 poin, atau \tekan{tidak dapat disimpulkan}. \aksi{tunjuk ikon batasan} Batasan penelitiannya ada di bagian bawah ini.
+\singkat{lewati kalimat ``Semuanya dilihat dari macro-F1 dan biaya komputasi.''}
+\transisi{``Sekarang datanya.''}
+\end{slide}
+
+\begin{slide}{Slide 4 · Data SARC}{±50 detik}
+\layar{contoh pasangan, alur 1.010.826 $\rightarrow$ 1.000.864, pembagian 800.788 / 100.103 / 99.973.}
+\aksi{tunjuk contoh pasangan} Datanya adalah SARC dari Kaggle, yaitu pasangan comment dan parent comment dari Reddit, seperti contoh ini yang berlabel sarkas. Labelnya \tekan{dibuat penulisnya sendiri lewat tanda ``/s''}, jadi sebagian kecil bisa keliru. \jeda
+
+\aksi{tunjuk angka} Dari \tekan{1.010.826} pasangan mentah, setelah dibersihkan tersisa \tekan{1.000.864}. \aksi{tunjuk tiga kotak pembagian} Data dibagi 80, 10, 10 \tekan{per kelompok teks}, supaya teks yang sama tidak ada di data latih sekaligus data uji. Pembagian ini dilakukan \tekan{satu kali, bukan k-fold}. Data validasi dipakai untuk memilih learning rate dan epoch, sedangkan \tekan{data uji hanya dinilai sekali di akhir}.
+\singkat{lewati kalimat tentang data validasi.}
+\transisi{``Dengan data itu, percobaannya saya rancang seperti ini.''}
+\end{slide}
+
+\begin{slide}{Slide 5 · Rancangan Percobaan}{±1 menit 20 detik}
+\layar{2 model $\times$ 3 input $\times$ 4 level, diagram early dan late fusion, kartu training dan cara memutuskan.}
+\aksi{tunjuk baris atas} Ada 2 model, 3 strategi input, dan 4 level pembekuan, sehingga ada \tekan{24 konfigurasi}, masing-masing dilatih dengan \tekan{lima seed}. Pada DistilBERT yang hanya punya 6 layer, level 6 berarti \tekan{hanya embedding yang dibekukan}. \jeda
+
+\aksi{tunjuk diagram early} Early fusion menggabungkan parent comment dan comment menjadi satu input. \aksi{tunjuk diagram late} Late fusion membaca keduanya terpisah lalu menggabungkan hasilnya, sehingga head-nya lebih besar, \tekan{2,36 juta parameter dibanding 0,59 juta}, dan ini saya catat sebagai keterbatasan. \jeda
+
+\aksi{tunjuk kartu training} Learning rate dipilih di data validasi, dan \tekan{120 run} dipakai untuk hasil akhir. \aksi{tunjuk kartu keputusan} Ada \tekan{51 perbandingan}. A lebih baik jika t-test setelah koreksi Holm signifikan dan rentang bootstrap tidak memuat nol, sedangkan A setara dengan B jika TOST dengan batas 0,5 poin signifikan. Batas 0,5 poin itu saya tentukan \tekan{sebelum data uji dibuka}.
+\singkat{lewati kalimat DistilBERT level 6 dan cara kerja late fusion; cukup ``late fusion head-nya lebih besar''.}
+\transisi{``Hasilnya secara umum terlihat di grafik ini.''}
+\end{slide}
+
+\begin{slide}{Slide 6 · Hasil Umum}{±45 detik}
+\layar{grafik skor uji 24 konfigurasi (atas RoBERTa, bawah DistilBERT), tiga keterangan angka di kanan.}
+\aksi{tunjuk grafik} Ini rata-rata macro-F1 data uji dari lima seed, bagian atas RoBERTa dan bagian bawah DistilBERT. \aksi{tunjuk batang tertinggi} Skor tertinggi \tekan{79,38} pada RoBERTa early fusion level semua, dan level semua, 6, dan 3 berdekatan, \tekan{76,01 sampai 79,38}. \aksi{tunjuk batang abu-abu} Yang jelas turun adalah level 0, hanya \tekan{64,73 sampai 68,35}. \jeda Karena beda antarseed sangat kecil, \tekan{selisih kecil pun tetap diuji}.
+\singkat{lewati kalimat terakhir.}
+\transisi{``Hasil uji per rumusan masalah ada di dua slide berikutnya.''}
+\end{slide}
+
+\begin{slide}{Slide 7 · Rumusan 1 dan 2}{±1 menit 30 detik}
+\layar{panel kiri rumusan 1 ($\le$ 0,16 poin; 35,0--40,1\%), panel kanan rumusan 2 (+0,70--1,40; +2,8--4,3\%).}
+\aksi{tunjuk panel kiri} Rumusan pertama, pembekuan layer. \tekan{Level 6 setara dengan level semua}, selisihnya paling besar 0,16 poin, sedangkan training RoBERTa menjadi \tekan{35,0 sampai 40,1\% lebih cepat}. Pada dua perbandingan RoBERTa, level semua juga dinyatakan lebih baik, tetapi selisihnya hanya 0,13 dan 0,16 poin. Pada DistilBERT hematnya kecil, karena level 6 hanya membekukan embedding. Membekukan lebih banyak menurunkan skor: level 3 turun 0,25 sampai 0,64 poin, dan \tekan{level 0 turun 8 sampai 14 poin}. \jeda
+
+\aksi{tunjuk panel kanan} Rumusan kedua, parent comment. Di level semua, 6, dan 3, parent comment menaikkan skor \tekan{0,70 sampai 1,40 poin}, tetapi di level 0 early fusion justru turun. Early fusion hanya menambah 2,8 sampai 4,3\% waktu training, sedangkan late fusion \tekan{67 sampai 101\%}, dan kenaikannya tercampur dengan head yang lebih besar.
+\singkat{lewati kalimat DistilBERT dan angka level 3.}
+\transisi{``Berikutnya rumusan ketiga dan keempat.''}
+\end{slide}
+
+\begin{slide}{Slide 8 · Rumusan 3 dan 4}{±1 menit 20 detik}
+\layar{panel kiri rumusan 3 (+0,28--0,52; 1,63--1,94$\times$), panel kanan rumusan 4 (+1,43--2,07; 8,08 vs 16,15 ms).}
+\aksi{tunjuk panel kiri} Rumusan ketiga, hasilnya \tekan{bergantung pada model dan level}. Pada RoBERTa level semua, 6, dan 3, early fusion lebih baik \tekan{0,28 sampai 0,52 poin}. Pada DistilBERT bedanya paling besar 0,32 poin, dan di level 0 late fusion lebih baik pada kedua model. Dari sisi biaya, \tekan{early fusion selalu lebih murah}, karena late fusion butuh waktu training 1,63 sampai 1,94 kali. \jeda
+
+\aksi{tunjuk panel kanan} Rumusan keempat, RoBERTa lebih baik \tekan{1,43 sampai 2,07 poin} di level 6 dan 3. Tetapi skor DistilBERT sudah \tekan{97,39 sampai 98,18\%} skor RoBERTa, dengan latensi sekitar setengahnya, \tekan{8,08 ms dibanding 16,15 ms}. Selisih ini tidak hanya karena jumlah layer, karena data pralatih, tokenizer, dan head-nya juga berbeda.
+\singkat{lewati kalimat DistilBERT di rumusan ketiga dan kalimat terakhir.}
+\transisi{``Sebelum menyimpulkan, saya periksa dulu seberapa kuat hasil ini.''}
+\end{slide}
+
+\begin{slide}{Slide 9 · Keandalan dan Keterbatasan}{±50 detik}
+\layar{kiri empat pemeriksaan ulang, kanan enam keterbatasan.}
+\aksi{tunjuk kolom kiri} Hasil ini saya periksa ulang. Saat learning rate diganti atau data yang meragukan dikeluarkan, arah perbandingan yang tidak setara tetap sama, dan saat sisa penanda ``/s'' dikeluarkan, \tekan{63 dari 64 keputusan tetap sama}. \jeda
+
+\aksi{tunjuk kolom kanan} Keterbatasannya, label otomatis bisa keliru, \tekan{92,73\%} comment uji berasal dari akun yang juga ada di data latih, sisa penanda ``/s'' baru ditemukan setelah training, training hanya 3 epoch di satu GPU, dan head late fusion lebih besar. Terakhir, \tekan{setara berarti selisihnya di bawah 0,5 poin, bukan sama persis}.
+\singkat{keterbatasan cukup ditunjuk: ``keterbatasannya saya tulis di sini dan di Bab 5.''}
+\transisi{``Dari semua itu, kesimpulannya sebagai berikut.''}
+\end{slide}
+
+\begin{slide}{Slide 10 · Kesimpulan dan Saran}{±50 detik}
+\layar{tiga kartu rekomendasi (skor tertinggi, paling cepat dipakai, biaya training minim), kartu saran.}
+Kesimpulannya, \tekan{pilihan konfigurasi bergantung pada kebutuhan}. \jeda \aksi{kartu 1} Untuk skor tertinggi, RoBERTa early fusion level 6 memberi \tekan{79,35 dengan waktu training 40,0\% lebih singkat}, karena setara dengan level semua. \aksi{kartu 2} Untuk latensi, DistilBERT early fusion memberi \tekan{77,32 dengan latensi 8,08 ms}. \aksi{kartu 3} Level 0 hanya layak jika biaya training menjadi batasan utama, karena skornya \tekan{turun 8 sampai 14 poin}. \jeda
+
+\aksi{tunjuk kartu saran} Untuk penelitian lanjut, saya menyarankan terutama menyamakan ukuran head early dan late fusion, membagi data per akun, dan melatih lebih lama.
+\singkat{saran cukup ditunjuk: ``saran penelitian lanjut ada di sebelah kanan.''}
+\transisi{\aksi{pindah ke slide 11}}
+\end{slide}
+
+\begin{slide}{Slide 11 · Terima Kasih}{±10 detik}
+Demikian presentasi saya. Terima kasih, Bapak dan Ibu. \tekan{Saya siap menerima masukan dan pertanyaan.}
+\end{slide}
+
+\section*{Angka yang wajib keluar tanpa melihat}
+Kalau angka lain lupa, tunjuk saja slidenya. Angka di bawah ini yang paling sering dipakai untuk menjawab.
+
+\begin{center}
+\begin{tabular}{|p{6.2cm}|p{8.2cm}|}
+\hline
+\textbf{Angka} & \textbf{Artinya} \\ \hline
+1.010.826 $\rightarrow$ 1.000.864 & pasangan data mentah $\rightarrow$ setelah dibersihkan \\ \hline
+800.788 / 100.103 / 99.973 & latih / validasi / uji, dibagi satu kali per kelompok teks \\ \hline
+24 konfigurasi $\times$ 5 seed = 120 run & yang dipakai untuk hasil akhir (dari 192 run utama) \\ \hline
+51 = 18 + 16 + 8 + 9 & jumlah perbandingan utama di empat skenario \\ \hline
+0,5 poin & batas setara, ditentukan sebelum data uji dibuka \\ \hline
+79,38 & skor tertinggi, RoBERTa early fusion level semua \\ \hline
+79,35, training 40,0\% lebih singkat & RoBERTa early fusion level 6, rekomendasi skor tertinggi \\ \hline
+77,32, latensi 8,08 ms & DistilBERT early fusion level semua, rekomendasi latensi \\ \hline
+35,0--40,1\% & hemat waktu training RoBERTa di level 6 \\ \hline
+8--14 poin & turunnya skor di level 0 (hanya head dilatih) \\ \hline
++0,70--1,40 poin & kenaikan karena parent comment di level semua, 6, 3 \\ \hline
++67--101\% & tambahan waktu training late fusion \\ \hline
+1,43--2,07 poin & keunggulan RoBERTa atas DistilBERT di level 6 dan 3 \\ \hline
+97,39--98,18\% & skor DistilBERT dibanding RoBERTa \\ \hline
+92,73\% & comment uji dari akun yang juga ada di data latih \\ \hline
+\end{tabular}
+\end{center}
+
+\section*{Saat sesi tanya jawab}
+\begin{enumerate}
+\item \tekan{Dengarkan sampai selesai}, lalu ulangi inti pertanyaannya dalam satu kalimat: ``Jadi Bapak menanyakan apakah \ldots, betul?'' Ini memberi waktu berpikir dan memastikan tidak salah tangkap.
+\item \tekan{Jawab dulu intinya dalam satu kalimat}, baru alasan dan buktinya. Kalau ada slide jawabannya, sebut ``izin saya tampilkan slide \ldots'' lalu lompat dengan mengetik nomor slide dan menekan Enter saat mode presentasi.
+\item Kalau sesuatu \tekan{tidak diuji}, katakan tidak diuji. Kalau belum tahu, katakan ``Itu belum saya periksa, Pak/Bu, dan bisa saya periksa setelah sidang.'' Jangan menebak angka.
+\item Kalau penguji menunjuk kelemahan yang memang ada, akui dulu, lalu sebut di mana kelemahan itu sudah ditulis di buku. Jangan membela diri.
+\item Selesai menjawab, tutup dengan ``Demikian, Pak/Bu.'' supaya penguji tahu jawabannya sudah selesai.
+\end{enumerate}
+
+\clearpage
+\section*{Peta slide jawaban (slide 12--120)}
+Nomor slide untuk lompat langsung saat ditanya. Isi lengkap dan jawaban tertulis ada di \texttt{daftar\_pertanyaan.pdf}.
+
+\begin{longtable}{|c|p{14.2cm}|}
+\hline
+\textbf{Slide} & \textbf{Pertanyaan} \\ \hline\endhead
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Latar belakang dan motivasi}} \\ \hline
+12 & Kenapa deteksi sarkasme penting, dan apa hubungannya dengan biaya komputasi? \\ \hline
+13 & Sudah banyak penelitian sarkasme dengan transformer. Apa yang belum diteliti? \\ \hline
+14 & SARC seimbang 50:50, padahal di Reddit sarkas hanya sekitar 0,25\%. Apa gunanya? \\ \hline
+15 & Apa manfaatnya untuk Indonesia, padahal datanya berbahasa Inggris? \\ \hline
+16 & Judulnya "pengaruh". Apakah ini penelitian sebab-akibat? \\ \hline
+17 & Apa hipotesis awal penelitian ini? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Kebaruan dan posisi}} \\ \hline
+18 & Dubey dkk. (2026) juga membandingkan RoBERTa dan DistilBERT beserta biayanya. Bedanya apa? \\ \hline
+19 & Kenapa skornya hanya sekitar 79, padahal paper lain di SARC sampai 95? \\ \hline
+20 & Paper Dubey dkk. (2026) sudah terbit dan bisa diverifikasi? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Teori dasar}} \\ \hline
+21 & Jelaskan transformer dan self-attention secara sederhana. \\ \hline
+22 & Apa beda BERT, RoBERTa, dan DistilBERT? \\ \hline
+23 & Apa itu knowledge distillation? \\ \hline
+24 & Apa beda tokenizer RoBERTa dan DistilBERT? \\ \hline
+25 & Apa bedanya fine-tuning dengan melatih model dari nol? \\ \hline
+26 & Token pertama yang dipakai head itu apa? \\ \hline
+27 & Kenapa membekukan layer menghemat memori training? \\ \hline
+28 & Apa beda latensi dan throughput? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Data dan pembersihan}} \\ \hline
+29 & Apa saja yang dibersihkan, dan kenapa huruf kapital dipertahankan? \\ \hline
+30 & Label berasal dari tanda "/s". Seberapa yakin labelnya benar? \\ \hline
+31 & Sisa penanda "/s" baru ditemukan setelah training. Kenapa tidak dibersihkan dari awal? \\ \hline
+32 & Kenapa hanya parent comment, bukan seluruh thread? \\ \hline
+33 & Kenapa memakai berkas Kaggle, bukan SARC asli dari pembuatnya? \\ \hline
+34 & Bagaimana menentukan comment itu membalas parent comment yang mana? Apa buktinya? \\ \hline
+35 & Apa itu kunci pembanding, dan kenapa diperlukan? \\ \hline
+36 & Kenapa label tidak diperiksa manual? \\ \hline
+37 & Kenapa penanda "\textbackslash{}s" tidak ikut dibersihkan? \\ \hline
+38 & Kenapa angka URL di notebook EDA (125) berbeda dengan buku (99)? \\ \hline
+39 & Kenapa batas input 256 token? Berapa yang terpotong? \\ \hline
+40 & Kenapa pembagian 80/10/10, dan kenapa dibagi per kelompok? \\ \hline
+41 & VADER dipakai untuk apa, kalau model tidak memakainya? \\ \hline
+42 & Nama akun Reddit ada di data. Bagaimana soal privasi? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Kebocoran data}} \\ \hline
+43 & Bagaimana menjamin parent comment yang sama tidak ada di data latih dan data uji? \\ \hline
+44 & Akun yang sama ada di data latih dan uji. Bukankah model bisa hafal gaya penulisnya? \\ \hline
+45 & Skor uji eksperimen awal pernah dilihat. Bukankah itu p-hacking? \\ \hline
+46 & Bagaimana membuktikan rencana analisis tidak diubah setelah melihat hasil uji? \\ \hline
+47 & Ada teks yang berganti peran (comment uji pernah menjadi parent di data latih). Bukankah itu kebocoran? \\ \hline
+48 & Kata pada aturan sederhana dipilih dari data yang memuat data uji. Bukankah itu bocor? \\ \hline
+49 & Kenapa percobaan skenario kecil (18 run) baru diungkap belakangan? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Model dan arsitektur}} \\ \hline
+50 & Head RoBERTa dan DistilBERT berbeda. Adilkah membandingkannya? \\ \hline
+51 & DistilBERT hasil distilasi BERT, bukan RoBERTa. Kenapa dibandingkan dengan RoBERTa? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Early fusion dan late fusion}} \\ \hline
+52 & Jelaskan beda early fusion dan late fusion di implementasimu. \\ \hline
+53 & Kenapa early fusion turun di level 0, sedangkan late fusion tidak? \\ \hline
+54 & Kenaikannya karena model memahami hubungan comment dan parent, atau karena isi parent sendiri? \\ \hline
+55 & Kenaikan late fusion karena parent comment, atau karena head-nya empat kali lebih besar? \\ \hline
+56 & Ada contoh nyata parent comment membantu? \\ \hline
+57 & Kenapa early fusion lebih baik pada RoBERTa, tetapi tidak pada DistilBERT? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Pembekuan layer}} \\ \hline
+58 & Kenapa yang dibekukan layer bawah, bukan layer atas? \\ \hline
+59 & Level 6 itu artinya 6 layer dibekukan atau 6 layer dilatih? \\ \hline
+60 & Apakah level 6 di RoBERTa dan DistilBERT berarti hal yang sama? \\ \hline
+61 & Kenapa level 0 turun 8--14 poin? Bukan karena learning rate-nya berbeda? \\ \hline
+62 & Kalau layer dibekukan, kenapa latensinya tidak turun? \\ \hline
+63 & Layer yang dibekukan, kenapa dropout di dalamnya tetap aktif? \\ \hline
+64 & Apa tujuan run pembanding level 0 (head dengan learning rate kecil)? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Pengaturan training}} \\ \hline
+65 & Kenapa hanya 3 epoch, padahal RoBERTa masih naik di epoch 3? \\ \hline
+66 & Learning rate tiap konfigurasi berbeda. Bukankah itu tidak adil? \\ \hline
+67 & Learning rate DistilBERT late fusion level 0 berbeda sendiri (10$^{-4}$). Late fusion lebih baik 3,47 poin. Bukankah itu karena learning rate? \\ \hline
+68 & Memilih learning rate dari seed 42--44, apakah tidak membuat skornya terlalu bagus? \\ \hline
+69 & Sebenarnya berapa total run, dan mana yang dipakai untuk hasil? \\ \hline
+70 & Kenapa model diambil dari epoch terbaik, bukan epoch terakhir? \\ \hline
+71 & Kenapa memakai AdamW dan jadwal learning rate yang naik lalu turun? \\ \hline
+72 & Kenapa batch 32, warmup 10\%, dan weight decay 0,01? \\ \hline
+73 & Apakah modelnya overfit? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Metrik}} \\ \hline
+74 & Kenapa macro-F1, bukan accuracy? \\ \hline
+75 & Precision dan recall-nya bagaimana? Model lebih sering salah ke arah mana? \\ \hline
+76 & Kenapa ambang prediksi 0,5 tidak dioptimasi? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Uji statistik}} \\ \hline
+77 & Kenapa uji utamanya 51? Dari mana angka 18, 16, 8, dan 9? \\ \hline
+78 & Lima seed itu sedikit. Kenapa percaya t-test dengan n = 5? \\ \hline
+79 & Apa itu TOST, dan kenapa batasnya 0,5 poin? \\ \hline
+80 & Kenapa tidak memakai k-fold? \\ \hline
+81 & "Setara" artinya sama persis? \\ \hline
+82 & Apa arti nilai p 0,03? \\ \hline
+83 & Parent comment diuji satu arah (menaikkan skor). Saat hasilnya turun, uji arah sebaliknya ditambahkan. Bukankah itu menyesuaikan uji dengan hasil? \\ \hline
+84 & Kenapa koreksi Holm per skenario, bukan untuk 51 uji sekaligus? \\ \hline
+85 & Effect size-nya apa? \\ \hline
+86 & Bootstrap menghitung variasi yang mana? \\ \hline
+87 & Pernah menghitung hasilnya dengan tiga seed saja? \\ \hline
+88 & Kenapa nilai p Wilcoxon paling kecil 0,031 dan 0,0625? \\ \hline
+89 & Uji Friedman dipakai untuk apa? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Hasil dan interpretasi}} \\ \hline
+90 & Jadi rekomendasimu konfigurasi apa? \\ \hline
+91 & Arah level semua dan level 6 bisa berbalik saat learning rate diganti. Jadi kesimpulan rumusan masalah 1 apa? \\ \hline
+92 & Selisih 0,13 poin disebut "lebih baik". Apakah bermakna secara praktis? \\ \hline
+93 & Hasil apa yang tidak sesuai dugaanmu? \\ \hline
+94 & Comment jenis apa yang paling terbantu oleh parent comment? \\ \hline
+95 & Kenapa DistilBERT bisa lebih baik daripada RoBERTa di level 0? \\ \hline
+96 & Analisis tambahan dibuat setelah melihat data uji. Bukankah itu mencari-cari pola? \\ \hline
+97 & Coba jelaskan grafik pengaruh pembekuan layer. \\ \hline
+98 & Coba jelaskan grafik pengaruh parent comment. \\ \hline
+99 & Coba jelaskan grafik early fusion dan late fusion. \\ \hline
+100 & Coba jelaskan grafik RoBERTa dan DistilBERT. \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Biaya komputasi}} \\ \hline
+101 & Bagaimana latensi diukur? Hanya sekali? \\ \hline
+102 & Late fusion menjalankan encoder dua kali. Kenapa biayanya tidak pas dua kali lipat? \\ \hline
+103 & Memori GPU diukur dengan apa? \\ \hline
+104 & Coba jelaskan grafik biaya komputasi. \\ \hline
+105 & Kenapa latensi late fusion malah naik saat layer dibekukan? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Keterbatasan dan reproduksi}} \\ \hline
+106 & Apa keterbatasan terbesar penelitianmu? \\ \hline
+107 & Kalau diulang, apakah hasilnya sama? Kenapa training tidak diulang? \\ \hline
+108 & Kalau data dibagi dengan seed lain, apakah hasilnya sama? \\ \hline
+109 & Kode dan data bisa diakses orang lain? \\ \hline
+110 & Ada bagian rencana yang tidak dijalankan atau tidak dilaporkan? Kenapa? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Kenapa tidak memakai X?}} \\ \hline
+111 & Kenapa tidak memakai LLM seperti GPT? \\ \hline
+112 & Kenapa tidak memakai LoRA atau BitFit? \\ \hline
+113 & Kenapa tidak memakai data bahasa Indonesia? \\ \hline
+114 & Kenapa tidak ada baseline sederhana seperti TF-IDF + SVM? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Implikasi praktis}} \\ \hline
+115 & Kalau saya perusahaan dengan GPU kecil, apa saranmu? \\ \hline
+116 & Hasil ini bisa digeneralisasi ke data atau platform lain? \\ \hline
+\multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Pribadi dan proses}} \\ \hline
+117 & Bagian mana yang kamu kerjakan sendiri? \\ \hline
+118 & Apa yang paling sulit, dan apa yang akan kamu ubah kalau mengulang? \\ \hline
+119 & Training-nya berapa lama dan di perangkat apa? \\ \hline
+120 & Apakah kamu memakai alat AI seperti ChatGPT atau Claude? \\ \hline
+\end{longtable}
+
+\end{document}
