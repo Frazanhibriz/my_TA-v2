@@ -258,12 +258,12 @@ Panjang comment sarkas dan bukan sarkas hampir sama jika dilihat dari rata-rata 
 \label{fig:panjang-comment}
 \end{figure}
 
-Persentase sarkas berbeda cukup jauh antarsubreddit, dan pada Gambar~\ref{fig:subreddit}, dari 15 subreddit terbesar, yang paling tinggi adalah worldnews (63,8\%), news (60,3\%), dan politics (59,9\%), sedangkan yang paling rendah AskReddit (39,8\%). Nama subreddit tidak diberikan ke model, tetapi topik tiap subreddit bisa tercermin dari kata-kata dalam comment, dan apakah model ikut memanfaatkan topik untuk menebak sarkasme tidak diuji dalam penelitian ini.
+Persentase sarkas berbeda cukup jauh antarsubreddit, seperti pada Gambar~\ref{fig:subreddit} untuk 15 subreddit terbesar yang masing-masing berisi 11.789 sampai 65.149 comment. Di antara subreddit itu, yang paling tinggi adalah worldnews (63,8\%), news (60,3\%), dan politics (59,9\%), sedangkan yang paling rendah AskReddit (39,8\%). Nama subreddit tidak diberikan ke model, tetapi topik tiap subreddit bisa tercermin dari kata-kata dalam comment, dan apakah model ikut memanfaatkan topik untuk menebak sarkasme tidak diuji dalam penelitian ini.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.85\textwidth]{gambar/subreddit}
-\caption[Persentase sarkas pada 15 subreddit terbesar]{Persentase comment sarkas pada 15 subreddit terbesar. Setiap subreddit berisi 11.789 sampai 65.149 comment.}
+\caption[Persentase sarkas pada 15 subreddit terbesar]{Persentase comment sarkas pada 15 subreddit terbesar.}
 \label{fig:subreddit}
 \end{figure}
 
@@ -370,25 +370,25 @@ Perbedaan hubungan comment dan parent comment antara kedua label ada, tetapi kec
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.9\textwidth]{gambar/hubungan_parent}
-\caption[Hubungan comment dan parent comment]{Hubungan comment dan parent comment: korelasi Spearman panjang dan sentimen pada (a) sarkas dan (b) bukan sarkas, (c) rata-rata proporsi kata yang sama, dan (d) median selisih sentimen.}
+\caption[Hubungan comment dan parent comment]{Hubungan comment dan parent comment.}
 \label{fig:hubungan}
 \end{figure}
 
-Sentimen yang berlawanan sedikit menaikkan persentase sarkas, tetapi tidak cukup untuk menebaknya. Gambar~\ref{fig:kontras-sentimen} menunjukkan persentase sarkas untuk setiap kombinasi sentimen parent comment dan comment. Jika sentimen tidak berhubungan dengan sarkasme, setiap kotak akan berisi sekitar 50\%. Persentase tertinggi ada pada comment positif yang membalas parent comment negatif (58,3\%), dan terendah saat keduanya netral (41,8\%). Angka 58,3\% itu masih jauh dari cukup untuk menebak sarkasme hanya dari sentimen.
+Sentimen yang berlawanan sedikit menaikkan persentase sarkas, tetapi tidak cukup untuk menebaknya. Gambar~\ref{fig:kontras-sentimen} menunjukkan persentase sarkas untuk setiap kombinasi sentimen parent comment dan comment, dengan $n$ sebagai jumlah pasangan di setiap kotak. Jika sentimen tidak berhubungan dengan sarkasme, setiap kotak akan berisi sekitar 50\%. Persentase tertinggi ada pada comment positif yang membalas parent comment negatif (58,3\%), dan terendah saat keduanya netral (41,8\%). Angka 58,3\% itu masih jauh dari cukup untuk menebak sarkasme hanya dari sentimen.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.68\textwidth]{gambar/kontras_sentimen}
-\caption[Persentase sarkas menurut sentimen]{Persentase sarkas menurut sentimen parent comment dan comment ($n$ = jumlah pasangan).}
+\caption[Persentase sarkas menurut sentimen]{Persentase sarkas menurut sentimen parent comment dan comment.}
 \label{fig:kontras-sentimen}
 \end{figure}
 
-Temuan yang paling penting untuk membaca hasil penelitian ini adalah jumlah balasan setiap parent comment. Pada Gambar~\ref{fig:balasan-parent}, dari 967.807 parent comment yang berbeda, 950.127 (98,17\%) hanya punya satu balasan di data ini. Hanya 7.773 parent comment yang punya balasan sarkas dan bukan sarkas sekaligus. Artinya, pada hampir semua data, balasan sarkas dan bukan sarkas berasal dari parent comment yang berbeda, sehingga isi parent comment sendiri mungkin sudah membawa petunjuk tentang label.
+Temuan yang paling penting untuk membaca hasil penelitian ini adalah jumlah balasan setiap parent comment. Pada Gambar~\ref{fig:balasan-parent}, dari 967.807 parent comment yang berbeda, yaitu yang kunci pembandingnya berbeda, 950.127 (98,17\%) hanya punya satu balasan di data ini. Hanya 7.773 parent comment yang punya balasan sarkas dan bukan sarkas sekaligus. Artinya, pada hampir semua data, balasan sarkas dan bukan sarkas berasal dari parent comment yang berbeda, sehingga isi parent comment sendiri mungkin sudah membawa petunjuk tentang label.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.9\textwidth]{gambar/balasan_parent}
-\caption[Jumlah balasan setiap parent comment]{Jumlah balasan setiap parent comment pada 1.000.864 pasangan bersih. Parent comment dianggap sama jika kunci pembandingnya sama.}
+\caption[Jumlah balasan setiap parent comment]{Jumlah balasan setiap parent comment.}
 \label{fig:balasan-parent}
 \end{figure}
 
@@ -437,13 +437,13 @@ Data mentah belum bisa langsung dipakai model, karena teksnya perlu dibersihkan 
 
 \subsection{Prapemrosesan Data}
 \label{sec:pembersihan}
-Comment dan parent comment dibersihkan dengan lima langkah pada Tabel~\ref{tab:langkah-bersih}. Kode HTML diubah dua kali karena sebagian tersimpan dua lapis, misalnya \texttt{\&amp;gt;}. Huruf kapital, tanda baca, dan \textit{mention} dibiarkan, kata umum tidak dibuang, dan kata tidak diubah ke bentuk dasarnya. Pada data akhir, teks yang berubah hanya 2.942 comment (0,29\%) dan 7.282 parent comment.
+Comment dan parent comment dibersihkan dengan lima langkah pada Tabel~\ref{tab:langkah-bersih}, yang contohnya diambil dari data mentah. Kode HTML diubah dua kali karena sebagian tersimpan dua lapis, misalnya \texttt{\&amp;gt;}. Huruf kapital, tanda baca, dan \textit{mention} dibiarkan, kata umum tidak dibuang, dan kata tidak diubah ke bentuk dasarnya. Pada data akhir, teks yang berubah hanya 2.942 comment (0,29\%) dan 7.282 parent comment.
 
 Pembersihan ini juga punya kekurangan, karena pola URL menghapus semua kata yang diawali ``www.'', termasuk yang bukan alamat situs. Contohnya, parent comment ``WWW.Working!! Starting this October'' menjadi ``Starting this October'', dan comment ``www.shrink4men.com'' menjadi kosong sehingga ikut dibuang. Jumlah kasus seperti ini tidak dihitung, tetapi teks yang terkena langkah URL hanya 99 comment dan 136 parent comment.
 
 \begin{table}[!htb]
 \centering
-\caption[Langkah pembersihan teks]{Langkah pembersihan teks dan jumlah teks mentah yang terkena. Contoh diambil dari data mentah.}
+\caption[Langkah pembersihan teks]{Langkah pembersihan teks dan jumlah teks yang terkena.}
 \label{tab:langkah-bersih}
 \begin{singlespace}
 \gayatabel
@@ -559,7 +559,7 @@ Secara keseluruhan dibuang 9.962 baris (0,99\%), sehingga tersisa 1.000.864 pasa
 \label{sec:pembagian}
 Data dibagi sekitar 80\%, 10\%, dan 10\%, yaitu data latih untuk melatih model, data validasi untuk memilih learning rate dan epoch, dan data uji untuk mengukur hasil akhir.
 
-Comment pendek bisa membalas banyak parent comment, dan satu parent comment bisa punya beberapa balasan, sehingga jika baris dibagi acak, teks yang sama bisa masuk ke data latih sekaligus data uji. Untuk mencegahnya, baris yang kunci comment atau kunci parent comment-nya sama digabung menjadi satu kelompok, dan satu kelompok selalu masuk ke bagian data yang sama. Gambar~\ref{fig:kelompok} menunjukkan satu kelompok dari data, yaitu parent comment ``What is your nationality?'' yang dibalas ``Totally not Canadian.'' dan ``German'', serta comment ``German.'' yang membalas ``Isn't the Queen Scottish?''. Karena ``German'' dan ``German.'' punya kunci yang sama, yaitu \texttt{german}, ketiga baris tersambung menjadi satu kelompok, dan ketiganya masuk ke data uji.
+Comment pendek bisa membalas banyak parent comment, dan satu parent comment bisa punya beberapa balasan, sehingga jika baris dibagi acak, teks yang sama bisa masuk ke data latih sekaligus data uji. Untuk mencegahnya, baris yang kunci comment atau kunci parent comment-nya sama digabung menjadi satu kelompok, dan satu kelompok selalu masuk ke bagian data yang sama. Gambar~\ref{fig:kelompok} menunjukkan satu kelompok dari data, dengan setiap garis mewakili satu baris, yaitu parent comment ``What is your nationality?'' yang dibalas ``Totally not Canadian.'' dan ``German'', serta comment ``German.'' yang membalas ``Isn't the Queen Scottish?''. Karena ``German'' dan ``German.'' punya kunci yang sama, yaitu \texttt{german}, ketiga baris tersambung menjadi satu kelompok, dan ketiganya masuk ke data uji.
 
 \begin{figure}[!htb]
 \centering
@@ -582,7 +582,7 @@ Comment pendek bisa membalas banyak parent comment, dan satu parent comment bisa
 \draw[panah] (6.6,0.9) -- (b);
 \end{tikzpicture}
 \end{singlespace}
-\caption[Contoh pengelompokan comment dan parent comment]{Contoh pengelompokan comment dan parent comment yang saling terhubung, diambil dari data. Setiap garis adalah satu baris data.}
+\caption[Contoh pengelompokan comment dan parent comment]{Contoh satu kelompok comment dan parent comment.}
 \label{fig:kelompok}
 \end{figure}
 
@@ -666,11 +666,11 @@ Untuk melihat pengaruhnya, baris tersebut dikeluarkan dari data uji, lalu skor 1
 \label{sec:tokenisasi}
 Model membaca teks dalam bentuk token, yaitu kata atau potongan kata yang diganti dengan angka. RoBERTa memakai tokenizer \texttt{roberta-base} (50.265 token) dan DistilBERT memakai \texttt{distilbert-base-cased} (28.996 token), dan keduanya membedakan huruf besar dan kecil.
 
-Contoh token dari baris pertama data ada di Tabel~\ref{tab:contoh-token}. Tanda \texttt{<s>} dan \texttt{</s>} pada RoBERTa, atau \texttt{[CLS]} dan \texttt{[SEP]} pada DistilBERT, menandai awal dan akhir teks, sedangkan \texttt{\.G} berarti token diawali spasi. Pada early fusion, parent comment diletakkan di depan comment dalam satu teks mengikuti urutan percakapannya, sedangkan urutan sebaliknya tidak diuji, dan pada late fusion keduanya menjadi dua input terpisah. Tokenizer DistilBERT juga menghasilkan \textit{token type ID}, yaitu penanda teks pertama dan teks kedua, tetapi tidak dipakai karena DistilBERT tidak memiliki bagian untuk membacanya~\cite{sanh2019distilbert}.
+Contoh token dari baris pertama data ada di Tabel~\ref{tab:contoh-token}, dengan bagian tengah parent comment disingkat menjadi titik-titik. Tanda \texttt{<s>} dan \texttt{</s>} pada RoBERTa, atau \texttt{[CLS]} dan \texttt{[SEP]} pada DistilBERT, menandai awal dan akhir teks, sedangkan \texttt{\.G} berarti token diawali spasi. Pada early fusion, parent comment diletakkan di depan comment dalam satu teks mengikuti urutan percakapannya, sedangkan urutan sebaliknya tidak diuji, dan pada late fusion keduanya menjadi dua input terpisah. Tokenizer DistilBERT juga menghasilkan \textit{token type ID}, yaitu penanda teks pertama dan teks kedua, tetapi tidak dipakai karena DistilBERT tidak memiliki bagian untuk membacanya~\cite{sanh2019distilbert}.
 
 \begin{table}[!htb]
 \centering
-\caption{Contoh token untuk tiga strategi input. Bagian tengah parent comment disingkat dengan tanda titik-titik.}
+\caption{Contoh token untuk tiga strategi input.}
 \label{tab:contoh-token}
 \begin{singlespace}
 \gayatabel
@@ -898,7 +898,7 @@ Pada level 6, 3, dan 0, jumlah parameter yang dilatih di kedua model sama, karen
 
 \begin{table}[!htb]
 \centering
-\caption[Parameter satu layer]{Parameter satu layer, sama untuk RoBERTa dan DistilBERT. Angka 4 adalah query, key, value, dan keluaran.}
+\caption[Parameter satu layer]{Parameter satu layer.}
 \label{tab:satu-layer}
 \begin{singlespace}
 \gayatabel
@@ -998,12 +998,12 @@ Perubahan learning rate selama training ditunjukkan pada Gambar~\ref{fig:jadwal-
 \label{fig:jadwal-lr}
 \end{figure}
 
-Sebelum training, ke-24 konfigurasi dicoba dulu dengan 20.000 data latih, 1.000 data validasi, dan 1 epoch (pilot) untuk memeriksa kode dan memperkirakan lama training. Aturan yang ditulis sebelum training adalah memakai 4 epoch jika seluruh training diperkirakan paling lama 145 jam, dan 3 epoch jika lebih. Perkiraan dari pilot adalah 216,7 jam untuk 4 epoch dan 164,5 jam untuk 3 epoch, sehingga setiap konfigurasi dilatih 3 epoch. Waktu training sebenarnya untuk 192 run dengan 3 epoch adalah 149,5 jam. Sajjad dkk.~\cite{sajjad2023dropping} dan Ardakani dkk.~\cite{ardakani2024slimfit} juga melatih model sejenis selama 3 epoch, dan Sajjad dkk.~\cite{sajjad2023dropping} tidak menemukan manfaat dari epoch yang lebih banyak pada tugas mereka. Devlin dkk.~\cite{devlin2019bert} juga menyarankan 2, 3, atau 4 epoch untuk fine-tuning BERT. Pada penelitian ini, skor validasi di Gambar~\ref{fig:kurva-epoch} naik paling banyak dari epoch 1 ke epoch 2. Pada fase 1, setiap level dengan satu kandidat learning rate terdiri dari 18 run (6 konfigurasi dan 3 seed). Dari epoch 2 ke 3, rata-rata level semua hampir tidak berubah, dan level 6 naik rata-rata 0,11 dan 0,15 poin pada kedua kandidat dengan hanya 9 dan 11 dari 18 run yang naik. Namun, angka gabungan ini menutupi dua arah yang berlawanan. Pada RoBERTa, level semua masih naik 0,26 dan 0,32 poin dan level 6 naik 0,36 poin, dengan 8 sampai 9 dari 9 run naik. Pada DistilBERT, level semua turun 0,26 dan 0,37 poin dan level 6 turun 0,06 dan 0,15 poin, dengan paling banyak 2 dari 9 run naik. Level 3 naik 0,27 dan 0,32 poin, dan level 0 naik 0,36 dan 1,05 poin, dengan 16 sampai 18 dari 18 run naik. Pada 120 run final, RoBERTa mencapai skor validasi tertinggi di epoch 3 pada 58 dari 60 run, sedangkan DistilBERT level semua selalu di epoch 2. Jadi RoBERTa di semua level, serta DistilBERT level 3 dan 0, mungkin masih bisa naik jika dilatih lebih lama, tetapi hal ini tidak diuji. Model yang dipakai adalah model dari epoch dengan macro-F1 validasi tertinggi.
+Sebelum training, ke-24 konfigurasi dicoba dulu dengan 20.000 data latih, 1.000 data validasi, dan 1 epoch (pilot) untuk memeriksa kode dan memperkirakan lama training. Aturan yang ditulis sebelum training adalah memakai 4 epoch jika seluruh training diperkirakan paling lama 145 jam, dan 3 epoch jika lebih. Perkiraan dari pilot adalah 216,7 jam untuk 4 epoch dan 164,5 jam untuk 3 epoch, sehingga setiap konfigurasi dilatih 3 epoch. Waktu training sebenarnya untuk 192 run dengan 3 epoch adalah 149,5 jam. Sajjad dkk.~\cite{sajjad2023dropping} dan Ardakani dkk.~\cite{ardakani2024slimfit} juga melatih model sejenis selama 3 epoch, dan Sajjad dkk.~\cite{sajjad2023dropping} tidak menemukan manfaat dari epoch yang lebih banyak pada tugas mereka. Devlin dkk.~\cite{devlin2019bert} juga menyarankan 2, 3, atau 4 epoch untuk fine-tuning BERT. Pada penelitian ini, skor validasi di Gambar~\ref{fig:kurva-epoch}, yaitu rata-rata 120 run final dengan skala sumbu tegak panel (c) yang berbeda, naik paling banyak dari epoch 1 ke epoch 2. Pada fase 1, setiap level dengan satu kandidat learning rate terdiri dari 18 run (6 konfigurasi dan 3 seed). Dari epoch 2 ke 3, rata-rata level semua hampir tidak berubah, dan level 6 naik rata-rata 0,11 dan 0,15 poin pada kedua kandidat dengan hanya 9 dan 11 dari 18 run yang naik. Namun, angka gabungan ini menutupi dua arah yang berlawanan. Pada RoBERTa, level semua masih naik 0,26 dan 0,32 poin dan level 6 naik 0,36 poin, dengan 8 sampai 9 dari 9 run naik. Pada DistilBERT, level semua turun 0,26 dan 0,37 poin dan level 6 turun 0,06 dan 0,15 poin, dengan paling banyak 2 dari 9 run naik. Level 3 naik 0,27 dan 0,32 poin, dan level 0 naik 0,36 dan 1,05 poin, dengan 16 sampai 18 dari 18 run naik. Pada 120 run final, RoBERTa mencapai skor validasi tertinggi di epoch 3 pada 58 dari 60 run, sedangkan DistilBERT level semua selalu di epoch 2. Jadi RoBERTa di semua level, serta DistilBERT level 3 dan 0, mungkin masih bisa naik jika dilatih lebih lama, tetapi hal ini tidak diuji. Model yang dipakai adalah model dari epoch dengan macro-F1 validasi tertinggi.
 
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\textwidth]{gambar/kurva_epoch}
-\caption[Macro-F1 validasi setiap epoch]{Rata-rata macro-F1 validasi setiap epoch pada 120 run final. Skala sumbu tegak (c) berbeda.}
+\caption[Macro-F1 validasi setiap epoch]{Macro-F1 validasi setiap epoch.}
 \label{fig:kurva-epoch}
 \end{figure}
 
@@ -1013,11 +1013,11 @@ Learning rate menentukan seberapa besar bobot diubah di setiap langkah, dan seti
 
 Nilai level 0 lebih besar karena bagian yang dilatih berbeda. Pada level lain, layer yang dilatih sudah punya bobot hasil pelatihan sebelumnya. Pada level 0, yang dilatih hanya head, dan bobot awalnya acak. Learning rate yang lebih besar untuk bagian kecil model juga dipakai penelitian lain. Pada Ben Zaken dkk.~\cite{benzaken2022bitfit}, model yang dilatih seluruhnya memakai $10^{-5}$ sampai $5 \times 10^{-5}$, sedangkan model yang hanya dilatih sebagian kecilnya memakai $10^{-4}$ sampai $10^{-3}$, karena nilai yang lebih kecil perlu waktu sangat lama pada sebagian tugas. Pada Hu dkk.~\cite{hu2022lora}, satu model yang sama memakai $5 \times 10^{-6}$ jika dilatih seluruhnya dan $2 \times 10^{-4}$ dengan LoRA, cara melatih yang hanya menambahkan sedikit parameter. Hasil penelitian ini searah, karena $10^{-3}$ memberi skor validasi lebih tinggi daripada $10^{-4}$ pada 5 dari 6 konfigurasi level 0.
 
-Sebagai pembanding, head juga dilatih dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$, dan pada Tabel~\ref{tab:head-lr} skor validasinya lebih rendah daripada $10^{-4}$ pada 18 dari 18 pasangan (6 konfigurasi, 3 seed). Jika head memakai $3 \times 10^{-5}$, yang juga dicoba di level lain, arah 14 dari 15 perbandingan yang melibatkan level 0 tidak berubah di data validasi, dan yang berbalik hanya DistilBERT late fusion dengan comment saja, dari $-0{,}12$ menjadi $+0{,}25$ poin. Pembanding ini dilatih setelah skor data uji dilihat, sehingga learning rate yang dipilih tidak diubah.
+Sebagai pembanding, head juga dilatih dengan $2 \times 10^{-5}$ dan $3 \times 10^{-5}$, dan pada Tabel~\ref{tab:head-lr}, yang berisi rata-rata $\pm$ simpangan baku seed 42--44, skor validasinya lebih rendah daripada $10^{-4}$ pada 18 dari 18 pasangan (6 konfigurasi, 3 seed). Jika head memakai $3 \times 10^{-5}$, yang juga dicoba di level lain, arah 14 dari 15 perbandingan yang melibatkan level 0 tidak berubah di data validasi, dan yang berbalik hanya DistilBERT late fusion dengan comment saja, dari $-0{,}12$ menjadi $+0{,}25$ poin. Pembanding ini dilatih setelah skor data uji dilihat, sehingga learning rate yang dipilih tidak diubah.
 
 \begin{table}[!htb]
 \centering
-\caption[Skor validasi level 0 dengan empat learning rate]{Rata-rata $\pm$ simpangan baku macro-F1 validasi level 0 dengan empat learning rate (seed 42--44).}
+\caption[Skor validasi level 0 dengan empat learning rate]{Skor validasi level 0 dengan empat learning rate.}
 \label{tab:head-lr}
 \begin{singlespace}
 \gayatabel
@@ -1044,7 +1044,7 @@ Sebagai pembanding, head juga dilatih dengan $2 \times 10^{-5}$ dan $3 \times 10
 
 Setiap konfigurasi akhirnya dilatih dengan lima seed. Seed adalah angka awal yang mengatur proses acak, yaitu bobot awal head, urutan data latih, dan dropout, sehingga skor konfigurasi yang sama bisa berbeda antarseed dan satu run saja tidak cukup untuk menyimpulkan. Seed yang sama juga tidak menjamin skor yang persis sama sampai angka terakhir, karena mode deterministik PyTorch tidak diaktifkan. Jumlah lima juga dipakai penelitian sejenis, misalnya Dubey dkk.~\cite{dubey2026efficient} yang memakai lima seed dan paired t-test untuk deteksi sarkasme, Ben Zaken dkk.~\cite{benzaken2022bitfit} yang melaporkan rata-rata dan simpangan baku lima seed, dan Liu dkk.~\cite{liu2019roberta} yang memakai median lima seed.
 
-Lima seed itu dibagi ke dua fase seperti pada Gambar~\ref{fig:dua-fase}, dengan urutan sebagai berikut.
+Lima seed itu dibagi ke dua fase seperti pada Gambar~\ref{fig:dua-fase}, yang bentuk kotaknya sama dengan Gambar~\ref{fig:alur-penelitian}, dengan urutan sebagai berikut.
 \begin{enumerate}
 \item Pada fase 1, setiap konfigurasi dilatih dengan dua learning rate dan tiga seed (42, 43, dan 44), jadi 6 run per konfigurasi dan 144 run seluruhnya.
 \item Untuk setiap konfigurasi, dipilih learning rate yang rata-rata macro-F1 validasinya paling tinggi dari tiga seed tersebut. Pilihan ini langsung disimpan dan tidak diubah lagi.
@@ -1099,15 +1099,15 @@ Lima seed itu dibagi ke dua fase seperti pada Gambar~\ref{fig:dua-fase}, dengan 
 \draw[panah] (g1) -- (g2); \draw[panah] (g2) -- (g3); \draw[panah] (g3) -- (g4); \draw[panah] (g4) -- (selesai);
 \end{tikzpicture}
 \end{singlespace}
-\caption[Alur dua fase training]{Alur dua fase training. Bentuk kotak sama dengan Gambar~\ref{fig:alur-penelitian}. Pemilihan dilakukan untuk setiap konfigurasi, sehingga dari 144 run fase 1 ada 72 run yang dipakai dan 72 run yang tidak dipakai.}
+\caption[Alur dua fase training]{Alur dua fase training.}
 \label{fig:dua-fase}
 \end{figure}
 
-Contohnya RoBERTa early fusion level 6, yang pada fase 1 mendapat rata-rata skor validasi 79,38 dengan $2 \times 10^{-5}$ dan 79,46 dengan $3 \times 10^{-5}$. Yang dipilih $3 \times 10^{-5}$, lalu nilai ini dilatih lagi dengan seed 45 dan 46, sedangkan skor kedua kandidat untuk semua konfigurasi ada di Tabel~\ref{tab:lr-terpilih}.
+Contohnya RoBERTa early fusion level 6, yang pada fase 1 mendapat rata-rata skor validasi 79,38 dengan $2 \times 10^{-5}$ dan 79,46 dengan $3 \times 10^{-5}$. Yang dipilih $3 \times 10^{-5}$, lalu nilai ini dilatih lagi dengan seed 45 dan 46, sedangkan skor kedua kandidat untuk semua konfigurasi ada di Tabel~\ref{tab:lr-terpilih}, dengan baris abu-abu sebagai learning rate yang dipilih.
 
 \begin{table}[!htb]
 \centering
-\caption[Skor validasi kedua kandidat learning rate]{Rata-rata $\pm$ simpangan baku macro-F1 validasi kedua kandidat learning rate pada fase 1. Kandidat kecil dan besar adalah $2 \times 10^{-5}$ dan $3 \times 10^{-5}$, atau $10^{-4}$ dan $10^{-3}$ pada level 0. Yang berlatar abu-abu adalah yang dipilih.}
+\caption[Skor validasi kedua kandidat learning rate]{Skor validasi kedua kandidat learning rate.}
 \label{tab:lr-terpilih}
 \begin{singlespace}
 \gayatabel

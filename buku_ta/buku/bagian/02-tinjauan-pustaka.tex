@@ -20,7 +20,7 @@ Pada penelitian ini, deteksi sarkasme dirumuskan sebagai klasifikasi dua kelas, 
 \label{sec:transformer}
 Transformer adalah arsitektur jaringan saraf yang diperkenalkan Vaswani dkk.~\cite{vaswani2017attention} untuk penerjemahan mesin. Arsitektur ini hanya memakai mekanisme attention, tanpa jaringan berulang (RNN) maupun konvolusi. Transformer asli terdiri dari encoder yang membaca teks masukan dan decoder yang menghasilkan teks keluaran, masing-masing berupa tumpukan layer yang sama. Pada model dasarnya, encoder dan decoder masing-masing berisi enam layer, dengan delapan head attention dan vektor berukuran 512 untuk setiap token~\cite{vaswani2017attention}. Lin dkk.~\cite{lin2022survey} mencatat bahwa transformer kemudian menjadi arsitektur utama di bidang pemrosesan bahasa alami, terutama untuk model pralatih.
 
-Transformer yang dipakai oleh BERT, RoBERTa, dan DistilBERT hanya memakai bagian encoder, yang susunannya ditunjukkan pada Gambar~\ref{fig:encoder}. Teks lebih dulu dipecah menjadi token, lalu setiap token diubah menjadi deretan angka (embedding) yang juga memuat posisinya di dalam kalimat. Deretan angka ini kemudian melewati beberapa layer encoder yang sama. Setiap layer terdiri dari dua bagian, yaitu self-attention dan feed-forward, dan setiap bagian diikuti penjumlahan dengan masukannya (residual) lalu normalisasi~\cite{vaswani2017attention}.
+Transformer yang dipakai oleh BERT, RoBERTa, dan DistilBERT hanya memakai bagian encoder, yang susunannya ditunjukkan pada Gambar~\ref{fig:encoder}. Teks lebih dulu dipecah menjadi token, lalu setiap token diubah menjadi deretan angka (embedding) yang juga memuat posisinya di dalam kalimat. Deretan angka ini kemudian melewati beberapa layer encoder yang sama. Setiap layer terdiri dari dua bagian, yaitu self-attention dan feed-forward, dan setiap bagian diikuti penjumlahan dengan masukannya (residual), yang pada Gambar~\ref{fig:encoder} ditunjukkan oleh garis di sebelah kiri, lalu normalisasi~\cite{vaswani2017attention}.
 
 \begin{figure}[!htb]
 \centering
@@ -47,7 +47,7 @@ Transformer yang dipakai oleh BERT, RoBERTa, dan DistilBERT hanya memakai bagian
 \draw[panah] ([yshift=-2.25mm]ff.south) -| ([xshift=-5mm]ff.west) |- (n2.west);
 \end{tikzpicture}
 \end{singlespace}
-\caption[Susunan encoder transformer]{Susunan encoder transformer pada BERT, RoBERTa, dan DistilBERT, disederhanakan dari Vaswani dkk.~\cite{vaswani2017attention}. Garis di sebelah kiri adalah jalur residual.}
+\caption[Susunan encoder transformer]{Susunan encoder transformer, disederhanakan dari Vaswani dkk.~\cite{vaswani2017attention}.}
 \label{fig:encoder}
 \end{figure}
 
@@ -138,11 +138,11 @@ Skor pada data uji juga bergantung pada benar tidaknya label. Northcutt dkk.~\ci
 Pada penelitian ini, setiap konfigurasi dilatih dengan lima seed. Perbandingannya diuji dengan paired t-test dan bootstrap, kesetaraannya dengan TOST, dan urutan level pembekuan dengan uji Friedman, lalu nilai $p$-nya dikoreksi dengan Holm seperti dirinci pada Subbab~\ref{sec:rancang-uji}.
 \section{Penelitian Terkait dan Posisi Penelitian}
 \label{sec:terkait}
-Penelitian deteksi sarkasme dengan transformer yang paling dekat dengan penelitian ini dirangkum pada Tabel~\ref{tab:terkait}. Yang dibandingkan adalah data, model, pemakaian parent comment, pembekuan layer, pengukuran biaya, dan cara menguji hasilnya.
+Penelitian deteksi sarkasme dengan transformer yang paling dekat dengan penelitian ini dirangkum pada Tabel~\ref{tab:terkait}, dengan keterangan ``tidak disebutkan'' untuk hal yang tidak ditemukan dalam paper tersebut. Yang dibandingkan adalah data, model, pemakaian parent comment, pembekuan layer, pengukuran biaya, dan cara menguji hasilnya.
 
 \begin{table}[!htb]
 \centering
-\caption[Penelitian terkait deteksi sarkasme dengan transformer]{Penelitian terkait deteksi sarkasme dengan transformer. ``Tidak disebutkan'' berarti hal itu tidak ditemukan dalam paper tersebut.}
+\caption[Penelitian terkait deteksi sarkasme dengan transformer]{Penelitian terkait deteksi sarkasme dengan transformer.}
 \label{tab:terkait}
 \begin{singlespace}
 \gayatabel\scriptsize\setlength{\tabcolsep}{2pt}
