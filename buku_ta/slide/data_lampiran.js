@@ -57,7 +57,7 @@ const TOPIK = [
   // 16. Implikasi
   "Saran untuk GPU terbatas", "Generalisasi hasil",
   // 17. Proses
-  "Pembagian pekerjaan", "Kesulitan dan perbaikan", "Lama training dan perangkat", "Pemakaian alat bantu AI",
+  "Kesulitan dan perbaikan", "Lama training dan perangkat",
   // 18. Validitas
   "Kontribusi penelitian", "Batas klaim \"pengaruh\"", "Klaim yang paling lemah", "Keadilan Skenario 4",
   "Learning rate dan penurunan level 0", "Epoch dan perbandingan model", "Pembekuan tanpa pembanding LoRA dan BitFit",

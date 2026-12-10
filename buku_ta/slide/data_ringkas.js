@@ -415,12 +415,10 @@ module.exports = [
     "Hasilnya hanya berlaku untuk SARC berbahasa Inggris yang seimbang dengan setup ini.",
     "Pengujian pada data, bahasa, dan platform lain menjadi saran."], null],
   // ---------------- 17. Pribadi ----------------
-  [["[DIISI SENDIRI SEBELUM SIDANG, dengan jujur]", "Sebutkan bagian yang dikerjakan sendiri dan alat bantunya"], null],
   [["Paling sulit: menemukan kebocoran di eksperimen awal, sehingga data harus dibagi ulang.",
     "Jika mengulang: simpan bobot model, latih lebih dari 3 epoch, dan bagi data per akun."], null],
   [["192 run utama butuh 149,5 jam, dan seluruh 250 run butuh 182,7 jam.",
     "Perangkatnya Intel Core i7-10700, RAM 32 GB, dan GPU RTX 5070 Ti 16 GB."], null],
-  [["[DIISI SENDIRI SEBELUM SIDANG, dengan jujur]", "Sebutkan untuk apa alat AI dipakai, jika dipakai"], null],
   // ---------------- 18. Simulasi penguji ketat ----------------
   [["Betul, tekniknya bukan baru, dan saya tidak mengusulkan model baru.", "Dari penelitian sarkasme yang ditinjau, belum ada yang menguji pembekuan layer.", "Kontribusinya adalah batas aman yang terukur: level 6 setara, level 0 turun 8–14 poin."], "Ini penelitian perbandingan empiris, bukan teori atau arsitektur baru."],
   [["Pembekuan dan early fusion dibandingkan di model yang sama, dengan head yang sama.", "Learning rate yang berbeda sudah diuji: dengan nilai yang sama, arah utama tetap.", "Untuk late fusion, saya akui pengaruh parent dan head besar tidak bisa dipisahkan."], "Kata \"pengaruh\" hanya berlaku dalam setup ini, dan late fusion tidak murni satu faktor."],
