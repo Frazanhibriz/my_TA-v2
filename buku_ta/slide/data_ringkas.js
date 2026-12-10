@@ -36,7 +36,7 @@ module.exports = [
   [["Ya, 92,73% comment uji dari akun yang sama", "Tanpa mereka: 48 dari 51 arah sama", "Yang berbalik hanya yang setara"], "Pembagian per akun jadi saran."],
   [["Ya, eksperimen awal ada dan ditulis terbuka", "Dibuang karena datanya bocor (4,45%)", "Rencana disimpan sebelum data uji dibuka"], "Pengaruh hasil lama tidak bisa dihapus sepenuhnya."],
   [["Tercatat di git: rencana 13.25", "Learning rate dikunci 14.17", "Data uji dibuka sesudahnya"], "Rencana baru disimpan di git setelah training."],
-  [["Ada 3.840 baris uji", "Tanpa mereka: skor naik sedikit, arah sama"], "Dicek terpisah, tidak dicegah."],
+  [["Ya, bocor sebagian: teks, bukan label", "3.840 baris uji (3,84%), teks pendek", "Tanpa mereka skor naik, arah 51/51 sama"], "Hanya diukur, tidak dicegah; tanpa training ulang."],
   [["Ya, aturan itu sedikit diuntungkan", "Tetap jauh di bawah model terburuk (46,66 vs 64,73)"], "Ditulis terbuka di Lampiran F."],
   [["18 run kecil sebelum eksperimen awal", "Data ujinya tidak pernah dibuka", "Diungkap agar tidak ada yang disembunyikan"], null],
   [["Head bawaan masing-masing model dipakai", "Ukurannya sama (592.130 parameter)"], "Beda head ikut masuk ke selisih model."],

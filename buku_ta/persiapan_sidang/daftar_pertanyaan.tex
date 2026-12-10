@@ -330,6 +330,7 @@ Setiap pertanyaan yang muncul saat kamu membaca buku dicatat di sini, lalu dicek
 5 & Bagaimana menentukan comment itu membalas parent comment A? & baru & Q-BACA-3, slide 34 \\ \hline
 6 & Buktinya apa kalau pasangannya dari Khodak dkk.? & baru (lanjutan no.~5) & Q-BACA-3, slide 34 \\ \hline
 7 & Bedanya tidak ada ID dengan kunci pembanding apa? & baru (lanjutan no.~4) & Q-BACA-2, slide 35 (catatan pembicara) \\ \hline
+8 & Teks yang berganti peran itu bukannya leakage? Bisa ditoleransi? Mana buktinya? & slide sudah ada, jawabannya dipertegas & Q-BACA-4, slide 47 \\ \hline
 \end{longtable}
 
 \begin{kotak}{oranye}{Q-BACA-1. ``Apa arti P95 dan P99 pada Tabel 3.18?''\quad\normalfont\small [Sedang]}
@@ -346,6 +347,12 @@ Setiap pertanyaan yang muncul saat kamu membaca buku dicatat di sini, lalu dicek
 \par\smallskip{\bfseries Jawaban.}\ Tidak saya tentukan sendiri. Khodak dkk.\ menulis bahwa di Reddit ``each comment has a parent comment'' (hlm.~1) dan bahwa di berkas mentah SARC ``Each row also contains the parent comment'' (hlm.~2). Berkas Kaggle yang saya pakai sudah punya kolom \texttt{parent\_comment}, dan kolom itu hanya dibersihkan, tidak dipasangkan ulang (\texttt{03:107}).
 \par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Yakin pasangannya benar?'' $\rightarrow$ Saya percaya pada pembuat dataset. Kecocokan berkas Kaggle dengan SARC asli tidak diperiksa, dan setiap pasangan tidak bisa dicek ke Reddit karena tidak ada ID. Itu ditulis di Subbab 3.2.1.
 \par\smallskip{\bfseries Jangan bilang.}\ ``Pasangannya pasti benar semua.''
+\end{kotak}
+\begin{kotak}{merah}{Q-BACA-4. ``Teks yang berganti peran itu bukannya kebocoran? Kenapa bisa ditoleransi?''\quad\normalfont\small [Tinggi]}
+\par\smallskip{\bfseries Jawaban.}\ Ya, ini kebocoran teks sebagian, bukan kebocoran label. Ada 3.840 baris uji (3,84\%) yang teksnya muncul dengan peran lain di data latih: 2.586 comment uji sama dengan parent latih dan 1.336 parent uji sama dengan comment latih (Tabel 3.15, \texttt{09\_evaluasi\_v2.ipynb} sel 71). Label tidak bocor karena label hanya milik comment, sehingga saat teks itu menjadi parent di data latih, labelnya milik comment lain. Teksnya pendek (median 2 kata), seperti ``Totally'' dan ``Classy'', dan hanya 37,74\% dari 2.586 comment itu yang sarkas.
+\par\smallskip{\bfseries Bukti bisa ditoleransi.}\ Jika 3.840 baris itu dikeluarkan, macro-F1 24 konfigurasi justru naik 0,08 sampai 0,18 poin, arah ke-51 perbandingan sama, dan urutan 24 konfigurasi hampir sama (Spearman 0,999) (Tabel 3.16, \texttt{rancangan\_pengujian.ipynb} sel 36, \texttt{uji\_tanpa\_baris\_dipertanyakan.csv}). Karena skor naik, model justru lebih sering salah di baris itu, bukan terbantu.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Kenapa tidak dicegah?'' $\rightarrow$ Mencegahnya berarti menggabungkan juga teks lintas peran ke satu kelompok, dan itu tidak dicoba. ``Pengaruh saat training?'' $\rightarrow$ Tidak diuji, karena pemeriksaan hanya di sisi data uji tanpa training ulang. ``Data validasi?'' $\rightarrow$ Hitungan cepat menunjukkan angka yang mirip (3,99\%), tetapi belum ada di notebook dan tidak ada di buku.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Tidak ada kebocoran sama sekali.''
 \end{kotak}
 
 \clearpage\addcontentsline{toc}{section}{B. Sepuluh pertanyaan latihan}{\Large\bfseries\color{biru}B.\quad Sepuluh pertanyaan latihan (tanpa jawaban)\par}\medskip
