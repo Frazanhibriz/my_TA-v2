@@ -316,6 +316,38 @@ Variasi antar-seed & simpangan baku 0,03--0,13 poin & \texttt{03:1243}\\\hline
 \par\smallskip{\bfseries Jawaban.}\ \textbf{Jawab jujur sesuai yang kamu lakukan.} Lembar Orisinalitas di buku berbunyi ``bukan hasil Generative AI'', jadi pastikan dulu aturan FIF ke pembimbing agar jawabanmu dan pernyataan di buku tidak bertentangan.
 \par\smallskip{\bfseries Jangan bilang.}\ apa pun yang tidak benar.
 \end{kotak}
+\section*{18. Pertanyaan dari pembacaan buku (dicatat mulai 10 Des)}\addcontentsline{toc}{subsection}{18. Pertanyaan dari pembacaan buku}
+Setiap pertanyaan yang muncul saat kamu membaca buku dicatat di sini, lalu dicek apakah sudah ada di daftar dan di slide jawaban. Yang belum ada ditambahkan ke keduanya.
+
+\begin{longtable}{|p{0.5cm}|p{6.2cm}|p{3.4cm}|p{4.6cm}|}
+\hline
+\textbf{No} & \textbf{Pertanyaanmu} & \textbf{Status} & \textbf{Di mana} \\
+\hline\endhead
+1 & Pembagian data sering dikira k-fold. Perlu ilustrasi? & sudah ada & Q-US-6, slide 75 (kini dengan Gambar 3.9) \\ \hline
+2 & Apakah pembagian data benar-benar tidak bocor? Mana buktinya? & sudah ada, diperbarui & Q-KBC-1 sampai 3, slide 43 (kini dengan Tabel 3.14, hasil nol), 44, 45, 47 \\ \hline
+3 & P95 dan P99 maksudnya apa? & baru di daftar; slide diperbarui & Q-BACA-1, slide 39 \\ \hline
+4 & Kunci pembanding itu apa? & sudah ada di bagian C (3.3.1-5), slide baru & Q-BACA-2, slide 35 \\ \hline
+5 & Bagaimana menentukan comment itu membalas parent comment A? & baru & Q-BACA-3, slide 34 \\ \hline
+6 & Buktinya apa kalau pasangannya dari Khodak dkk.? & baru (lanjutan no.~5) & Q-BACA-3, slide 34 \\ \hline
+7 & Bedanya tidak ada ID dengan kunci pembanding apa? & baru (lanjutan no.~4) & Q-BACA-2, slide 35 (catatan pembicara) \\ \hline
+\end{longtable}
+
+\begin{kotak}{oranye}{Q-BACA-1. ``Apa arti P95 dan P99 pada Tabel 3.18?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ P95 dan P99 adalah persentil ke-95 dan ke-99, yaitu panjang yang tidak dilampaui oleh 95\% dan 99\% data. P99 gabungan data latih adalah 238 token pada RoBERTa dan 254 token pada DistilBERT, sehingga batas 256 token menampung sekitar 99\% data (\texttt{03:755}, \texttt{token\_stats.csv}). Persentil dipakai karena nilai maksimum ditentukan oleh segelintir teks yang sangat panjang, sedangkan rata-rata ikut tertarik oleh teks panjang itu.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Jadi tetap ada yang terpotong?'' $\rightarrow$ Ya, 0,84\% (RoBERTa) dan 0,98\% (DistilBERT) di data latih, dan tanpa input terpotong skor uji hanya berubah $-$0,02 sampai +0,07 poin (Tabel 3.16).
+\par\smallskip{\bfseries Jangan bilang.}\ ``Semua data muat di 256 token.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-BACA-2. ``Apa itu kunci pembanding, dan apa bedanya dengan ID?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Kunci pembanding adalah teks yang hurufnya dikecilkan, karakter selain huruf, angka, dan garis bawah diganti spasi, lalu spasi dirapikan, dan hanya dipakai untuk membandingkan, bukan masuk ke model (\texttt{03:386}, Subbab 3.3.1, Tabel 3.10). Kunci ini diperlukan karena data tidak punya ID comment, parent comment, maupun thread. Tidak ada ID adalah alasannya, sedangkan kunci adalah alat untuk membandingkan teks.
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Kelemahannya?'' $\rightarrow$ ``I don't get it.'' dan ``i dont get it'' dianggap berbeda, dan teks sama dari thread berbeda dihitung satu: kunci \texttt{no} ada di 293 baris dari 181 subreddit, dan 5.946 dari 17.680 parent yang punya lebih dari satu balasan dibalas di lebih dari satu subreddit (\texttt{gambar\_buku.ipynb}, \texttt{parent\_lintas\_subreddit.csv}). Untuk pembagian data ini tetap aman.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Kunci pembanding menemukan semua teks yang sama maknanya.''
+\end{kotak}
+\begin{kotak}{oranye}{Q-BACA-3. ``Bagaimana menentukan comment itu membalas parent comment yang mana? Apa buktinya?''\quad\normalfont\small [Sedang]}
+\par\smallskip{\bfseries Jawaban.}\ Tidak saya tentukan sendiri. Khodak dkk.\ menulis bahwa di Reddit ``each comment has a parent comment'' (hlm.~1) dan bahwa di berkas mentah SARC ``Each row also contains the parent comment'' (hlm.~2). Berkas Kaggle yang saya pakai sudah punya kolom \texttt{parent\_comment}, dan kolom itu hanya dibersihkan, tidak dipasangkan ulang (\texttt{03:107}).
+\par\smallskip{\bfseries Kalau dikejar lagi.}\ ``Yakin pasangannya benar?'' $\rightarrow$ Saya percaya pada pembuat dataset. Kecocokan berkas Kaggle dengan SARC asli tidak diperiksa, dan setiap pasangan tidak bisa dicek ke Reddit karena tidak ada ID. Itu ditulis di Subbab 3.2.1.
+\par\smallskip{\bfseries Jangan bilang.}\ ``Pasangannya pasti benar semua.''
+\end{kotak}
+
 \clearpage\addcontentsline{toc}{section}{B. Sepuluh pertanyaan latihan}{\Large\bfseries\color{biru}B.\quad Sepuluh pertanyaan latihan (tanpa jawaban)\par}\medskip
 Jawab dengan suara keras, maksimal 60 detik per pertanyaan, lalu cocokkan dengan Bagian A.
 \begin{enumerate}
