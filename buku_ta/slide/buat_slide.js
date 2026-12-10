@@ -10,6 +10,9 @@ const { applyTheme } = require(process.env.SKILL_DIR + "/scripts/apply_theme.js"
 const ROOT = "/Users/hibrizi/Project/TA";
 const GBR = ROOT + "/buku_ta/buku/gambar/";
 const OUT = process.argv[2];
+// Mode "kirim": slide sama persis, tetapi tanpa catatan pembicara, tanpa label "kemungkinan ditanya",
+// dan kategori simulasi penguji memakai nama serta judul netral (qNetral). Dipakai untuk file yang dikirim.
+const KIRIM = process.argv[3] === "kirim";
 
 const THEME = {
   name: "TA Sarkasme",
@@ -31,6 +34,10 @@ async function ikon(Comp, warna, ukuran = 256) {
 
 (async () => {
   const pres = new pptxgen();
+  if (KIRIM) {
+    const tambahSlide = pres.addSlide.bind(pres);
+    pres.addSlide = (...arg) => { const sl = tambahSlide(...arg); sl.addNotes = () => sl; return sl; };
+  }
   pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 in
   pres.author = "Falah Razan Hibrizi";
   pres.title = "Prasidang Tugas Akhir";
@@ -478,7 +485,11 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
   // =====================================================================
   // ================= Slide jawaban pertanyaan (setelah Terima Kasih) ====
   // =====================================================================
-  const { KATEGORI, QA } = require(path.join(__dirname, "data_jawaban.js"));
+  const { KATEGORI, QA, KATEGORI_NETRAL } = require(path.join(__dirname, "data_jawaban.js"));
+  if (KIRIM) {
+    Object.entries(KATEGORI_NETRAL).forEach(([k, nama]) => { KATEGORI[k] = nama; });
+    QA.forEach((q) => { if (q.qNetral) q.q = q.qNetral; });
+  }
   const RINGKAS = require(path.join(__dirname, "data_ringkas.js"));
   if (RINGKAS.length !== QA.length) throw new Error("jumlah ringkas tidak sama dengan QA");
   QA.forEach((q, i) => { q.poinLengkap = q.poin; q.poin = RINGKAS[i][0]; q.jujur = RINGKAS[i][1] || undefined; });
@@ -506,7 +517,7 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
   noJawab.forEach((q) => {
     s = pres.addSlide({ masterName: "JAWAB", sectionTitle: "Jawaban pertanyaan" });
     s.addText([{ text: `${q.kat + 1}. ${KATEGORI[q.kat]}`, options: { color: HEX.redup, fontSize: 12, bold: true } },
-      { text: `   ·   kemungkinan ditanya: ${NAMA_LVL[q.lvl]}`, options: { color: WARNA_LVL[q.lvl], fontSize: 12 } }],
+      ...(KIRIM ? [] : [{ text: `   ·   kemungkinan ditanya: ${NAMA_LVL[q.lvl]}`, options: { color: WARNA_LVL[q.lvl], fontSize: 12 } }])],
       { x: 0.6, y: 0.17, w: 12.1, h: 0.3, margin: 0, isTextBox: true, objectName: "kategori" });
     s.addText(q.q, { placeholder: "title" });
 
