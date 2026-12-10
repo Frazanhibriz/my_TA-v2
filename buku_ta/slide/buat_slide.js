@@ -102,11 +102,11 @@ Selamat pagi/siang, Bapak dan Ibu penguji. Saya Falah Razan Hibrizi, NIM 1030123
 
   // ================= 2. Latar belakang =================
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
-  s.addText("Latar Belakang dan Celah Penelitian", { placeholder: "title" });
+  s.addText("Latar Belakang", { placeholder: "title" });
   const lb = [
-    [I.komen, "Sarkasme mengecoh", "“Oh sure, because spending hours in traffic just to get to work is everyone's idea of a perfect morning” terdengar senang, padahal penulisnya kesal (Zhang dkk., 2025)."],
-    [I.balas, "Butuh konteks", "Di Reddit, komentar yang dibalas (parent comment) bisa menjadi konteks, tetapi manfaatnya tidak selalu sama di penelitian sebelumnya."],
-    [I.chip, "Biayanya besar", "Fine-tuning penuh BERT/RoBERTa mahal, dan parent comment menambah panjang input atau jumlah teks yang dibaca."],
+    [I.komen, "Sarkasme mengecoh", "Kalimatnya terdengar memuji, padahal maksudnya menyindir, sehingga analisis sentimen salah baca."],
+    [I.balas, "Butuh konteks", "Komentar yang dibalas (parent comment) bisa membantu, tetapi hasil penelitian sebelumnya tidak konsisten."],
+    [I.chip, "Biayanya besar", "Melatih seluruh model butuh waktu dan GPU besar, dan parent comment menambah beban."],
   ];
   lb.forEach(([img, judul, isi], k) => {
     const x = 0.6 + k * 4.1;
@@ -118,14 +118,14 @@ Selamat pagi/siang, Bapak dan Ibu penguji. Saya Falah Razan Hibrizi, NIM 1030123
   bulat(s, 0.6, 4.45, 0.6, HEX.oranye, I.cari, "celah");
   s.addText("Celah penelitian", { x: 1.35, y: 4.45, w: 5, h: 0.6, fontFace: "Cambria", fontSize: 18, bold: true, color: HEX.navy, valign: "middle", margin: 0, isTextBox: true });
   s.addText(poin([
-    "Dubey dkk. (2025, 2026): RoBERTa vs DistilBERT beserta biayanya, tetapi subset 7.370 data dan tanpa pembekuan layer",
-    "Kumar dan Anand (2020): konteks digabung vs dibaca terpisah, tetapi 4.400 data dan tanpa uji statistik",
-    "Belum ada penelitian deteksi sarkasme yang ditinjau yang menguji pembekuan layer",
+    "Dubey dkk.: hanya 7.370 data, tanpa pembekuan layer",
+    "Kumar dan Anand: hanya 4.400 data, tanpa uji statistik",
+    "Belum ada yang menguji pembekuan layer untuk sarkasme",
   ]), { x: 0.6, y: 5.15, w: 7.3, h: 1.75, valign: "top", margin: 0, isTextBox: true });
   kartu(s, 8.25, 4.45, 4.45, 2.4, "kotak penelitian ini", HEX.navy);
   s.addText([
     { text: "Penelitian ini", options: { fontFace: "Cambria", fontSize: 18, bold: true, color: HEX.putih, breakLine: true } },
-    { text: "Membandingkan ketiganya sekaligus pada data yang sama: 24 konfigurasi, 1.000.864 pasangan, 5 seed, dan uji statistik termasuk uji kesetaraan.", options: { fontSize: 14, color: HEX.putih } },
+    { text: "Membandingkan ketiga pilihan sekaligus pada 1.000.864 pasangan data, dengan 5 seed dan uji statistik.", options: { fontSize: 14, color: HEX.putih } },
   ], { x: 8.5, y: 4.6, w: 4.0, h: 2.1, valign: "top", margin: 0, isTextBox: true, paraSpaceAfter: 6 });
   sumber(s, "Sumber: Subbab 1.1, Tabel 2.1");
   s.addNotes(
@@ -141,10 +141,10 @@ Jadi penelitian ini tidak mengusulkan model baru, tetapi membandingkan ketiga pi
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
   s.addText("Rumusan Masalah dan Batasan", { placeholder: "title" });
   const rm = [
-    ["Pembekuan layer", "Bagaimana pengaruh jumlah layer yang dibekukan (level semua, 6, 3, dan 0) terhadap macro-F1 dan biaya training?"],
-    ["Parent comment", "Bagaimana pengaruh penambahan parent comment terhadap macro-F1 dan biaya komputasi?"],
-    ["Early vs late fusion", "Bagaimana perbandingan kedua cara menggabungkan parent comment dari sisi macro-F1 dan biaya?"],
-    ["RoBERTa vs DistilBERT", "Bagaimana perbandingan macro-F1 dan biaya keduanya pada jumlah parameter yang dilatih sama?"],
+    ["Pembekuan layer", "Perlukah semua layer dilatih? Apa dampaknya ke skor dan biaya?"],
+    ["Parent comment", "Apakah membaca parent comment menaikkan skor? Berapa biayanya?"],
+    ["Early vs late fusion", "Cara menggabungkan parent comment mana yang lebih baik dan murah?"],
+    ["RoBERTa vs DistilBERT", "Model besar atau kecil: seberapa beda skor dan biayanya?"],
   ];
   rm.forEach(([judul, isi], k) => {
     const x = 0.6 + (k % 2) * 6.15, y = 1.3 + Math.floor(k / 2) * 1.75;
@@ -156,18 +156,18 @@ Jadi penelitian ini tidak mengusulkan model baru, tetapi membandingkan ketiga pi
     ], { x: x + 1.15, y: y + 0.12, w: 4.6, h: 1.32, valign: "middle", margin: 0, isTextBox: true, paraSpaceAfter: 3 });
   });
   s.addText([
-    { text: "Setiap perbandingan diputuskan dengan uji statistik: ", options: { fontSize: 14, color: HEX.teks } },
+    { text: "Hasil setiap perbandingan: ", options: { fontSize: 14, color: HEX.teks } },
     { text: "lebih baik", options: { fontSize: 14, bold: true, color: HEX.navy } },
     { text: ", ", options: { fontSize: 14, color: HEX.teks } },
     { text: "setara", options: { fontSize: 14, bold: true, color: HEX.biru } },
-    { text: " (selisih di bawah 0,5 poin), atau ", options: { fontSize: 14, color: HEX.teks } },
-    { text: "tidak dapat disimpulkan", options: { fontSize: 14, bold: true, color: HEX.oranye } },
+    { text: " (beda < 0,5 poin), atau ", options: { fontSize: 14, color: HEX.teks } },
+    { text: "belum bisa disimpulkan", options: { fontSize: 14, bold: true, color: HEX.oranye } },
   ], { x: 0.6, y: 4.85, w: 12.1, h: 0.45, valign: "middle", margin: 0, isTextBox: true });
   const bt = [
-    [I.data, "Data", "SARC berbahasa Inggris, label seimbang (Kaggle)"],
-    [I.robot, "Model", "roberta-base dan distilbert-base-cased"],
-    [I.jam, "Training", "3 epoch, 2 kandidat learning rate, 5 seed"],
-    [I.gpu, "Biaya", "Diukur di satu GPU RTX 5070 Ti"],
+    [I.data, "Data", "SARC (Reddit), bahasa Inggris, seimbang"],
+    [I.robot, "Model", "RoBERTa-base dan DistilBERT"],
+    [I.jam, "Training", "3 epoch, 5 seed"],
+    [I.gpu, "Biaya", "Satu GPU RTX 5070 Ti"],
   ];
   bt.forEach(([img, judul, isi], k) => {
     const x = 0.6 + k * 3.05;
@@ -203,11 +203,11 @@ Batasannya: data SARC berbahasa Inggris yang seimbang dari Kaggle, model roberta
   ], { x: 0.85, y: 1.85, w: 3.9, h: 1.75, valign: "top", margin: 0, isTextBox: true });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.85, y: 3.65, w: 1.7, h: 0.42, rectRadius: 0.08, fill: { color: HEX.oranye }, line: { color: HEX.oranye }, objectName: "label sarkas" });
   s.addText("Label: sarkas", { x: 0.85, y: 3.65, w: 1.7, h: 0.42, fontSize: 14, bold: true, color: HEX.putih, align: "center", valign: "middle", margin: 0, isTextBox: true });
-  s.addText("Label diberikan penulisnya sendiri lewat tanda “/s”, lalu tanda itu dihapus dari teks. Pada sampel Khodak dkk., 1,0% label sarkas dan 2,0% label bukan sarkas keliru.",
+  s.addText("Label berasal dari tanda “/s” yang ditulis penulisnya sendiri, jadi sebagian kecil bisa keliru (1–2%).",
     { x: 0.6, y: 4.55, w: 4.3, h: 1.6, fontSize: 14, color: HEX.teks, valign: "top", margin: 0, isTextBox: true });
   const alur = [
-    ["1.010.826", "pasangan mentah", "50% sarkas, berkas Kaggle"],
-    ["1.000.864", "setelah dibersihkan", "9.962 baris dibuang (0,99%), termasuk 8.599 potongan sisa “/s”"],
+    ["1.010.826", "pasangan mentah", "50% sarkas"],
+    ["1.000.864", "setelah dibersihkan", "9.962 baris dibuang: kosong, kembar, sisa “/s”"],
   ];
   alur.forEach(([n, lbl, ket], k) => {
     const x = 5.35 + k * 3.85;
@@ -217,7 +217,7 @@ Batasannya: data SARC berbahasa Inggris yang seimbang dari Kaggle, model roberta
       { x: x + 0.2, y: 2.2, w: 2.95, h: 1.25, valign: "top", margin: 0, isTextBox: true });
   });
   s.addImage({ data: I.panah, x: 8.78, y: 2.2, w: 0.35, h: 0.35, altText: "panah", objectName: "panah 1" });
-  s.addText("Dibagi per kelompok teks, sehingga teks yang sama tidak masuk ke dua bagian", { x: 5.35, y: 3.8, w: 7.35, h: 0.4, fontSize: 14, bold: true, color: HEX.navy, margin: 0, isTextBox: true });
+  s.addText("Dibagi per kelompok: teks yang sama tidak masuk ke dua bagian", { x: 5.35, y: 3.8, w: 7.35, h: 0.4, fontSize: 14, bold: true, color: HEX.navy, margin: 0, isTextBox: true });
   const split = [["800.788", "latih (80%)", HEX.navy], ["100.103", "validasi (10%)", HEX.biru], ["99.973", "uji (10%)", HEX.oranye]];
   split.forEach(([n, lbl, w], k) => {
     const x = 5.35 + k * 2.5;
@@ -225,7 +225,7 @@ Batasannya: data SARC berbahasa Inggris yang seimbang dari Kaggle, model roberta
     s.addText([{ text: n, options: { fontFace: "Cambria", fontSize: 26, bold: true, color: HEX.putih, breakLine: true } }, { text: lbl, options: { fontSize: 14, color: HEX.putih } }],
       { x, y: 4.35, w: 2.3, h: 1.35, align: "center", valign: "middle", margin: 0, isTextBox: true });
   });
-  s.addText("Input model hanya teks comment dan parent comment, paling panjang 256 token.", { x: 5.35, y: 5.95, w: 7.35, h: 0.4, fontSize: 14, color: HEX.teks, margin: 0, isTextBox: true });
+  s.addText("Model hanya membaca teks comment dan parent comment.", { x: 5.35, y: 5.95, w: 7.35, h: 0.4, fontSize: 14, color: HEX.teks, margin: 0, isTextBox: true });
   sumber(s, "Sumber: Subbab 3.2.1, 3.3.1, 3.3.2, Tabel 3.2, 3.11, 3.13");
   s.addNotes(
 `[±1 menit 15 detik]
@@ -241,7 +241,7 @@ Data dibagi 80, 10, 10 per kelompok teks: baris yang comment atau parent comment
   const grup = [
     ["2 model", ["RoBERTa (12 layer)", "DistilBERT (6 layer)"], HEX.navy],
     ["3 input", ["comment saja", "early fusion", "late fusion"], HEX.biru],
-    ["4 level pembekuan", ["semua layer dilatih", "6 layer teratas", "3 layer teratas", "0 (hanya head)"], HEX.oranye],
+    ["4 level pembekuan", ["semua layer dilatih", "6 layer teratas dilatih", "3 layer teratas dilatih", "hanya head (level 0)"], HEX.oranye],
   ];
   let gx = 0.6;
   const lebar = [2.6, 2.6, 3.0];
@@ -282,21 +282,21 @@ Data dibagi 80, 10, 10 per kelompok teks: baris yang comment atau parent comment
   kotak(4.1, 5.6, 1.55, 0.7, "gabung\n4 vektor", HEX.biru, "late gabung", 12);
   garis(5.65, 5.95, 6.0, 5.95, "late panah 3");
   kotak(6.0, 5.65, 1.0, 0.6, "Head", HEX.oranye, "late head");
-  s.addText("Encoder yang sama dijalankan dua kali; head late fusion lebih besar (2,36 juta vs 0,59 juta parameter).",
+  s.addText("Late fusion: model dijalankan dua kali dan head-nya lebih besar.",
     { x: 0.8, y: 6.55, w: 7.0, h: 0.3, fontSize: 11, italic: true, color: HEX.redup, margin: 0, isTextBox: true });
 
   kartu(s, 8.15, 3.6, 4.55, 1.45, "kartu training");
   s.addText([
-    { text: "Training dua fase", options: { fontSize: 15, bold: true, color: HEX.navy, breakLine: true } },
-    { text: "Fase 1: 2 kandidat learning rate × 3 seed, pilih di data validasi. Fase 2: +2 seed. Total 192 run, 120 run dipakai.", options: { fontSize: 13, color: HEX.teks } },
+    { text: "Training", options: { fontSize: 15, bold: true, color: HEX.navy, breakLine: true } },
+    { text: "Pilih learning rate terbaik di data validasi, lalu ulangi sampai 5 seed (120 run dipakai).", options: { fontSize: 14, color: HEX.teks } },
   ], { x: 8.35, y: 3.7, w: 4.2, h: 1.3, valign: "top", margin: 0, isTextBox: true, paraSpaceAfter: 3 });
   kartu(s, 8.15, 5.2, 4.55, 1.65, "kartu keputusan");
   s.addText([
-    { text: "Keputusan uji (51 perbandingan)", options: { fontSize: 15, bold: true, color: HEX.navy, breakLine: true } },
-    { text: "Lebih baik: ", options: { fontSize: 13, bold: true, color: HEX.navy } },
-    { text: "paired t-test + Holm p < 0,05 dan bootstrap 95% tidak memuat 0", options: { fontSize: 13, color: HEX.teks, breakLine: true } },
-    { text: "Setara: ", options: { fontSize: 13, bold: true, color: HEX.biru } },
-    { text: "TOST ±0,5 poin + Holm p < 0,05", options: { fontSize: 13, color: HEX.teks } },
+    { text: "Cara memutuskan (51 perbandingan)", options: { fontSize: 15, bold: true, color: HEX.navy, breakLine: true } },
+    { text: "Lebih baik: ", options: { fontSize: 14, bold: true, color: HEX.navy } },
+    { text: "bedanya nyata secara statistik", options: { fontSize: 14, color: HEX.teks, breakLine: true } },
+    { text: "Setara: ", options: { fontSize: 14, bold: true, color: HEX.biru } },
+    { text: "bedanya terbukti < 0,5 poin", options: { fontSize: 14, color: HEX.teks } },
   ], { x: 8.35, y: 5.3, w: 4.2, h: 1.5, valign: "top", margin: 0, isTextBox: true, paraSpaceAfter: 3 });
   sumber(s, "Sumber: Subbab 3.4, 3.5.1, 3.5.2, 3.5.4");
   s.addNotes(
@@ -310,12 +310,12 @@ Ada 51 perbandingan. A lebih baik jika p t-test setelah koreksi Holm di bawah 0,
 
   // ================= 6. Hasil umum =================
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
-  s.addText("Hasil: Macro-F1 Data Uji 24 Konfigurasi", { placeholder: "title" });
+  s.addText("Hasil: Skor Data Uji", { placeholder: "title" });
   s.addImage({ path: GBR + "skor_uji.png", x: 0.6, y: 1.25, w: 7.7, h: 7.7 * 1514 / 2077, altText: "Grafik macro-F1 data uji 24 konfigurasi", objectName: "grafik skor uji" });
   const st = [
-    ["79,38", "tertinggi: RoBERTa early fusion level semua", HEX.navy],
-    ["76,01–79,38", "rentang skor level semua, 6, dan 3", HEX.biru],
-    ["64,73–68,35", "level 0 (hanya head dilatih), turun jauh", HEX.oranye],
+    ["79,38", "tertinggi: RoBERTa early fusion", HEX.navy],
+    ["76,01–79,38", "level semua, 6, dan 3: berdekatan", HEX.biru],
+    ["64,73–68,35", "hanya head dilatih: turun jauh", HEX.oranye],
   ];
   st.forEach(([n, lbl, w], k) => {
     const y = 1.35 + k * 1.55;
@@ -323,7 +323,7 @@ Ada 51 perbandingan. A lebih baik jika p t-test setelah koreksi Holm di bawah 0,
     s.addText(n, { x: 8.85, y: y + 0.1, w: 3.7, h: 0.7, fontFace: "Cambria", fontSize: 30, bold: true, color: w, margin: 0, isTextBox: true });
     s.addText(lbl, { x: 8.85, y: y + 0.8, w: 3.7, h: 0.45, fontSize: 14, color: HEX.teks, margin: 0, isTextBox: true });
   });
-  s.addText("Rata-rata lima seed; simpangan baku antarseed hanya 0,03–0,13 poin.", { x: 8.65, y: 6.05, w: 4.05, h: 0.7, fontSize: 13, italic: true, color: HEX.redup, valign: "top", margin: 0, isTextBox: true });
+  s.addText("Skor = macro-F1, rata-rata 5 seed. Beda antarseed sangat kecil.", { x: 8.65, y: 6.05, w: 4.05, h: 0.7, fontSize: 13, italic: true, color: HEX.redup, valign: "top", margin: 0, isTextBox: true });
   sumber(s, "Sumber: Gambar 4.1, Subbab 4.2.1");
   s.addNotes(
 `[±1 menit 15 detik]
@@ -343,26 +343,25 @@ Simpangan baku antarseed hanya 0,03 sampai 0,13 poin, sehingga selisih kecil pun
       s.addText(n, { x: sx + 0.12, y: 2.3, w: 2.45, h: 0.65, fontFace: "Cambria", fontSize: 24, bold: true, color: warna, margin: 0, isTextBox: true });
       s.addText(lbl, { x: sx + 0.12, y: 2.95, w: 2.45, h: 0.95, fontSize: 13, color: HEX.teks, valign: "top", margin: 0, isTextBox: true });
     });
-    s.addText(poin(pts, 15), { x: x + 0.25, y: 4.15, w: 5.5, h: 2.25, valign: "top", margin: 0, isTextBox: true });
+    s.addText(poin(pts, 16), { x: x + 0.25, y: 4.15, w: 5.5, h: 2.25, valign: "top", margin: 0, isTextBox: true });
   };
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
-  s.addText("Pembekuan Layer dan Parent Comment", { placeholder: "title" });
+  s.addText("Hasil: Pembekuan Layer dan Parent Comment", { placeholder: "title" });
   panel(s, 0.6, "1", HEX.navy, "Pembekuan layer", [
-    ["−0,03 s.d. 0,16", "poin, selisih level semua dan level 6: setara (batas 0,5)"],
-    ["35,0–40,1%", "waktu training RoBERTa lebih singkat di level 6; memori GPU −47,1 s.d. −48,1%"],
+    ["≤ 0,16 poin", "beda level 6 dengan semua layer: setara"],
+    ["35,0–40,1%", "training RoBERTa lebih cepat di level 6"],
   ], [
-    "RoBERTa comment saja dan late fusion: level semua juga lebih baik, tetapi hanya 0,13 dan 0,16 poin",
-    "DistilBERT level 6 hanya membekukan embedding: waktu training turun 7,4–11,4%",
-    "Level 3 turun 0,25–0,64 poin; level 0 turun 8,13–14,21 poin",
-    "Latensi hampir tetap (−5,0% s.d. +10,2%)",
+    "Level 3: turun sedikit (0,25–0,64 poin)",
+    "Hanya head dilatih: turun jauh (8–14 poin)",
+    "Latensi hampir tidak berubah",
   ], "rumusan 1");
   panel(s, 6.75, "2", HEX.biru, "Parent comment", [
-    ["+0,70–1,40", "poin pada level semua, 6, dan 3, kedua model dan kedua fusion"],
-    ["+2,8–4,3%", "waktu training early fusion; late fusion +67,1–100,7%"],
+    ["+0,70–1,40", "poin, skor naik (level semua, 6, 3)"],
+    ["+2,8–4,3%", "tambahan waktu early fusion (late: +67–101%)"],
   ], [
-    "Level 0: early fusion justru turun 2,05 (RoBERTa) dan 3,62 poin (DistilBERT)",
-    "Latensi late fusion naik 72,9–105,9%",
-    "Kenaikan late fusion juga mencakup head yang lebih besar",
+    "Hanya head dilatih: early fusion justru turun",
+    "Late fusion jauh lebih mahal",
+    "Naiknya late fusion ikut terbantu head lebih besar",
   ], "rumusan 2");
   sumber(s, "Sumber: Subbab 4.3.1, 4.3.2, 5.1");
   s.addNotes(
@@ -374,22 +373,22 @@ Rumusan masalah kedua, parent comment. Pada level semua, 6, dan 3, parent commen
 
   // ================= 8. RM3 dan RM4 =================
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
-  s.addText("Early vs Late Fusion dan RoBERTa vs DistilBERT", { placeholder: "title" });
+  s.addText("Hasil: Early vs Late Fusion dan Model", { placeholder: "title" });
   panel(s, 0.6, "3", HEX.navy, "Early vs late fusion", [
-    ["0,28–0,52", "poin, early lebih baik pada RoBERTa level semua, 6, dan 3"],
-    ["1,63–1,94×", "waktu training late fusion dibanding early; latensi 1,75–2,07×"],
+    ["+0,28–0,52", "poin, early lebih baik di RoBERTa"],
+    ["1,63–1,94×", "waktu training late dibanding early"],
   ], [
-    "DistilBERT: setara di level semua dan 6; late lebih tinggi 0,32 poin di level 3",
-    "Level 0: late lebih baik 2,40 (RoBERTa) dan 3,47 poin (DistilBERT)",
-    "Early fusion lebih murah di semua model dan level",
+    "DistilBERT: beda ≤ 0,32 poin (kecuali hanya head)",
+    "Hanya head dilatih: late fusion lebih baik",
+    "Early fusion selalu lebih murah",
   ], "rumusan 3");
   panel(s, 6.75, "4", HEX.biru, "RoBERTa vs DistilBERT", [
-    ["+1,43–2,07", "poin, RoBERTa lebih baik di level 6 dan 3 (level semua: 1,60–2,06)"],
-    ["97,39–98,18%", "skor DistilBERT terhadap RoBERTa, dengan latensi sekitar setengahnya"],
+    ["+1,43–2,07", "poin, RoBERTa lebih akurat"],
+    ["± 2× lebih cepat", "DistilBERT: 8,08 vs 16,15 ms"],
   ], [
-    "Contoh: early fusion level semua, 8,08 ms (DistilBERT) vs 16,15 ms (RoBERTa)",
-    "Level 0 tidak searah: DistilBERT lebih baik pada comment saja dan late fusion",
-    "Selisih tidak hanya karena jumlah layer: data pralatih, tokenizer, dan head juga berbeda",
+    "Skor DistilBERT 97,4–98,2% dari RoBERTa",
+    "Hanya head dilatih: hasil tidak searah",
+    "Beda model bukan hanya soal jumlah layer",
   ], "rumusan 4");
   sumber(s, "Sumber: Subbab 4.3.3, 4.3.4, 5.1");
   s.addNotes(
@@ -413,18 +412,18 @@ Rumusan masalah keempat, RoBERTa dan DistilBERT. RoBERTa lebih baik 1,43 sampai 
     });
   };
   daftar(0.6, "Diperiksa ulang", HEX.navy, I.cek, [
-    ["Learning rate diganti:", "arah perbandingan yang tidak setara tetap sama"],
-    ["Sisa penanda “/s” dikeluarkan:", "63 dari 64 keputusan uji sama"],
-    ["Baris uji yang dipertanyakan dikeluarkan:", "arah tetap, kecuali 3 perbandingan yang memang setara"],
-    ["Koreksi uji diperketat:", "keputusan lebih baik 42 → 38, yang hilang selisihnya ≤ 0,28 poin"],
+    ["Ganti learning rate:", "hasil yang jelas tetap sama"],
+    ["Buang sisa “/s”:", "63 dari 64 keputusan sama"],
+    ["Buang data meragukan:", "arah tetap (3 yang setara berubah)"],
+    ["Uji lebih ketat:", "“lebih baik” 42 → 38"],
   ], "periksa");
   daftar(6.75, "Keterbatasan", HEX.oranye, I.awas, [
-    ["Label otomatis:", "1,0% dan 2,0% keliru pada sampel Khodak dkk."],
-    ["Akun:", "92,73% comment uji ditulis akun yang juga ada di data latih"],
-    ["Sisa “/s” dan “\\s”:", "baru ditemukan setelah training (318 dan 7 baris uji)"],
-    ["Training:", "hanya 3 epoch, kandidat learning rate terbatas, satu GPU"],
-    ["Late fusion:", "head lebih besar, pengaruhnya tercampur"],
-    ["Setara:", "artinya selisih < 0,5 poin, bukan identik"],
+    ["Label otomatis:", "bisa keliru (1–2%)"],
+    ["Akun sama:", "92,73% comment uji dari akun di data latih"],
+    ["Sisa tanda “/s” dan “\\s”:", "ditemukan setelah training"],
+    ["Training:", "hanya 3 epoch, satu GPU"],
+    ["Late fusion:", "head-nya lebih besar"],
+    ["Setara:", "beda < 0,5 poin, bukan identik"],
   ], "batas");
   sumber(s, "Sumber: Subbab 3.2.1, 3.3.2, 4.3.5, 5.1");
   s.addNotes(
@@ -436,11 +435,11 @@ Keterbatasannya saya sampaikan apa adanya. Label otomatis bisa keliru. 92,73% co
   // ================= 10. Kesimpulan dan saran =================
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
   s.addText("Kesimpulan dan Saran", { placeholder: "title" });
-  s.addText("Pilihan konfigurasi bergantung pada kebutuhan", { x: 0.6, y: 1.25, w: 7.2, h: 0.4, fontSize: 16, bold: true, color: HEX.redup, margin: 0, isTextBox: true });
+  s.addText("Pilih sesuai kebutuhan", { x: 0.6, y: 1.25, w: 7.2, h: 0.4, fontSize: 16, bold: true, color: HEX.redup, margin: 0, isTextBox: true });
   const rek = [
-    [I.bintang, HEX.navy, "Skor tertinggi", "RoBERTa early fusion level 6: 79,35, setara dengan level semua (79,38), dengan waktu training 40,0% lebih singkat"],
-    [I.petir, HEX.biru, "Latensi rendah", "DistilBERT early fusion level semua: 77,32 dengan latensi 8,08 ms (RoBERTa 16,15 ms)"],
-    [I.dompet, HEX.oranye, "Biaya training sangat terbatas", "Level 0 menghemat waktu training 57,1–66,3%, tetapi skor turun 8–14 poin"],
+    [I.bintang, HEX.navy, "Skor tertinggi", "RoBERTa early fusion level 6: 79,35, training 40% lebih cepat"],
+    [I.petir, HEX.biru, "Paling cepat dipakai", "DistilBERT early fusion: 77,32, latensi 8,08 ms"],
+    [I.dompet, HEX.oranye, "Biaya training minim", "Hanya head dilatih: hemat 57–66%, skor turun 8–14 poin"],
   ];
   rek.forEach(([img, w, judul, isi], k) => {
     const y = 1.8 + k * 1.7;
@@ -451,14 +450,14 @@ Keterbatasannya saya sampaikan apa adanya. Label otomatis bisa keliru. 92,73% co
   });
   kartu(s, 8.15, 1.25, 4.55, 5.65, "kartu saran", HEX.navy);
   bulat(s, 8.4, 1.45, 0.6, HEX.oranye, I.lampu, "saran");
-  s.addText("Saran penelitian lanjut", { x: 9.15, y: 1.45, w: 3.4, h: 0.6, fontFace: "Cambria", fontSize: 18, bold: true, color: HEX.putih, valign: "middle", margin: 0, isTextBox: true });
+  s.addText("Saran", { x: 9.15, y: 1.45, w: 3.4, h: 0.6, fontFace: "Cambria", fontSize: 18, bold: true, color: HEX.putih, valign: "middle", margin: 0, isTextBox: true });
   s.addText(poin([
-    "Simpan bobot model untuk memeriksa penyebab turunnya level 0",
-    "Samakan ukuran head early dan late fusion",
+    "Simpan bobot model untuk dianalisis",
+    "Samakan ukuran head early dan late",
     "Bagi data per akun",
-    "Latih lebih dari 3 epoch dengan lebih banyak kandidat learning rate",
-    "Bandingkan dengan LoRA, BitFit, dan adapter",
-    "Perbaiki pembersihan sisa “/s” dan “\\s”, lalu latih ulang",
+    "Latih lebih dari 3 epoch",
+    "Bandingkan dengan LoRA dan BitFit",
+    "Bersihkan sisa “/s” dan “\\s”",
   ], 14, HEX.putih), { x: 8.4, y: 2.25, w: 4.1, h: 4.5, valign: "top", margin: 0, isTextBox: true });
   sumber(s, "Sumber: Subbab 5.1, 5.2");
   s.addNotes(
@@ -485,6 +484,9 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
   // ================= Slide jawaban pertanyaan (setelah Terima Kasih) ====
   // =====================================================================
   const { KATEGORI, QA } = require(path.join(__dirname, "data_jawaban.js"));
+  const RINGKAS = require(path.join(__dirname, "data_ringkas.js"));
+  if (RINGKAS.length !== QA.length) throw new Error("jumlah ringkas tidak sama dengan QA");
+  QA.forEach((q, i) => { q.poinLengkap = q.poin; q.poin = RINGKAS[i][0]; q.jujur = RINGKAS[i][1] || undefined; });
   const WARNA_LVL = { t: "B03A2E", s: HEX.oranye, r: HEX.abu };
   const NAMA_LVL = { t: "tinggi", s: "sedang", r: "rendah" };
   const perKat = KATEGORI.map((_, k) => QA.filter((q) => q.kat === k));
@@ -525,7 +527,7 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
     }
     const pad = q.isiSendiri ? 0.2 : 0;
     s.addText("Jawaban", { x: 0.6 + pad, y: atas + pad / 2, w: lebarKiri - 2 * pad, h: 0.35, fontSize: 13, bold: true, color: HEX.redup, margin: 0, isTextBox: true });
-    s.addText(poin(q.poin, 15), { x: 0.6 + pad, y: atas + 0.42 + pad / 2, w: lebarKiri - 2 * pad, h: bawah - atas - 0.45 - pad, valign: "top", margin: [0, 6, 0, 0], isTextBox: true, objectName: "poin jawaban" });
+    s.addText(poin(q.poin, 18), { x: 0.6 + pad, y: atas + 0.42 + pad / 2, w: lebarKiri - 2 * pad, h: bawah - atas - 0.45 - pad, valign: "top", margin: [0, 6, 0, 0], isTextBox: true, objectName: "poin jawaban" });
 
     kartu(s, xKanan, atas, lebarKanan, bawah - atas, "kartu bukti");
     s.addText("Bukti", { x: xKanan + 0.2, y: atas + 0.1, w: lebarKanan - 0.4, h: 0.32, fontSize: 13, bold: true, color: HEX.redup, margin: 0, isTextBox: true });
@@ -558,7 +560,7 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
       s.addShape(pres.shapes.OVAL, { x: 0.75, y: 6.26, w: 0.46, h: 0.46, fill: { color: HEX.oranye }, line: { color: HEX.oranye }, objectName: "lingkaran catatan jujur" });
       s.addImage({ data: I.awas, x: 0.86, y: 6.37, w: 0.24, h: 0.24, altText: "catatan", objectName: "ikon catatan" });
       s.addText([{ text: "Catatan jujur: ", options: { bold: true, color: HEX.navy } }, { text: q.jujur, options: { color: HEX.teks } }],
-        { x: 1.4, y: 6.1, w: 11.15, h: 0.78, fontSize: 13, valign: "middle", margin: 0, isTextBox: true, objectName: "catatan jujur" });
+        { x: 1.4, y: 6.1, w: 11.15, h: 0.78, fontSize: 15, valign: "middle", margin: 0, isTextBox: true, objectName: "catatan jujur" });
     }
     sumber(s, "Sumber: " + q.sumber);
     s.addNotes(q.notes + "\n\n(Sumber: " + q.sumber + ")");
