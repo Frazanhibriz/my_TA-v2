@@ -676,7 +676,7 @@ Nomor kelompok yang sama & 0 & 0 & 0 \\
 \end{singlespace}
 \end{table}
 
-Masih ada teks yang berganti peran, yaitu menjadi comment di data uji tetapi menjadi parent comment di data latih, atau sebaliknya, dengan jumlah pada Tabel~\ref{tab:ganti-peran}. Teks seperti ini umumnya sangat pendek, dengan median 2 kata, dan labelnya tidak bocor karena label hanya milik comment, tetapi model sudah pernah membaca teksnya.
+Pemeriksaan pada Tabel~\ref{tab:cek-bocor} hanya membandingkan teks pada peran yang sama, sehingga masih ada teks yang berganti peran, yaitu menjadi comment di data uji tetapi menjadi parent comment di data latih, atau sebaliknya, dengan jumlah pada Tabel~\ref{tab:ganti-peran}. Teks ini termasuk kebocoran sebagian karena model sudah pernah membaca teksnya, tetapi bukan kebocoran label. Label hanya milik comment, sehingga saat teks itu menjadi parent comment di data latih, label pada baris tersebut milik comment lain. Teks seperti ini umumnya pendek dan umum dipakai, dengan median 2 kata, misalnya ``What could possibly go wrong?'', ``Totally'', dan ``Classy'', dan hanya 37,74\% dari 2.586 comment uji tersebut yang sarkas, sehingga teksnya tidak condong ke satu label.
 
 \begin{table}[!htb]
 \centering
@@ -684,14 +684,14 @@ Masih ada teks yang berganti peran, yaitu menjadi comment di data uji tetapi men
 \label{tab:ganti-peran}
 \begin{singlespace}
 \gayatabel
-\begin{tabular}{|K{5.4cm}|N{2.3cm}|N{2cm}|N{2.9cm}|}
+\begin{tabular}{|K{4.6cm}|N{2.2cm}|N{1.7cm}|N{2.7cm}|N{1.6cm}|}
 \hline
 \kepala
-\textbf{Teks yang berganti peran} & \textbf{Kunci pembanding} & \textbf{\% data uji} & \textbf{Teks persis sama} \\
+\textbf{Teks yang berganti peran} & \textbf{Kunci pembanding} & \textbf{\% data uji} & \textbf{Teks persis sama} & \textbf{\% sarkas} \\
 \hline
-Comment uji yang sama dengan parent comment latih & 2.586 & 2,59 & 1.116 (1,12\%) \\
+Comment uji yang sama dengan parent comment latih & 2.586 & 2,59 & 1.116 (1,12\%) & 37,74 \\
 \hline
-Parent comment uji yang sama dengan comment latih & 1.336 & 1,34 & 620 (0,62\%) \\
+Parent comment uji yang sama dengan comment latih & 1.336 & 1,34 & 620 (0,62\%) & 44,69 \\
 \hline
 \end{tabular}
 \end{singlespace}
@@ -720,7 +720,7 @@ Input yang terpotong & 1.032 & 98.941 & $-0{,}02$ sampai $+0{,}07$ & 51 dari 51 
 
 Pembagian juga tidak dilakukan menurut akun, sehingga ada 68.019 akun yang menulis comment di data latih dan juga di data uji, dan 92.705 dari 99.973 comment uji (92,73\%) ditulis oleh akun yang juga ada di data latih. Nama akun tidak diberikan ke model, tetapi gaya menulis orang yang sama bisa muncul di keduanya.
 
-Untuk melihat pengaruhnya, baris tersebut dikeluarkan dari data uji, lalu skor 120 run dihitung ulang seperti pada Tabel~\ref{tab:uji-keluar}. Tanpa teks yang berganti peran, skor justru naik 0,08 sampai 0,18 poin, dan arah ke-51 perbandingan pada Subbab~\ref{sec:rancang-uji} tidak berubah. Tanpa akun yang sama, data uji tinggal 7.268 baris, skornya berubah $-0{,}39$ sampai $+0{,}78$ poin, dan arahnya tetap sama pada 48 perbandingan. Tiga yang berbalik adalah DistilBERT level semua dengan level 6 pada comment saja dan early fusion, serta DistilBERT early dengan late fusion pada level semua, yang selisihnya semula paling besar 0,04 poin. Jadi, tidak terlihat bahwa skor tinggi hanya karena akun yang sama, walaupun pemeriksaan ini hanya di sisi data uji dan pengaruhnya saat training tidak diuji.
+Untuk melihat pengaruhnya, baris tersebut dikeluarkan dari data uji, lalu skor 120 run dihitung ulang seperti pada Tabel~\ref{tab:uji-keluar}. Tanpa teks yang berganti peran, skor justru naik 0,08 sampai 0,18 poin, arah ke-51 perbandingan pada Subbab~\ref{sec:rancang-uji} tidak berubah, dan urutan 24 konfigurasi hampir sama (korelasi Spearman 0,999). Karena skornya naik, baris tersebut justru lebih sulit ditebak, sehingga kebocoran teks ini tidak membantu model, walaupun tumpang tindihnya hanya diukur dan tidak dicegah. Tanpa akun yang sama, data uji tinggal 7.268 baris, skornya berubah $-0{,}39$ sampai $+0{,}78$ poin, dan arahnya tetap sama pada 48 perbandingan. Tiga yang berbalik adalah DistilBERT level semua dengan level 6 pada comment saja dan early fusion, serta DistilBERT early dengan late fusion pada level semua, yang selisihnya semula paling besar 0,04 poin. Jadi, tidak terlihat bahwa skor tinggi hanya karena akun yang sama, walaupun pemeriksaan ini hanya di sisi data uji dan pengaruhnya saat training tidak diuji.
 
 \FloatBarrier   % Tabel 3.16 tetap di Subbab 3.3.2
 \subsection{Tokenisasi}
