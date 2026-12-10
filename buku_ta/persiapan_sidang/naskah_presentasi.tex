@@ -189,7 +189,7 @@ Kalau angka lain lupa, tunjuk saja slidenya. Angka di bawah ini yang paling seri
 \end{enumerate}
 
 \clearpage
-\section*{Peta slide jawaban (slide 12--120)}
+\section*{Peta slide jawaban (slide 12--125)}
 Nomor slide untuk lompat langsung saat ditanya. Isi lengkap dan jawaban tertulis ada di \texttt{daftar\_pertanyaan.pdf}.
 
 \begin{longtable}{|c|p{14.2cm}|}
@@ -216,111 +216,116 @@ Nomor slide untuk lompat langsung saat ditanya. Isi lengkap dan jawaban tertulis
 27 & Kenapa membekukan layer menghemat memori training? \\ \hline
 28 & Apa beda latensi dan throughput? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Data dan pembersihan}} \\ \hline
-29 & Apa saja yang dibersihkan, dan kenapa huruf kapital dipertahankan? \\ \hline
+29 & Kenapa prapemrosesannya sederhana? Kenapa tidak ada huruf kecil, stemming, lematisasi, atau buang kata umum? \\ \hline
 30 & Label berasal dari tanda "/s". Seberapa yakin labelnya benar? \\ \hline
 31 & Sisa penanda "/s" baru ditemukan setelah training. Kenapa tidak dibersihkan dari awal? \\ \hline
 32 & Kenapa hanya parent comment, bukan seluruh thread? \\ \hline
-33 & Kenapa memakai berkas Kaggle, bukan SARC asli dari pembuatnya? \\ \hline
-34 & Bagaimana menentukan comment itu membalas parent comment yang mana? Apa buktinya? \\ \hline
-35 & Apa itu kunci pembanding, dan kenapa diperlukan? \\ \hline
-36 & Kenapa label tidak diperiksa manual? \\ \hline
-37 & Kenapa penanda "\textbackslash{}s" tidak ikut dibersihkan? \\ \hline
-38 & Kenapa angka URL di notebook EDA (125) berbeda dengan buku (99)? \\ \hline
-39 & Kenapa batas input 256 token? Berapa yang terpotong? \\ \hline
-40 & Kenapa pembagian 80/10/10, dan kenapa dibagi per kelompok? \\ \hline
-41 & VADER dipakai untuk apa, kalau model tidak memakainya? \\ \hline
-42 & Nama akun Reddit ada di data. Bagaimana soal privasi? \\ \hline
+33 & Kenapa memakai berkas Kaggle? Apa bedanya Khodak dkk. dan Dan Ofer? \\ \hline
+34 & Ada comment yang tidak punya parent comment? Bagaimana perlakuannya? \\ \hline
+35 & Bagaimana menentukan comment itu membalas parent comment yang mana? Apa buktinya? \\ \hline
+36 & Apa itu kunci pembanding, dan kenapa diperlukan? \\ \hline
+37 & Kenapa label tidak diperiksa manual? \\ \hline
+38 & Kenapa penanda "\textbackslash{}s" tidak ikut dibersihkan? \\ \hline
+39 & Kenapa angka URL di notebook EDA (125) berbeda dengan buku (99)? \\ \hline
+40 & Kenapa batas input 256 token? Berapa yang terpotong? \\ \hline
+41 & Kenapa pembagian 80/10/10, dan kenapa dibagi per kelompok? \\ \hline
+42 & Apa kaitan Tabel 3.5 (kata penanda) dengan Tabel 3.6 (aturan sederhana)? \\ \hline
+43 & VADER dipakai untuk apa, dan bagaimana cara kerjanya? \\ \hline
+44 & Nama akun Reddit ada di data. Bagaimana soal privasi? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Kebocoran data}} \\ \hline
-43 & Bagaimana menjamin parent comment yang sama tidak ada di data latih dan data uji? \\ \hline
-44 & Akun yang sama ada di data latih dan uji. Bukankah model bisa hafal gaya penulisnya? \\ \hline
-45 & Skor uji eksperimen awal pernah dilihat. Bukankah itu p-hacking? \\ \hline
-46 & Bagaimana membuktikan rencana analisis tidak diubah setelah melihat hasil uji? \\ \hline
-47 & Ada teks yang berganti peran (comment uji pernah menjadi parent di data latih). Bukankah itu kebocoran? \\ \hline
-48 & Kata pada aturan sederhana dipilih dari data yang memuat data uji. Bukankah itu bocor? \\ \hline
-49 & Kenapa percobaan skenario kecil (18 run) baru diungkap belakangan? \\ \hline
+45 & Bagaimana menjamin parent comment yang sama tidak ada di data latih dan data uji? \\ \hline
+46 & Akun yang sama ada di data latih dan uji. Bukankah model bisa hafal gaya penulisnya? \\ \hline
+47 & Skor uji eksperimen awal pernah dilihat. Bukankah itu p-hacking? \\ \hline
+48 & Bagaimana membuktikan rencana analisis tidak diubah setelah melihat hasil uji? Kapan final\_configs dikunci? \\ \hline
+49 & Ada teks yang berganti peran (comment uji pernah menjadi parent di data latih). Bukankah itu kebocoran? \\ \hline
+50 & Kata pada aturan sederhana dipilih dari data yang memuat data uji. Bukankah itu bocor? \\ \hline
+51 & Kenapa percobaan skenario kecil (18 run) baru diungkap belakangan? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Model dan arsitektur}} \\ \hline
-50 & Head RoBERTa dan DistilBERT berbeda. Adilkah membandingkannya? \\ \hline
-51 & DistilBERT hasil distilasi BERT, bukan RoBERTa. Kenapa dibandingkan dengan RoBERTa? \\ \hline
+52 & Head RoBERTa dan DistilBERT berbeda. Adilkah membandingkannya? \\ \hline
+53 & DistilBERT hasil distilasi BERT, bukan RoBERTa. Kenapa dibandingkan dengan RoBERTa? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Early fusion dan late fusion}} \\ \hline
-52 & Jelaskan beda early fusion dan late fusion di implementasimu. \\ \hline
-53 & Kenapa early fusion turun di level 0, sedangkan late fusion tidak? \\ \hline
-54 & Kenaikannya karena model memahami hubungan comment dan parent, atau karena isi parent sendiri? \\ \hline
-55 & Kenaikan late fusion karena parent comment, atau karena head-nya empat kali lebih besar? \\ \hline
-56 & Ada contoh nyata parent comment membantu? \\ \hline
-57 & Kenapa early fusion lebih baik pada RoBERTa, tetapi tidak pada DistilBERT? \\ \hline
+54 & Jelaskan beda early fusion dan late fusion di implementasimu. \\ \hline
+55 & Kenapa early fusion turun di level 0, sedangkan late fusion tidak? \\ \hline
+56 & Kenaikannya karena model memahami hubungan comment dan parent, atau karena isi parent sendiri? \\ \hline
+57 & Kenaikan late fusion karena parent comment, atau karena head-nya empat kali lebih besar? \\ \hline
+58 & Ada contoh nyata parent comment membantu? \\ \hline
+59 & Kenapa early fusion lebih baik pada RoBERTa, tetapi tidak pada DistilBERT? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Pembekuan layer}} \\ \hline
-58 & Kenapa yang dibekukan layer bawah, bukan layer atas? \\ \hline
-59 & Level 6 itu artinya 6 layer dibekukan atau 6 layer dilatih? \\ \hline
-60 & Apakah level 6 di RoBERTa dan DistilBERT berarti hal yang sama? \\ \hline
-61 & Kenapa level 0 turun 8--14 poin? Bukan karena learning rate-nya berbeda? \\ \hline
-62 & Kalau layer dibekukan, kenapa latensinya tidak turun? \\ \hline
-63 & Layer yang dibekukan, kenapa dropout di dalamnya tetap aktif? \\ \hline
-64 & Apa tujuan run pembanding level 0 (head dengan learning rate kecil)? \\ \hline
+60 & Embedding ikut dibekukan? Bagaimana proses dari token menjadi angka? \\ \hline
+61 & Kenapa yang dibekukan layer bawah, bukan layer atas? \\ \hline
+62 & Level 6 itu artinya 6 layer dibekukan atau 6 layer dilatih? \\ \hline
+63 & Apakah level 6 di RoBERTa dan DistilBERT berarti hal yang sama? \\ \hline
+64 & Jumlah parameter yang dilatih di setiap level dihitung dari mana? \\ \hline
+65 & Kenapa level 0 turun 8--14 poin? Bukan karena learning rate-nya berbeda? \\ \hline
+66 & Kalau layer dibekukan, kenapa latensinya tidak turun? \\ \hline
+67 & Layer yang dibekukan, kenapa dropout di dalamnya tetap aktif? \\ \hline
+68 & Apa tujuan run pembanding level 0 (head dengan learning rate kecil)? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Pengaturan training}} \\ \hline
-65 & Kenapa hanya 3 epoch, padahal RoBERTa masih naik di epoch 3? \\ \hline
-66 & Learning rate tiap konfigurasi berbeda. Bukankah itu tidak adil? \\ \hline
-67 & Learning rate DistilBERT late fusion level 0 berbeda sendiri (10$^{-4}$). Late fusion lebih baik 3,47 poin. Bukankah itu karena learning rate? \\ \hline
-68 & Memilih learning rate dari seed 42--44, apakah tidak membuat skornya terlalu bagus? \\ \hline
-69 & Sebenarnya berapa total run, dan mana yang dipakai untuk hasil? \\ \hline
-70 & Kenapa model diambil dari epoch terbaik, bukan epoch terakhir? \\ \hline
-71 & Kenapa memakai AdamW dan jadwal learning rate yang naik lalu turun? \\ \hline
-72 & Kenapa batch 32, warmup 10\%, dan weight decay 0,01? \\ \hline
-73 & Apakah modelnya overfit? \\ \hline
+69 & Kenapa hanya 3 epoch, padahal RoBERTa masih naik di epoch 3? \\ \hline
+70 & Learning rate tiap konfigurasi berbeda. Bukankah itu tidak adil? \\ \hline
+71 & Learning rate DistilBERT late fusion level 0 berbeda sendiri (10$^{-4}$). Late fusion lebih baik 3,47 poin. Bukankah itu karena learning rate? \\ \hline
+72 & Memilih learning rate dari seed 42--44, apakah tidak membuat skornya terlalu bagus? \\ \hline
+73 & Sebenarnya berapa total run, dan mana yang dipakai untuk hasil? \\ \hline
+74 & Kenapa model diambil dari epoch terbaik, bukan epoch terakhir? \\ \hline
+75 & Kenapa memakai AdamW dan jadwal learning rate yang naik lalu turun? \\ \hline
+76 & Kenapa batch 32, warmup 10\%, dan weight decay 0,01? \\ \hline
+77 & Apakah modelnya overfit? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Metrik}} \\ \hline
-74 & Kenapa macro-F1, bukan accuracy? \\ \hline
-75 & Precision dan recall-nya bagaimana? Model lebih sering salah ke arah mana? \\ \hline
-76 & Kenapa ambang prediksi 0,5 tidak dioptimasi? \\ \hline
+78 & Kenapa macro-F1, bukan accuracy? \\ \hline
+79 & Precision dan recall-nya bagaimana? Model lebih sering salah ke arah mana? \\ \hline
+80 & Kenapa ambang prediksi 0,5 tidak dioptimasi? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Uji statistik}} \\ \hline
-77 & Kenapa uji utamanya 51? Dari mana angka 18, 16, 8, dan 9? \\ \hline
-78 & Lima seed itu sedikit. Kenapa percaya t-test dengan n = 5? \\ \hline
-79 & Apa itu TOST, dan kenapa batasnya 0,5 poin? \\ \hline
-80 & Kenapa tidak memakai k-fold? \\ \hline
-81 & "Setara" artinya sama persis? \\ \hline
-82 & Apa arti nilai p 0,03? \\ \hline
-83 & Parent comment diuji satu arah (menaikkan skor). Saat hasilnya turun, uji arah sebaliknya ditambahkan. Bukankah itu menyesuaikan uji dengan hasil? \\ \hline
-84 & Kenapa koreksi Holm per skenario, bukan untuk 51 uji sekaligus? \\ \hline
-85 & Effect size-nya apa? \\ \hline
-86 & Bootstrap menghitung variasi yang mana? \\ \hline
-87 & Pernah menghitung hasilnya dengan tiga seed saja? \\ \hline
-88 & Kenapa nilai p Wilcoxon paling kecil 0,031 dan 0,0625? \\ \hline
-89 & Uji Friedman dipakai untuk apa? \\ \hline
+81 & Kenapa uji utamanya 51? Dari mana angka 18, 16, 8, dan 9? \\ \hline
+82 & Lima seed itu sedikit. Kenapa percaya t-test dengan n = 5? \\ \hline
+83 & Apa itu TOST, dan kenapa batasnya 0,5 poin? \\ \hline
+84 & Kenapa tidak memakai k-fold? \\ \hline
+85 & "Setara" artinya sama persis? \\ \hline
+86 & Apa arti nilai p 0,03? \\ \hline
+87 & Parent comment diuji satu arah (menaikkan skor). Saat hasilnya turun, uji arah sebaliknya ditambahkan. Bukankah itu menyesuaikan uji dengan hasil? \\ \hline
+88 & Kenapa koreksi Holm per skenario, bukan untuk 51 uji sekaligus? \\ \hline
+89 & Effect size-nya apa? \\ \hline
+90 & Bootstrap menghitung variasi yang mana? \\ \hline
+91 & Pernah menghitung hasilnya dengan tiga seed saja? \\ \hline
+92 & Kenapa nilai p Wilcoxon paling kecil 0,031 dan 0,0625? \\ \hline
+93 & Uji Friedman dipakai untuk apa? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Hasil dan interpretasi}} \\ \hline
-90 & Jadi rekomendasimu konfigurasi apa? \\ \hline
-91 & Arah level semua dan level 6 bisa berbalik saat learning rate diganti. Jadi kesimpulan rumusan masalah 1 apa? \\ \hline
-92 & Selisih 0,13 poin disebut "lebih baik". Apakah bermakna secara praktis? \\ \hline
-93 & Hasil apa yang tidak sesuai dugaanmu? \\ \hline
-94 & Comment jenis apa yang paling terbantu oleh parent comment? \\ \hline
-95 & Kenapa DistilBERT bisa lebih baik daripada RoBERTa di level 0? \\ \hline
-96 & Analisis tambahan dibuat setelah melihat data uji. Bukankah itu mencari-cari pola? \\ \hline
-97 & Coba jelaskan grafik pengaruh pembekuan layer. \\ \hline
-98 & Coba jelaskan grafik pengaruh parent comment. \\ \hline
-99 & Coba jelaskan grafik early fusion dan late fusion. \\ \hline
-100 & Coba jelaskan grafik RoBERTa dan DistilBERT. \\ \hline
+94 & Jadi rekomendasimu konfigurasi apa? \\ \hline
+95 & Arah level semua dan level 6 bisa berbalik saat learning rate diganti. Jadi kesimpulan rumusan masalah 1 apa? \\ \hline
+96 & Selisih 0,13 poin disebut "lebih baik". Apakah bermakna secara praktis? \\ \hline
+97 & Hasil apa yang tidak sesuai dugaanmu? \\ \hline
+98 & Comment jenis apa yang paling terbantu oleh parent comment? \\ \hline
+99 & Kenapa DistilBERT bisa lebih baik daripada RoBERTa di level 0? \\ \hline
+100 & Analisis tambahan dibuat setelah melihat data uji. Bukankah itu mencari-cari pola? \\ \hline
+101 & Coba jelaskan grafik pengaruh pembekuan layer. \\ \hline
+102 & Coba jelaskan grafik pengaruh parent comment. \\ \hline
+103 & Coba jelaskan grafik early fusion dan late fusion. \\ \hline
+104 & Coba jelaskan grafik RoBERTa dan DistilBERT. \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Biaya komputasi}} \\ \hline
-101 & Bagaimana latensi diukur? Hanya sekali? \\ \hline
-102 & Late fusion menjalankan encoder dua kali. Kenapa biayanya tidak pas dua kali lipat? \\ \hline
-103 & Memori GPU diukur dengan apa? \\ \hline
-104 & Coba jelaskan grafik biaya komputasi. \\ \hline
-105 & Kenapa latensi late fusion malah naik saat layer dibekukan? \\ \hline
+105 & Bagaimana latensi diukur? Hanya sekali? \\ \hline
+106 & Late fusion menjalankan encoder dua kali. Kenapa biayanya tidak pas dua kali lipat? \\ \hline
+107 & Memori GPU diukur dengan apa? \\ \hline
+108 & Coba jelaskan grafik biaya komputasi. \\ \hline
+109 & Kenapa latensi late fusion malah naik saat layer dibekukan? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Keterbatasan dan reproduksi}} \\ \hline
-106 & Apa keterbatasan terbesar penelitianmu? \\ \hline
-107 & Kalau diulang, apakah hasilnya sama? Kenapa training tidak diulang? \\ \hline
-108 & Kalau data dibagi dengan seed lain, apakah hasilnya sama? \\ \hline
-109 & Kode dan data bisa diakses orang lain? \\ \hline
-110 & Ada bagian rencana yang tidak dijalankan atau tidak dilaporkan? Kenapa? \\ \hline
+110 & Apa keterbatasan terbesar penelitianmu? \\ \hline
+111 & Banyak kelemahan data dan rancangan. Kenapa tidak diperbaiki lalu training ulang? \\ \hline
+112 & Kalau diulang, apakah hasilnya sama? Kenapa training tidak diulang? \\ \hline
+113 & Kalau data dibagi dengan seed lain, apakah hasilnya sama? \\ \hline
+114 & Kode dan data bisa diakses orang lain? \\ \hline
+115 & Ada bagian rencana yang tidak dijalankan atau tidak dilaporkan? Kenapa? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Kenapa tidak memakai X?}} \\ \hline
-111 & Kenapa tidak memakai LLM seperti GPT? \\ \hline
-112 & Kenapa tidak memakai LoRA atau BitFit? \\ \hline
-113 & Kenapa tidak memakai data bahasa Indonesia? \\ \hline
-114 & Kenapa tidak ada baseline sederhana seperti TF-IDF + SVM? \\ \hline
+116 & Kenapa tidak memakai LLM seperti GPT? \\ \hline
+117 & Kenapa tidak memakai LoRA atau BitFit? \\ \hline
+118 & Kenapa tidak memakai data bahasa Indonesia? \\ \hline
+119 & Kenapa tidak ada baseline sederhana seperti TF-IDF + SVM? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Implikasi praktis}} \\ \hline
-115 & Kalau saya perusahaan dengan GPU kecil, apa saranmu? \\ \hline
-116 & Hasil ini bisa digeneralisasi ke data atau platform lain? \\ \hline
+120 & Kalau saya perusahaan dengan GPU kecil, apa saranmu? \\ \hline
+121 & Hasil ini bisa digeneralisasi ke data atau platform lain? \\ \hline
 \multicolumn{2}{|l|}{\cellcolor{biru!12}\textbf{Pribadi dan proses}} \\ \hline
-117 & Bagian mana yang kamu kerjakan sendiri? \\ \hline
-118 & Apa yang paling sulit, dan apa yang akan kamu ubah kalau mengulang? \\ \hline
-119 & Training-nya berapa lama dan di perangkat apa? \\ \hline
-120 & Apakah kamu memakai alat AI seperti ChatGPT atau Claude? \\ \hline
+122 & Bagian mana yang kamu kerjakan sendiri? \\ \hline
+123 & Apa yang paling sulit, dan apa yang akan kamu ubah kalau mengulang? \\ \hline
+124 & Training-nya berapa lama dan di perangkat apa? \\ \hline
+125 & Apakah kamu memakai alat AI seperti ChatGPT atau Claude? \\ \hline
 \end{longtable}
 
 \end{document}
