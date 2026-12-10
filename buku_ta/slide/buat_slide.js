@@ -545,7 +545,7 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
       const nk = b.tabel.kol.length;
       const baris = [b.tabel.kol.map((t) => ({ text: t, options: { bold: true, color: HEX.putih, fill: { color: HEX.navy } } })),
         ...b.tabel.baris.map((r) => r.map((t) => ({ text: t, options: { color: HEX.teks, fill: { color: HEX.putih } } })))];
-      const lebarKol = nk === 2 ? [iw * 0.62, iw * 0.38] : [iw * 0.42, iw * 0.29, iw * 0.29];
+      const lebarKol = nk === 2 ? [iw * 0.62, iw * 0.38] : nk === 3 ? [iw * 0.42, iw * 0.29, iw * 0.29] : [iw * 0.43, iw * 0.19, iw * 0.19, iw * 0.19];
       s.addTable(baris, { x: ix, y: iy, w: iw, colW: lebarKol, fontSize: 13, border: { type: "solid", pt: 0.75, color: "D5DAE3" }, margin: [3, 5, 3, 5], valign: "middle" });
     } else if (gambar) {
       const r = ASPEK[gambar];

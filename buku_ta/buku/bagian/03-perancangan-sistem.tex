@@ -647,7 +647,34 @@ Uji & 99.973 & 9,99 & 93.787 & 50,39 & 9 / 14 \\
 \end{singlespace}
 \end{table}
 
-Setelah dibagi, data diperiksa lagi untuk memastikan tidak ada isi yang sama di dua bagian data. Yang dicek adalah pasangan yang persis sama, pasangan dengan kunci yang sama, nomor baris asli, kunci comment, kunci parent comment, dan nomor kelompok. Hasilnya nol untuk latih dan validasi, latih dan uji, serta validasi dan uji. Kalimat yang mirip tetapi tidak sama menurut kunci masih bisa berada di dua bagian. Pembagian juga tidak menurut waktu atau subreddit, sehingga topik yang sama bisa muncul di data latih dan data uji.
+Setelah dibagi, data diperiksa untuk memastikan tidak terjadi kebocoran data (data leakage), yaitu keadaan ketika isi yang sama ada di dua bagian data sehingga model seolah sudah melihat soal ujinya. Enam hal dicek pada setiap pasangan bagian data, dan hasilnya nol semua seperti pada Tabel~\ref{tab:cek-bocor}, dengan kunci yang sama berarti teksnya hanya berbeda huruf kapital atau tanda baca. Pemeriksaan ini hanya menangkap teks yang sama menurut kunci, sehingga kalimat yang mirip tetapi tidak sama masih bisa berada di dua bagian. Pembagian juga tidak menurut waktu atau subreddit, sehingga topik yang sama bisa muncul di data latih dan data uji.
+
+\begin{table}[!htb]
+\centering
+\caption{Hasil pemeriksaan kebocoran data.}
+\label{tab:cek-bocor}
+\begin{singlespace}
+\gayatabel
+\begin{tabular}{|K{5.6cm}|N{2.4cm}|N{2.4cm}|N{2.4cm}|}
+\hline
+\kepala
+\textbf{Yang dicek di dua bagian data} & \textbf{Latih dan validasi} & \textbf{Latih dan uji} & \textbf{Validasi dan uji} \\
+\hline
+Pasangan yang persis sama & 0 & 0 & 0 \\
+\hline
+Pasangan dengan kunci yang sama & 0 & 0 & 0 \\
+\hline
+Nomor baris asli yang sama & 0 & 0 & 0 \\
+\hline
+Comment dengan kunci yang sama & 0 & 0 & 0 \\
+\hline
+Parent comment dengan kunci yang sama & 0 & 0 & 0 \\
+\hline
+Nomor kelompok yang sama & 0 & 0 & 0 \\
+\hline
+\end{tabular}
+\end{singlespace}
+\end{table}
 
 Masih ada teks yang berganti peran, yaitu menjadi comment di data uji tetapi menjadi parent comment di data latih, atau sebaliknya, dengan jumlah pada Tabel~\ref{tab:ganti-peran}. Teks seperti ini umumnya sangat pendek, dengan median 2 kata, dan labelnya tidak bocor karena label hanya milik comment, tetapi model sudah pernah membaca teksnya.
 
@@ -695,7 +722,7 @@ Pembagian juga tidak dilakukan menurut akun, sehingga ada 68.019 akun yang menul
 
 Untuk melihat pengaruhnya, baris tersebut dikeluarkan dari data uji, lalu skor 120 run dihitung ulang seperti pada Tabel~\ref{tab:uji-keluar}. Tanpa teks yang berganti peran, skor justru naik 0,08 sampai 0,18 poin, dan arah ke-51 perbandingan pada Subbab~\ref{sec:rancang-uji} tidak berubah. Tanpa akun yang sama, data uji tinggal 7.268 baris, skornya berubah $-0{,}39$ sampai $+0{,}78$ poin, dan arahnya tetap sama pada 48 perbandingan. Tiga yang berbalik adalah DistilBERT level semua dengan level 6 pada comment saja dan early fusion, serta DistilBERT early dengan late fusion pada level semua, yang selisihnya semula paling besar 0,04 poin. Jadi, tidak terlihat bahwa skor tinggi hanya karena akun yang sama, walaupun pemeriksaan ini hanya di sisi data uji dan pengaruhnya saat training tidak diuji.
 
-\FloatBarrier   % Tabel 3.15 tetap di Subbab 3.3.2
+\FloatBarrier   % Tabel 3.16 tetap di Subbab 3.3.2
 \subsection{Tokenisasi}
 \label{sec:tokenisasi}
 Model membaca teks dalam bentuk token, yaitu kata atau potongan kata yang diganti dengan angka. RoBERTa memakai tokenizer \texttt{roberta-base} (50.265 token) dan DistilBERT memakai \texttt{distilbert-base-cased} (28.996 token), dan keduanya membedakan huruf besar dan kecil.
@@ -1032,8 +1059,6 @@ Perubahan learning rate selama training ditunjukkan pada Gambar~\ref{fig:jadwal-
 \label{fig:jadwal-lr}
 \end{figure}
 
-Sebelum training, ke-24 konfigurasi dicoba dulu dengan 20.000 data latih, 1.000 data validasi, dan 1 epoch (pilot) untuk memeriksa kode dan memperkirakan lama training. Aturan yang ditulis sebelum training adalah memakai 4 epoch jika seluruh training diperkirakan paling lama 145 jam, dan 3 epoch jika lebih. Perkiraan dari pilot adalah 216,7 jam untuk 4 epoch dan 164,5 jam untuk 3 epoch, sehingga setiap konfigurasi dilatih 3 epoch. Waktu training sebenarnya untuk 192 run dengan 3 epoch adalah 149,5 jam. Sajjad dkk.~\cite{sajjad2023dropping} dan Ardakani dkk.~\cite{ardakani2024slimfit} juga melatih model sejenis selama 3 epoch, dan Sajjad dkk.~\cite{sajjad2023dropping} tidak menemukan manfaat dari epoch yang lebih banyak pada tugas mereka. Devlin dkk.~\cite{devlin2019bert} juga menyarankan 2, 3, atau 4 epoch untuk fine-tuning BERT. Pada penelitian ini, skor validasi di Gambar~\ref{fig:kurva-epoch}, yaitu rata-rata 120 run final dengan skala sumbu tegak panel (c) yang berbeda, naik paling banyak dari epoch 1 ke epoch 2. Pada fase 1, setiap level dengan satu kandidat learning rate terdiri dari 18 run (6 konfigurasi dan 3 seed). Dari epoch 2 ke 3, rata-rata level semua hampir tidak berubah, dan level 6 naik rata-rata 0,11 dan 0,15 poin pada kedua kandidat dengan hanya 9 dan 11 dari 18 run yang naik. Namun, angka gabungan ini menutupi dua arah yang berlawanan. Pada RoBERTa, level semua masih naik 0,26 dan 0,32 poin dan level 6 naik 0,36 poin, dengan 8 sampai 9 dari 9 run naik. Pada DistilBERT, level semua turun 0,26 dan 0,37 poin dan level 6 turun 0,06 dan 0,15 poin, dengan paling banyak 2 dari 9 run naik. Level 3 naik 0,27 dan 0,32 poin, dan level 0 naik 0,36 dan 1,05 poin, dengan 16 sampai 18 dari 18 run naik. Pada 120 run final, RoBERTa mencapai skor validasi tertinggi di epoch 3 pada 58 dari 60 run, sedangkan DistilBERT level semua selalu di epoch 2. Jadi RoBERTa di semua level, serta DistilBERT level 3 dan 0, mungkin masih bisa naik jika dilatih lebih lama, tetapi hal ini tidak diuji. Model yang dipakai adalah model dari epoch dengan macro-F1 validasi tertinggi.
-
 \begin{figure}[!htb]
 \centering
 \includegraphics[width=0.92\textwidth]{gambar/kurva_epoch}
@@ -1041,6 +1066,9 @@ Sebelum training, ke-24 konfigurasi dicoba dulu dengan 20.000 data latih, 1.000 
 \label{fig:kurva-epoch}
 \end{figure}
 
+Sebelum training, ke-24 konfigurasi dicoba dulu dengan 20.000 data latih, 1.000 data validasi, dan 1 epoch (pilot) untuk memeriksa kode dan memperkirakan lama training. Aturan yang ditulis sebelum training adalah memakai 4 epoch jika seluruh training diperkirakan paling lama 145 jam, dan 3 epoch jika lebih. Perkiraan dari pilot adalah 216,7 jam untuk 4 epoch dan 164,5 jam untuk 3 epoch, sehingga setiap konfigurasi dilatih 3 epoch. Waktu training sebenarnya untuk 192 run dengan 3 epoch adalah 149,5 jam. Sajjad dkk.~\cite{sajjad2023dropping} dan Ardakani dkk.~\cite{ardakani2024slimfit} juga melatih model sejenis selama 3 epoch, dan Sajjad dkk.~\cite{sajjad2023dropping} tidak menemukan manfaat dari epoch yang lebih banyak pada tugas mereka. Devlin dkk.~\cite{devlin2019bert} juga menyarankan 2, 3, atau 4 epoch untuk fine-tuning BERT. Pada penelitian ini, skor validasi di Gambar~\ref{fig:kurva-epoch}, yaitu rata-rata 120 run final dengan skala sumbu tegak panel (c) yang berbeda, naik paling banyak dari epoch 1 ke epoch 2. Pada fase 1, setiap level dengan satu kandidat learning rate terdiri dari 18 run (6 konfigurasi dan 3 seed). Dari epoch 2 ke 3, rata-rata level semua hampir tidak berubah, dan level 6 naik rata-rata 0,11 dan 0,15 poin pada kedua kandidat dengan hanya 9 dan 11 dari 18 run yang naik. Namun, angka gabungan ini menutupi dua arah yang berlawanan. Pada RoBERTa, level semua masih naik 0,26 dan 0,32 poin dan level 6 naik 0,36 poin, dengan 8 sampai 9 dari 9 run naik. Pada DistilBERT, level semua turun 0,26 dan 0,37 poin dan level 6 turun 0,06 dan 0,15 poin, dengan paling banyak 2 dari 9 run naik. Level 3 naik 0,27 dan 0,32 poin, dan level 0 naik 0,36 dan 1,05 poin, dengan 16 sampai 18 dari 18 run naik. Pada 120 run final, RoBERTa mencapai skor validasi tertinggi di epoch 3 pada 58 dari 60 run, sedangkan DistilBERT level semua selalu di epoch 2. Jadi RoBERTa di semua level, serta DistilBERT level 3 dan 0, mungkin masih bisa naik jika dilatih lebih lama, tetapi hal ini tidak diuji. Model yang dipakai adalah model dari epoch dengan macro-F1 validasi tertinggi.
+
+\FloatBarrier   % Gambar kurva epoch tetap di Subbab 3.5.1
 \subsection{Pemilihan Learning Rate dan Seed}
 \label{sec:pilih-lr}
 Learning rate menentukan seberapa besar bobot diubah di setiap langkah, dan setiap konfigurasi mencoba dua nilai. Level semua, 6, dan 3 mencoba $2 \times 10^{-5}$ dan $3 \times 10^{-5}$, dua dari tiga nilai yang dicoba Liu dkk.~\cite{liu2019roberta} saat melatih RoBERTa untuk tugas lain. Kedua nilai ini juga termasuk dalam tiga nilai yang disarankan Devlin dkk.~\cite{devlin2019bert} untuk fine-tuning BERT, yaitu $2 \times 10^{-5}$, $3 \times 10^{-5}$, dan $5 \times 10^{-5}$, sedangkan level 0 mencoba $10^{-4}$ dan $10^{-3}$.
