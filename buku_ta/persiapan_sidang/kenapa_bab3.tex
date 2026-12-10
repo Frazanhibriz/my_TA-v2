@@ -1,0 +1,159 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[bahasa]{babel}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,enumitem,url,textcomp,amsmath}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks,bookmarks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.4em}
+\emergencystretch=3em
+\definecolor{biru}{HTML}{1F4E79}\definecolor{merah}{HTML}{A61C1C}\definecolor{oranye}{HTML}{B45F06}\definecolor{abu}{HTML}{6B6B6B}\definecolor{hijau}{HTML}{38761D}
+\newtcolorbox{kotak}[2]{enhanced,breakable,colback=white,colframe=#1,colbacktitle=#1,fonttitle=\bfseries\raggedright,title={#2},boxrule=0.6pt,arc=2pt,left=7pt,right=7pt,top=5pt,bottom=5pt,before skip=7pt,after skip=7pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\newcounter{nk}
+\newcommand{\K}[4]{\stepcounter{nk}\textbf{\thenk} & \raggedright #1 & \raggedright #2 & \raggedright\arraybackslash\footnotesize #3\par\textcolor{biru}{#4}\\\hline}
+\newcommand{\kepala}[1]{\begin{longtable}{|p{0.55cm}|p{4.2cm}|p{8.65cm}|p{2.2cm}|}\hline
+\rowcolor{#1!15}\textbf{No} & \textbf{Kenapa \dots?} & \textbf{Jawaban siap ucap} & \textbf{Sumber}\\\hline\endhead}
+\newcommand{\ekor}{\end{longtable}}
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{biru} Pertanyaan ``Kenapa'' di Bab 3\par}\medskip
+Persiapan prasidang, 11 Desember 2026\par\end{center}
+
+\textbf{Isi.} Semua pertanyaan ``kenapa'' yang mungkin muncul dari Bab 3, diurutkan dari yang \textcolor{merah}{\bfseries hampir pasti ditanya} sampai yang \textcolor{abu}{\bfseries jarang}. Setiap jawaban hanya memakai isi buku, dan kolom Sumber menunjukkan subbab buku serta nomor slide jawaban di \texttt{slide\_prasidang.pptx} (misalnya \textcolor{biru}{s61} = slide 61) jika ada.
+
+\begin{kotak}{biru}{Pola menjawab ``kenapa'' (pakai untuk semua pertanyaan)}
+\begin{enumerate}
+\item \textbf{Alasan}: satu kalimat kenapa pilihan itu diambil.
+\item \textbf{Bukti}: satu angka atau rujukan dari buku yang mendukung.
+\item \textbf{Batasan}: kalau ada, akui apa yang tidak diuji.
+\end{enumerate}
+Contoh: ``Saya membekukan layer bawah \emph{karena} menurut Sajjad dkk.\ layer bawah menjadi dasar bagi layer atas (alasan). Hasilnya level 6 setara dengan level semua (bukti). Membekukan layer atas tidak saya coba (batasan).''
+\end{kotak}
+
+\begin{kotak}{oranye}{Kalau alasannya memang tidak ada di buku}
+Beberapa angka adalah keputusan sendiri tanpa acuan baku, yaitu batas setara 0,5 poin, batas kelompok besar 0,5\%, dan seed pembagian 42. Untuk ini, jangan mengarang alasan. Jawab: ``Itu ketetapan saya sebelum data uji dibuka, tidak ada acuan bakunya, dan karena itu saya tunjukkan juga hasilnya jika batasnya diubah.'' Jika ditanya hal yang tidak diuji, jawab ``tidak saya uji'' lalu sebutkan bahwa itu masuk saran.
+\end{kotak}
+
+{\setcounter{tocdepth}{1}\renewcommand{\contentsname}{Daftar Isi}\tableofcontents}
+
+% =====================================================================
+\section{\textcolor{merah}{Tingkat 1: hampir pasti ditanya}}
+Ini inti rancangan penelitian. Kuasai semua jawaban di bagian ini lebih dulu.
+
+{\small\kepala{merah}
+\K{Kenapa levelnya semua, 6, 3, dan 0? Kenapa bukan 4, 8, atau 10?}{Level 6 adalah jumlah layer terbanyak yang bisa dipasangkan di kedua model, karena DistilBERT hanya punya 6 layer, sedangkan level 3 setengahnya dan level 0 hanya melatih head. Level 8 atau 10 hanya ada di RoBERTa, sehingga tidak bisa dibandingkan dengan DistilBERT.}{3.4.3}{s62, s63}
+\K{Kenapa yang dibekukan layer bawah, bukan layer atas?}{Menurut Sajjad dkk., layer bawah mempelajari hubungan antarkata yang dekat dan menjadi masukan penting bagi layer atas, sehingga bobot pralatihnya dipertahankan. Membekukan layer atas tidak saya coba.}{3.4.3}{s61}
+\K{Kenapa embedding ikut dibekukan?}{Embedding berada paling bawah, di bawah layer 1, jadi saat pembekuan dimulai dari bawah, embedding ikut dibekukan pada level 6, 3, dan 0. Pada RoBERTa, pengaruh membekukan embedding tidak dipisahkan dari pengaruh membekukan layer.}{3.4.3}{s60}
+\K{Kenapa membandingkan RoBERTa dan DistilBERT?}{Keduanya sudah dibandingkan untuk deteksi sarkasme oleh Dubey dkk., dan ukurannya mewakili model besar (12 layer) dan model ringkas (6 layer). Model lain seperti BERT, DistilRoBERTa, dan LLM tidak diuji.}{3.4.1}{s18, s53}
+\K{Kenapa DistilBERT dibandingkan dengan RoBERTa, padahal gurunya BERT?}{Benar, gurunya BERT, jadi selisih kedua model bukan hanya karena jumlah layer, tetapi juga data pralatih, tokenizer, dan head. Karena itu yang dibandingkan adalah kedua model sebagaimana tersedia, dan DistilRoBERTa masuk saran.}{3.4.1}{s53}
+\K{Kenapa data dibagi per kelompok, bukan acak per baris?}{Comment pendek bisa membalas banyak parent, dan satu parent bisa punya beberapa balasan, sehingga jika dibagi acak, teks yang sama bisa masuk ke data latih dan data uji. Di eksperimen awal hal ini terjadi pada 4,45\% baris uji, jadi di sini baris yang teksnya sama dijadikan satu kelompok.}{3.3.2, 3.5.3}{s41, s45}
+\K{Kenapa tidak memakai k-fold?}{Data validasi dan data uji masing-masing sudah sekitar 100 ribu pasangan, jadi skornya tidak bergantung pada sedikit baris. Selain itu, 192 run dengan satu pembagian sudah 149,5 jam, dan 5-fold berarti mengulang semuanya lima kali.}{3.3.2}{s84}
+\K{Kenapa pembagiannya 80/10/10?}{Data latih untuk melatih model, validasi untuk memilih learning rate dan epoch, dan uji untuk hasil akhir. Dengan 10\%, validasi dan uji masing-masing sudah sekitar 100 ribu pasangan.}{3.3.2}{s41}
+\K{Kenapa memakai macro-F1, bukan accuracy?}{Macro-F1 memberi bobot sama pada kelas sarkas dan bukan sarkas, walaupun label tidak persis seimbang di setiap tahap. Model yang selalu menebak satu kelas bisa punya accuracy tinggi, tetapi macro-F1-nya rendah.}{3.2.3, 3.5.4}{s78}
+\K{Kenapa hanya 3 epoch?}{Aturannya ditulis sebelum training: 4 epoch jika perkiraan total paling lama 145 jam, dan 3 epoch jika lebih. Perkiraan dari pilot 216,7 jam untuk 4 epoch, jadi dipakai 3 epoch, dan Devlin dkk.\ juga menyarankan 2--4 epoch. Saya akui RoBERTa masih naik di epoch 3 (58 dari 60 run).}{3.5.1}{s69}
+\K{Kenapa lima seed?}{Seed mengatur bobot awal head, urutan data latih, dan dropout, sehingga satu run saja tidak cukup untuk menyimpulkan. Lima seed juga dipakai Dubey dkk., Ben Zaken dkk.\ (BitFit), dan Liu dkk.\ (RoBERTa).}{3.5.2}{s82}
+\K{Kenapa seed dibagi dua fase (42--44 lalu 45--46)?}{Seed 42--44 ikut memilih learning rate, sehingga skornya bisa tampak lebih bagus, sedangkan seed 45 dan 46 tidak ikut memilih. Di data uji selisihnya hanya 0,003 poin ($p = 0{,}841$), jadi pemilihan itu tidak terlihat menguntungkan.}{3.5.2}{s72}
+\K{Kenapa learning rate dipilih per konfigurasi, tidak satu nilai untuk semua?}{Bagian model yang dilatih berbeda tiap konfigurasi, dan memilih per konfigurasi dari data validasi adalah cara yang biasa, misalnya pada Liu dkk. Agar adil, semua mendapat kandidat, seed, dan aturan memilih yang sama. Jika semua memakai $2\times10^{-5}$, arah 36 dari 36 perbandingan tetap sama.}{3.5.2}{s70}
+\K{Kenapa learning rate level 0 jauh lebih besar ($10^{-4}$ dan $10^{-3}$)?}{Pada level 0 yang dilatih hanya head yang bobot awalnya acak, sedangkan level lain melanjutkan bobot pralatih. BitFit dan LoRA juga memakai learning rate lebih besar untuk bagian kecil model, dan head dengan learning rate kecil justru lebih rendah di 18 dari 18 pasangan.}{3.5.2}{s65, s68}
+\K{Kenapa ada uji TOST?}{T-test hanya bisa membuktikan ada beda, tetapi tidak bisa membuktikan bedanya kecil. TOST (Lakens) dipakai untuk membuktikan selisihnya berada di antara $-0{,}5$ dan $+0{,}5$ poin, sehingga saya bisa menyebut dua konfigurasi setara.}{3.5.4}{s83, s85}
+\K{Kenapa batas setara 0,5 poin?}{Batas ini saya tetapkan sebelum data uji dibuka, dan tidak ada acuan bakunya. Batas ini lebih besar daripada simpangan baku antarseed (0,03--0,13 poin), dan jumlah yang setara pada batas lain juga saya tunjukkan: 5 (0,3), 11 (0,5), dan 24 (1,0).}{3.5.4}{s83}
+\K{Kenapa prapemrosesannya sederhana (tanpa huruf kecil, stemming, buang kata umum)?}{Yang dibersihkan hanya yang bukan bahasa, seperti kode HTML dan URL. Huruf kapital dan tanda baca dipertahankan karena Prakash menyebutnya terkait sarkasme, RoBERTa dilatih tanpa prapemrosesan tambahan, dan DistilBERT yang dipakai versi cased. Manfaatnya tidak diuji terpisah.}{3.2.3, 3.3.1}{s29}
+\K{Kenapa memakai parent comment?}{Sarkasme kadang baru terasa setelah komentar yang dibalas ikut dibaca. Hubungan comment dan parent di data ini ada tetapi lemah, jadi pengaruhnya diuji langsung pada model.}{3.2.3}{s54}
+\K{Kenapa ada dua cara membaca parent (early dan late fusion)?}{Early fusion membaca parent dan comment sebagai satu teks, sehingga keduanya saling memperhatikan di setiap layer, sedangkan late fusion membaca keduanya terpisah lalu menggabungkan hasilnya. Keduanya dibandingkan untuk melihat cara mana yang lebih baik dan lebih murah.}{3.4.2}{s54}
+\K{Kenapa memakai data SARC?}{Datanya besar, sekitar satu juta pasangan, dan setiap comment punya parent comment yang diperlukan untuk menguji strategi input.}{3.2.1}{s33}
+\K{Kenapa memakai paired t-test dan bootstrap sekaligus?}{Keduanya dibahas Dror dkk.\ untuk membandingkan model bahasa, tetapi mengukur hal berbeda: t-test memperhitungkan beda antarseed, sedangkan bootstrap memperhitungkan pilihan data uji. ``Lebih baik'' baru diputuskan jika keduanya mendukung.}{3.5.4}{s82, s90}
+\K{Kenapa memakai koreksi Holm?}{Ada banyak uji, sehingga peluang mendapat hasil signifikan karena kebetulan ikut naik. Holm dihitung per skenario karena setiap skenario menjawab satu rumusan masalah, dan jika 51 uji dikoreksi sekaligus, ``lebih baik'' hanya turun dari 42 ke 38.}{3.5.4}{s88}
+\ekor}
+
+% =====================================================================
+\section{\textcolor{oranye}{Tingkat 2: sering ditanya}}
+
+{\small\kepala{oranye}
+\K{Kenapa batas input 256 token?}{Dengan 256 token, sekitar 99\% data tidak terpotong, karena P99 data latih 238 token pada RoBERTa dan 254 token pada DistilBERT. Tanpa input yang terpotong, skor data uji hampir sama.}{3.3.3}{s40}
+\K{Kenapa yang dipotong lebih dulu adalah akhir parent comment?}{Yang diberi label adalah comment, jadi comment dijaga tetap utuh. Di data latih, comment yang ikut terpotong hanya 48 (RoBERTa) dan 51 (DistilBERT).}{3.3.3}{s40}
+\K{Kenapa pada early fusion parent diletakkan di depan comment?}{Mengikuti urutan percakapan: parent ditulis lebih dulu, lalu comment membalasnya. Urutan sebaliknya tidak saya uji.}{3.3.3}{--}
+\K{Kenapa potongan parent di late fusion disamakan dengan early fusion, padahal bisa lebih panjang?}{Supaya teks yang dibaca kedua strategi sama persis, sehingga yang berbeda hanya cara menggabungkannya. Kesamaan teks comment di ketiga input juga dicek untuk setiap baris.}{3.3.3}{s54}
+\K{Kenapa late fusion menggabungkan empat vektor ($\mathbf{h}_c$, $\mathbf{h}_p$, selisih, perkalian)?}{Ini cara Conneau dkk.\ untuk menggabungkan pasangan kalimat: selain kedua vektor, selisih mutlak dan perkalian per angka ikut dimasukkan agar perbedaan dan kemiripan keduanya terlihat oleh head.}{3.4.2}{s54}
+\K{Kenapa late fusion memakai satu encoder yang dijalankan dua kali, bukan dua encoder?}{Alasannya tidak ditulis khusus di buku. Yang bisa saya katakan: encoder yang sama dipakai untuk comment dan parent, sehingga ukuran encoder sama dengan dua strategi lain, dan yang bertambah hanya head.}{3.4.2}{--}
+\K{Kenapa head late fusion lebih besar, tidak disamakan?}{Masukannya menjadi 3.072 angka, sehingga dengan susunan head yang sama, head-nya bertambah menjadi 2.361.602 parameter. Akibatnya pengaruh parent dan pengaruh head besar tidak bisa dipisahkan, dan menyamakan head masuk saran.}{3.4.2}{s57}
+\K{Kenapa memakai head bawaan, tidak dibuat sama untuk kedua model?}{Agar setiap model dipakai seperti bentuk aslinya. Ukurannya sama (592.130 parameter), tetapi bentuknya beda (tanh vs ReLU), dan perbedaan ini ikut masuk ke selisih kedua model tanpa diuji terpisah.}{3.4.1}{s52}
+\K{Kenapa yang masuk head hanya token pertama (<s> atau [CLS])?}{Itu cara head klasifikasi bawaan pustaka Transformers, yang saya pakai tanpa diubah.}{3.4.1}{s26}
+\K{Kenapa ambang 0,5 tidak dioptimasi?}{Ambang 0,5 ditetapkan sama untuk semua konfigurasi agar perbandingannya adil. Ambang lain tidak diuji.}{3.4.1}{s80}
+\K{Kenapa token type ID DistilBERT tidak dipakai?}{DistilBERT tidak punya bagian untuk membaca token type ID (Sanh dkk.), jadi penanda itu tidak dipakai.}{3.3.3}{--}
+\K{Kenapa perlu kunci pembanding?}{Data tidak punya ID comment, parent, maupun thread, sehingga teks hanya bisa dianggap sama jika isinya sama. Kunci ini dipakai untuk membuang data kembar, mengelompokkan data, dan memeriksa kebocoran, sedangkan yang dibaca model tetap teks aslinya.}{3.2.3, 3.3.1}{s36}
+\K{Kenapa pasangan kembar yang labelnya berbeda dibuang semua?}{Label yang benar tidak diketahui. Pasangan kembar yang labelnya sama disisakan satu.}{3.3.1}{--}
+\K{Kenapa potongan seperti ``you forgot the'' harus dibuang?}{Ada 1.911 comment persis seperti itu dan semuanya sarkas, jadi model bisa menebak label hanya dari potongan kalimatnya.}{3.3.1}{s31}
+\K{Kenapa potongan ``/s'' dibuang tanpa melihat label, termasuk 19 yang bukan sarkas?}{Jika hanya yang sarkas dibuang, sisa potongan itu selalu berlabel bukan sarkas, dan itu menjadi petunjuk palsu baru bagi model.}{3.3.1}{s31}
+\K{Kenapa kelompok yang lebih besar dari 0,5\% dimasukkan ke data latih?}{Kelompok terbesar berisi 36.065 baris karena disatukan balasan umum seperti ``Yes''. Jika masuk validasi atau uji, kelompok ini akan mengisi lebih dari sepertiganya. Batas 0,5\% saya tentukan sendiri.}{3.3.2}{s41}
+\K{Kenapa bootstrap mengambil ulang per kelompok, bukan per baris?}{Baris dalam satu kelompok saling terhubung karena berbagi teks, jadi tidak bisa dianggap terpisah.}{3.5.4}{s90}
+\K{Kenapa Skenario 1 dan 2 diuji satu arah?}{Keduanya punya dugaan arah: skor turun jika lebih sedikit layer dilatih, dan skor naik dengan parent (dari Dubey dkk.). Kelemahannya tidak bisa menyatakan A lebih rendah, dan hasil jika diuji dua arah diperiksa di Subbab 4.3.5.}{3.5.4}{s17, s87}
+\K{Kenapa Skenario 3 dan 4 diuji dua arah?}{Tidak ada dugaan arah sebelumnya, jadi A bisa lebih tinggi atau lebih rendah.}{3.5.4}{s17}
+\K{Kenapa Skenario 4 hanya memakai level 6, 3, dan 0?}{Pada ketiga level itu, jumlah parameter yang dilatih sama di kedua model. Pada level semua jumlahnya berbeda karena embedding dan jumlah layer berbeda.}{3.4.3, 3.5.4}{s81}
+\K{Kenapa jumlah ujinya 18, 16, 8, dan 9?}{Jumlahnya adalah hasil kali pilihan pada faktor yang tidak sedang dibandingkan, misalnya Skenario 1: 2 model $\times$ 3 input $\times$ 3 level pembanding = 18.}{3.5.4}{s81}
+\K{Kenapa Wilcoxon hanya pendukung?}{Dengan lima pasangan, nilai $p$ terkecilnya 0,031 (satu arah) dan 0,0625 (dua arah), jadi pada uji dua arah Wilcoxon tidak pernah bisa di bawah 0,05.}{3.5.4}{s92}
+\K{Kenapa ada uji Friedman?}{Untuk menguji keempat level sekaligus, mengikuti Dem\v{s}ar. Friedman hanya menunjukkan ada beda, jadi level mana yang berbeda dicari dengan uji berpasangan.}{3.5.4}{s93}
+\K{Kenapa ada pilot sebelum training?}{Untuk memeriksa kode dan memperkirakan lama training, memakai 20.000 data latih, 1.000 data validasi, dan 1 epoch. Skornya tidak dipakai.}{3.5.1}{s73}
+\K{Kenapa model diambil dari epoch terbaik, bukan epoch terakhir?}{Aturan ini ditulis di rencana sebelum training: epoch dengan macro-F1 validasi tertinggi yang dipakai. DistilBERT level semua selalu terbaik di epoch 2.}{3.5.1}{s74}
+\K{Kenapa nama akun, subreddit, dan skor tidak diberikan ke model?}{Penelitian ini ingin melihat sejauh mana sarkasme dikenali dari teks saja. Nama akun hanya dipakai untuk memeriksa pembagian data.}{3.2.1}{s44}
+\K{Kenapa eksplorasi memakai seluruh data, termasuk data uji?}{Temuannya hanya dipakai untuk keputusan umum, seperti ukuran utama dan cara membersihkan teks, dan tidak dijadikan fitur model, sedangkan learning rate tetap dari data validasi. Saya akui aturan enam kata ikut sedikit diuntungkan.}{3.2, Lampiran F}{s50}
+\K{Kenapa memakai data seimbang, padahal di Reddit sarkas hanya sekitar 0,25\%?}{Berkas Kaggle yang dipakai memang versi seimbang, jadi skornya dipakai untuk membandingkan konfigurasi, bukan memperkirakan performa di kondisi asli. Data tidak seimbang masuk saran.}{3.2.1}{s14}
+\K{Kenapa label tidak diperiksa manual?}{Satu juta pasangan tidak mungkin diperiksa satu per satu, jadi saya memakai perkiraan Khodak dkk.: 1,0\% label sarkas dan 2,0\% label bukan sarkas keliru.}{3.2.1}{s37}
+\K{Kenapa model yang hanya membaca parent tidak diuji?}{Tidak saya uji, dan itu batasan penting: 98,17\% parent hanya punya satu balasan, jadi isi parent sendiri bisa membawa petunjuk label. Karena itu kenaikan karena parent belum tentu berasal dari pemahaman hubungan kedua teks.}{3.2.3}{s56}
+\K{Kenapa memakai VADER?}{VADER dibuat untuk teks media sosial dan di sini hanya dipakai untuk melihat nada kalimat, bukan oleh model. VADER tidak paham sindiran, misalnya ``You're super smart'' tetap positif.}{3.2.3}{s43}
+\K{Kenapa batch 32, AdamW, weight decay 0,01, dan warmup 10\%?}{Pengaturan ini juga dipakai Ardakani dkk., dan batch 32 termasuk saran Devlin dkk.\ (16 atau 32). Pengaturan ini tidak dicari lagi, karena yang dicari hanya learning rate.}{3.5.1}{s75, s76}
+\K{Kenapa eksperimen awal tidak dipakai?}{Pembagiannya hanya mengelompokkan comment, sehingga parent yang sama masuk ke data latih dan uji pada 4,45\% baris uji. Semua model di buku dilatih ulang dari awal pada pembagian baru.}{3.5.3}{s47}
+\K{Kenapa ada run pembanding head dengan learning rate kecil?}{Untuk memeriksa apakah learning rate besar di level 0 membuat perbandingan tidak adil. Dengan $3\times10^{-5}$, arah 14 dari 15 perbandingan level 0 tetap sama, dan learning rate terpilih tidak diubah.}{3.5.2}{s68}
+\ekor}
+
+% =====================================================================
+\section{\textcolor{hijau}{Tingkat 3: mungkin ditanya}}
+
+{\small\kepala{hijau}
+\K{Kenapa DistilBERT versi cased, bukan uncased?}{Agar huruf kapital tetap terbaca, sama seperti RoBERTa yang juga membedakan huruf besar dan kecil.}{3.3.3}{s24}
+\K{Kenapa tidak memakai RoBERTa-large atau BERT?}{Yang dibandingkan adalah pasangan yang sudah dibandingkan Dubey dkk.\ untuk sarkasme. Model lain tidak saya uji.}{3.4.1}{s18}
+\K{Kenapa kandidat learning rate hanya dua?}{Devlin dkk.\ mengamati bahwa data latih besar (lebih dari 100 ribu) kurang sensitif terhadap pilihan pengaturan, dan data latih di sini 800.788 pasangan. Meski begitu, learning rate lain yang lebih baik masih mungkin ada.}{3.5.2}{s70}
+\K{Kenapa kandidatnya $2\times10^{-5}$ dan $3\times10^{-5}$?}{Keduanya termasuk nilai yang dicoba Liu dkk.\ untuk RoBERTa dan disarankan Devlin dkk.\ untuk BERT.}{3.5.2}{s70}
+\K{Kenapa mode deterministik PyTorch tidak diaktifkan?}{Alasannya tidak ditulis di buku. Akibatnya seed yang sama tidak menjamin skor persis sama sampai angka terakhir, dan hal ini ditulis terbuka.}{3.5.2}{--}
+\K{Kenapa latensi diukur dengan batch 1 dan median?}{Latensi adalah waktu untuk satu data, jadi diukur satu per satu pada 1.000 data validasi, dengan 10 data pemanasan tidak dihitung. Angka di buku adalah rata-rata 5 run.}{3.5.4}{s105}
+\K{Kenapa memori GPU diukur dari PyTorch, bukan nvidia-smi?}{Yang diukur puncak memori yang dialokasikan PyTorch saat training, sehingga angkanya bisa lebih kecil daripada yang terlihat di nvidia-smi.}{3.5.4}{s107}
+\K{Kenapa biaya tidak diuji statistik?}{Biaya dilaporkan sebagai rata-rata lima seed tanpa uji statistik, dan hal ini ditulis terbuka. Pemakaian listrik juga tidak diukur.}{3.5.4}{--}
+\K{Kenapa effect size berupa selisih poin, bukan Cohen's d?}{Selisih rata-rata macro-F1 dalam poin langsung terbaca dalam satuan skor, dan dilengkapi rentang bootstrap 95\%. Cohen's d tidak dihitung.}{3.5.4}{s89}
+\K{Kenapa Kendall's W, throughput, dan grafik skor terhadap biaya tidak dilaporkan?}{Ketiganya ada di rencana tetapi tidak dilaporkan, dan itu saya tulis terbuka di Subbab 3.5.4. Biaya yang dilaporkan hanya waktu training, memori training, dan latensi.}{3.5.4}{s115}
+\K{Kenapa uji Friedman juga dihitung dengan $p$ eksak?}{Pendekatan chi-square kurang tepat untuk jumlah sekecil lima seed, jadi $p$ eksak dihitung sebagai pembanding.}{3.5.4}{s93}
+\K{Kenapa ada uji Shapiro-Wilk?}{T-test mengandaikan selisih tersebar normal, dan hanya 1 dari 51 yang menyimpang. Uji ini lemah pada sampel kecil, jadi jumlah seed yang searah dan Wilcoxon ikut diperiksa.}{3.5.4}{s82}
+\K{Kenapa TOST dijalankan untuk 51 perbandingan, padahal rencananya hanya sebagian?}{Penambahan ini dilakukan setelah skor uji dilihat, dan saya tulis terbuka bersama 7 uji tambahan yang dikoreksi Holm tersendiri.}{3.5.4}{s87, s115}
+\K{Kenapa hasil dengan tiga seed tidak dipakai?}{Rencana analisis menetapkan lima seed. Dengan tiga seed, 12 dari 51 tidak dapat disimpulkan, dan arah 48 dari 51 sama.}{3.5.4}{s91}
+\K{Kenapa dropout tetap aktif di layer yang dibekukan?}{Membekukan hanya menghentikan perubahan bobot, sedangkan saat training seluruh model dalam mode train. Saat evaluasi, dropout dimatikan di semua layer.}{3.4.3}{s67}
+\K{Kenapa pembekuannya tetap dari awal sampai akhir, tidak bertahap?}{Saya memilih cara paling sederhana. Urutan pembekuan lain, termasuk pembekuan bertahap, tidak diuji.}{3.4.3}{s117}
+\K{Kenapa jumlah parameter level 6 sama di kedua model, tetapi persentasenya beda?}{Satu layer kedua model berukuran sama (768), jadi level 6 sama-sama 43.119.362 parameter. Persentasenya beda karena ukuran total modelnya beda: 34,59\% RoBERTa dan 65,55\% DistilBERT.}{3.4.3}{s64}
+\K{Kenapa catatan training RoBERTa late fusion level semua 127,01 juta, beda dari tabel?}{Selisih 590.592 parameter berasal dari pooler bawaan RoBERTa yang ikut terhitung, tetapi tidak dipakai dan bobotnya tidak berubah.}{3.4.3}{--}
+\K{Kenapa percobaan 18 run kecil tidak dipakai?}{Percobaan itu hanya pada subset 200.000 pasangan dan hanya dinilai dengan data validasi, dan data ujinya tidak dibuka.}{3.5.3}{s51}
+\K{Kenapa 10.071 pasangan yang dulu menjadi data uji eksperimen awal tidak dibuang?}{Pengaruhnya diperiksa: tanpa pasangan itu, skor berubah $-0{,}05$ sampai $+0{,}07$ poin dan arah 51 perbandingan sama. Yang tidak bisa dihilangkan adalah bahwa rancangan disusun setelah melihat eksperimen awal.}{3.5.3}{s47}
+\K{Kenapa rencana analisis baru disimpan di git setelah training?}{Saya akui ini kelemahan: rencana ditulis 3 November tetapi baru masuk git 10 November. Buktinya, learning rate sudah dikunci 8 November pukul 20.44, sebelum notebook data uji masuk git pada 11 November.}{3.1, 3.5.2}{s48}
+\K{Kenapa teks yang berganti peran tidak dicegah?}{Pemeriksaan kebocoran hanya membandingkan teks pada peran yang sama, sehingga teks ini hanya diukur. Tanpa 3.840 baris itu skor justru naik 0,08--0,18 poin dan arah 51 perbandingan sama.}{3.3.2}{s49}
+\K{Kenapa data tidak dibagi per akun?}{Pembagian dibuat per kelompok teks, bukan per akun. Tanpa comment dari akun yang sama, arah 48 dari 51 perbandingan tetap, dan pembagian per akun masuk saran.}{3.3.2}{s46}
+\ekor}
+
+% =====================================================================
+\section{\textcolor{abu}{Tingkat 4: jarang ditanya, tetapi siapkan}}
+
+{\small\kepala{abu}
+\K{Kenapa datanya 1.010.826, bukan 1,3 juta seperti di paper Khodak?}{Berkas Kaggle yang dipakai memang lebih kecil, jadi ukuran data penelitian ini tidak sama dengan SARC lengkap.}{3.2.1}{s33}
+\K{Kenapa berkasnya dari Kaggle, bukan dari Khodak langsung?}{Alasan memilih Kaggle tidak ditulis khusus di buku; berkasnya berisi SARC versi seimbang dalam satu CSV lengkap dengan parent. Rujukan ilmiahnya tetap Khodak dkk., dan kecocokan dengan berkas asli tidak saya periksa.}{3.2.1}{s33}
+\K{Kenapa penanda ``\textbackslash s'' tidak dibersihkan?}{Pelabelan SARC hanya mengenali ``/s'', dan tanda ini baru ditemukan setelah data uji dibuka. Di data uji hanya 7 baris, dan pengaruhnya paling banyak 0,003 poin.}{3.2.1}{s38}
+\K{Kenapa pola URL ikut menghapus kata yang bukan alamat situs?}{Pola menghapus semua kata yang diawali ``www.'', dan itu kekurangan yang ditulis di buku. Teks yang terkena langkah URL hanya 99 comment dan 136 parent.}{3.3.1}{s39}
+\K{Kenapa ``I don't get it.'' dan ``i dont get it'' dianggap berbeda?}{Tanda petik diganti spasi, sehingga kuncinya berbeda. Ini batas cara kunci pembanding, dan salah ketik juga tidak terdeteksi.}{3.3.1}{s36}
+\K{Kenapa spam tidak disaring?}{Spam tidak disaring secara khusus, dan alasannya tidak ditulis di buku. Saat menghitung kata, setiap comment dihitung satu kali agar spam tidak mendominasi.}{3.2.3, 3.3.1}{--}
+\K{Kenapa kata di Tabel 3.5 dipilih dari wordcloud?}{Kata-kata itu hanya contoh yang paling menonjol, bukan hasil pengurutan semua kata. Tujuannya menunjukkan bahwa kata penanda jarang dipakai, dan Tabel 3.6 membuktikan kata saja tidak cukup (46,66).}{3.2.3}{s42}
+\K{Kenapa subreddit tidak diberikan ke model, padahal persentase sarkasnya berbeda?}{Model hanya membaca teks. Topik bisa tercermin dari kata dalam comment, tetapi apakah model memanfaatkan topik tidak diuji.}{3.2.3}{--}
+\K{Kenapa data tidak dibagi menurut waktu atau subreddit?}{Pembagiannya per kelompok teks. Akibatnya topik yang sama bisa muncul di data latih dan uji, dan ini ditulis sebagai batasan.}{3.3.2}{--}
+\K{Kenapa parent yang kosong tidak diisi teks pengganti?}{Di data mentah tidak ada parent kosong. Sembilan baris yang menjadi kosong setelah URL dihapus langsung dibuang.}{3.3.1}{s34}
+\K{Kenapa seed pembagian data 42?}{Angka 42 tidak punya arti khusus; yang penting tetap, agar pembagiannya bisa diulang.}{3.3.2}{--}
+\K{Kenapa bootstrap di eksplorasi data per baris, berbeda dengan di pengujian?}{Itu kekurangan yang ditulis di buku: baris yang berbagi parent dianggap terpisah. Bootstrap ini hanya untuk eksplorasi, sedangkan pengujian memakai bootstrap per kelompok.}{3.2.3}{--}
+\ekor}
+
+\end{document}

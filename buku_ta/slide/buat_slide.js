@@ -310,8 +310,8 @@ Selamat pagi, Bapak dan Ibu penguji. Saya Falah Razan Hibrizi, NIM 103012300245,
   s.addImage({ path: GBR + "skor_uji.png", x: 0.6, y: 1.25, w: 7.7, h: 7.7 * 1514 / 2077, altText: "Grafik macro-F1 data uji 24 konfigurasi", objectName: "grafik skor uji" });
   const st = [
     ["79,38", "tertinggi: RoBERTa early fusion", HEX.navy],
-    ["76,01–79,38", "level semua, 6, dan 3: berdekatan", HEX.biru],
-    ["64,73–68,35", "hanya head dilatih: turun jauh", HEX.oranye],
+    ["76,01–79,38", "level semua, 6, dan 3: skornya dekat", HEX.biru],
+    ["64,73–68,35", "level 0 (hanya head): jauh lebih rendah", HEX.oranye],
   ];
   st.forEach(([n, lbl, w], k) => {
     const y = 1.35 + k * 1.55;
@@ -343,20 +343,20 @@ Selamat pagi, Bapak dan Ibu penguji. Saya Falah Razan Hibrizi, NIM 103012300245,
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
   s.addText("Hasil: Pembekuan Layer dan Parent Comment", { placeholder: "title" });
   panel(s, 0.6, "1", HEX.navy, "Pembekuan layer", [
-    ["≤ 0,16 poin", "beda level 6 dengan semua layer: setara"],
-    ["35,0–40,1%", "training RoBERTa lebih cepat di level 6"],
+    ["≤ 0,16 poin", "selisih level 6 dengan level semua, dinyatakan setara"],
+    ["35,0–40,1%", "waktu training RoBERTa yang dihemat di level 6"],
   ], [
-    "Level 3: turun sedikit (0,25–0,64 poin)",
-    "Hanya head dilatih: turun jauh (8–14 poin)",
-    "Latensi hampir tidak berubah",
+    "Level 3 (3 layer teratas dilatih): skor turun 0,25–0,64 poin",
+    "Level 0 (hanya head dilatih): skor turun jauh, 8–14 poin",
+    "Latensi hampir tidak berubah, karena layer beku tetap dijalankan",
   ], "rumusan 1");
   panel(s, 6.75, "2", HEX.biru, "Parent comment", [
-    ["+0,70–1,40", "poin, skor naik (level semua, 6, 3)"],
-    ["+2,8–4,3%", "tambahan waktu early fusion (late: +67–101%)"],
+    ["+0,70–1,40", "poin kenaikan skor dengan parent (level semua, 6, 3)"],
+    ["+2,8–4,3%", "tambahan waktu training early fusion (late: +67–101%)"],
   ], [
-    "Hanya head dilatih: early fusion justru turun",
-    "Late fusion jauh lebih mahal",
-    "Naiknya late fusion ikut terbantu head lebih besar",
+    "Level 0: early fusion justru menurunkan skor (−2,05 dan −3,62)",
+    "Late fusion menjalankan encoder dua kali, jadi jauh lebih mahal",
+    "Kenaikan late fusion tidak murni dari parent, karena head-nya lebih besar",
   ], "rumusan 2");
   sumber(s, "Sumber: Subbab 4.3.1, 4.3.2, 5.1");
   s.addNotes(
@@ -370,20 +370,20 @@ Selamat pagi, Bapak dan Ibu penguji. Saya Falah Razan Hibrizi, NIM 103012300245,
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
   s.addText("Hasil: Early vs Late Fusion dan Model", { placeholder: "title" });
   panel(s, 0.6, "3", HEX.navy, "Early vs late fusion", [
-    ["+0,28–0,52", "poin, early lebih baik di RoBERTa"],
+    ["+0,28–0,52", "poin, early fusion lebih baik di RoBERTa (level semua, 6, 3)"],
     ["1,63–1,94×", "waktu training late dibanding early"],
   ], [
-    "DistilBERT: beda ≤ 0,32 poin (kecuali hanya head)",
-    "Hanya head dilatih: late fusion lebih baik",
-    "Early fusion selalu lebih murah",
+    "DistilBERT: selisih early dan late paling besar 0,32 poin (level semua, 6, 3)",
+    "Level 0: late fusion lebih baik di kedua model (2,40 dan 3,47 poin)",
+    "Early fusion selalu lebih murah, baik waktu training maupun latensi",
   ], "rumusan 3");
   panel(s, 6.75, "4", HEX.biru, "RoBERTa vs DistilBERT", [
-    ["+1,43–2,07", "poin, RoBERTa lebih akurat"],
-    ["± 2× lebih cepat", "DistilBERT: 8,08 vs 16,15 ms"],
+    ["+1,43–2,07", "poin, RoBERTa lebih tinggi di level 6 dan 3"],
+    ["± 2× lebih cepat", "latensi DistilBERT 8,08 ms, RoBERTa 16,15 ms"],
   ], [
-    "Skor DistilBERT 97,4–98,2% dari RoBERTa",
-    "Hanya head dilatih: hasil tidak searah",
-    "Beda model bukan hanya soal jumlah layer",
+    "Skor DistilBERT sudah 97,4–98,2% dari skor RoBERTa",
+    "Level 0: arah selisihnya tidak sama di semua input",
+    "Selisihnya bukan hanya karena jumlah layer, tetapi juga pralatih dan tokenizer",
   ], "rumusan 4");
   sumber(s, "Sumber: Subbab 4.3.3, 4.3.4, 5.1");
   s.addNotes(
@@ -408,18 +408,18 @@ Selamat pagi, Bapak dan Ibu penguji. Saya Falah Razan Hibrizi, NIM 103012300245,
     });
   };
   daftar(0.6, "Diperiksa ulang", HEX.navy, I.cek, [
-    ["Ganti learning rate:", "hasil yang jelas tetap sama"],
-    ["Buang sisa “/s”:", "63 dari 64 keputusan sama"],
-    ["Buang data meragukan:", "arah tetap (3 yang setara berubah)"],
-    ["Uji lebih ketat:", "“lebih baik” 42 → 38"],
+    ["Ganti learning rate:", "yang berbalik hanya selisih ≤ 0,2 poin (level semua vs 6)"],
+    ["Buang baris bersisa “/s”:", "63 dari 64 keputusan tetap sama"],
+    ["Buang data meragukan:", "arah yang tidak setara tetap; yang berbalik hanya yang setara"],
+    ["Holm untuk 51 uji sekaligus:", "keputusan “lebih baik” 42 menjadi 38"],
   ], "periksa");
   daftar(6.75, "Keterbatasan", HEX.oranye, I.awas, [
-    ["Label otomatis:", "bisa keliru (1–2%)"],
-    ["Akun sama:", "92,73% comment uji dari akun di data latih"],
-    ["Sisa tanda “/s” dan “\\s”:", "ditemukan setelah training"],
-    ["Training:", "hanya 3 epoch, satu GPU"],
-    ["Late fusion:", "head-nya lebih besar"],
-    ["Setara:", "beda < 0,5 poin, bukan identik"],
+    ["Label dari tanda “/s”:", "sekitar 1–2% keliru"],
+    ["Akun sama:", "92,73% comment uji ditulis akun di data latih"],
+    ["Sisa tanda “/s” dan “\\s”:", "baru ditemukan setelah training"],
+    ["Training:", "hanya 3 epoch, di satu GPU"],
+    ["Late fusion:", "head-nya 4× lebih besar dari early"],
+    ["Setara:", "selisih < 0,5 poin, bukan sama persis"],
   ], "batas");
   sumber(s, "Sumber: Subbab 3.2.1, 3.3.2, 4.3.5, 5.1");
   s.addNotes(
