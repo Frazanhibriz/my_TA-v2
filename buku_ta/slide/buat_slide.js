@@ -217,7 +217,7 @@ Batasannya: data SARC berbahasa Inggris yang seimbang dari Kaggle, model roberta
       { x: x + 0.2, y: 2.2, w: 2.95, h: 1.25, valign: "top", margin: 0, isTextBox: true });
   });
   s.addImage({ data: I.panah, x: 8.78, y: 2.2, w: 0.35, h: 0.35, altText: "panah", objectName: "panah 1" });
-  s.addText("Dibagi per kelompok: teks yang sama tidak masuk ke dua bagian", { x: 5.35, y: 3.8, w: 7.35, h: 0.4, fontSize: 14, bold: true, color: HEX.navy, margin: 0, isTextBox: true });
+  s.addText("Dibagi SATU KALI per kelompok (bukan k-fold)", { x: 5.35, y: 3.8, w: 7.35, h: 0.4, fontSize: 14, bold: true, color: HEX.navy, margin: 0, isTextBox: true });
   const split = [["800.788", "latih (80%)", HEX.navy], ["100.103", "validasi (10%)", HEX.biru], ["99.973", "uji (10%)", HEX.oranye]];
   split.forEach(([n, lbl, w], k) => {
     const x = 5.35 + k * 2.5;
@@ -225,15 +225,16 @@ Batasannya: data SARC berbahasa Inggris yang seimbang dari Kaggle, model roberta
     s.addText([{ text: n, options: { fontFace: "Cambria", fontSize: 26, bold: true, color: HEX.putih, breakLine: true } }, { text: lbl, options: { fontSize: 14, color: HEX.putih } }],
       { x, y: 4.35, w: 2.3, h: 1.35, align: "center", valign: "middle", margin: 0, isTextBox: true });
   });
-  s.addText("Model hanya membaca teks comment dan parent comment.", { x: 5.35, y: 5.95, w: 7.35, h: 0.4, fontSize: 14, color: HEX.teks, margin: 0, isTextBox: true });
-  sumber(s, "Sumber: Subbab 3.2.1, 3.3.1, 3.3.2, Tabel 3.2, 3.11, 3.13");
+  s.addText([{ text: "Latih: ", options: { bold: true, color: HEX.navy } }, { text: "melatih model   ", options: { color: HEX.teks } }, { text: "Validasi: ", options: { bold: true, color: HEX.biru } }, { text: "memilih learning rate   ", options: { color: HEX.teks } }, { text: "Uji: ", options: { bold: true, color: HEX.oranye } }, { text: "dinilai sekali di akhir", options: { color: HEX.teks } }], { x: 5.35, y: 5.9, w: 7.35, h: 0.4, fontSize: 14, margin: 0, isTextBox: true });
+  s.addText("Teks yang sama selalu masuk ke bagian yang sama.", { x: 5.35, y: 6.35, w: 7.35, h: 0.35, fontSize: 13, italic: true, color: HEX.redup, margin: 0, isTextBox: true });
+  sumber(s, "Sumber: Subbab 3.2.1, 3.3.1, 3.3.2, Gambar 3.9, Tabel 3.2, 3.11, 3.13");
   s.addNotes(
 `[±1 menit 15 detik]
 Data yang dipakai adalah SARC dari Kaggle. Setiap baris berisi pasangan comment dan parent comment. Contohnya, comment "Gravity is just a theory!" yang membalas "What is surprisingly NOT scientifically proven?" berlabel sarkas.
 Labelnya tidak dibuat oleh orang lain, tetapi oleh penulisnya sendiri lewat tanda "/s" di akhir comment, lalu tanda itu dihapus. Karena otomatis, label bisa keliru: pada sampel Khodak dkk., 1,0% label sarkas dan 2,0% label bukan sarkas keliru.
 Data mentahnya 1.010.826 pasangan. Setelah dibersihkan tersisa 1.000.864 pasangan. Yang dibuang 9.962 baris, terbanyak 8.599 potongan kalimat yang kehilangan "/s", misalnya "You forgot the".
-Data dibagi 80, 10, 10 per kelompok teks: baris yang comment atau parent comment-nya sama selalu masuk ke bagian yang sama, supaya teks yang sama tidak ada di data latih sekaligus data uji.
-(Sumber: Subbab 3.2.1, 3.3.1, 3.3.2, Tabel 3.2, 3.11, 3.13. Rincian buang: 55 comment kosong, 9 teks kosong, 142 label bertentangan, 1.157 duplikat, 8.599 sisa "/s".)`);
+Data dibagi 80, 10, 10 per kelompok teks: baris yang comment atau parent comment-nya sama selalu masuk ke bagian yang sama, supaya teks yang sama tidak ada di data latih sekaligus data uji. Pembagian ini dilakukan satu kali saja, bukan k-fold cross-validation: data tidak diputar, dan data uji yang sama dipakai untuk menilai ke-120 run. Data latih untuk melatih model, data validasi untuk memilih learning rate dan epoch, dan data uji hanya dinilai sekali di akhir.
+(Sumber: Subbab 3.2.1, 3.3.1, 3.3.2, Gambar 3.9, Tabel 3.2, 3.11, 3.13. Rincian buang: 55 comment kosong, 9 teks kosong, 142 label bertentangan, 1.157 duplikat, 8.599 sisa "/s".)`);
 
   // ================= 5. Rancangan percobaan =================
   s = pres.addSlide({ masterName: "ISI", sectionTitle: "Materi" });
@@ -507,7 +508,7 @@ Demikian presentasi saya. Terima kasih, Bapak dan Ibu. Saya siap menerima masuka
 
   // ---------- slide jawaban ----------
   const ASPEK = { "selisih_pembekuan.png": 1728 / 1304, "selisih_parent.png": 1717 / 1616, "selisih_fusion.png": 1665 / 928, "selisih_model.png": 1798 / 1241,
-    "biaya.png": 2077 / 2042, "subkelompok_parent.png": 2140 / 970, "kurva_epoch.png": 2017 / 728, "skor_uji.png": 2077 / 1514 };
+    "biaya.png": 2077 / 2042, "subkelompok_parent.png": 2140 / 970, "kurva_epoch.png": 2017 / 728, "skor_uji.png": 2077 / 1514, "alur_pembagian.png": 1454 / 1143 };
   noJawab.forEach((q) => {
     s = pres.addSlide({ masterName: "JAWAB", sectionTitle: "Jawaban pertanyaan" });
     s.addText([{ text: `${q.kat + 1}. ${KATEGORI[q.kat]}`, options: { color: HEX.redup, fontSize: 12, bold: true } },

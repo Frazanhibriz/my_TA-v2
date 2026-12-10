@@ -588,7 +588,41 @@ Comment pendek bisa membalas banyak parent comment, dan satu parent comment bisa
 
 Terbentuk 904.074 kelompok, dan yang terbesar berisi 36.065 baris (3,60\% data, 31,51\% sarkas) karena disatukan oleh balasan umum, misalnya ``Yes'' dan ``Thanks!''. Jika masuk ke data validasi atau uji, kelompok ini akan mengisi lebih dari sepertiganya, sehingga kelompok yang lebih besar dari 0,5\% data (5.004 baris) dimasukkan utuh ke data latih, dengan batas 0,5\% yang ditentukan sendiri. Kelompok lainnya dibagi acak dengan menjaga perbandingan label dan memakai seed 42, yaitu angka awal proses acak, agar hasilnya bisa diulang, dan hasilnya ada di Tabel~\ref{tab:pembagian}.
 
-Data hanya dibagi satu kali, bukan dengan k-fold cross-validation, yaitu cara yang membagi data menjadi k bagian lalu mengulang training k kali dengan bagian uji yang bergantian. Cara ini tidak dipakai karena dua alasan. Pertama, data validasi dan data uji masing-masing sudah berisi sekitar 100 ribu pasangan, sehingga skornya tidak bergantung pada sedikit baris saja. Kedua, 192 run dengan satu pembagian sudah memerlukan 149,5 jam training (Subbab~\ref{sec:atur-training}), dan 5-fold akan mengulang semuanya lima kali.
+Data hanya dibagi satu kali seperti pada Gambar~\ref{fig:alur-pembagian}, bukan dengan k-fold cross-validation, yaitu cara yang membagi data menjadi k bagian lalu mengulang training k kali dengan bagian uji yang bergantian. Cara ini tidak dipakai karena dua alasan. Pertama, data validasi dan data uji masing-masing sudah berisi sekitar 100 ribu pasangan, sehingga skornya tidak bergantung pada sedikit baris saja. Kedua, 192 run dengan satu pembagian sudah memerlukan 149,5 jam training (Subbab~\ref{sec:atur-training}), dan 5-fold akan mengulang semuanya lima kali.
+
+\begin{figure}[!htb]
+\centering
+\begin{singlespace}
+\begin{tikzpicture}[
+  node distance=5mm,
+  dasar/.style={draw=black, thick, fill=white, align=center, font=\footnotesize, inner sep=2pt,
+                execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  proses/.style={dasar, rectangle, text width=5.6cm, minimum height=0.95cm},
+  io/.style={dasar, trapezium, trapezium left angle=76, trapezium right angle=104, trapezium stretches body,
+             text width=4.6cm, minimum height=0.95cm},
+  simpan/.style={dasar, cylinder, shape border rotate=90, aspect=0.13, text width=3.2cm, minimum height=1.25cm},
+  panah/.style={-{Stealth[length=2mm]}, thick},
+  ket/.style={font=\scriptsize, align=center, text width=3.4cm},
+  catatan/.style={draw=gray!70, dashed, rounded corners=3pt, fill=gray!6, font=\footnotesize, align=center, text width=11.4cm, inner sep=5pt}]
+\node[io] (a) {\textbf{Data bersih}\\1.000.864 pasangan};
+\node[proses, below=of a] (b) {\textbf{Dikelompokkan}\\teks yang sama menjadi satu kelompok (904.074 kelompok)};
+\node[proses, below=of b] (c) {\textbf{Dibagi acak satu kali per kelompok}\\seed 42, perbandingan label dijaga};
+\node[simpan, below=11mm of c] (v) {\textbf{Validasi}\\100.103 (10\%)};
+\node[simpan, left=9mm of v] (l) {\textbf{Latih}\\800.788 (80\%)};
+\node[simpan, right=9mm of v] (u) {\textbf{Uji}\\99.973 (10\%)};
+\node[ket, below=2mm of l] (kl) {melatih model};
+\node[ket, below=2mm of v] (kv) {memilih learning rate dan epoch};
+\node[ket, below=2mm of u] (ku) {dinilai sekali di akhir, sama untuk ke-120 run};
+\draw[panah] (a) -- (b); \draw[panah] (b) -- (c);
+\draw[panah] (c.south) -- ++(0,-0.3) -| (l.north);
+\draw[panah] (c.south) -- (v.north);
+\draw[panah] (c.south) -- ++(0,-0.3) -| (u.north);
+\node[catatan, below=4mm of kv] {\textbf{Bukan k-fold:} data dibagi satu kali dan tidak diputar.};
+\end{tikzpicture}
+\end{singlespace}
+\caption{Alur pembagian data.}
+\label{fig:alur-pembagian}
+\end{figure}
 
 Akibatnya, lima seed pada penelitian ini hanya mengukur naik turunnya skor karena proses training, yaitu bobot awal head, urutan data latih, dan dropout, bukan karena pilihan pembagian data. Bootstrap pada Subbab~\ref{sec:rancang-uji} memperhitungkan pilihan baris data uji, tetapi model tetap dilatih pada data latih yang sama. Jadi, apakah hasilnya sama jika data dibagi dengan seed lain belum diuji.
 
