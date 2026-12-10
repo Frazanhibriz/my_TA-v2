@@ -470,22 +470,22 @@ Setelah dibersihkan, teks yang kembar dicari dengan bantuan kunci pembanding, ya
 
 \begin{table}[!htb]
 \centering
-\caption[Contoh kunci pembanding]{Contoh kunci pembanding. Semua teks ada di data mentah. Dua baris terakhir menunjukkan batas aturannya.}
+\caption[Contoh kunci pembanding]{Contoh kunci pembanding. Semua teks ada di data mentah. Dua baris pertama adalah pasangan comment dan parent comment yang kembar, sedangkan dua baris terakhir hanya membandingkan kunci comment untuk menunjukkan batas aturannya.}
 \label{tab:kunci}
 \begin{singlespace}
-\gayatabel
-\begin{tabular}{|K{4.1cm}|K{3cm}|K{2.4cm}|K{3.1cm}|}
+\gayatabel\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|K{2.45cm}|K{2.25cm}|K{2.0cm}|K{1.75cm}|K{1.7cm}|K{2.3cm}|}
 \hline
 \kepala
-\textbf{Comment (parent comment)} & \textbf{Kunci comment} & \textbf{Label} & \textbf{Perlakuan} \\
+\textbf{Comment} & \textbf{Parent comment} & \textbf{Kunci comment} & \textbf{Kunci parent comment} & \textbf{Label} & \textbf{Perlakuan} \\
 \hline
-``Yes you can!'' dan ``YES YOU CAN!'' (``Can I kick it?'') & \texttt{yes you can} & sama: 0 dan 0 & kembar, disimpan satu \\
+``Yes you can!'' dan ``YES YOU CAN!'' & ``Can I kick it?'' (keduanya) & \texttt{yes you can} & \texttt{can i kick it} & 0 dan 0 (sama) & kembar, disimpan satu \\
 \hline
-``Why not?'' sebanyak 4 baris (``No'' dan ``No.'') & \texttt{why not} & berbeda: 0, 1, 0, 0 & bertentangan, keempatnya dibuang \\
+``Why not?'' (4 baris) & ``No'' (2 baris) dan ``No.'' (2 baris) & \texttt{why not} & \texttt{no} & 0, 1, 0, 0 (berbeda) & label bertentangan, keempatnya dibuang \\
 \hline
-``:)'' dan ``?'' & \texttt{:)} dan \texttt{?} & -- & tetap dibedakan \\
+``:)'' dan ``?'' & -- & \texttt{:)} dan \texttt{?} & -- & -- & kunci berbeda, tetap dibedakan \\
 \hline
-``I don't get it.'' dan ``i dont get it'' & \texttt{i don t get it} dan \texttt{i dont get it} & -- & dianggap berbeda \\
+``I don't get it.'' dan ``i dont get it'' & -- & \texttt{i don t get it} dan \texttt{i dont get it} & -- & -- & kunci berbeda, dianggap teks yang berbeda \\
 \hline
 \end{tabular}
 \end{singlespace}
