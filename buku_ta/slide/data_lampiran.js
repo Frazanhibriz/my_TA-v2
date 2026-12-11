@@ -66,6 +66,8 @@ const TOPIK = [
   "Kecukupan lima seed", "Hasil pada batas setara lain", "Pemilihan keluarga uji Holm",
   "Uji tambahan setelah data uji dibuka", "Eksperimen awal dan rancangan penelitian", "Riwayat penyimpanan rencana analisis",
   "Cakupan pengukuran biaya", "Manfaat pembekuan tanpa penurunan latensi",
+  // 19. Daftar pustaka
+  "Komposisi tahun referensi", "Peran referensi sebelum 2021", "Referensi dari arXiv", "Referensi inti", "Peta 29 referensi", "Cakupan tinjauan pustaka",
 ];
 const KATEGORI_LAMPIRAN = { 14: "Pembanding lain", 16: "Proses penelitian", 17: "Validitas rancangan dan kesimpulan" };
 // POIN_GANTI: poin yang bernada membalas pertanyaan diganti kalimat pernyataan dengan arti yang sama (hanya di file kirim).

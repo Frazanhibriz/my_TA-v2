@@ -1,0 +1,74 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[bahasa]{babel}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{array,longtable,enumitem,textcomp}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlist{nosep,leftmargin=1.3em}
+\definecolor{biru}{HTML}{1F4E79}\definecolor{oranye}{HTML}{B45F06}
+\newtcolorbox{kotak}[2]{enhanced,breakable,colback=white,colframe=#1,colbacktitle=#1,fonttitle=\bfseries,title={#2},boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt,before skip=5pt,after skip=5pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}
+\newcommand{\grup}[1]{\multicolumn{4}{|l|}{\cellcolor{biru!12}\textbf{#1}}\\\hline}
+\newcommand{\R}[4]{\textbf{[#1]} & #2 & #3 & #4\\\hline}
+\begin{document}
+\begin{center}{\Large\bfseries\color{biru} Kartu Hafalan Daftar Pustaka\par}\smallskip
+29 referensi yang dikutip, dikelompokkan menurut perannya di buku\par\end{center}
+
+\begin{kotak}{biru}{Angka yang dihafal}
+\textbf{29} referensi dikutip $\cdot$ \textbf{17 (59\%)} terbit 2021 ke atas (2025--2026: 5; 2021--2024: 12) $\cdot$ \textbf{12} terbit 2020 ke bawah, semuanya sumber asli model, data, metode uji, atau alat $\cdot$ \textbf{2} preprint arXiv: RoBERTa [18] dan DistilBERT [9] $\cdot$ semua 29 punya PDF di folder \texttt{references/}.
+\end{kotak}
+
+\begin{kotak}{oranye}{Cara menjawab ``referensi nomor sekian dipakai untuk apa?''}
+Sebut \textbf{kelompoknya}, lalu \textbf{satu peran} dari kolom ``Dipakai untuk''. Contoh: ``Nomor 21, Sajjad dkk., saya pakai sebagai alasan membekukan layer bawah.'' Tidak perlu menceritakan seluruh isi paper. Kalau ditanya isi yang tidak dikutip di buku, jawab: ``Yang saya pakai dari paper itu hanya bagian ini, Pak/Bu.''
+\end{kotak}
+
+{\small
+\begin{longtable}{|p{0.7cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{10.6cm}|p{1.1cm}|}\hline
+\rowcolor{biru!25}\textbf{No} & \textbf{Referensi} & \textbf{Dipakai untuk (sesuai kalimat di buku)} & \textbf{Bab}\\\hline\endhead
+\grup{1. Sarkasme dan penelitian pembanding}
+\R{1}{Jiménez dkk.\ 2026, jurnal}{Latar belakang analisis sentimen; sarkasme sulit dikenali dari teks karena tidak ada nada suara dan ekspresi wajah; transformer lebih paham arti kata menurut konteks.}{1, 2}
+\R{2}{Prakash dkk.\ 2025, Procedia CS}{Definisi sarkasme (ironi verbal); tanda seru, tanda tanya, dan kata kapital terkait sarkasme, sehingga kapital dan tanda baca dipertahankan.}{1--3}
+\R{3}{Zhang dkk.\ 2025, PLoS ONE}{Contoh kalimat sarkas tentang macet; sarkasme mengecoh analisis sentimen; ada penelitian yang skornya tidak naik dengan konteks.}{1, 2}
+\R{4}{Dubey dkk.\ 2025, Computers}{Pentingnya deteksi sarkasme; konteks menaikkan skor, menjadi dasar dugaan Skenario 2; pembanding terdekat pada subset 7.370 data.}{1--4}
+\R{6}{Kumar \& Anand 2020, workshop FigLang}{Contoh ``I love going to the doctor''; membandingkan konteks yang digabung dan dibaca terpisah pada 4.400 data, tanpa uji statistik.}{1, 2, 4}
+\R{12}{Dubey dkk.\ 2026, BEEI}{Pembanding terdekat: RoBERTa vs DistilBERT beserta biayanya, kuantisasi INT8 dan distilasi, lima seed dan paired t-test.}{1--4}
+\R{13}{Hao dkk.\ 2023, Entropy}{Definisi sarkasme sebagai bahasa kiasan; pendekatan awal dengan ciri manual; contoh konteks berupa penulis dan subreddit.}{2}
+\grup{2. Data dan alat}
+\R{5}{Khodak dkk.\ 2018, LREC}{Sumber data SARC; label dari tanda ``/s''; 1,3 juta pernyataan sarkas; label keliru 1,0\% dan 2,0\%; sarkas sekitar 0,25\% di Reddit.}{1--3}
+\R{28}{Hutto \& Gilbert 2014, ICWSM}{VADER untuk melihat sentimen saat eksplorasi data, dengan batas $\pm$0,05.}{3}
+\R{29}{Wolf dkk.\ 2020, EMNLP (demo)}{Pustaka Transformers untuk memuat model dan tokenisasi, termasuk pemotongan \texttt{only\_first}.}{3}
+\grup{3. Model dan dasar transformer}
+\R{14}{Vaswani dkk.\ 2017, NIPS}{Arsitektur transformer, self-attention, dan susunan encoder (Gambar encoder).}{2, 3}
+\R{15}{Lin dkk.\ 2022, AI Open}{Transformer menjadi arsitektur utama pemrosesan bahasa alami.}{2}
+\R{16}{Devlin dkk.\ 2019, NAACL}{BERT dan cara pralatihnya; saran batch 16 atau 32, learning rate $2$, $3$, atau $5\times10^{-5}$, 2--4 epoch; data latih besar kurang sensitif terhadap pengaturan.}{2, 3}
+\R{17}{Min dkk.\ 2023, ACM Comput.\ Surv.}{Pola pralatih lalu fine-tuning sebagai cara utama memakai model bahasa pralatih.}{2}
+\R{18}{Liu dkk.\ 2019, arXiv}{RoBERTa dan tokenizer BPE; kandidat learning rate; jadwal naik lalu turun; memilih pengaturan per tugas dari median lima seed.}{2, 3}
+\R{9}{Sanh dkk.\ 2019, arXiv}{DistilBERT hasil distilasi BERT; klaim 40\% lebih kecil, 60\% lebih cepat, 97\% kemampuan; token type ID tidak dibaca.}{1--3}
+\grup{4. Efisiensi fine-tuning dan pembekuan}
+\R{7}{Treviso dkk.\ 2023, TACL}{Fine-tuning penuh mahal; cara efisien bisa melatih jauh lebih sedikit parameter.}{1, 2}
+\R{8}{Han dkk.\ 2024, TMLR}{Biaya fine-tuning penuh; empat kelompok cara fine-tuning efisien.}{1, 2}
+\R{10}{Ardakani dkk.\ 2024, NAACL}{Isi memori training (gradien, optimizer state); batas pembekuan; batch 32, AdamW 0,01, jadwal naik lalu turun, 3 epoch.}{1--3}
+\R{19}{Ben Zaken dkk.\ 2022, ACL}{BitFit; alasan learning rate besar di level 0; lima seed.}{2, 3}
+\R{20}{Hu dkk.\ 2022, ICLR}{LoRA; learning rate lebih besar untuk bagian kecil model; empat matriks bobot self-attention.}{2, 3}
+\R{21}{Sajjad dkk.\ 2023, Comput.\ Speech Lang.}{Alasan membekukan layer bawah; membuang setengah layer atas setara model distilasi; 3 epoch.}{2, 3}
+\grup{5. Cara menggabungkan parent comment}
+\R{11}{Conneau dkk.\ 2017, EMNLP}{Cara menggabungkan dua vektor di late fusion: kedua vektor, selisih mutlak, dan hasil kali per angka.}{1--3}
+\grup{6. Uji statistik}
+\R{22}{Ulmer dkk.\ 2022, workshop ICLR}{Skor berubah karena seed; uji signifikansi jarang dipakai; ASO sebagai alternatif yang tidak dipakai.}{2}
+\R{23}{Dror dkk.\ 2018, ACL}{Dasar paired t-test, Wilcoxon, dan bootstrap untuk membandingkan model bahasa.}{2, 3}
+\R{24}{Dem\v{s}ar 2006, JMLR}{Wilcoxon dan uji Friedman; t-test pada sampel kecil membutuhkan selisih yang normal.}{2, 3}
+\R{25}{Menyhart dkk.\ 2021, PLoS ONE}{Masalah banyak uji sekaligus dan koreksi Holm.}{2, 3}
+\R{26}{Lakens 2017, Soc.\ Psychol.\ Personal.\ Sci.}{TOST: uji kesetaraan dengan batas yang ditentukan lebih dulu.}{2, 3}
+\R{27}{Northcutt dkk.\ 2021, NeurIPS (data)}{Label keliru di data uji populer rata-rata paling sedikit 3,3\%.}{2}
+\end{longtable}}
+
+\begin{kotak}{biru}{Kalimat siap ucap}
+\textbf{Referensi lama:} ``Referensi sebelum 2021 adalah sumber asli dari model, data, dan metode uji yang saya pakai, jadi saya mengutip sumber pertamanya. Untuk perkembangan terbaru, 17 dari 29 referensi terbit 2021 ke atas.''\par
+\textbf{arXiv:} ``Betul, RoBERTa dan DistilBERT dari arXiv. Keduanya paper asli dari pembuat model yang saya pakai.''\par
+\textbf{Referensi yang tidak dikutip:} ``Itu belum saya masukkan, Pak/Bu. Tinjauan saya berfokus pada sarkasme dengan konteks, efisiensi fine-tuning, dan uji statistik. Terima kasih masukannya.''
+\end{kotak}
+\end{document}
