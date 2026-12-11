@@ -68,6 +68,8 @@ const TOPIK = [
   "Cakupan pengukuran biaya", "Manfaat pembekuan tanpa penurunan latensi",
   // 19. Daftar pustaka
   "Komposisi tahun referensi", "Peran referensi sebelum 2021", "Referensi dari arXiv", "Referensi inti", "Peta 29 referensi", "Cakupan tinjauan pustaka",
+  // 20. Pilihan rancangan penelitian
+  "Urutan parent comment dan comment pada early fusion", "Satu encoder pada late fusion", "Token type ID pada DistilBERT", "Pasangan kembar dengan label berbeda", "Mode deterministik PyTorch", "Pengukuran biaya tanpa uji statistik", "Parameter RoBERTa late fusion di catatan training", "Comment spam", "Subreddit dan input model", "Dasar pembagian data", "Seed pembagian data", "Bootstrap pada eksplorasi data",
 ];
 const KATEGORI_LAMPIRAN = { 14: "Pembanding lain", 16: "Proses penelitian", 17: "Validitas rancangan dan kesimpulan" };
 // POIN_GANTI: poin yang bernada membalas pertanyaan diganti kalimat pernyataan dengan arti yang sama (hanya di file kirim).
