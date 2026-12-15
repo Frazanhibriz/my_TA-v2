@@ -1,0 +1,109 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[bahasa]{babel}
+\usepackage{etoolbox}
+\usepackage[landscape,margin=1.6cm]{geometry}
+\usepackage{array,longtable,xcolor,enumitem,url,needspace}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{nosep,leftmargin=1.2em}
+\definecolor{biru}{HTML}{1F4E79}\definecolor{abu}{HTML}{6B6B6B}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\kutip}[1]{\textit{``#1''}}
+\newcommand{\judulrev}[2]{\needspace{12\baselineskip}\section*{\color{biru}#1}{\small\color{abu}#2}\par}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\tabcolsep}{4pt}
+\AtBeginEnvironment{longtable}{\small}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\color{biru} Rencana Revisi Paper Conference Berdasarkan Komentar Reviewer\par}
+\smallskip
+The Impact of Layer Freezing and Parent Comments on the Performance and Computational Cost of RoBERTa and DistilBERT for Sarcasm Detection\par
+\smallskip
+{\small Berkas yang direvisi: \texttt{IEEE\_Conference/paper\_en.tex} \quad$\cdot$\quad Batas: maksimal 6 halaman \quad$\cdot$\quad Target draf revisi: 15 Desember 2026 \quad$\cdot$\quad Upload final: 20 Januari 2027}
+\end{center}
+
+Setiap komentar ditulis dalam bahasa aslinya, diikuti artinya, aksi revisi yang direncanakan, dan bagian paper yang diubah. Kolom ``Perlu keputusan'' menandai aksi yang belum boleh dikerjakan sebelum disetujui. Tabel III pada komentar reviewer adalah tabel biaya komputasi (\texttt{tab:biaya}), dan Gambar 1 adalah grafik panjang kata (\texttt{fig:panjang}).
+
+\judulrev{Reviewer 1 --- Possible Accept (2)}{Teknis 3 (Average) $\cdot$ Kebaruan 2 (Below Average) $\cdot$ Penyajian 3 (Average) $\cdot$ Relevansi 3 (Average)}
+
+\begin{longtable}{|P{0.8cm}|P{5.4cm}|P{3.9cm}|P{10.4cm}|P{2.2cm}|P{2.0cm}|}
+\hline
+\textbf{No.} & \textbf{Komentar asli} & \textbf{Artinya} & \textbf{Aksi revisi} & \textbf{Bagian paper} & \textbf{Perlu keputusan}\\\hline\endhead
+R1.1 & \kutip{The paper is technically sound in its central comparison, and the choice to hold the number of trained parameters constant across RoBERTa and DistilBERT at freezing levels 6, 3, and 0 is a genuinely thoughtful design decision.} & Pujian: desain yang menyamakan jumlah parameter yang dilatih dinilai tepat. & Tidak ada perubahan. Desain ini dijadikan salah satu poin kontribusi yang ditulis lebih tegas (lihat R3.1). & Pendahuluan (kontribusi) & --\\\hline
+R1.2 & \kutip{The authors should still clarify in the final version why a three-epoch limit was chosen and whether a longer schedule changes the ranking of early fusion versus late fusion.} & Jelaskan alasan 3 epoch, dan apakah urutan early fusion vs late fusion bisa berubah jika training lebih lama. &
+\begin{itemize}
+\item Menambah alasan 3 epoch dari aturan pilot yang ditulis sebelum training: 4 epoch jika perkiraan total $\le$145 jam, perkiraan pilot 216,7 jam, sehingga dipakai 3 epoch (angka dari buku TA Subbab 3.5.1).
+\item Analisis eksploratif dari data yang sudah ada (\texttt{history.csv}, macro-F1 validasi per epoch): apakah urutan early fusion vs late fusion sama di epoch 1, 2, dan 3. Dihitung di sel notebook baru, ditandai sebagai analisis eksploratif pada data validasi, tanpa training ulang.
+\item Pengaruh training lebih lama tetap ditulis sebagai keterbatasan, karena tidak diuji.
+\end{itemize} & III-D (training), V (keterbatasan) & Rujukan Devlin dkk. (2--4 epoch) belum ada di paper, jadi perlu izin jika ingin ditambah\\\hline
+R1.3 & \kutip{A short appendix with the exact learning-rate candidates, tokenization details, and the regex used to remove the ``/s'' artifact would improve reproducibility without exceeding six pages.} & Tambahkan nilai pasti kandidat learning rate, detail tokenisasi, dan pola regex penghapus sisa ``/s'' agar penelitian bisa diulang. &
+\begin{itemize}
+\item Lampiran terpisah tidak muat dalam 6 halaman, jadi detailnya ditulis ringkas di teks.
+\item Kandidat learning rate ditulis angkanya: $2\times10^{-5}$ dan $3\times10^{-5}$ untuk level semua, 6, dan 3 (sekarang hanya ditulis ``mengikuti Liu dkk.''), serta $10^{-4}$ dan $10^{-3}$ untuk level 0 (sudah ada).
+\item Tokenisasi: batas 256 token dan pemotongan akhir parent comment sudah ada; dilengkapi nama tokenizer bila ruang cukup.
+\item Pola regex sisa ``/s'' ditulis dalam satu baris, disalin persis dari notebook 02.
+\item Opsional: footnote tautan repositori kode.
+\end{itemize} & III-A, III-C, III-D & Repositori publik perlu izin Pak Agung\\\hline
+R1.4 & \kutip{The presentation is strong, although Table III is hard to parse and should be split or reformatted;} & Tabel III (biaya) sulit dibaca, perlu dipecah atau diubah formatnya. & Menghapus ``$\pm$ simpangan baku'' dari setiap sel dan menuliskan simpangan baku terbesarnya sekali di caption (diambil dari data, bukan diperkirakan), sehingga 13 kolom angka menjadi lebih ringan. Jika masih padat, dipertimbangkan memisahkan biaya training (waktu, memori) dan biaya prediksi (latensi). & Tabel III & --\\\hline
+R1.5 & \kutip{the references are adequate, but a few more recent efficiency-oriented transformer studies would strengthen timeliness.} & Referensi cukup, tetapi tambahkan beberapa studi efisiensi transformer yang lebih baru. & Paper sudah mengutip Treviso 2023, Han 2024, Sajjad 2023, Ardakani 2024, BitFit, dan LoRA. Dicari 1--2 studi efisiensi 2025--2026 yang nyata dan diverifikasi isinya, lalu dilaporkan dulu sebelum dimasukkan. & II (penelitian terkait) & Ya, izin per referensi\\\hline
+\end{longtable}
+
+\judulrev{Reviewer 2 --- Accept (3)}{Teknis 4 (Good) $\cdot$ Kebaruan 4 (Good) $\cdot$ Penyajian 4 (Good) $\cdot$ Relevansi 3 (Average)}
+
+\begin{longtable}{|P{0.8cm}|P{5.4cm}|P{3.9cm}|P{10.4cm}|P{2.2cm}|P{2.0cm}|}
+\hline
+\textbf{No.} & \textbf{Komentar asli} & \textbf{Artinya} & \textbf{Aksi revisi} & \textbf{Bagian paper} & \textbf{Perlu keputusan}\\\hline\endhead
+R2.1 & \kutip{Positive with minor edits; the evidence supports the claims. Timely for cost-aware model selection. [\dots] The freezing-plus-fusion matrix is a useful empirical contribution.} & Pujian: bukti mendukung klaim, topik tepat waktu, dan matriks pembekuan $\times$ fusion dinilai kontribusi yang berguna. & Tidak ada perubahan. Frasa ``pemilihan model yang memperhitungkan biaya'' dipakai untuk mempertajam kontribusi (lihat R3.1). & Pendahuluan & --\\\hline
+R2.2 & \kutip{Strong design, but the TOST interpretation needs clarity.} & Desain kuat, tetapi cara membaca hasil TOST belum jelas. &
+\begin{itemize}
+\item Menambah penjelasan singkat di bagian evaluasi: TOST terdiri atas dua uji satu arah terhadap batas $-0{,}5$ dan $+0{,}5$ poin yang ditetapkan sebelum skor uji dihitung; hasil tidak signifikan pada t-test tidak berarti setara.
+\item Menjelaskan bahwa satu perbandingan bisa ``lebih baik'' sekaligus ``setara'' jika selisihnya ada tetapi kurang dari 0,5 poin.
+\item Menambah keterangan singkat untuk kolom \textit{Conclusion} pada Tabel IV.
+\end{itemize} & III-E, Tabel IV & Kalimat baru disetujui dulu\\\hline
+R2.3 & \kutip{Readable, but Table III and Figure 1 need cleanup.} & Tabel III dan Gambar 1 perlu dirapikan. &
+\begin{itemize}
+\item Tabel III: sama dengan R1.4.
+\item Gambar 1: angka median panjang kata comment dan parent comment dipindah ke Tabel I atau ke teks, lalu gambar dihapus. Ini juga membuka ruang untuk revisi lain. Angkanya harus berasal dari sel notebook; jika belum ada, dihitung dulu di notebook.
+\item Alternatif jika gambar dipertahankan: digambar ulang dengan huruf lebih besar dan sumbu yang lebih jelas, tetapi tidak menambah ruang.
+\end{itemize} & Gambar 1, Tabel I, III-A & Pilih: hapus atau gambar ulang\\\hline
+\end{longtable}
+
+\judulrev{Reviewer 3 --- Likely Reject (1)}{Teknis 2 (Below Average) $\cdot$ Kebaruan 1 (Poor) $\cdot$ Penyajian 2 (Below Average) $\cdot$ Relevansi 4 (Good)}
+
+\begin{longtable}{|P{0.8cm}|P{5.4cm}|P{3.9cm}|P{10.4cm}|P{2.2cm}|P{2.0cm}|}
+\hline
+\textbf{No.} & \textbf{Komentar asli} & \textbf{Artinya} & \textbf{Aksi revisi} & \textbf{Bagian paper} & \textbf{Perlu keputusan}\\\hline\endhead
+R3.1 & \kutip{This paper is rejection because the paper does not establish a new method, a new theoretical insight, or a sufficiently surprising empirical result. The practical finding that DistilBERT is cheaper is expected, and the paper needs a sharper contribution to justify publication.} & Tidak ada metode baru, insight teori baru, atau hasil yang cukup mengejutkan; temuan bahwa DistilBERT lebih murah sudah bisa diduga. Kontribusi perlu lebih tajam. &
+\begin{itemize}
+\item Kalimat kontribusi di Pendahuluan saat ini berisi prosedur (group split, lima seed, Holm). Diganti dengan temuan yang tidak langsung bisa diduga, semuanya dari hasil yang sudah ada:
+  \begin{itemize}
+  \item melatih 6 layer teratas setara dengan melatih semua layer menurut TOST (selisih $-0{,}03$ sampai 0,16 poin), dengan penghematan waktu 35,0--40,1\% dan memori 47,1--48,1\% pada RoBERTa;
+  \item parent comment menaikkan skor hanya jika encoder ikut dilatih, sedangkan pada level 0 early fusion justru turun;
+  \item early fusion lebih baik daripada late fusion pada RoBERTa (0,28--0,52 poin), padahal late fusion 1,63--1,94 kali lebih lama dilatih.
+  \end{itemize}
+\item Mengakui terus terang bahwa paper ini studi empiris terkontrol, bukan metode baru; nilainya ada pada bukti yang diuji statistik, termasuk bukti kesetaraan.
+\item ``DistilBERT lebih murah'' tetap dilaporkan, tetapi tidak dijadikan temuan utama.
+\item Abstrak dan Kesimpulan diselaraskan dengan kontribusi baru.
+\end{itemize} & Abstrak, Pendahuluan, V & Kalimat baru disetujui dulu\\\hline
+\end{longtable}
+
+\subsection*{\color{biru}Catatan ruang halaman}
+Paper saat ini sudah tepat 6 halaman setelah blok penulis diisi. Aksi yang menambah teks (R1.2, R1.3, R1.5, R2.2) harus diimbangi aksi yang mengurangi ruang, terutama penghapusan Gambar 1 (R2.3) dan perampingan Tabel III (R1.4). Jumlah halaman diperiksa setiap kali paper di-compile.
+
+\subsection*{\color{biru}Yang tidak dilakukan, beserta alasannya}
+\begin{itemize}
+\item \textbf{Training ulang dengan epoch lebih banyak} (R1.2): memerlukan ratusan jam GPU dan tidak diwajibkan reviewer; dijawab dengan analisis per epoch dari data yang sudah ada dan ditulis sebagai keterbatasan.
+\item \textbf{Mengklaim metode baru} (R3.1): tidak sesuai dengan isi penelitian dan termasuk overclaim; yang dipertajam adalah cara menyajikan temuan.
+\item \textbf{Lampiran terpisah} (R1.3): tidak muat dalam 6 halaman; isinya ditulis ringkas di teks.
+\end{itemize}
+
+\subsection*{\color{biru}Komentar yang muncul pada lebih dari satu reviewer}
+\begin{itemize}
+\item \textbf{Tabel III sulit dibaca}: Reviewer 1 dan 2 (R1.4, R2.3).
+\item \textbf{Kebaruan rendah}: Reviewer 3 memberi nilai 1 dan Reviewer 1 nilai 2 (R3.1).
+\end{itemize}
+
+\end{document}

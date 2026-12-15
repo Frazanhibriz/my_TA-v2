@@ -1,0 +1,4 @@
+ukuran,std_terbesar,konfigurasi
+train_min_per_epoch,0.713,roberta / late / all
+peak_mem_gb,0.014,roberta / late / all
+latency_bs1_p50_ms,1.284,roberta / late / 0

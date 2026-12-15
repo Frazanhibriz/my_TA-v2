@@ -1,0 +1,9 @@
+model,level,selisih_e1,selisih_e2,selisih_e3,seed_early_e1,seed_early_e2,seed_early_e3,arah_sama_3_epoch,perubahan_selisih_e2_ke_e3
+distilbert,all,0.034,0.029,0.06,3.0,2.0,3.0,True,0.031
+distilbert,6,0.054,-0.03,0.003,4.0,2.0,2.0,False,0.033
+distilbert,3,-0.235,-0.285,-0.301,1.0,0.0,0.0,True,-0.016
+distilbert,0,-3.552,-3.595,-3.772,0.0,0.0,0.0,True,-0.177
+roberta,all,0.414,0.37,0.312,5.0,5.0,5.0,True,-0.059
+roberta,6,0.519,0.419,0.408,5.0,5.0,5.0,True,-0.011
+roberta,3,0.235,0.152,0.171,5.0,4.0,5.0,True,0.019
+roberta,0,1.137,-0.301,-2.457,2.0,1.0,0.0,False,-2.156

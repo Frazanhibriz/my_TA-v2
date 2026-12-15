@@ -1,0 +1,140 @@
+% Laporan TA format paper (mengikuti contoh Laporan TA.pdf):
+% surat pernyataan sidang, sampul, Approval Sheet, Statement Sheet, lalu paper versi tanpa highlight.
+% Compile paper_en_clean.tex dulu (../build/paper_en_clean.pdf), baru file ini:
+%   latexmk -pdf -outdir=build laporan_ta.tex
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=3cm,right=3cm,top=3cm,bottom=3cm]{geometry}
+\usepackage{graphicx}
+\usepackage{pdfpages}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% data mahasiswa (sama dengan buku_ta/buku/main.tex)
+\newcommand{\Title}{The Impact of Layer Freezing and Parent Comments on the Performance and Computational Cost of RoBERTa and DistilBERT for Sarcasm Detection}
+\newcommand{\Judul}{Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputasi RoBERTa dan DistilBERT untuk Deteksi Sarkasme}
+\newcommand{\Penulis}{Falah Razan Hibrizi}
+\newcommand{\NIM}{103012300245}
+\newcommand{\Tahun}{2026}
+\newcommand{\Tanggal}{15 December 2026}
+\newcommand{\Pembimbing}{Agung Toto Wibowo, S.T., M.T., Ph.D.}
+\newcommand{\NIPPembimbing}{06810035}
+
+\hypersetup{pdftitle={\Title},pdfauthor={\Penulis}}
+
+\newcommand{\TanggalSurat}{15 Desember 2026}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%% Surat Pernyataan Sidang Tugas Akhir (formulir fakultas)
+\begingroup\sffamily\small\linespread{1.15}\selectfont
+\begin{center}
+{\large\bfseries SURAT PERNYATAAN SIDANG TUGAS AKHIR\\ FAKULTAS INFORMATIKA\par}
+\end{center}
+\vspace{0.5cm}
+Saya yang bertanda tangan di bawah ini:\par
+\vspace{0.3cm}
+\begin{tabular}{@{}p{3.2cm}l@{}}
+\textbf{Nama} & : \Penulis\\
+\textbf{NIM} & : \NIM\\
+\textbf{Program Studi} & : S1 Informatika
+\end{tabular}
+\vspace{0.4cm}
+
+Dengan ini menyatakan bahwa saya mengajukan permohonan untuk mengikuti \textbf{Sidang Tugas Akhir} sebelum seluruh nilai mata kuliah pada semester berjalan tercantum pada sistem iGracias.\par
+\vspace{0.3cm}
+Sehubungan dengan hal tersebut, saya memahami dan menyetujui ketentuan sebagai berikut:
+\begin{enumerate}\setlength{\itemsep}{0.25cm}
+\item Salah satu syarat kelulusan Program Sarjana adalah telah menempuh dan lulus seluruh mata kuliah wajib dengan total SKS \textbf{minimal 144} untuk Program Studi S1, termasuk \textbf{Mata Kuliah Tugas Akhir}, dalam kurikulum Program Studi.
+\item Kelulusan pada \textbf{Mata Kuliah Tugas Akhir} merupakan bagian dari pemenuhan persyaratan penyelesaian studi dan \textbf{tidak secara otomatis menyatakan bahwa mahasiswa telah lulus studi}. Status kelulusan studi akan ditetapkan setelah seluruh persyaratan akademik dan administratif dinyatakan terpenuhi sesuai ketentuan yang berlaku.
+\item Apabila setelah nilai mata kuliah semester berjalan diterbitkan di sistem iGracias ternyata saya belum memenuhi persyaratan kelulusan studi, baik dari sisi jumlah SKS, kelulusan mata kuliah, maupun persyaratan akademik lainnya, maka saya bersedia menerima segala konsekuensi akademik yang ditetapkan oleh Fakultas dan Program Studi.
+\item Saya tidak akan mengajukan tuntutan dalam bentuk apa pun kepada Universitas, Fakultas, maupun Program Studi atas keputusan akademik yang diambil berdasarkan ketentuan yang berlaku.
+\end{enumerate}
+Demikian surat pernyataan ini saya buat dengan sebenar-benarnya untuk dapat dipergunakan sebagaimana mestinya.\par
+\vspace{0.8cm}
+Bandung, \TanggalSurat\par
+\vspace{0.2cm}
+Yang membuat pernyataan,\par
+\vspace{0.1cm}
+\includegraphics[height=2.1cm]{gambar/ttd_penulis}\par
+(\Penulis)\par
+\vspace{0.2cm}
+\textbf{NIM. \NIM}\par
+\endgroup
+\newpage
+
+%%%%%%%%%%%%%%%% Sampul
+\begin{center}
+\vspace*{2cm}
+{\Large\bfseries \Title\par}
+\vspace{0.6cm}
+{\bfseries Bachelor Thesis\\
+Submitted to fulfill one of the requirements for obtaining\\
+a Bachelor's degree in\\
+Informatics Study Program, School of Computing\\
+Telkom University\par}
+\vspace{0.8cm}
+{\bfseries \NIM\\ \Penulis\par}
+\vspace{2cm}
+\includegraphics[width=3.5cm]{../../buku_ta/buku/gambar/Tel-U-Logo}
+\vfill
+{\Large\bfseries Bachelor of Informatics Study Program\\[0.4cm]
+School of Computing\\[0.4cm]
+Telkom University\\[0.4cm]
+Bandung\\[0.4cm]
+\Tahun\par}
+\vspace*{1cm}
+\end{center}
+\newpage
+
+%%%%%%%%%%%%%%%% Approval Sheet
+\begin{center}
+\vspace*{1.5cm}
+{\large\bfseries Approval Sheet\par}
+\vspace{0.6cm}
+{\bfseries \Title\par}
+\vspace{0.5cm}
+{\bfseries\itshape \Judul\par}
+\vspace{0.6cm}
+{\bfseries NIM: \NIM\\ \Penulis\par}
+\vspace{1.2cm}
+This thesis has been accepted and approved in fulfillment of the requirements for the degree of\\
+Bachelor of Informatics Study Program\\
+School of Computing, Telkom University
+\vspace{0.6cm}
+
+Bandung, \Tanggal\\
+Approved by
+\vspace{1.2cm}
+
+\begin{tabular}{c}
+Supervisor\\[3cm]
+\underline{(\Pembimbing)}\\
+NIP: \NIPPembimbing
+\end{tabular}
+\end{center}
+\newpage
+
+%%%%%%%%%%%%%%%% Statement Sheet
+\vspace*{1.5cm}
+{\large\bfseries Statement Sheet\par}
+\vspace{1cm}
+I hereby, \textbf{\Penulis}, solemnly declare that my Final Project titled \textbf{\Title} along with all of its contents is entirely my own original work. I have not committed any form of plagiarism that violates the academic ethics applicable within the scholarly community, and the deliverables of this final project are not the product of \textit{Generative AI}. I am fully prepared to bear any risks or sanctions imposed should a violation of academic ethics be discovered in this Final Project Report in the future, or if there are any claims from other parties regarding the authenticity of this work.
+
+\vspace{1.5cm}
+\hfill\begin{tabular}{r}
+Bandung, \Tanggal\\
+Declarant,\\[0.1cm]
+\includegraphics[height=2.6cm]{gambar/ttd_penulis}\\[0.2cm]
+\underline{\Penulis}\\
+NIM: \NIM
+\end{tabular}
+\newpage
+
+%%%%%%%%%%%%%%%% Paper (versi tanpa highlight)
+\includepdf[pages=-]{../build/paper_en_clean.pdf}
+
+\end{document}

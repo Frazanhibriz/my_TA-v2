@@ -18,29 +18,33 @@
 \graphicspath{{figures/}}
 
 \raggedbottom % gambar/tabel tetap di posisinya tanpa meregangkan jarak antarbaris
+\IEEEaftertitletext{\vspace{-1\baselineskip}} % jarak gambar/tabel dan judul penulis dirapatkan agar tetap 6 halaman
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol} % nama penulis yang sama tetap ditulis, bukan diganti garis
 
 \title{Pengaruh Pembekuan Layer dan Parent Comment terhadap Performa dan Biaya Komputasi RoBERTa dan DistilBERT untuk Deteksi Sarkasme}
 
 \newif\ifreview
-\reviewtrue % ganti menjadi \reviewfalse untuk versi akhir (identitas penulis tampil)
+\reviewfalse % ganti menjadi \reviewtrue untuk versi review (identitas disembunyikan)
 \ifreview
 \author{\IEEEauthorblockN{Penulis Anonim}
 \IEEEauthorblockA{\textit{Identitas disembunyikan}\\
 \textit{untuk proses review}}}
 \else
 \author{\IEEEauthorblockN{Falah Razan Hibrizi}
-\IEEEauthorblockA{\textit{Fakultas Informatika} \\
-\textit{Universitas Telkom}\\
+\IEEEauthorblockA{\textit{School of Computing} \\
+\textit{Telkom University}\\
 Bandung, Indonesia \\
-alamat email}
+frazanhibriz@student.telkomuniversity.ac.id}
 \and
-\IEEEauthorblockN{Nama Pembimbing}
-\IEEEauthorblockA{\textit{Fakultas Informatika} \\
-\textit{Universitas Telkom}\\
+\IEEEauthorblockN{Agung Toto Wibowo}
+\IEEEauthorblockA{\textit{School of Computing} \\
+\textit{Telkom University}\\
 Bandung, Indonesia \\
-alamat email}
+agungtoto@telkomuniversity.ac.id}
 }
 \fi
 

@@ -1,0 +1,85 @@
+% Response Document to Address Revisions (ISRITI 2027, paper ID 1571384239)
+% Format follows the template: No | comment | response, grey header row per reviewer.
+%   latexmk -pdf -outdir=build response_document.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{array,longtable,colortbl,xcolor}
+\usepackage[hidelinks]{hyperref}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\definecolor{headgrey}{gray}{0.75}
+\newcolumntype{N}{>{\centering\arraybackslash}p{0.8cm}}
+\newcolumntype{C}{>{\raggedright\arraybackslash}p{7.0cm}}
+\newcolumntype{R}{>{\raggedright\arraybackslash}p{7.8cm}}
+\renewcommand{\arraystretch}{1.25}
+\newcommand{\head}[2]{\rowcolor{headgrey}\textbf{No} & \centering\textbf{#1} & \centering\arraybackslash\textbf{#2}\\\hline}
+\newcommand{\kutip}[1]{``#1''}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Response Document to Address Revisions\par}
+\vspace{4pt}
+{\small Paper ID 1571384239: \textit{The Impact of Layer Freezing and Parent Comments on the Performance and Computational Cost of RoBERTa and DistilBERT for Sarcasm Detection}\par}
+\end{center}
+\vspace{6pt}
+
+
+\small
+\begin{longtable}{|N|C|R|}
+\hline
+\head{Reviewer: 1}{Responses to the comments}
+1 & \kutip{The paper is technically sound in its central comparison, and the choice to hold the number of trained parameters constant across RoBERTa and DistilBERT at freezing levels 6, 3, and 0 is a genuinely thoughtful design decision.}
+& This design is now written as part of the contribution in Section~I.\\\hline
+2 & \kutip{The authors should still clarify in the final version why a three-epoch limit was chosen and whether a longer schedule changes the ranking of early fusion versus late fusion.}
+& Section~III-D now gives the reason. GPU access was limited to about one week, so before training we set a rule: four epochs if the estimate from a one-epoch pilot was at most 145 hours, otherwise three. The estimate for four epochs was 216.7 hours, so three were used.
+
+\smallskip
+For the ranking, Section~IV-D adds a check of validation macro-F1 per epoch, without retraining. For RoBERTa at the all, 6, and 3 levels, early fusion is above late fusion at epochs 1, 2, and 3 in 44 of 45 seed--epoch pairs, and the gap moves by at most 0.06 points from epoch 2 to 3. The order only changes for RoBERTa at level 0 and DistilBERT at level 6, where the gap is within 0.05 points. Training longer than three epochs is still listed as a limitation in Section~V.\\\hline
+3 & \kutip{A short appendix with the exact learning-rate candidates, tokenization details, and the regex used to remove the ``/s'' artifact would improve reproducibility without exceeding six pages.}
+& An appendix did not fit in six pages, so these details are now in the main text:\par\vspace{3pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}%
+\begin{tabular}[b]{@{}>{\raggedright\arraybackslash}p{1.45cm}>{\centering\arraybackslash}p{0.75cm}>{\raggedright\arraybackslash}p{5.15cm}@{}}
+\hline
+\textbf{Detail} & \textbf{Sec.} & \textbf{Value in the paper}\\\hline
+Learning rate & III-D & $2\times10^{-5}$ and $3\times10^{-5}$ for the all, 6, and 3 levels; $10^{-4}$ and $10^{-3}$ for level 0\\\hline
+Tokenizer & III-C & RoBERTa: byte-level BPE, 50,265 tokens; DistilBERT: cased WordPiece, 28,996 tokens\\\hline
+Input length & III-C & At most 256 tokens; if longer, the end of the parent comment is cut first (\textit{only\_first}); 0.82--1.03\% of pairs are cut\\\hline
+``/s'' regex & III-B & Full pattern, matched against the whole comment after lowercasing and replacing punctuation with spaces, for comments of at most eight words\\\hline
+\end{tabular}}\\\hline
+4 & \kutip{The presentation is strong, although Table III is hard to parse and should be split or reformatted;}
+& Table~III is reorganized by measure (training time, peak GPU memory, latency), each split into the three inputs. The $\pm$ values were removed from the cells; the largest standard deviation per measure (0.71 min/epoch, 0.01 GB, 1.28 ms) is written once under the table.\\\hline
+5 & \kutip{the references are adequate, but a few more recent efficiency-oriented transformer studies would strengthen timeliness.}
+& Two 2025 studies are added in Section~II. Hwang et al.\ (Applied Sciences) froze the bottom 25--50\% of layers and saved up to 50\% of memory and 20--30\% of training time with NLI performance maintained. Gu et al.\ (Findings of ACL) fine-tuned only the deeper layers at about half the backpropagation cost and obtained a higher average F1 than LoRA on all layers in five of six models.\\\hline
+
+\head{Reviewer: 2}{Responses to the comments}
+1 & \kutip{Positive with minor edits; the evidence supports the claims. Timely for cost-aware model selection. [\dots] The freezing-plus-fusion matrix is a useful empirical contribution.}
+& The contribution in Section~I is now framed as empirical evidence for cost-aware model selection.\\\hline
+2 & \kutip{Strong design, but the TOST interpretation needs clarity.}
+& Section~III-E now explains how TOST is read. It runs two one-sided t-tests on the five paired differences, against $-0.5$ and $+0.5$ points; the larger $p$ value is Holm-corrected, and the result is equivalent if it is below 0.05. A t-test that is not significant is not taken as equivalence, since with five seeds it may simply lack power. A comparison can also be better and equivalent at the same time when the difference is real but under 0.5 points, which happens in two of the six level-6 comparisons. A note under Table~IV defines each label in the Conclusion column.\\\hline
+3 & \kutip{Readable, but Table III and Figure 1 need cleanup.}
+& Table~III: see Reviewer~1, comment~4. Figure~1 is redrawn as three bar panels (mean, median, standard deviation of word count) with the value printed on each bar, and its caption is shortened.\\\hline
+
+\head{Reviewer: 3}{Responses to the comments}
+1 & \kutip{This paper is rejection because the paper does not establish a new method, a new theoretical insight, or a sufficiently surprising empirical result. The practical finding that DistilBERT is cheaper is expected, and the paper needs a sharper contribution to justify publication.}
+& The paper does not propose a new method, and Section~I now says so. The contribution is rewritten around three results that need both a difference test and an equivalence test to be shown:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item training only the top six layers is equivalent to training all layers (difference $-0.03$ to 0.16 points), with 35--40\% less training time and 47--48\% less memory for RoBERTa;
+\item the parent comment only helps when the encoder is trained; with early fusion and only the head trained, macro-F1 drops;
+\item for RoBERTa, early fusion beats late fusion by 0.28--0.52 points, while late fusion takes 1.63--1.94 times longer to train.
+\end{itemize}
+DistilBERT being cheaper is still reported, but no longer as a main result. The abstract and Section~V follow the new contribution.\\\hline
+\end{longtable}
+
+\vspace{0.8cm}
+\normalsize
+\hfill\begin{tabular}{c}
+Bandung, 15 December 2026\\
+Supervisor,\\[2.5cm]
+\underline{Agung Toto Wibowo, S.T., M.T., Ph.D.}\\
+NIP: 06810035
+\end{tabular}
+
+\end{document}

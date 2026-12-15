@@ -1,0 +1,5 @@
+teks,label,n,mean,median,std
+Comment,sarcastic,505413,10.33,9.0,7.04
+Comment,non-sarcastic,505413,10.59,8.0,13.13
+Parent comment,sarcastic,505413,24.21,14.0,39.25
+Parent comment,non-sarcastic,505413,24.56,13.0,43.79

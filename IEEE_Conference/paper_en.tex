@@ -1,4 +1,4 @@
-\documentclass[conference]{IEEEtran}
+\documentclass[conference,a4paper]{IEEEtran}
 \usepackage{cite}
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
@@ -9,6 +9,16 @@
 \usepackage{array}
 \usepackage{textcomp}
 \usepackage{xcolor}
+\usepackage{soul}\sethlcolor{yellow}
+\newif\ifrevhl\ifdefined\norevhl\revhlfalse\else\revhltrue\fi % highlight reviewer revisions; set \revhlfalse for the final version
+\newcommand{\rev}[1]{\ifrevhl\hl{#1}\else#1\fi}
+% colours per reviewer: R1 yellow, R2 light grey, R3 light green; \revN = wording tightened to stay within six pages (not highlighted)
+\definecolor{revgrey}{gray}{0.82}\definecolor{revgreen}{rgb}{0.70,1,0.70}
+\newcommand{\revA}[1]{\ifrevhl{\sethlcolor{yellow}\hl{#1}}\else#1\fi}
+\newcommand{\revB}[1]{\ifrevhl{\sethlcolor{revgrey}\hl{#1}}\else#1\fi}
+\newcommand{\revC}[1]{\ifrevhl{\sethlcolor{revgreen}\hl{#1}}\else#1\fi}
+\newcommand{\revN}[1]{#1}
+\newcommand{\revbox}[1]{\ifrevhl\colorbox{yellow}{\parbox{\dimexpr\columnwidth-2\fboxsep}{#1}}\else\parbox{\columnwidth}{#1}\fi}
 \usepackage[english]{babel}
 \usepackage[hidelinks]{hyperref} % URLs in the bibliography are clickable
 \hyphenation{Available Online}
@@ -18,36 +28,42 @@
 \graphicspath{{figures/}}
 
 \raggedbottom % figures/tables stay in place without stretching the line spacing
+\addtolength{\textheight}{48pt} % A4: text area extended by four lines so the bottom margin is about 2.5 cm, as in the ISRITI A4 Word template
+\IEEEaftertitletext{\vspace{-1\baselineskip}} % float and title spacing tightened to keep the paper within 6 pages
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt} % space above and below floats placed inside the text column
 \begin{document}
 \bstctlcite{IEEEexample:BSTcontrol} % repeated author names are still written out, not replaced by a dash
 
 \title{The Impact of Layer Freezing and Parent Comments on the Performance and Computational Cost of RoBERTa and DistilBERT for Sarcasm Detection}
 
 \newif\ifreview
-\reviewtrue % change to \reviewfalse for the final version (author identity shown)
+\reviewfalse % change to \reviewtrue for the review version (author identity hidden)
 \ifreview
 \author{\IEEEauthorblockN{}
 \IEEEauthorblockA{\textit{}\\
 \textit{}}}
 \else
 \author{\IEEEauthorblockN{Falah Razan Hibrizi}
-\IEEEauthorblockA{\textit{Faculty of Informatics} \\
+\IEEEauthorblockA{\textit{School of Computing} \\
 \textit{Telkom University}\\
 Bandung, Indonesia \\
-email address}
+frazanhibriz@student.telkomuniversity.ac.id}
 \and
-\IEEEauthorblockN{Supervisor Name}
-\IEEEauthorblockA{\textit{Faculty of Informatics} \\
+\IEEEauthorblockN{Agung Toto Wibowo}
+\IEEEauthorblockA{\textit{School of Computing} \\
 \textit{Telkom University}\\
 Bandung, Indonesia \\
-email address}
+agungtoto@telkomuniversity.ac.id}
 }
 \fi
 
 \maketitle
 
 \begin{abstract}
-Sarcasm conveys an intended meaning that differs from its literal meaning, making it difficult for sentiment analysis systems to interpret correctly. On Reddit, a comment may only be recognized as sarcastic after its parent comment, i.e., the comment it replies to, is also considered. However, among the sarcasm detection studies reviewed, the effects of parent comments and layer freezing on computational costs have not been reported. This study compares RoBERTa and DistilBERT, a lightweight model, using 1,000,864 pairs from the Self-Annotated Reddit Corpus (SARC). Three input configurations are evaluated: comment-only, early fusion, which combines both texts into a single input, and late fusion, which processes them separately. Layer freezing, which prevents selected layers from being updated during training, is evaluated at four levels, ranging from training all layers to training only the classification head. The combination of two models, three input configurations, and four freezing levels yields 24 configurations, each trained using five random seeds and evaluated through paired t-tests, bootstrapping, and equivalence testing. The highest Macro-F1 score, 79.38\%, is achieved by RoBERTa with early fusion. Compared with training all layers, training only the top six layers reduces Macro-F1 by at most 0.16 percentage points, while incorporating parent comments improves Macro-F1 when the model layers are trainable. When all layers are trained, DistilBERT achieves 97.4--98.0\% of RoBERTa's Macro-F1, with approximately half the training time, memory consumption, and latency. Therefore, under a three-epoch training setting and the balanced version of SARC, training only the top six layers of RoBERTa or using DistilBERT reduces computational costs, with a maximum Macro-F1 reduction of 2.06 percentage points.
+Sarcasm conveys an intended meaning that differs from its literal meaning, making it difficult for sentiment analysis systems to interpret correctly. On Reddit, a comment may only be recognized as sarcastic after its parent comment, i.e., the comment it replies to, is also considered. However, among the sarcasm detection studies reviewed, the effects of parent comments and layer freezing on computational costs have not been reported. This study compares RoBERTa and DistilBERT, a lightweight model, using 1,000,864 pairs from the Self-Annotated Reddit Corpus (SARC). Three input configurations are evaluated: comment-only, early fusion, which combines both texts into a single input, and late fusion, which processes them separately. Layer freezing, which prevents selected layers from being updated during training, is evaluated at four levels, ranging from training all layers to training only the classification head. The combination of two models, three input configurations, and four freezing levels yields 24 configurations, each trained using five random seeds and evaluated through paired t-tests, bootstrapping, and equivalence testing. The highest Macro-F1 score, 79.38\%, is achieved by RoBERTa with early fusion. \revC{Training only the top six layers is equivalent to training all layers, with a difference of at most 0.16 percentage points, while saving 35--40\% of RoBERTa's training time. Parent comments improve Macro-F1 only when the encoder layers are trainable, and early fusion outperforms late fusion for RoBERTa although late fusion takes up to 1.94 times longer to train. DistilBERT achieves 97.4--98.0\% of RoBERTa's Macro-F1 at about half the cost. These results hold under a three-epoch setting on the balanced version of SARC.}
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -55,7 +71,7 @@ Sarcasm detection, DistilBERT, computational efficiency, parent comment, layer f
 \end{IEEEkeywords}
 
 \section{Introduction}
-Sarcasm is figurative language whose intent differs from its literal meaning, and sarcasm detection is tasked with determining whether a comment is sarcastic or not \cite{hao2023enhanced}. For example, the reply ``Wow, that was fast'' sounds like praise, but becomes a jab if what is being replied to is the complaint ``My package only arrived after a month''. Unrecognized sarcasm can cause sentiment analysis to misinterpret opinions \cite{prakash2025sarcasm}, even though its detection is needed for content moderation \cite{dubey2026efficient} and handling cyberbullying \cite{grover2026emoji}, \cite{dhumpati2025sarcasm}. On Reddit, a comment sometimes only feels sarcastic after the parent comment, that is, the comment being replied to, is also read. The Self-Annotated Reddit Corpus (SARC) provides many such pairs \cite{khodak2018sarc}.
+Sarcasm is figurative language whose intent differs from its literal meaning, and sarcasm detection is tasked with determining whether a comment is sarcastic or not \cite{hao2023enhanced}. Unrecognized sarcasm can cause sentiment analysis to misinterpret opinions \cite{prakash2025sarcasm}, even though its detection is needed for content moderation \cite{dubey2026efficient} and handling cyberbullying \cite{grover2026emoji}, \cite{dhumpati2025sarcasm}. On Reddit, a comment sometimes only feels sarcastic after the parent comment, that is, the comment being replied to, is also read. The Self-Annotated Reddit Corpus (SARC) provides many such pairs \cite{khodak2018sarc}.
 
 Transformer models such as BERT, RoBERTa, and DistilBERT have been compared for sarcasm detection \cite{jimenez2026bert}. On SARC, RoBERTa and DistilBERT have been compared together with BART summaries and metadata, but the per-model results without those two components are not reported \cite{dubey2026efficient}, \cite{dubey2025unpacking}. Shangipour Ataei et al.\ \cite{ataeii2020transformers} and Kumar and Anand \cite{kumar2020transformers} compared context merged with the comment (early fusion) and context read separately (late fusion), but only on 4,400 Reddit training examples, with different models, architectures, or training settings, and without measuring cost. In terms of cost, training can be saved by freezing some layers, that is, holding their weights so they are not trained \cite{ardakani2024slimfit}, but the sarcasm detection studies reviewed have not reported its effect on performance or cost. Meanwhile, RoBERTa \cite{liu2019roberta} excels on various benchmarks but is heavier than DistilBERT \cite{sanh2019distilbert}, while computational resources are often limited \cite{treviso2023efficient}. Layer pruning, that is, removing some layers, has been compared with DistilBERT \cite{sajjad2023dropping}, but the studies reviewed have not compared layer freezing with DistilBERT. Thus, in the studies reviewed, early fusion and late fusion have not been compared with the same model, text truncation, and training settings, and their cost has not been measured together with layer freezing.
 
@@ -66,22 +82,22 @@ This study empirically compares RoBERTa and DistilBERT on the SARC dataset, whic
 \item Which fusion strategy, early fusion or late fusion, gives the best performance?
 \item What is the trade-off between performance and computational cost, and when is RoBERTa or DistilBERT more suitable to use?
 \end{enumerate}
-The contributions are a controlled comparison with data split by group, learning rates selected without test data, five seeds per configuration, and Holm correction; layer freezing with the same number of trained parameters so that RoBERTa and DistilBERT can be compared; and measurement of the performance and cost of three input strategies on identical text truncation.
+\revC{This study does not propose a new method; its contribution is controlled empirical evidence for cost-aware model selection, in which each comparison is tested for both difference and equivalence. Three findings are not apparent without such testing. First, training only the top six layers is equivalent to training all layers (difference $-0{.}03$ to 0.16 points), while saving 35--40\% of RoBERTa's training time and 47--48\% of its memory. Second, the parent comment helps only when the encoder is trained; with early fusion and only the head trained, it lowers macro-F1. Third, early fusion outperforms late fusion for RoBERTa by 0.28--0.52 points, although late fusion takes 1.63--1.94 times longer to train. These comparisons hold the number of trained parameters equal across RoBERTa and DistilBERT and use group-based splitting, five seeds, and Holm correction.}
 
 \section{Related Work}
 \label{sec:related}
 
-DistilBERT is 40\% smaller and 60\% faster than BERT at inference, while retaining 97\% of its capability \cite{sanh2019distilbert}. The parent comment can be merged with the comment into a single input (early fusion), or both can be read separately and then their outputs combined (late fusion) as in Conneau et al.\ \cite{conneau2017infersent}. Freezing some layers is a form of selective fine-tuning \cite{han2024peft}. SlimFit \cite{ardakani2024slimfit} freezes up to 95\% of layers and reduces GPU memory by 2.2 times on average with an average accuracy drop of 0.2\%, but is not compared with DistilBERT.
+DistilBERT is 40\% smaller and 60\% faster than BERT at inference, while retaining 97\% of its capability \cite{sanh2019distilbert}. The parent comment can be merged with the comment into a single input (early fusion), or both can be read separately and then their outputs combined (late fusion) as in Conneau et al.\ \cite{conneau2017infersent}. Freezing some layers is a form of selective fine-tuning \cite{han2024peft}. SlimFit \cite{ardakani2024slimfit} freezes up to 95\% of layers and reduces GPU memory by 2.2 times on average with an average accuracy drop of 0.2\%. \revA{Recent studies report similar savings in decoder language models: freezing the bottom 25--50\% of layers saves up to 50\% of memory and 20--30\% of training time while maintaining NLI performance} \cite{hwang2025selective}\revA{, and fine-tuning only the deeper layers at about half of the backpropagation cost gave a higher average F1 than LoRA on all layers in five of six models} \cite{gu2025semantic}\revA{.}
 
-On SARC, Hao et al.\ \cite{hao2023enhanced} used a Bi-LSTM, not a transformer, with user and forum context, and obtained an accuracy of 0.69 on SARC Main balanced. Dubey et al.\ \cite{dubey2025unpacking} fed BART summaries of the parent comment and previous conversation, the comment, and metadata into RoBERTa or DistilBERT, and the parent--child context raised F1 on SARC from 68.2\% to 75.0\%. Dubey et al.\ \cite{dubey2026efficient} also compared both models in a similar way, and the F1 difference of 2.6 points between them was not significant ($p = 0{.}064$). Zhang et al.\ \cite{zhang2025enhancing} obtained an F1 of 0.917 with BERT and multi-head attention, but did not mention the use of the parent comment. These three transformer studies convert text to lowercase and remove punctuation or special characters, even though capital letters and punctuation can be sarcasm cues \cite{prakash2025sarcasm}.
+On SARC, Dubey et al.\ \cite{dubey2025unpacking} fed BART summaries of the parent comment and previous conversation, the comment, and metadata into RoBERTa or DistilBERT, and the parent--child context raised F1 on SARC from 68.2\% to 75.0\%. Dubey et al.\ \cite{dubey2026efficient} also compared both models in a similar way, and the F1 difference of 2.6 points between them was not significant ($p = 0{.}064$). Zhang et al.\ \cite{zhang2025enhancing} obtained an F1 of 0.917 with BERT and multi-head attention, but did not mention the use of the parent comment. These three studies \revN{lowercase text and remove punctuation or special characters}, even though capital letters and punctuation can be sarcasm cues \cite{prakash2025sarcasm}.
 
 \section{Method}
 \subsection{Data Collection}
 \label{sec:data}
-\begin{figure}[H]
+\begin{figure}[!htb]
 \centering
-\includegraphics[width=\columnwidth]{fig_text_length}
-\caption{Mean, median, and standard deviation (std) of word count in the raw data for each label.}
+\includegraphics[width=0.88\columnwidth]{fig_text_length_v2}
+\caption{Word count in the raw data for each label}
 \label{fig:panjang}
 \end{figure}
 The data in this study come from SARC. The labels were not assigned by reviewers, but were taken automatically from the ``/s'' marker that comment authors write themselves at the end of a sarcastic comment, so some labels are incorrect. Khodak et al.\ \cite{khodak2018sarc} manually checked 500 comments labeled sarcastic and 500 labeled non-sarcastic, and found 1.0\% incorrect sarcastic labels and 2.0\% incorrect non-sarcastic labels. According to them, this error is still small for the balanced version, that is, the version with equal numbers of sarcastic and non-sarcastic examples, like the one used here. The file used is \texttt{train-\allowbreak balanced-\allowbreak sarcasm.csv} from Kaggle,\footnote{\url{https://www.kaggle.com/datasets/danofer/sarcasm}, version 4, downloaded October 5, 2026.} containing 1,010,826 comment and parent comment pairs with 505,413 pairs for each label. The ``/s'' marker has already been removed from the text of this file, and a re-check found none remaining in the comments or parent comments in the training, validation, and test data. Figure~\ref{fig:panjang} shows that comments are much shorter and more uniform than parent comments, with a median of 8--9 versus 13--14 words.
@@ -117,7 +133,9 @@ Test & 99,973 & 50.39 \\
 \end{tabular}
 \end{table}
 
-The last stage handles the mislabeling mentioned by Khodak et al.\ \cite{khodak2018sarc}. Sometimes ``/s'' is written not to mark sarcasm, but to remind others, for example the reply ``you forgot the /s'' (you forgot to write /s). This reply is still labeled sarcastic, and after ``/s'' is removed only ``You forgot the'' remains, so the model can guess the label from this sentence alone. A text search pattern (regex) found 8,599 such comments with at most eight words, and 99.8\% of them are labeled sarcastic. All were removed without looking at the label, because if only those labeled sarcastic were removed, the rest would always be labeled non-sarcastic and become a new false cue. As a result, 19 non-sarcastic rows were also removed. This rule does not catch all truncated sentences, because the remnant of ``/s'' also appears with words other than \textit{forgot}, for example ``Needs the''. This remainder, namely 0.32--0.37\% of comments in each data split with 93.75--97.17\% labeled sarcastic, was only found after training finished, and according to Khodak et al.\ \cite{khodak2018sarc} there is indeed no simple rule that can remove all such incorrect labels. Its effect is tested in Section~\ref{sec:gambaran}. The final data contain 1,000,864 pairs with 49.59\% sarcastic.
+The last stage handles the mislabeling mentioned by Khodak et al.\ \cite{khodak2018sarc}. Sometimes ``/s'' is written not to mark sarcasm, but to remind others, for example the reply ``you forgot the /s'' (you forgot to write /s). This reply is still labeled sarcastic, and after ``/s'' is removed only ``You forgot the'' remains, so the model can guess the label from this sentence alone. A text search pattern (regex) found 8,599 such comments with at most eight words, and 99.8\% of them are labeled sarcastic. \revA{The pattern is matched against the whole comment after lowercasing and replacing punctuation with spaces:}
+{\par\vspace{2pt}\noindent\revbox{\raggedright\scriptsize\ttfamily A\textbar B\rmfamily, where\ttfamily\newline A = (?:\textbackslash w+ )\{0,5\}(?:forgot\textbar dropped\textbar missed)(?: out)?\newline \mbox{(?: to(?: V)?(?: D)?\textbar{} D)\rmfamily,}\ttfamily\newline B = (?:\textbackslash w+ )\{0,3\}\allowbreak(?:you\textbar u\textbar he\textbar she\textbar they) \allowbreak(?:forgot\textbar dropped\textbar missed)\allowbreak(?: (?:this\textbar it))?\rmfamily,\ttfamily\newline V = (?:add\textbar put\textbar include\textbar use\textbar write\textbar tag\textbar append)\rmfamily,\ttfamily\newline D = (?:the\textbar your\textbar this\textbar these\textbar a\textbar an\textbar my\textbar \allowbreak his\textbar her\textbar their\textbar ur\textbar you).}\par\vspace{2pt}}
+\noindent All were removed without looking at the label, because if only those labeled sarcastic were removed, the rest would always be labeled non-sarcastic and become a new false cue. As a result, 19 non-sarcastic rows were also removed. This rule does not catch all truncated sentences, because the remnant of ``/s'' also appears with words other than \textit{forgot}, for example ``Needs the''. This remainder, namely 0.32--0.37\% of comments in each data split with 93.75--97.17\% labeled sarcastic, was only found after training finished, and according to Khodak et al.\ \cite{khodak2018sarc} there is indeed no simple rule that can remove all such incorrect labels. Its effect is tested in Section~\ref{sec:gambaran}. The final data contain 1,000,864 pairs with 49.59\% sarcastic.
 
 The data are split by group, not by row, because short comments such as ``Yes.'' reply to many parent comments and one parent comment can be replied to many times. Rows whose comment or parent comment is the same according to the comparison key are merged into one group, and one group always goes into the same data split. Common replies such as ``Yes'' and ``Thanks!'' unite 36,065 rows (31.51\% sarcastic) into a single group, which alone can fill 36\% of the validation or test data. Therefore, groups larger than 0.5\% of the data (5,004 rows) are placed whole into the training data. The remaining groups are split randomly (seed 42) while maintaining the label ratio, so that the training, validation, and test data contain about 80\%, 10\%, and 10\% of rows as in Table~\ref{tab:data}.
 
@@ -140,7 +158,7 @@ where $p$ and $c$ are the tokens of the parent comment and the comment. Token ty
 \end{equation}
 where $\mathbf{h}_c$ and $\mathbf{h}_p$ are the encoder outputs at the first token of the comment and the parent comment (768 numbers each), and $\odot$ is element-wise multiplication.
 
-The input length is limited to 256 tokens. If longer, the end of the parent comment is truncated first, like the \textit{only\_first} strategy in Transformers \cite{wolf2020transformers}. Only 0.82--1.03\% of pairs are truncated. All three strategies use exactly the same token truncation, so differences in results are not due to different text content.
+\revA{Each model uses the tokenizer of its own checkpoint, namely byte-level BPE with 50,265 tokens for RoBERTa and cased WordPiece with 28,996 tokens for DistilBERT.} The input length is limited to 256 tokens. If longer, the end of the parent comment is truncated first, like the \textit{only\_first} strategy in Transformers \cite{wolf2020transformers}. Only 0.82--1.03\% of pairs are truncated. All three strategies use exactly the same token truncation, so differences in results are not due to different text content.
 
 \begin{table*}[t]
 \caption{Mean $\pm$ standard deviation over five seeds of test scores for each configuration (\%)}
@@ -178,37 +196,37 @@ The models compared are RoBERTa-base with 12 layers \cite{liu2019roberta} and Di
 Freezing is set by the number of top layers that remain trained, namely all, 6, 3, or 0 (head only). At levels 6, 3, and 0, the embeddings and the layers below are frozen, while the head is always trained at all levels. One layer in both models is the same size \cite{liu2019roberta}, \cite{sanh2019distilbert}, namely 7,087,872 parameters, while the default head of both models contains only $(768 \times 768 + 768) + (768 \times 2 + 2) = 592{,}130$ parameters, or 2,361,602 in late fusion. Therefore, the trained parameters at levels 6, 3, and 0 are the same for both models, namely 43.12, 21.86, and 0.59 million. DistilBERT has only 6 layers, so its level 6 only freezes the embeddings.
 
 \begin{table*}[t]
-\caption{Mean $\pm$ standard deviation over five seeds of computational cost for each configuration}
+\caption{Computational cost of each configuration (mean of five seeds)}
 \label{tab:biaya}
 \renewcommand{\arraystretch}{0.95}
 \centering
-\scriptsize
-\setlength{\tabcolsep}{2pt}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccccccc@{}}
 \hline
- & & \multicolumn{3}{c}{Comment only} & & \multicolumn{3}{c}{Early fusion} & & \multicolumn{3}{c}{Late fusion} \\
+ & & \multicolumn{3}{c}{Training time (min/epoch)} & & \multicolumn{3}{c}{Peak GPU memory (GB)} & & \multicolumn{3}{c}{Latency (ms)} \\
 \cline{3-5} \cline{7-9} \cline{11-13}
-Model & Layers trained & \shortstack{Training\\(min/epoch)} & \shortstack{Memory\\(GB)} & \shortstack{Latency\\(ms)} & & \shortstack{Training\\(min/epoch)} & \shortstack{Memory\\(GB)} & \shortstack{Latency\\(ms)} & & \shortstack{Training\\(min/epoch)} & \shortstack{Memory\\(GB)} & \shortstack{Latency\\(ms)} \\
+Model & Layers trained & Comment & Early & Late & & Comment & Early & Late & & Comment & Early & Late \\
 \hline
-RoBERTa & all & 25.13 $\pm$0.33 & 5.09 $\pm$0.01 & 16.11 $\pm$0.10 &  & 26.05 $\pm$0.18 & 5.11 $\pm$0.00 & 16.15 $\pm$0.13 &  & 42.77 $\pm$0.71 & 8.39 $\pm$0.01 & 28.82 $\pm$0.53 \\
- & 6 & 15.06 $\pm$0.02 & 2.69 $\pm$0.01 & 15.66 $\pm$0.03 &  & 15.63 $\pm$0.02 & 2.70 $\pm$0.00 & 15.67 $\pm$0.08 &  & 27.81 $\pm$0.23 & 4.36 $\pm$0.01 & 29.76 $\pm$0.08 \\
- & 3 & 11.43 $\pm$0.03 & 1.66 $\pm$0.00 & 15.51 $\pm$0.07 &  & 11.86 $\pm$0.03 & 1.67 $\pm$0.00 & 15.57 $\pm$0.07 &  & 22.19 $\pm$0.05 & 2.52 $\pm$0.00 & 30.49 $\pm$0.12 \\
- & 0 (head only) & 8.51 $\pm$0.03 & 0.71 $\pm$0.00 & 15.42 $\pm$0.19 &  & 8.78 $\pm$0.01 & 0.71 $\pm$0.00 & 15.35 $\pm$0.05 &  & 17.08 $\pm$0.24 & 0.76 $\pm$0.00 & 31.76 $\pm$1.28 \\
+RoBERTa & all & 25.13 & 26.05 & 42.77 & & 5.09 & 5.11 & 8.39 & & 16.11 & 16.15 & 28.82 \\
+ & 6 & 15.06 & 15.63 & 27.81 & & 2.69 & 2.70 & 4.36 & & 15.66 & 15.67 & 29.76 \\
+ & 3 & 11.43 & 11.86 & 22.19 & & 1.66 & 1.67 & 2.52 & & 15.51 & 15.57 & 30.49 \\
+ & 0 (head only) & 8.51 & 8.78 & 17.08 & & 0.71 & 0.71 & 0.76 & & 15.42 & 15.35 & 31.76 \\
 \hline
-DistilBERT & all & 13.05 $\pm$0.05 & 2.63 $\pm$0.00 & 8.18 $\pm$0.11 &  & 13.41 $\pm$0.19 & 2.64 $\pm$0.00 & 8.08 $\pm$0.11 &  & 21.80 $\pm$0.33 & 4.29 $\pm$0.01 & 14.15 $\pm$0.13 \\
- & 6 & 11.56 $\pm$0.19 & 2.42 $\pm$0.00 & 8.08 $\pm$0.10 &  & 12.06 $\pm$0.18 & 2.43 $\pm$0.00 & 8.11 $\pm$0.15 &  & 20.18 $\pm$0.31 & 4.04 $\pm$0.01 & 14.17 $\pm$0.21 \\
- & 3 & 7.86 $\pm$0.13 & 1.41 $\pm$0.00 & 7.94 $\pm$0.09 &  & 8.18 $\pm$0.14 & 1.42 $\pm$0.00 & 7.99 $\pm$0.13 &  & 14.48 $\pm$0.25 & 2.25 $\pm$0.00 & 14.73 $\pm$0.18 \\
- & 0 (head only) & 4.91 $\pm$0.10 & 0.46 $\pm$0.00 & 7.77 $\pm$0.09 &  & 5.09 $\pm$0.11 & 0.46 $\pm$0.00 & 7.77 $\pm$0.07 &  & 9.36 $\pm$0.30 & 0.51 $\pm$0.00 & 15.31 $\pm$0.27 \\
+DistilBERT & all & 13.05 & 13.41 & 21.80 & & 2.63 & 2.64 & 4.29 & & 8.18 & 8.08 & 14.15 \\
+ & 6 & 11.56 & 12.06 & 20.18 & & 2.42 & 2.43 & 4.04 & & 8.08 & 8.11 & 14.17 \\
+ & 3 & 7.86 & 8.18 & 14.48 & & 1.41 & 1.42 & 2.25 & & 7.94 & 7.99 & 14.73 \\
+ & 0 (head only) & 4.91 & 5.09 & 9.36 & & 0.46 & 0.46 & 0.51 & & 7.77 & 7.77 & 15.31 \\
 \hline
 \end{tabular*}
 \end{table*}
 
 \subsection{Training Scenarios and Settings}
 \label{sec:training}
-The combination of two models, three input strategies, and four freezing levels yields 24 configurations. All configurations are trained with batch size 32, AdamW (weight decay 0.01), 10\% linear warm-up followed by linear decay, cross-entropy, BF16, and gradient clipping of 1.0, on an Intel Core i7-10700 with 32 GB RAM, an NVIDIA GeForce RTX 5070 Ti 16 GB, Windows 11 Pro 25H2, Python 3.11.18, PyTorch 2.11.0 (CUDA 12.8), and Transformers 5.17.0. Training is limited to 3 epochs, and the model tested is the one from the epoch with the highest validation macro-F1.
+The combination of two models, three input strategies, and four freezing levels yields 24 configurations. All configurations are trained with batch size 32, AdamW (weight decay 0.01), 10\% linear warm-up followed by linear decay, cross-entropy, BF16, and gradient clipping of 1.0, on an Intel Core i7-10700 with 32 GB RAM, an NVIDIA GeForce RTX 5070 Ti 16 GB, Windows 11 Pro 25H2, Python 3.11.18, PyTorch 2.11.0 (CUDA 12.8), and Transformers 5.17.0. Training is limited to 3 epochs, and the model tested is the one from the epoch with the highest validation macro-F1. \revA{Because access to the shared GPU was limited to about one week, a rule was fixed before training: four epochs if the total time estimated from a one-epoch pilot on 20,000 training examples does not exceed 145 hours, and three otherwise. The estimate was 216.7 hours for four epochs, so three epochs were used.}
 
 
-The learning rate is chosen from two candidates for each configuration. The candidates for the all, 6, and 3 levels follow the range used by Liu et al.\ \cite{liu2019roberta} when fine-tuning RoBERTa on GLUE. Level 0 is different because only the head with randomly initialized weights is trained, which is 0.5--3.5\% of the model's parameters. Two other methods that train only a small portion of parameters also use larger learning rates. BitFit, which trains only the biases (0.08\% of parameters), uses $10^{-4}$--$10^{-3}$ because small learning rates converge very slowly on some tasks \cite{benzaken2022bitfit}. LoRA, which trains only small additional matrices (0.3 of the 125 million parameters of RoBERTa-base), uses $4 \times 10^{-4}$--$5 \times 10^{-4}$ \cite{hu2022lora}. Therefore, the level 0 candidates are $10^{-4}$ and $10^{-3}$. Apart from the learning rate value, the data, seeds, epochs, number of candidates, and selection rule are the same for all configurations. A similar approach is used by BitFit, which is compared with full fine-tuning at each one's learning rate \cite{benzaken2022bitfit}, and is recommended by Ulmer et al.\ \cite{ulmer2022deep}, namely that each algorithm's hyperparameters are determined from a search first, and then the seed is varied.
+The learning rate is chosen from two candidates for each configuration. The candidates for the all, 6, and 3 levels \revA{are $2 \times 10^{-5}$ and $3 \times 10^{-5}$, within} the range used by Liu et al.\ \cite{liu2019roberta} when fine-tuning RoBERTa on GLUE. Level 0 is different because only the head with randomly initialized weights is trained, which is 0.5--3.5\% of the model's parameters. Two other methods that train only a small portion of parameters also use larger learning rates. BitFit, which trains only the biases (0.08\% of parameters), uses $10^{-4}$--$10^{-3}$ because small learning rates converge very slowly on some tasks \cite{benzaken2022bitfit}. LoRA, which trains only small additional matrices (0.3 of the 125 million parameters of RoBERTa-base), uses $4 \times 10^{-4}$--$5 \times 10^{-4}$ \cite{hu2022lora}. Therefore, the level 0 candidates are $10^{-4}$ and $10^{-3}$. Apart from the learning rate value, the data, seeds, epochs, number of candidates, and selection rule are the same for all configurations. A similar approach is used by BitFit, which is compared with full fine-tuning at each one's learning rate \cite{benzaken2022bitfit}, and is recommended by Ulmer et al.\ \cite{ulmer2022deep}, namely that each algorithm's hyperparameters are determined from a search first, and then the seed is varied.
 
 Fine-tuning results can differ just because of the seed \cite{ulmer2022deep}, so training is divided into two phases. In the first phase, two models, three input strategies, four freezing levels, two learning rate candidates, and three seeds (42, 43, and 44) are combined, producing 144 trial runs ($2 \times 3 \times 4 \times 2 \times 3$). For each configuration, the chosen learning rate is the candidate with the highest mean validation macro-F1 over the three seeds, not from a single best run, so that the choice does not depend on a seed that happens to be good. The second phase retrains the chosen learning rate with seeds 45 and 46, which did not take part in the selection ($24 \times 2 = 48$ runs), so each configuration is assessed from five runs ($24 \times 5 = 120$ runs). The test predictions of each run are saved immediately, but their scores are only computed after the learning rate choice and analysis plan are locked. In this way, the test data influence neither the learning rate selection nor the epoch selection.
 
@@ -223,7 +241,7 @@ Fine-tuning results can differ just because of the seed \cite{ulmer2022deep}, so
 \label{tab:uji}
 \centering
 \scriptsize
-\renewcommand{\arraystretch}{0.95}
+\renewcommand{\arraystretch}{0.9}
 \setlength{\tabcolsep}{1.3pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccl@{}}
 \hline
@@ -231,17 +249,17 @@ Hypothesis & Compared (level) & Tests & \shortstack{Significant difference?\\($p
 \hline
 H1 & All layers vs head only & 6 & $<$0.001 & 0.031 & [7.85; 14.53] & 1.000 & All layers higher in 6 of 6 tests \\
 freezing & All layers vs 3 layers & 6 & $<$0.001--0.039 & 0.031 & [0.12; 0.78] & 0.077--1.000 & All layers higher in 6 of 6 tests \\
- & All layers vs 6 layers & 6 & 0.027--0.888 & 0.031--0.500 & [$-$0.10; 0.30] & $<$0.001--0.019 & All higher in 2; difference $<$0.5 in 6 tests \\
- & All four levels (Friedman) & 6 & 0.011 & not applicable & not applicable & not applicable & Level has an effect in 6 of 6 tests \\
+ & All layers vs 6 layers & 6 & 0.027--0.888 & 0.031--0.500 & [$-$0.10; 0.30] & $<$0.001--0.019 & All higher in 2; difference $<$0.5 in 6 \\
+ & All four levels (Friedman) & 6 & 0.011 & -- & -- & -- & Level has an effect in 6 of 6 tests \\
 \hline
 H2 & With vs without parent (all/6/3) & 12 & $<$0.001 & 0.031 & [0.55; 1.55] & 1.000 & Parent higher in 12 of 12 tests \\
-parent & With vs without parent (0) & 4 & \shortstack{up: $<$0.001--1.000\\down: $<$0.001--1.000} & \shortstack{up: 0.031--1.000\\down: 0.031--1.000} & [$-$3.96; 0.52] & 0.004--1.000 & Parent higher in 1, lower in 2; difference $<$0.5 in 1 \\
+parent & With vs without parent (0) & 4 & \shortstack{up: $<$0.001--1.000\\down: $<$0.001--1.000} & \shortstack{up: 0.031--1.000\\down: 0.031--1.000} & [$-$3.96; 0.52] & 0.004--1.000 & \shortstack[l]{Parent higher in 1, lower in 2;\\difference $<$0.5 in 1} \\
 \hline
-H3 & Early vs late (all/6/3) & 6 & $<$0.001--1.000 & 0.063--1.000 & [$-$0.44; 0.66] & 0.004--1.000 & Early higher in 3, late in 1; difference $<$0.5 in 4 \\
+H3 & Early vs late (all/6/3) & 6 & $<$0.001--1.000 & 0.063--1.000 & [$-$0.44; 0.66] & 0.004--1.000 & \begin{tabular}[t]{@{}l@{}}Early higher in 3, late in 1;\\difference $<$0.5 in 4\end{tabular} \\
 fusion & Late vs early (0) & 2 & $<$0.001 & 0.063 & [2.15; 3.75] & 1.000 & Late higher in 2 of 2 tests \\
 \hline
 H4 & RoBERTa vs DistilBERT (all/6/3) & 9 & $<$0.001 & 0.063 & [1.25; 2.24] & 1.000 & RoBERTa higher in 9 of 9 tests \\
-model & RoBERTa vs DistilBERT (0) & 3 & $\le$0.001 & 0.063 & [$-$1.41; 0.71] & 1.000 & DistilBERT higher in 2, RoBERTa higher in 1 \\
+model & RoBERTa vs DistilBERT (0) & 3 & $\le$0.001 & 0.063 & [$-$1.41; 0.71] & 1.000 & DistilBERT higher in 2, RoBERTa in 1 \\
 \hline
 \end{tabular*}
 \end{table*}
@@ -252,7 +270,7 @@ Performance is measured on the test data with accuracy, precision, recall, and F
 \end{equation}
 where $c$ is the sarcastic (s) or non-sarcastic (b) class, and $P_c$ and $R_c$ are its precision and recall. Cost is measured by training time per epoch without validation, peak GPU memory during training, latency, and the number of parameters. Latency is the median time to process 1,000 validation examples one at a time with BF16, without tokenization. The cost figures are the mean of five seeds and are not statistically tested, because their variation across seeds is far smaller than the cost differences in Table~\ref{tab:biaya}.
 
-The four research questions are tested through four hypotheses, namely H1, training all layers gives higher macro-F1 than freezing some layers; H2, the parent comment raises macro-F1; H3, the macro-F1 of early fusion and late fusion differ; and H4, the macro-F1 of RoBERTa and DistilBERT differ. H1 and H2 are tested one-sided, while H3 and H4 are two-sided. H4 is tested at levels 6, 3, and 0 because their trained parameters are the same. Each hypothesis is tested with a paired t-test on the macro-F1 of the five seeds and Holm correction \cite{dror2018hitchhiker}. Configuration A is considered better than B if the $p$ after correction is below 0.05 and the 95\% confidence interval from the bootstrap does not include zero, while the two are considered equivalent if the TOST test \cite{lakens2017equivalence} proves that the difference is less than 0.5 macro-F1 points. This threshold was set before the test scores were computed. The results of all tests are summarized in Table~\ref{tab:uji}.
+The four research questions are tested through four hypotheses, namely H1, training all layers gives higher macro-F1 than freezing some layers; H2, the parent comment raises macro-F1; H3, the macro-F1 of early fusion and late fusion differ; and H4, the macro-F1 of RoBERTa and DistilBERT differ. H1 and H2 are tested one-sided, while H3 and H4 are two-sided. H4 is tested at levels 6, 3, and 0 because their trained parameters are the same. Each hypothesis is tested with a paired t-test on the macro-F1 of the five seeds and Holm correction \cite{dror2018hitchhiker}. Configuration A is considered better than B if the $p$ after correction is below 0.05 and the 95\% confidence interval from the bootstrap does not include zero, while the two are considered equivalent if the TOST test \cite{lakens2017equivalence} proves that the difference is less than 0.5 macro-F1 points. This threshold was set before the test scores were computed. \revB{TOST consists of two one-sided t-tests on the five paired differences, one against $-0{.}5$ and one against $+0{.}5$ points; the larger of the two $p$ values is reported after Holm correction, and equivalence requires it to be below 0.05. A non-significant t-test is therefore not treated as equivalence, because it may only reflect the small number of seeds. Conversely, a comparison can be both better and equivalent when its difference is real but smaller than 0.5 points, as in two of the six level-6 comparisons in} Table~\ref{tab:uji}\revB{.} The results of all tests are summarized in Table~\ref{tab:uji}.
 
 \section{Results and Analysis}
 \label{sec:hasil}
@@ -285,7 +303,7 @@ An exploratory analysis without Holm correction shows that the parent comment he
 \label{sec:fusion}
 \label{sec:biayalate}
 
-H3 is only accepted in some configurations. For RoBERTa with the encoder trained, early fusion is better than late fusion at all three levels with a difference of 0.28--0.52 points. For DistilBERT at the all and 6 levels, the difference is only 0.03 points and is proven equivalent. Late fusion is superior for DistilBERT at level 3 and at level 0 for both models, so early fusion is suitable to use in five of the eight configurations.
+H3 is only accepted in some configurations. For RoBERTa with the encoder trained, early fusion is better than late fusion at all three levels with a difference of 0.28--0.52 points. For DistilBERT at the all and 6 levels, the difference is only 0.03 points and is proven equivalent. Late fusion is superior for DistilBERT at level 3 and at level 0 for both models, so early fusion is suitable to use in five of the eight configurations. \revA{A post hoc check of validation macro-F1 at each epoch shows that, for RoBERTa at the all, 6, and 3 levels, early fusion stays above late fusion at epochs 1, 2, and 3 (in 44 of 45 seed--epoch pairs); the gap narrows slightly from epoch 1 to epoch 3 but changes by at most 0.06 points between epochs 2 and 3. The order changes only for RoBERTa at level 0 and for DistilBERT at level 6, where the gap stays within 0.05 points.}
 
 Late fusion runs the encoder twice to process the comment and parent comment separately. As a result, its training time is 1.63--1.94 times and its latency is 1.75--2.07 times that of early fusion, even though its number of parameters at the all level increases by less than 3\%. For RoBERTa with all layers trained, late fusion needs 8.39 GB of memory, while early fusion needs 5.11 GB. This extra cost is not always followed by an increase in macro-F1, and late fusion never enters the Pareto frontier of training time or latency, that is, the set of configurations that cannot be beaten simultaneously in terms of score and cost. Therefore, early fusion is more efficient, especially when the performance of the two strategies is equivalent.
 
@@ -302,15 +320,15 @@ On the latency Pareto frontier, DistilBERT is in the range of 7.8--8.1 ms and Ro
 \subsection{Result Reliability}
 \label{sec:gambaran}
 
-There are two things that could make the test scores too optimistic. First, seeds 42--44 were used in learning rate selection, but their test scores are only 0.003 points higher than seeds 45--46 that did not take part ($p = 0{.}84$). Second, the test data still contain 318 remnants of the ``/s'' marker (0.32\%, Section~\ref{sec:prapemrosesan}), smaller than the estimated 1.0\% of incorrect sarcastic labels in SARC \cite{khodak2018sarc}. This condition is not label leakage because the ``/s'' marker has been removed and no identical comment exists in the training and test data, but the remaining sentence pattern can still be an indirect cue for the model.
+There are two things that could make the test scores too optimistic. First, seeds 42--44 were used in learning rate selection, but their test scores are only 0.003 points higher than seeds 45--46 that did not take part ($p = 0{.}84$). Second, the test data still contain \revN{318 ``/s'' remnants} (0.32\%, Section~\ref{sec:prapemrosesan}), smaller than the estimated 1.0\% of incorrect sarcastic labels in SARC \cite{khodak2018sarc}. \revN{This is not label leakage, since the marker is removed and no comment appears in both training and test data, but the remaining pattern can still be an indirect cue.}
 
-Models with all layers trained predict 96--98\% of those rows correctly. After those rows are excluded, macro-F1 only drops by 0.053--0.065 points, or 11--13\% of the equivalence threshold. Because all configurations are evaluated on the same data, the effect on comparisons is also small: differences between configurations shift by only 0.020 points on average, the order of the 24 configurations does not change, and 63 of 64 test decisions remain the same. In the worst-case scenario, that is, when all remnant rows are wrong in one configuration but correct in its counterpart, macro-F1 shifts by 0.32--0.33 points and the direction of 45 of 58 comparisons remains the same. Northcutt et al.\ \cite{northcutt2021pervasive} found that model rankings only change when incorrect labels reach about 5--6\%, far above the 0.32\% in this study.
+Models with all layers trained predict 96--98\% of those rows correctly. After those rows are excluded, macro-F1 only drops by 0.053--0.065 points, or 11--13\% of the equivalence threshold. Because all configurations are evaluated on the same data, the effect on comparisons is also small: differences between configurations shift by only 0.020 points on average, the order of the 24 configurations does not change, and 63 of 64 test decisions remain the same. \revN{In the worst case, with all remnant rows wrong in one configuration but correct in its counterpart, macro-F1 shifts by 0.32--0.33 points and 45 of 58 comparisons keep their direction.} Northcutt et al.\ \cite{northcutt2021pervasive} found that model rankings only change when incorrect labels reach about 5--6\%, far above the 0.32\% in this study.
 
 \section{Conclusion}
 \label{sec:kesimpulan}
-From the comparison of RoBERTa and DistilBERT on SARC with three inputs, four freezing levels, and five seeds, training the top 6 layers only lowers macro-F1 by at most 0.16 points, the parent comment raises it by 0.70--1.40 points as long as the encoder is trained, and early fusion is more suitable than late fusion in 5 of 8 configurations. When all layers are trained, DistilBERT gives 97.4--98.0\% of RoBERTa's score at about half the cost. Thus, RoBERTa early fusion level 6 is suitable if accuracy is prioritized, while DistilBERT is for limited resources.
+From the comparison of RoBERTa and DistilBERT on SARC with three inputs, four freezing levels, and five seeds, training the top 6 layers \revC{is equivalent to training all layers (difference at most 0.16 points) while saving 35--40\% of RoBERTa's training time}, the parent comment raises macro-F1 by 0.70--1.40 points \revC{only when} the encoder is trained, and early fusion is more suitable than late fusion in 5 of 8 configurations \revC{even though late fusion is up to 1.94 times slower to train}. When all layers are trained, DistilBERT gives 97.4--98.0\% of RoBERTa's score at about half the cost. Thus, RoBERTa early fusion level 6 is suitable if accuracy is prioritized, while DistilBERT is for limited resources.
 
-These results are limited to three-epoch training, even though 91 of 120 runs reached their best validation at the last epoch, and to two learning rate candidates per configuration. The cause of the differing results has not been tested. The variation tested comes only from seeds and the test data sample, the 0.5-point threshold was chosen by the authors, cost is not statistically tested and is measured on a single GPU, the effect of texts that swap roles has not been tested, the effect of the remnant ``/s'' markers (0.37\% of training data) during training has not been tested because it requires retraining all configurations, and the data are only balanced SARC. Future research can add epochs, learning rate candidates, and seeds, retrain without the remnant ``/s'' markers, and use natural class proportions.
+These results are limited to three-epoch training, even though 91 of 120 runs reached their best validation at the last epoch, and to two learning rate candidates per configuration. The cause of the differing results has not been tested. The variation tested comes only from seeds and the test data sample, the 0.5-point threshold was chosen by the authors, cost is not statistically tested and is measured on a single GPU, the effect of texts that swap roles has not been tested, the effect of the remnant ``/s'' markers (0.37\% of training data) during training has not been tested because it requires retraining all configurations, and the data are only balanced SARC. Future research can add epochs, learning rate candidates, and seeds, retrain \revN{without the ``/s'' remnants}, and use natural class proportions.
 
 % The bibliography flows as is: the left column is filled to the bottom first, then it moves to the right column
 \bibliographystyle{IEEEtran}
