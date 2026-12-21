@@ -12,10 +12,11 @@
 \usepackage{soul}\sethlcolor{yellow}
 \newif\ifrevhl\ifdefined\norevhl\revhlfalse\else\revhltrue\fi % highlight reviewer revisions; set \revhlfalse for the final version
 \newcommand{\rev}[1]{\ifrevhl\hl{#1}\else#1\fi}
-% colours per reviewer: R1 yellow, R2 light grey, R3 light green; \revN = wording tightened to stay within six pages (not highlighted)
-\definecolor{revgrey}{gray}{0.82}\definecolor{revgreen}{rgb}{0.70,1,0.70}
+% colours per reviewer: R1 yellow, R2 light grey, R3 light green; \revU = author's own change (light blue); \revN = wording tightened to stay within six pages (not highlighted)
+\definecolor{revgrey}{gray}{0.82}\definecolor{revgreen}{rgb}{0.70,1,0.70}\definecolor{revblue}{rgb}{0.68,0.85,1}
 \newcommand{\revA}[1]{\ifrevhl{\sethlcolor{yellow}\hl{#1}}\else#1\fi}
 \newcommand{\revB}[1]{\ifrevhl{\sethlcolor{revgrey}\hl{#1}}\else#1\fi}
+\newcommand{\revU}[1]{\ifrevhl{\sethlcolor{revblue}\hl{#1}}\else#1\fi}
 \newcommand{\revC}[1]{\ifrevhl{\sethlcolor{revgreen}\hl{#1}}\else#1\fi}
 \newcommand{\revN}[1]{#1}
 \newcommand{\revbox}[1]{\ifrevhl\colorbox{yellow}{\parbox{\dimexpr\columnwidth-2\fboxsep}{#1}}\else\parbox{\columnwidth}{#1}\fi}
@@ -311,7 +312,7 @@ Late fusion runs the encoder twice to process the comment and parent comment sep
 \label{sec:biaya}
 \label{sec:tradeoff}
 
-H4 is accepted. With the same number of trained parameters, RoBERTa yields higher macro-F1 than DistilBERT at levels 6 and 3 for all three input strategies. At level 0, DistilBERT is better for comment only and late fusion. A complementary test at the all level also shows RoBERTa's advantage of 1.60--2.06 points.
+H4 is accepted. With the same number of trained parameters, RoBERTa yields higher macro-F1 than DistilBERT at levels 6 and 3 for all three input strategies. \revU{At level 0, DistilBERT outperforms RoBERTa in the comment-only and late fusion configurations, whereas RoBERTa achieves a higher macro-F1 in the early fusion configuration.} A complementary test at the all level also shows RoBERTa's advantage of 1.60--2.06 points.
 
 That advantage comes with a larger cost. Based on Table~\ref{tab:biaya}, when all layers are trained RoBERTa requires training time, memory, and latency of 1.93--2.04 times those of DistilBERT. Late fusion is almost twice as expensive as early fusion (Section~\ref{sec:fusion}), while adding the parent comment through early fusion barely adds cost. The training time of RoBERTa with all layers trained, for example, only rises from 25.13 to 26.05 minutes per epoch.
 
