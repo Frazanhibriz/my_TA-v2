@@ -1,0 +1,1786 @@
+\documentclass[conference]{IEEEtran}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL /private/tmp/claude-501/-Users-hibrizi-Project-TA/7579aae2-763f-429d-adfb-75b834633cab/scratchpad/paper_awal_tugas.tex   Thu Nov 12 06:29:38 2026
+%DIF ADD paper.tex                                                                                                                Thu Nov 12 08:10:30 2026
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc} % garis bawah pada URL tersalin dengan benar
+\usepackage{url}
+\usepackage{float}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[indonesian]{babel}
+\usepackage[hidelinks]{hyperref} % URL di daftar pustaka bisa diklik
+\hyphenation{Available Online}
+\urlstyle{same}\AtBeginDocument{\def\UrlBreaks{}\def\UrlBigBreaks{}\mathchardef\UrlBreakPenalty=10000 \mathchardef\UrlBigBreakPenalty=10000 } % URL tidak dipotong ke baris baru, supaya utuh saat disalin
+\addto\captionsindonesian{\renewcommand{\abstractname}{Abstrak}\renewcommand{\refname}{Daftar Pustaka}}
+\renewcommand{\IEEEkeywordsname}{Kata Kunci}
+\graphicspath{{figures/}}
+
+\raggedbottom % gambar/tabel tetap di posisinya tanpa meregangkan jarak antarbaris
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+\providecommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\providecommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\providecommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF AMSMATHULEM PREAMBLE %DIF PREAMBLE
+\makeatletter %DIF PREAMBLE
+\let\sout@orig\sout %DIF PREAMBLE
+\renewcommand{\sout}[1]{\ifmmode\text{\sout@orig{\ensuremath{#1}}}\else\sout@orig{#1}\fi} %DIF PREAMBLE
+\makeatother %DIF PREAMBLE
+%DIF COLORLISTINGS PREAMBLE %DIF PREAMBLE
+\RequirePackage{listings} %DIF PREAMBLE
+\RequirePackage{color} %DIF PREAMBLE
+\lstdefinelanguage{DIFcode}{ %DIF PREAMBLE
+%DIF DIFCODE_UNDERLINE %DIF PREAMBLE
+  moredelim=[il][\color{red}\sout]{\%DIF\ <\ }, %DIF PREAMBLE
+  moredelim=[il][\color{blue}\uwave]{\%DIF\ >\ } %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstdefinestyle{DIFverbatimstyle}{ %DIF PREAMBLE
+	language=DIFcode, %DIF PREAMBLE
+	basicstyle=\ttfamily, %DIF PREAMBLE
+	columns=fullflexible, %DIF PREAMBLE
+	keepspaces=true %DIF PREAMBLE
+} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim}[1][]{\lstset{style=DIFverbatimstyle}}{} %DIF PREAMBLE
+\lstnewenvironment{DIFverbatim*}[1][]{\lstset{style=DIFverbatimstyle,showspaces=true}}{} %DIF PREAMBLE
+\lstset{extendedchars=\true,inputencoding=utf8}
+
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+\bstctlcite{IEEEexample:BSTcontrol} % nama penulis yang sama tetap ditulis, bukan diganti garis
+
+\title{Analisis Trade-off antara Akurasi dan Efisiensi Komputasi dalam Deteksi Sarkasme Menggunakan DistilBERT dan RoBERTa}
+
+\author{\IEEEauthorblockN{Falah Razan Hibrizi}
+\IEEEauthorblockA{\textit{Fakultas Informatika} \\
+\textit{Universitas Telkom}\\
+Bandung, Indonesia \\
+alamat email}
+\and
+\IEEEauthorblockN{Nama Pembimbing}
+\IEEEauthorblockA{\textit{Fakultas Informatika} \\
+\textit{Universitas Telkom}\\
+Bandung, Indonesia \\
+alamat email}
+}
+
+\maketitle
+
+% === Abstrak v2 (draf 12 Nov 2026) disembunyikan sampai disetujui dospem. Hapus baris \iffalse dan \fi di bawah untuk menampilkannya ===
+\iffalse
+\begin{abstract}
+Sarkasme menyatakan maksud yang berbeda dari makna harfiahnya sehingga sering salah dibaca oleh sistem analisis sentimen. Penelitian ini menganalisis trade-off antara performa dan biaya komputasi RoBERTa dan DistilBERT pada 1.000.864 pasangan comment dan parent comment dari Self-Annotated Reddit Corpus (SARC) yang dibagi per kelompok teks. Tiga strategi input, yaitu comment saja, early fusion, dan late fusion, dikombinasikan dengan empat level pembekuan layer menjadi 24 konfigurasi dengan lima seed, lalu diuji dengan paired t-test berkoreksi Holm, bootstrap berkelompok, dan TOST. Macro-F1 tertinggi sebesar 79,38 dicapai RoBERTa dengan early fusion. Melatih 6 layer teratas setara dengan melatih semua layer dan memangkas waktu training RoBERTa 35--40\%, sedangkan latensinya hampir tidak berubah. Parent comment menaikkan macro-F1 0,70--1,40 poin saat encoder ikut dilatih, dan early fusion menjadi strategi terbaik pada lima dari delapan konfigurasi dengan biaya lebih rendah daripada late fusion. DistilBERT mempertahankan 97,4--98,0\% macro-F1 RoBERTa dengan biaya sekitar separuhnya. Temuan ini berlaku untuk anggaran training tiga epoch pada SARC versi seimbang.
+\end{abstract}
+
+\begin{IEEEkeywords}
+DistilBERT, deteksi sarkasme, efisiensi komputasi, parent comment, pembekuan layer, RoBERTa
+\end{IEEEkeywords}
+
+\fi % akhir abstrak tersembunyi
+\section{Pendahuluan}
+Sarkasme adalah bahasa kiasan yang \DIFdelbegin \DIFdel{makna harfiahnya berbeda dari maksud penulisnya}\DIFdelend \DIFaddbegin \DIFadd{maksudnya berbeda dari arti harfiahnya}\DIFaddend , dan deteksi sarkasme \DIFdelbegin \DIFdel{adalah tugas }\DIFdelend \DIFaddbegin \DIFadd{bertugas }\DIFaddend menentukan apakah sebuah comment bersifat sarkas \DIFdelbegin \DIFdel{\mbox{%DIFAUXCMD
+\cite{hao2023enhanced}}\hskip0pt%DIFAUXCMD
+. Balasan }\DIFdelend \DIFaddbegin \DIFadd{atau tidak \mbox{%DIFAUXCMD
+\cite{hao2023enhanced}}\hskip0pt%DIFAUXCMD
+. Contohnya, balasan }\DIFaddend ``Wah, cepat sekali'' \DIFdelbegin \DIFdel{, misalnya, }\DIFdelend terdengar seperti pujian, tetapi menjadi sindiran \DIFdelbegin \DIFdel{bila }\DIFdelend \DIFaddbegin \DIFadd{jika }\DIFaddend yang dibalas adalah keluhan ``Paket saya baru sampai setelah sebulan''. Sarkasme yang tidak dikenali \DIFdelbegin \DIFdel{bisa }\DIFdelend \DIFaddbegin \DIFadd{dapat }\DIFaddend membuat analisis sentimen salah tafsir \cite{prakash2025sarcasm}, padahal deteksinya dibutuhkan \DIFdelbegin \DIFdel{dalam }\DIFdelend \DIFaddbegin \DIFadd{untuk }\DIFaddend moderasi konten \cite{dubey2026efficient} dan penanganan perundungan siber \cite{grover2026emoji}, \cite{dhumpati2025sarcasm}. Di Reddit, sebuah comment \DIFdelbegin \DIFdel{bisa }\DIFdelend \DIFaddbegin \DIFadd{sering }\DIFaddend baru terasa sarkas setelah parent comment yang dibalasnya ikut dibaca\DIFdelbegin \DIFdel{, dan }\DIFdelend \DIFaddbegin \DIFadd{. }\DIFaddend Self-Annotated Reddit Corpus (SARC) menyediakan pasangan \DIFdelbegin \DIFdel{keduanya }\DIFdelend \DIFaddbegin \DIFadd{comment dan parent comment ini }\DIFaddend dalam jumlah besar \cite{khodak2018sarc}.
+
+Model berbasis transformer seperti BERT, RoBERTa, dan DistilBERT kini banyak dibandingkan untuk deteksi sarkasme \cite{jimenez2026bert}. \DIFdelbegin \DIFdel{Perbandingan }\DIFdelend RoBERTa dan DistilBERT \DIFdelbegin \DIFdel{pada SARC sudah pernah dilakukan, tetapi kedua model dipakai }\DIFdelend \DIFaddbegin \DIFadd{sudah pernah dibandingkan pada SARC, tetapi }\DIFaddend bersama ringkasan BART dan metadata, sehingga peran model sulit dipisahkan dari komponen tambahan tersebut \cite{dubey2026efficient}, \cite{dubey2025unpacking}. Shangipour Ataei dkk.\ \cite{ataeii2020transformers} pernah membandingkan konteks yang digabung dengan comment d\DIFdelbegin \DIFdel{eng}\DIFdelend an konteks yang dibaca terpisah, tetapi dengan model, panjang input, dan jumlah epoch yang berbeda. Dari sisi biaya, training \DIFdelbegin \DIFdel{bisa ditekan }\DIFdelend \DIFaddbegin \DIFadd{dapat dihemat }\DIFaddend dengan membekukan sebagian layer \cite{ardakani2024slimfit}, tetapi studi deteksi sarkasme yang ditinjau \DIFdelbegin \DIFdel{tidak }\DIFdelend \DIFaddbegin \DIFadd{belum }\DIFaddend melaporkan pengaruhnya terhadap performa maupun biaya. Padahal, RoBERTa \cite{liu2019roberta} umumnya akurat tetapi \DIFdelbegin \DIFdel{lebih }\DIFdelend \DIFaddbegin \DIFadd{berukuran }\DIFaddend besar, DistilBERT \cite{sanh2019distilbert} lebih ringan, dan sumber daya komputasi sering terbatas \cite{treviso2023efficient}. Jadi, early fusion dan late fusion belum dibandingkan pada potongan teks yang sama, studi yang mengukur biaya belum \DIFdelbegin \DIFdel{membandingkan }\DIFdelend \DIFaddbegin \DIFadd{menguji }\DIFaddend strategi fusion maupun pembekuan layer, dan pembekuan layer belum dibandingkan dengan distilasi.
+
+Penelitian ini tidak mengusulkan model baru, tetapi mengevaluasi RoBERTa dan DistilBERT secara empiris pada sekitar satu juta pasangan comment dan parent comment dari SARC, dengan prapemrosesan ringan dan tanpa komponen tambahan. Ada empat pertanyaan yang ingin dijawab:
+\begin{enumerate}
+\item Apakah jumlah layer yang dibekukan memengaruhi performa deteksi sarkasme?
+\item Apakah penambahan parent comment sebagai input memengaruhi performa deteksi sarkasme?
+\item Strategi fusion mana, early fusion atau late fusion, yang memberikan performa terbaik?
+\item Bagaimana trade-off antara performa dan biaya komputasi, dan \DIFdelbegin \DIFdel{pada kondisi apa }\DIFdelend \DIFaddbegin \DIFadd{kapan }\DIFaddend RoBERTa atau DistilBERT lebih sesuai digunakan?
+\end{enumerate}
+Kontribusi penelitian ini adalah sebagai berikut.
+\begin{itemize}
+\item Perbandingan terkontrol dengan data yang dibagi per kelompok, learning rate yang dipilih tanpa data uji, lima seed per konfigurasi, dan koreksi Holm.
+\item Pembekuan layer yang disetarakan berdasarkan jumlah parameter yang dilatih, sehingga RoBERTa yang dibekukan sebagian bisa dibandingkan langsung dengan DistilBERT.
+\item Pengukuran performa dan biaya tiga strategi input pada potongan teks yang identik.
+\end{itemize}
+Hasil penelitian ini diharapkan dapat menjadi acuan dalam memilih model, cara memasukkan parent comment, dan jumlah layer yang dilatih sesuai dengan sumber daya yang tersedia. Pembahasan diawali dengan penelitian terkait, dilanjutkan dengan data dan rancangan eksperimen, lalu hasil pengujian dan kesimpulan.
+
+\section{Penelitian Terkait}
+\label{sec:related}
+
+Dari sisi model, DistilBERT \DIFaddbegin \DIFadd{adalah }\DIFaddend hasil distilasi BERT \DIFaddbegin \DIFadd{yang }\DIFaddend 40\% lebih kecil dan 60\% lebih cepat saat inferensi, dengan tetap mempertahankan 97\% kemampuan BERT \cite{sanh2019distilbert}. \DIFdelbegin \DIFdel{Konteks bisa }\DIFdelend \DIFaddbegin \DIFadd{Parent comment dapat }\DIFaddend digabung dengan comment \DIFdelbegin \DIFdel{sebagai }\DIFdelend \DIFaddbegin \DIFadd{menjadi }\DIFaddend satu input (early fusion)\DIFdelbegin \DIFdel{atau }\DIFdelend \DIFaddbegin \DIFadd{, atau keduanya }\DIFaddend dibaca terpisah lalu representasinya digabung (late fusion) \DIFaddbegin \DIFadd{seperti pada Conneau dkk.\ }\DIFaddend \cite{conneau2017infersent}. Membekukan sebagian layer termasuk fine-tuning selektif \cite{han2024peft}. SlimFit \cite{ardakani2024slimfit} \DIFaddbegin \DIFadd{mampu }\DIFaddend membekukan hingga 95\% layer dan menurunkan memori GPU rata-rata 2,2 kali dengan penurunan akurasi rata-rata 0,2\%, tetapi tidak dibandingkan dengan model hasil distilasi, sehingga dari studi tersebut belum diketahui apakah RoBERTa yang dibekukan sebagian \DIFdelbegin \DIFdel{bisa }\DIFdelend \DIFaddbegin \DIFadd{dapat }\DIFaddend menyaingi DistilBERT pada deteksi sarkasme. Pada perbandingan Jiménez dkk.\ \cite{jimenez2026bert} dengan hyperparameter bawaan, RoBERTa \DIFdelbegin \DIFdel{bahkan }\DIFdelend hampir tidak mengenali kelas sarkas pada iSarcasmEval, dan penulisnya menyarankan tuning hyperparameter.
+
+Pada data SARC, Hao dkk.\ \cite{hao2023enhanced} memakai Bi-LSTM dengan konteks pengguna dan forum, bukan transformer, dan memperoleh akurasi 0,69 pada SARC Main balanced. Dubey dkk.\ \cite{dubey2025unpacking} menggabungkan ringkasan BART dari parent comment dan percakapan sebelumnya dengan comment dan metadata sebagai input RoBERTa atau DistilBERT, dan konteks parent--child menaikkan F1 pada SARC dari 68,2\% menjadi 75,0\%. Studi lanjutannya \cite{dubey2026efficient} membandingkan kedua model dengan cara serupa, dan selisih F1 keduanya sebesar 2,6 poin tidak signifikan ($p = 0{,}064$). Zhang dkk.\ \cite{zhang2025enhancing} memperoleh F1 0,917 dengan BERT dan multi-head attention, tetapi tidak menyebut pemakaian parent comment. Ketiga studi berbasis transformer \DIFdelbegin \DIFdel{itu }\DIFdelend \DIFaddbegin \DIFadd{tersebut }\DIFaddend mengubah teks menjadi huruf kecil dan membuang tanda baca, padahal keduanya bisa menjadi petunjuk sarkasme \cite{prakash2025sarcasm}. Dubey dkk.\ \cite{dubey2026efficient} dan Zhang dkk.\ \cite{zhang2025enhancing} juga menyebut \DIFaddbegin \DIFadd{bahwa }\DIFaddend berkas Kaggle yang sama berisi sekitar 1,3 juta comment, padahal angka itu adalah jumlah comment sarkas pada SARC lengkap \cite{khodak2018sarc}. Berbeda dengan studi-studi tersebut, penelitian ini mempertahankan huruf kapital dan tanda baca serta tidak memakai komponen tambahan.
+
+\section{Metode}
+\subsection{Pengumpulan Data}
+\label{sec:data}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{fig_text_length}
+\caption{Rata-rata (mean), median, dan simpangan baku (std) jumlah kata pada data mentah untuk setiap label.}
+\label{fig:panjang}
+\end{figure}
+Data penelitian ini berasal dari SARC. Label sarkasnya dibuat \DIFaddbegin \DIFadd{sendiri }\DIFaddend oleh penulis comment \DIFdelbegin \DIFdel{sendiri }\DIFdelend dengan menambahkan penanda ``/s'' di akhir comment, sehingga sebagian label \DIFdelbegin \DIFdel{bisa }\DIFdelend \DIFaddbegin \DIFadd{mungkin }\DIFaddend keliru. Khodak dkk.\ \cite{khodak2018sarc} memeriksa secara manual 500 comment berlabel sarkas dan 500 comment berlabel bukan sarkas, lalu menemukan 1,0\% false positive dan 2,0\% false negative\DIFdelbegin \DIFdel{, dan menilai }\DIFdelend \DIFaddbegin \DIFadd{. Menurut Khodak dkk.\ \mbox{%DIFAUXCMD
+\cite{khodak2018sarc}}\hskip0pt%DIFAUXCMD
+, tingkat }\DIFaddend kesalahan ini masih kecil untuk versi seimbang\DIFaddbegin \DIFadd{, yaitu versi }\DIFaddend yang juga dipakai di sini. Berkas yang digunakan adalah \texttt{train-\allowbreak balanced-\allowbreak sarcasm.csv} dari Kaggle,\footnote{\url{https://www.kaggle.com/datasets/danofer/sarcasm}, versi 4, diunduh 5 Oktober 2026.} berisi 1.010.826 pasangan comment dan parent comment dengan 505.413 pasangan untuk setiap label. Gambar~\ref{fig:panjang} menunjukkan bahwa comment jauh lebih pendek dan \DIFdelbegin \DIFdel{kurang bervariasi }\DIFdelend \DIFaddbegin \DIFadd{lebih seragam }\DIFaddend daripada parent comment, dengan median 9 berbanding 14 kata\DIFdelbegin \DIFdel{, sedangkan rata-rata }\DIFdelend \DIFaddbegin \DIFadd{. Rata-rata }\DIFaddend dan median kedua label hampir sama, sehingga panjang teks saja kurang dapat membedakan sarkas dan bukan sarkas.
+
+\subsection{Prapemrosesan dan Pembagian Data}
+\label{sec:prapemrosesan}
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend Prapemrosesan dibuat seminimal mungkin. Huruf kapital dan tanda baca dipertahankan karena keduanya bisa menjadi petunjuk sarkasme \cite{prakash2025sarcasm}, dan teks tidak melalui stemming maupun lematisasi. Pembersihan hanya mendekode entitas HTML, mengganti tautan Markdown dengan teksnya, menghapus URL dan tag HTML, \DIFdelbegin \DIFdel{lalu }\DIFdelend \DIFaddbegin \DIFadd{serta }\DIFaddend merapikan spasi.
+
+\DIFdelbegin \DIFdel{Baris bermasalah kemudian }\DIFdelend \DIFaddbegin \DIFadd{Setelah itu, baris bermasalah }\DIFaddend dibuang dalam lima tahap \DIFdelbegin \DIFdel{, dan jumlahnya dicantumkan di }\DIFdelend \DIFaddbegin \DIFadd{seperti pada }\DIFaddend Tabel~\ref{tab:data}. Setiap teks diberi kunci pembanding, yaitu salinan huruf kecil tanpa tanda baca dan simbol, \DIFdelbegin \DIFdel{sehingga }\DIFdelend \DIFaddbegin \DIFadd{agar teks yang sama tetap dikenali walaupun penulisannya sedikit berbeda. Dengan kunci ini, }\DIFaddend ``Yes.'' dan ``yes'' dianggap sama. Pasangan yang muncul lebih dari sekali dengan label berbeda dibuang seluruhnya, sedangkan duplikat berlabel sama disimpan satu salinan.
+
+\begin{table}[!htbp]
+\caption{Jumlah Baris yang Dibuang dan Pembagian Data}
+\label{tab:data}
+\centering
+\footnotesize
+\begin{tabular}{lrr}
+\hline
+Tahap & Dibuang & Sisa \\
+\hline
+Data mentah & -- & 1.010.826 \\
+Comment kosong & 55 & 1.010.771 \\
+Kosong setelah dibersihkan & 9 & 1.010.762 \\
+Label bertentangan & 142 & 1.010.620 \\
+Pasangan duplikat & 1.157 & 1.009.463 \\
+Sisa penghapusan ``/s'' & 8.599 & 1.000.864 \\
+\hline
+Bagian data & Pasangan & Sarkas (\%) \\
+\hline
+Latih & 800.788 & 49,40 \\
+Validasi & 100.103 & 50,32 \\
+Uji & 99.973 & 50,39 \\
+\hline
+\end{tabular}
+\end{table}
+
+Tahap terakhir menangani false positive ``you forgot the /s'' yang dicontohkan Khodak dkk.\ \cite{khodak2018sarc}. Karena penanda ``/s'' sudah dihapus \DIFdelbegin \DIFdel{, balasan ini }\DIFdelend \DIFaddbegin \DIFadd{dari data, balasan seperti ini hanya }\DIFaddend tersisa sebagai ``You forgot the'' berlabel sarkas\DIFdelbegin \DIFdel{dan }\DIFdelend \DIFaddbegin \DIFadd{, dan pola ini }\DIFaddend bisa menjadi petunjuk palsu \DIFdelbegin \DIFdel{. Regex untuk comment }\DIFdelend \DIFaddbegin \DIFadd{bagi model. Dengan regex, ditemukan 8.599 comment berpola seperti itu yang panjangnya }\DIFaddend paling banyak delapan kata\DIFdelbegin \DIFdel{dengan pola seperti itu menemukan 8.599 baris, }\DIFdelend \DIFaddbegin \DIFadd{, dan }\DIFaddend 99,8\% di antaranya \DIFaddbegin \DIFadd{berlabel }\DIFaddend sarkas. Pencarian \DIFaddbegin \DIFadd{ini }\DIFaddend sengaja tidak melihat label agar sisa comment berpola sama tidak menjadi jalan pintas baru\DIFdelbegin \DIFdel{, sehingga }\DIFdelend \DIFaddbegin \DIFadd{. Akibatnya, }\DIFaddend 19 baris bukan sarkas ikut terbuang, dan pengaruh langkah ini belum diuji. Data akhir berisi 1.000.864 pasangan dengan 49,59\% sarkas.
+
+Data dibagi per kelompok, bukan per baris, karena comment pendek seperti ``Yes.'' membalas banyak parent comment dan satu parent comment bisa dibalas berkali-kali. Baris yang comment atau parent comment-nya sama menurut kunci pembanding digabung menjadi satu kelompok, dan satu kelompok selalu masuk ke bagian data yang sama. Balasan umum seperti ``Yes'', ``Thanks!'', dan ``No.'' menghubungkan banyak baris menjadi satu kelompok \DIFaddbegin \DIFadd{besar }\DIFaddend berisi 36.065 baris dengan proporsi sarkas hanya 31,51\%\DIFdelbegin \DIFdel{, yang }\DIFdelend \DIFaddbegin \DIFadd{. Kelompok ini }\DIFaddend bisa mengisi lebih dari sepertiga data validasi atau data uji. \DIFdelbegin \DIFdel{Karena }\DIFdelend \DIFaddbegin \DIFadd{Oleh karena }\DIFaddend itu, sesuai aturan yang \DIFdelbegin \DIFdel{ditetapkan }\DIFdelend \DIFaddbegin \DIFadd{dibuat }\DIFaddend sebelum pembagian, kelompok yang lebih besar dari 0,5\% data dimasukkan utuh ke data latih, dan hanya kelompok ini yang \DIFdelbegin \DIFdel{memenuhinya. Sisanya, sebanyak }\DIFdelend \DIFaddbegin \DIFadd{memenuhi syarat tersebut. Sisa }\DIFaddend 904.073 kelompok \DIFdelbegin \DIFdel{, }\DIFdelend dibagi acak 80/10/10 dengan seed 42 sambil menjaga proporsi label.
+
+\DIFdelbegin \DIFdel{Pemeriksaan setelah pembagiantidak menemukan }\DIFdelend \DIFaddbegin \DIFadd{Setelah pembagian, tidak ditemukan }\DIFaddend comment, parent comment, maupun kelompok yang sama di dua bagian data. Pemeriksaan ini hanya membandingkan teks pada peran yang sama, sehingga 2.586 comment uji atau 2,59\% masih muncul sebagai parent comment di data latih\DIFaddbegin \DIFadd{, tetapi }\DIFaddend tanpa membawa label. Akun penulis juga tidak dijadikan dasar pembagian, sehingga \DIFaddbegin \DIFadd{ada }\DIFaddend 68.019 akun \DIFaddbegin \DIFadd{yang }\DIFaddend menulis comment di data latih sekaligus di data uji.
+
+\subsection{Strategi Input dan Model}
+\label{sec:model}
+Peran parent comment diuji \DIFdelbegin \DIFdel{melalui }\DIFdelend \DIFaddbegin \DIFadd{dengan }\DIFaddend tiga strategi input. Pada strategi comment saja, model hanya menerima comment. Pada early fusion, parent comment dan comment digabung menjadi satu input dengan format pasangan segmen seperti pada BERT dan RoBERTa \cite{liu2019roberta}:
+\begin{equation}
+\begin{aligned}
+x_{\mathrm{RoBERTa}} &= \texttt{<s>}\; p \;\texttt{</s></s>}\; c \;\texttt{</s>},\\
+x_{\mathrm{DistilBERT}} &= \texttt{[CLS]}\; p \;\texttt{[SEP]}\; c \;\texttt{[SEP]},
+\end{aligned}
+\label{eq:early}
+\end{equation}
+dengan $p$ dan $c$ adalah token parent comment dan comment\DIFdelbegin \DIFdel{, tanpa token type ID }\DIFdelend \DIFaddbegin \DIFadd{. Token type ID tidak dipakai }\DIFaddend karena kedua model tidak memilikinya.\footnote{Dokumentasi Hugging Face Transformers, \url{https://huggingface.co/docs/transformers}, diakses 11 November 2026.} Pada late fusion, encoder yang sama dijalankan terpisah untuk parent comment dan comment, lalu keluarannya digabung dengan cara Conneau dkk.\ \cite{conneau2017infersent}:
+\begin{equation}
+\mathbf{z} = [\,\mathbf{h}_c;\ \mathbf{h}_p;\ |\mathbf{h}_c - \mathbf{h}_p|;\ \mathbf{h}_c \odot \mathbf{h}_p\,]
+\label{eq:late}
+\end{equation}
+dengan $\mathbf{h}_c$ dan $\mathbf{h}_p$ adalah vektor 768 dimensi pada token pertama comment dan parent comment, \DIFdelbegin \DIFdel{serta }\DIFdelend \DIFaddbegin \DIFadd{dan }\DIFaddend $\odot$ adalah \DIFdelbegin \DIFdel{hasil kali }\DIFdelend \DIFaddbegin \DIFadd{perkalian }\DIFaddend per elemen.
+
+Panjang input dibatasi 256 token. \DIFdelbegin \DIFdel{Bila batas ini terlampaui, }\DIFdelend \DIFaddbegin \DIFadd{Jika lebih panjang, bagian }\DIFaddend akhir parent comment dipotong lebih dulu, sama \DIFdelbegin \DIFdel{dengan }\DIFdelend \DIFaddbegin \DIFadd{seperti }\DIFaddend strategi \textit{only\_first} pada pustaka Transformers \cite{wolf2020transformers}. Comment sendiri hanya terpotong pada kurang dari 0,01\% data\DIFdelbegin \DIFdel{. Pasangan }\DIFdelend \DIFaddbegin \DIFadd{, dan pasangan }\DIFaddend yang terpotong hanya 0,82--0,87\% pada RoBERTa dan 0,96--1,03\% pada DistilBERT. Ketiga strategi memakai potongan token yang \DIFdelbegin \DIFdel{identik}\DIFdelend \DIFaddbegin \DIFadd{sama persis}\DIFaddend , sehingga perbedaan hasil antarstrategi \DIFdelbegin \DIFdel{berasal dari cara menggabungkan teks, bukan dari }\DIFdelend \DIFaddbegin \DIFadd{tidak disebabkan oleh }\DIFaddend isi teks yang berbeda.
+
+\DIFaddbegin \begin{table*}[t]
+\caption{\DIFaddFL{Skor Data Uji Ke-24 Konfigurasi (\%)}}
+\renewcommand{\arraystretch}{0.92}
+\label{tab:hasil}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccccccc@{}}
+\hline
+ & & \multicolumn{5}{c}{RoBERTa} & & \multicolumn{5}{c}{DistilBERT} \\
+\cline{3-7} \cline{9-13}
+Input & Level & Accuracy & Precision & Recall & F1 & Macro-F1 & & Accuracy & Precision & Recall & F1 & Macro-F1 \\
+\hline
+Comment saja & semua & 78,08 & 78,16 & 78,42 & 78,29 & 78,08 $\pm$ 0,03 & & 76,49 & 77,69 & 74,87 & 76,24 & 76,48 $\pm$ 0,06 \\
+ & 6 & 77,95 & 78,55 & 77,37 & 77,95 & 77,95 $\pm$ 0,06 & & 76,46 & 77,70 & 74,78 & 76,20 & 76,46 $\pm$ 0,10 \\
+ & 3 & 77,44 & 78,27 & 76,47 & 77,36 & 77,44 $\pm$ 0,06 & & 76,02 & 77,02 & 74,71 & 75,84 & 76,01 $\pm$ 0,09 \\
+ & 0 & 67,28 & 69,35 & 62,85 & 65,93 & 67,22 $\pm$ 0,05 & & 68,38 & 70,19 & 64,76 & 67,37 & 68,35 $\pm$ 0,06 \\
+\hline
+Early fusion & semua & 79,40 & 78,46 & 81,49 & 79,94 & \textbf{79,38} $\pm$ 0,12 & & 77,32 & 77,97 & 76,68 & 77,31 & \textbf{77,32} $\pm$ 0,13 \\
+ & 6 & 79,35 & 79,32 & 79,85 & 79,58 & 79,35 $\pm$ 0,08 & & 77,28 & 77,52 & 77,36 & 77,44 & 77,28 $\pm$ 0,09 \\
+ & 3 & 78,74 & 78,91 & 78,90 & 78,90 & 78,74 $\pm$ 0,09 & & 76,72 & 77,11 & 76,51 & 76,81 & 76,72 $\pm$ 0,07 \\
+ & 0 & 65,24 & 67,19 & 60,63 & 63,73 & 65,17 $\pm$ 0,11 & & 64,78 & 66,46 & 60,77 & 63,49 & 64,73 $\pm$ 0,04 \\
+\hline
+Late fusion & semua & 78,99 & 78,44 & 80,43 & 79,42 & 78,99 $\pm$ 0,07 & & 77,29 & 77,97 & 76,64 & 77,27 & 77,29 $\pm$ 0,11 \\
+ & 6 & 78,83 & 78,98 & 79,04 & 79,00 & 78,83 $\pm$ 0,05 & & 77,32 & 78,15 & 76,38 & 77,23 & 77,31 $\pm$ 0,10 \\
+ & 3 & 78,46 & 78,79 & 78,35 & 78,57 & 78,46 $\pm$ 0,04 & & 77,04 & 77,62 & 76,49 & 77,05 & 77,04 $\pm$ 0,04 \\
+ & 0 & 67,60 & 69,02 & 64,84 & 66,84 & 67,57 $\pm$ 0,04 & & 68,22 & 69,67 & 65,42 & 67,48 & 68,20 $\pm$ 0,03 \\
+\hline
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize \DIFaddFL{Rata-rata lima seed; angka setelah $\pm$ adalah simpangan baku macro-F1. Level: jumlah layer teratas yang dilatih (0: hanya head). Precision, recall, dan F1 untuk kelas sarkas. Cetak tebal: macro-F1 tertinggi setiap model.}}
+\end{table*}
+
+\DIFaddend Model yang dibandingkan adalah RoBERTa-base dengan 12 layer \cite{liu2019roberta} dan DistilBERT-base-cased dengan 6 layer \cite{sanh2019distilbert}, keduanya dengan ukuran hidden 768. Versi cased dipilih agar huruf kapital tetap terbaca \DIFaddbegin \DIFadd{oleh }\DIFaddend model. Comment saja dan early fusion memakai head klasifikasi bawaan pustaka Transformers, yaitu linear--$\tanh$--linear pada RoBERTa dan linear--ReLU--linear pada DistilBERT\DIFdelbegin \DIFdel{, yang }\DIFdelend \DIFaddbegin \DIFadd{. Head ini }\DIFaddend mengubah vektor token pertama menjadi skor \DIFaddbegin \DIFadd{untuk }\DIFaddend dua kelas. Late fusion memakai head \DIFdelbegin \DIFdel{dengan susunan }\DIFdelend yang sama, \DIFdelbegin \DIFdel{tetapi }\DIFdelend \DIFaddbegin \DIFadd{kecuali }\DIFaddend layer linear pertamanya menerima $\mathbf{z}$ \DIFdelbegin \DIFdel{yang }\DIFdelend berukuran 3.072 \DIFdelbegin \DIFdel{, sehingga menambah }\DIFdelend \DIFaddbegin \DIFadd{sehingga parameternya bertambah }\DIFaddend 1,77 juta\DIFdelbegin \DIFdel{parameter, dan bobotnya }\DIFdelend \DIFaddbegin \DIFadd{. Bobot head ini }\DIFaddend diinisialisasi dari distribusi normal dengan simpangan baku 0,02.
+
+Pembekuan diatur \DIFdelbegin \DIFdel{dengan }\DIFdelend \DIFaddbegin \DIFadd{berdasarkan }\DIFaddend jumlah layer teratas yang \DIFdelbegin \DIFdel{masih }\DIFdelend \DIFaddbegin \DIFadd{tetap }\DIFaddend dilatih, yaitu semua, 6, 3, atau 0 (hanya head). Pada level 6, 3, dan 0, embedding dan layer di bawahnya dibekukan, sedangkan head tetap dilatih. Satu layer pada kedua model berisi 7.087.872 parameter dan head bawaan berisi 0,59 juta parameter\DIFdelbegin \DIFdel{, sehingga }\DIFdelend \DIFaddbegin \DIFadd{. Karena itu, jumlah }\DIFaddend parameter yang dilatih pada level 6, 3, dan 0 sama untuk kedua model, yaitu 43,12, 21,86, dan 0,59 juta. \DIFdelbegin \DIFdel{Karena }\DIFdelend DistilBERT hanya memiliki 6 layer, \DIFaddbegin \DIFadd{sehingga }\DIFaddend level 6 pada DistilBERT berarti hanya embedding yang dibekukan.
+
+\subsection{Skenario dan Pengaturan Training}
+\label{sec:training}
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdel{Dua }\DIFdelend \DIFaddbegin \DIFadd{Kombinasi dua }\DIFaddend model, tiga strategi input, dan empat level pembekuan menghasilkan 24 konfigurasi. \DIFdelbegin \DIFdel{Semuanya }\DIFdelend \DIFaddbegin \DIFadd{Semua konfigurasi }\DIFaddend dilatih dengan pengaturan dan perangkat pada Tabel~\ref{tab:training}\DIFdelbegin \DIFdel{, menggunakan satu GPU, selama }\DIFdelend \DIFaddbegin \DIFadd{. Training dibatasi }\DIFaddend 3 epoch karena keterbatasan waktu komputasi, dan model yang diuji diambil dari epoch dengan macro-F1 validasi tertinggi.
+
+\begin{table}[!htbp]
+\caption{Pengaturan Training \DIFaddbeginFL \DIFaddFL{dan Perangkat}\DIFaddendFL }
+\label{tab:training}
+\centering
+\footnotesize
+\DIFdelbeginFL %DIFDELCMD < \setlength{\tabcolsep}{4pt}
+%DIFDELCMD < \begin{tabular}{lp{0.62\columnwidth}}
+%DIFDELCMD < \hline
+%DIFDELCMD < Pengaturan & Nilai \\
+%DIFDELCMD < \hline
+%DIFDELCMD < Batch & 32 \\
+%DIFDELCMD < Optimizer & AdamW, weight decay 0,01, kecuali bias dan LayerNorm \\
+%DIFDELCMD < Jadwal learning rate & naik linear pada 10\% langkah awal, lalu turun linear ke nol \\
+%DIFDELCMD < Kandidat learning rate & level semua, 6, 3: $2 \times 10^{-5}$, $3 \times 10^{-5}$; level 0: $10^{-4}$, $10^{-3}$ \\
+%DIFDELCMD < Loss dan presisi & cross-entropy, BF16, gradient clipping 1,0 \\
+%DIFDELCMD < Epoch & 3, dengan epoch terbaik menurut macro-F1 validasi \\
+%DIFDELCMD < Perangkat keras & Intel Core i7-10700, RAM 32 GB, NVIDIA GeForce RTX 5070 Ti 16 GB \\
+%DIFDELCMD < Perangkat lunak & Windows 11 Pro 25H2, Python 3.11.18, PyTorch 2.11.0 (CUDA 12.8), Transformers 5.17.0 \\
+%DIFDELCMD < \hline
+%DIFDELCMD < \end{tabular}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll@{}}
+\hline
+Pengaturan & Nilai \\
+\hline
+Epoch & 3 \\
+Batch & 32 \\
+Optimizer & AdamW, weight decay 0,01 \\
+Jadwal learning rate & warm-up linear 10\%, lalu turun linear \\
+Kandidat learning rate & $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ (level semua, 6, 3) \\
+ & $10^{-4}$ dan $10^{-3}$ (level 0) \\
+Loss dan presisi & cross-entropy, BF16 \\
+Gradient clipping & 1,0 \\
+\hline
+CPU dan RAM & Intel Core i7-10700, 32 GB \\
+GPU & NVIDIA GeForce RTX 5070 Ti, 16 GB \\
+Sistem operasi & Windows 11 Pro 25H2 \\
+Pustaka & Python 3.11.18, PyTorch 2.11.0 (CUDA 12.8), \\
+ & Transformers 5.17.0 \\
+\hline
+\end{tabular}
+\DIFaddendFL \end{table}
+
+Learning rate dipilih dari dua kandidat untuk setiap konfigurasi. Kandidat untuk level semua, 6, dan 3 \DIFdelbegin \DIFdel{diambil dari }\DIFdelend \DIFaddbegin \DIFadd{mengikuti }\DIFaddend rentang yang dipakai Liu dkk.\ \cite{liu2019roberta} saat fine-tuning RoBERTa pada GLUE. Level 0 hanya melatih head \DIFdelbegin \DIFdel{berbobot awal acak, cara yang dikenal sebagai }\DIFdelend \DIFaddbegin \DIFadd{yang bobot awalnya acak. Cara ini disebut }\DIFaddend feature extraction dan umumnya berperforma lebih rendah \cite{treviso2023efficient}, sehingga \DIFdelbegin \DIFdel{kandidatnya }\DIFdelend \DIFaddbegin \DIFadd{kandidat learning rate-nya }\DIFaddend dibuat lebih besar sebagai pilihan rancangan penelitian ini.
+
+\DIFdelbegin \DIFdel{Karena hasil }\DIFdelend \DIFaddbegin \DIFadd{Hasil }\DIFaddend fine-tuning \DIFaddbegin \DIFadd{juga }\DIFaddend bisa berbeda hanya karena \DIFdelbegin \DIFdel{seed \mbox{%DIFAUXCMD
+\cite{ulmer2022deep}}\hskip0pt%DIFAUXCMD
+}\DIFdelend \DIFaddbegin \DIFadd{perbedaan seed \mbox{%DIFAUXCMD
+\cite{ulmer2022deep}}\hskip0pt%DIFAUXCMD
+. Oleh karena itu}\DIFaddend , setiap kandidat dilatih dengan seed 42, 43, dan 44 (144 run), lalu learning rate dengan rata-rata macro-F1 validasi tertinggi dipilih. \DIFdelbegin \DIFdel{Skor }\DIFdelend \DIFaddbegin \DIFadd{Karena }\DIFaddend ketiga seed ini ikut menentukan pilihan, \DIFdelbegin \DIFdel{sehingga }\DIFdelend learning rate terpilih dilatih lagi dengan seed 45 dan 46 (48 run)\DIFdelbegin \DIFdel{yang tidak ikut memilih. Setiap konfigurasi akhirnya }\DIFdelend \DIFaddbegin \DIFadd{. Dengan demikian, setiap konfigurasi }\DIFaddend memiliki lima run, atau 120 run secara keseluruhan\DIFdelbegin \DIFdel{, dan learning }\DIFdelend \DIFaddbegin \DIFadd{. Learning }\DIFaddend rate seluruh konfigurasi dikunci sebelum skor data uji dihitung.
+
+\subsection{Evaluasi dan Analisis Statistik}
+\label{sec:evaluasi}
+Performa diukur pada data uji dengan accuracy, precision, recall, dan F1 kelas sarkas, serta macro-F1\DIFdelbegin \DIFdel{sebagai metrik utama}\DIFdelend , yaitu rata-rata F1 kelas sarkas dan bukan sarkas\DIFaddbegin \DIFadd{, sebagai metrik utama}\DIFaddend . Sebuah comment diprediksi sarkas jika probabilitas sarkasnya minimal 0,\DIFdelbegin \DIFdel{5, yang pada dua kelas}\DIFdelend \DIFaddbegin \DIFadd{5. Pada dua kelas, ambang ini }\DIFaddend sama dengan memilih kelas berprobabilitas tertinggi\DIFdelbegin \DIFdel{. Ambang ini ditetapkan sebelum eksperimen dan }\DIFdelend \DIFaddbegin \DIFadd{, dan ambang ini }\DIFaddend tidak disetel ulang. Biaya \DIFdelbegin \DIFdel{dilihat }\DIFdelend \DIFaddbegin \DIFadd{diukur }\DIFaddend dari waktu training per epoch tanpa validasi, memori GPU puncak saat training dan saat inferensi dengan batch 32, latensi, dan jumlah parameter. Latensi adalah median waktu proses 1.000 data validasi \DIFdelbegin \DIFdel{acak }\DIFdelend \DIFaddbegin \DIFadd{yang diproses }\DIFaddend satu per satu dengan presisi BF16\DIFdelbegin \DIFdel{dan input yang sudah berada di GPU, tanpa }\DIFdelend \DIFaddbegin \DIFadd{, tanpa waktu }\DIFaddend tokenisasi. Semua angka biaya adalah rata-rata lima seed. \DIFaddbegin \DIFadd{Skor seluruh konfigurasi disajikan pada Tabel~\ref{tab:hasil}, sedangkan hasil uji statistiknya pada Tabel~\ref{tab:uji}.
+}\DIFaddend 
+
+Pemilihan uji mengacu pada panduan Dror dkk.\ \cite{dror2018hitchhiker}, yang juga mengingatkan bahwa F-score umumnya tidak diasumsikan berdistribusi normal. Selisih macro-F1 dua konfigurasi diuji dengan paired t-test\DIFaddbegin \DIFadd{, }\DIFaddend dengan pasangan dari seed yang sama ($n = 5$)\DIFdelbegin \DIFdel{, didukung uji }\DIFdelend \DIFaddbegin \DIFadd{. Uji }\DIFaddend Wilcoxon signed-rank \DIFdelbegin \DIFdel{yang }\DIFdelend \DIFaddbegin \DIFadd{hanya menjadi pendukung karena dengan lima pasangan }\DIFaddend nilai $p$ \DIFdelbegin \DIFdel{-nya paling kecil }\DIFdelend \DIFaddbegin \DIFadd{terkecilnya }\DIFaddend 0,\DIFdelbegin \DIFdel{031 pada lima pasangan. }\DIFdelend \DIFaddbegin \DIFadd{031. }\DIFaddend Pembekuan layer dan parent comment diuji satu arah, yaitu apakah level semua dan input dengan parent comment lebih tinggi\DIFdelbegin \DIFdel{, sedangkan }\DIFdelend \DIFaddbegin \DIFadd{. Strategi }\DIFaddend fusion dan model diuji dua arah. Kedua model hanya dibandingkan pada level 6, 3, dan 0 karena jumlah parameter yang dilatihnya sama. Keempat level pembekuan juga diuji sekaligus dengan Friedman test dan Kendall's $W$.
+
+Hasil t-test dikonfirmasi dengan bootstrap 1.000 kali pada data uji. Sampel diambil per kelompok yang sama dengan pembagian data, lalu selisih rata-rata macro-F1 kelima seed dipakai untuk menyusun selang kepercayaan (CI) 95\%. Nilai $p$ dikoreksi dengan metode Holm \DIFdelbegin \DIFdel{per }\DIFdelend \DIFaddbegin \DIFadd{untuk setiap }\DIFaddend pertanyaan penelitian dan jenis uji. Sebuah konfigurasi dinyatakan lebih baik jika nilai $p$ t-test terkoreksi di bawah 0,05 dan CI bootstrap-nya tidak mencakup nol. Dua konfigurasi dinyatakan setara jika uji kesetaraan TOST \cite{lakens2017equivalence} menunjukkan selisihnya berada dalam $\pm 0{,}5$ poin macro-F1\DIFaddbegin \DIFadd{, juga }\DIFaddend dengan nilai $p$ terkoreksi di bawah 0,05. Batas ini ditetapkan sebelum skor uji dihitung\DIFdelbegin \DIFdel{, dan }\DIFdelend \DIFaddbegin \DIFadd{. }\DIFaddend TOST dipakai pada pembekuan layer \DIFdelbegin \DIFdel{serta }\DIFdelend \DIFaddbegin \DIFadd{dan pada }\DIFaddend pasangan fusion yang tidak berbeda. Kedua status bisa terpenuhi sekaligus \DIFdelbegin \DIFdel{bila }\DIFdelend \DIFaddbegin \DIFadd{jika }\DIFaddend selisihnya nyata tetapi \DIFdelbegin \DIFdel{di bawah }\DIFdelend \DIFaddbegin \DIFadd{kurang dari }\DIFaddend 0,5 poin, sedangkan hasil lain\DIFaddbegin \DIFadd{nya}\DIFaddend  dianggap belum bisa disimpulkan. Jika early dan late fusion setara, strategi yang waktu training per epoch dan latensinya sama-sama lebih rendah dianggap terbaik.
+
+\section{Hasil dan Analisis}
+\label{sec:hasil}
+
+\subsection{Gambaran Umum}
+\label{sec:gambaran}
+Tabel~\ref{tab:hasil} \DIFdelbegin \DIFdel{merangkum skor data uji ke-24 konfigurasi. Macro-F1 }\DIFdelend \DIFaddbegin \DIFadd{menunjukkan bahwa macro-F1 }\DIFaddend tertinggi dicapai early fusion dengan semua layer dilatih, yaitu 79,38 pada RoBERTa dan 77,32 pada DistilBERT\DIFdelbegin \DIFdel{, sedangkan level 0 menghasilkan skor terendah. }\DIFdelend \DIFaddbegin \DIFadd{. Skor terendah muncul pada level 0. }\DIFaddend Simpangan baku macro-F1 antarseed hanya 0,\DIFdelbegin \DIFdel{03 sampai 0}\DIFdelend \DIFaddbegin \DIFadd{03--0}\DIFaddend ,13 poin, sehingga selisih kecil pun \DIFdelbegin \DIFdel{bisa }\DIFdelend \DIFaddbegin \DIFadd{dapat }\DIFaddend terdeteksi dan besarnya tetap perlu dinilai. Skor uji \DIFaddbegin \DIFadd{setiap konfigurasi }\DIFaddend rata-rata 0,25 poin dan paling besar 0,35 poin di bawah skor validasi\DIFaddbegin \DIFadd{nya}\DIFaddend  , sehingga pemilihan \DIFaddbegin \DIFadd{learning rate dan epoch }\DIFaddend dari data validasi tidak membuat skor terlalu optimis.
+
+\begin{table*}[t]
+\caption{\DIFdelbeginFL \DIFdelFL{Skor }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Ringkasan Uji Statistik pada }\DIFaddendFL Data Uji\DIFdelbeginFL \DIFdelFL{Ke-24 Konfigurasi (\%)}\DIFdelendFL }
+\DIFdelbeginFL %DIFDELCMD < \renewcommand{\arraystretch}{0.92}
+%DIFDELCMD < \label{tab:hasil}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \label{tab:uji}
+\DIFaddendFL \centering
+\footnotesize
+\DIFaddbeginFL \renewcommand{\arraystretch}{0.95}
+\DIFaddendFL \setlength{\tabcolsep}{3pt}
+\DIFdelbeginFL %DIFDELCMD < \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccccccc@{}}
+%DIFDELCMD < \hline
+%DIFDELCMD <  & & \multicolumn{5}{c}{RoBERTa} & & \multicolumn{5}{c}{DistilBERT} \\
+%DIFDELCMD < \cline{3-7} \cline{9-13}
+%DIFDELCMD < Input & Level & Accuracy & Precision & Recall & F1 & Macro-F1 & & Accuracy & Precision & Recall & F1 & Macro-F1 \\
+%DIFDELCMD < \hline
+%DIFDELCMD < Comment saja & semua & 78,08 & 78,16 & 78,42 & 78,29 & 78,08 $\pm$ 0,03 & & 76,49 & 77,69 & 74,87 & 76,24 & 76,48 $\pm$ 0,06 \\
+%DIFDELCMD <  & 6 & 77,95 & 78,55 & 77,37 & 77,95 & 77,95 $\pm$ 0,06 & & 76,46 & 77,70 & 74,78 & 76,20 & 76,46 $\pm$ 0,10 \\
+%DIFDELCMD <  & 3 & 77,44 & 78,27 & 76,47 & 77,36 & 77,44 $\pm$ 0,06 & & 76,02 & 77,02 & 74,71 & 75,84 & 76,01 $\pm$ 0,09 \\
+%DIFDELCMD <  & 0 & 67,28 & 69,35 & 62,85 & 65,93 & 67,22 $\pm$ 0,05 & & 68,38 & 70,19 & 64,76 & 67,37 & 68,35 $\pm$ 0,06 \\
+%DIFDELCMD < \hline
+%DIFDELCMD < Early fusion & semua & 79,40 & 78,46 & 81,49 & 79,94 & \textbf{79,38} $\pm$ 0,12 & & 77,32 & 77,97 & 76,68 & 77,31 & \textbf{77,32} $\pm$ 0,13 \\
+%DIFDELCMD <  & 6 & 79,35 & 79,32 & 79,85 & 79,58 & 79,35 $\pm$ 0,08 & & 77,28 & 77,52 & 77,36 & 77,44 & 77,28 $\pm$ 0,09 \\
+%DIFDELCMD <  & 3 & 78,74 & 78,91 & 78,90 & 78,90 & 78,74 $\pm$ 0,09 & & 76,72 & 77,11 & 76,51 & 76,81 & 76,72 $\pm$ 0,07 \\
+%DIFDELCMD <  & 0 & 65,24 & 67,19 & 60,63 & 63,73 & 65,17 $\pm$ 0,11 & & 64,78 & 66,46 & 60,77 & 63,49 & 64,73 $\pm$ 0,04 \\
+%DIFDELCMD < \hline
+%DIFDELCMD < Late fusion & semua & 78,99 & 78,44 & 80,43 & 79,42 & 78,99 $\pm$ 0,07 & & 77,29 & 77,97 & 76,64 & 77,27 & 77,29 $\pm$ 0,11 \\
+%DIFDELCMD <  & 6 & 78,83 & 78,98 & 79,04 & 79,00 & 78,83 $\pm$ 0,05 & & 77,32 & 78,15 & 76,38 & 77,23 & 77,31 $\pm$ 0,10 \\
+%DIFDELCMD <  & 3 & 78,46 & 78,79 & 78,35 & 78,57 & 78,46 $\pm$ 0,04 & & 77,04 & 77,62 & 76,49 & 77,05 & 77,04 $\pm$ 0,04 \\
+%DIFDELCMD <  & 0 & 67,60 & 69,02 & 64,84 & 66,84 & 67,57 $\pm$ 0,04 & & 68,22 & 69,67 & 65,42 & 67,48 & 68,20 $\pm$ 0,03 \\
+%DIFDELCMD < \hline
+%DIFDELCMD < \end{tabular*}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccccccccc@{}}
+\hline
+ & & & \multicolumn{2}{c}{Selisih (poin)} & & \multicolumn{3}{c}{A lebih baik daripada B} & & \multicolumn{2}{c}{A setara dengan B} \\
+\cline{4-5} \cline{7-9} \cline{11-12}
+Aspek & Perbandingan (A vs B) & Cakupan & Min & Maks & & Jumlah & $p_{\mathrm{Holm}}$ & Batas bawah CI & & Jumlah & $p_{\mathrm{Holm}}$ \\
+\hline
+Pembekuan layer & Level semua vs level 6 & 2 model, 3 input & $-$0,03 & 0,16 & & 2/6 & 0,039 & 0,01 & & 6/6 & 0,019 \\
+ & Level semua vs level 3 & 2 model, 3 input & 0,25 & 0,64 & & 6/6 & 0,039 & 0,12 & & 0/6 & -- \\
+ & Level semua vs level 0 & 2 model, 3 input & 8,13 & 14,21 & & 6/6 & $<$0,001 & 7,85 & & 0/6 & -- \\
+\hline
+Parent comment & Early vs comment saja & 2 model, level semua/6/3 & 0,70 & 1,40 & & 6/6 & $<$0,001 & 0,55 & & -- & -- \\
+ & Late vs comment saja & 2 model, level semua/6/3 & 0,81 & 1,02 & & 6/6 & $<$0,001 & 0,67 & & -- & -- \\
+ & Early, late vs comment saja & 2 model, level 0 & $-$3,62 & 0,35 & & 1/4 & $<$0,001 & 0,18 & & -- & -- \\
+\hline
+Strategi fusion & Early vs late & RoBERTa, level semua/6/3 & 0,28 & 0,52 & & 3/3 & 0,017 & 0,15 & & -- & -- \\
+ & Early vs late & DistilBERT, level semua/6 & $-$0,03 & 0,03 & & 0/2 & -- & -- & & 2/2 & 0,001 \\
+ & Late vs early & DistilBERT, level 3 & \multicolumn{2}{c}{0,32} & & 1/1 & 0,007 & 0,18 & & -- & -- \\
+ & Late vs early & 2 model, level 0 & 2,40 & 3,47 & & 2/2 & $<$0,001 & 2,15 & & -- & -- \\
+\hline
+Model & RoBERTa vs DistilBERT & 3 input, level 6/3 & 1,43 & 2,07 & & 6/6 & $<$0,001 & 1,25 & & -- & -- \\
+ & RoBERTa vs DistilBERT & early fusion, level 0 & \multicolumn{2}{c}{0,44} & & 1/1 & 0,001 & 0,15 & & -- & -- \\
+ & DistilBERT vs RoBERTa & comment saja, late, level 0 & 0,63 & 1,13 & & 2/2 & $<$0,001 & 0,36 & & -- & -- \\
+\hline
+\end{tabular*}
+\DIFaddendFL 
+
+\DIFdelbeginFL %DIFDELCMD < \vspace{2pt}
+%DIFDELCMD < %%%
+\DIFdelendFL \DIFaddbeginFL \vspace{3pt}
+\DIFaddendFL \parbox{\textwidth}{\footnotesize \DIFdelbeginFL \DIFdelFL{Rata-rata lima seed; angka setelah $\pm$ }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Selisih }\DIFaddendFL adalah \DIFdelbeginFL \DIFdelFL{simpangan baku }\DIFdelendFL macro-F1 \DIFaddbeginFL \DIFaddFL{A dikurangi B}\DIFaddendFL . \DIFdelbeginFL \DIFdelFL{Level: jumlah layer teratas }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Jumlah menunjukkan banyak perbandingan }\DIFaddendFL yang \DIFdelbeginFL \DIFdelFL{dilatih (0: hanya head)}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{memenuhi aturan dari seluruh perbandingan pada baris tersebut}\DIFaddendFL . \DIFdelbeginFL \DIFdelFL{Precision, recall, }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Kolom $p_{\mathrm{Holm}}$ }\DIFaddendFL dan \DIFdelbeginFL \DIFdelFL{F1 untuk kelas sarkas}\DIFdelendFL \DIFaddbeginFL \DIFaddFL{batas bawah CI menampilkan kasus terlemah}\DIFaddendFL . \DIFdelbeginFL \DIFdelFL{Cetak tebal: macro-F1 tertinggi setiap }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{Tanda -- berarti tidak diuji atau tidak ada perbandingan yang memenuhi. Pembekuan dan parent comment diuji satu arah, sedangkan fusion dan }\DIFaddendFL model \DIFaddbeginFL \DIFaddFL{diuji dua arah}\DIFaddendFL .}
+\end{table*}
+
+\subsection{Pengaruh Pembekuan Layer}
+\label{sec:pembekuan}
+\DIFdelbegin %DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend Friedman test menunjukkan bahwa level pembekuan berpengaruh terhadap macro-F1 pada keenam kombinasi model dan input, dengan $p_{\mathrm{Holm}} = 0{,}011$ dan Kendall's $W$ 0,\DIFdelbegin \DIFdel{90 sampai 1}\DIFdelend \DIFaddbegin \DIFadd{90--1}\DIFaddend ,00. Hasil uji \DIFdelbegin \DIFdel{setiap pasangan dirangkum di }\DIFdelend \DIFaddbegin \DIFadd{per pasangan ditunjukkan pada }\DIFaddend Tabel~\ref{tab:uji}. Level semua dan level 6 dinyatakan setara pada keenam perbandingan\DIFdelbegin \DIFdel{dengan selisih $-0{,}03$ sampai 0,16 poin, dan dua di antaranya sekaligus lebih baik karena selisihnya nyata walaupun }\DIFdelend \DIFaddbegin \DIFadd{. Dua di antaranya juga lebih baik secara statistik, tetapi selisihnya tetap }\DIFaddend di bawah 0,5 poin. \DIFdelbegin \DIFdel{Pada level 3 dan level 0}\DIFdelend \DIFaddbegin \DIFadd{Sebaliknya}\DIFaddend , level semua \DIFdelbegin \DIFdel{lebih baik pada keenam perbandingan dengan selisih }\DIFdelend \DIFaddbegin \DIFadd{selalu lebih baik daripada level 3 dan level }\DIFaddend 0, \DIFdelbegin \DIFdel{25 sampai 0,64 dan 8,13 sampai 14,21 poin, dan }\DIFdelend \DIFaddbegin \DIFadd{dan }\DIFaddend skornya lebih tinggi di kelima seed.
+
+\DIFdelbegin %DIFDELCMD < \begin{table*}[t]
+%DIFDELCMD < %%%
+%DIFDELCMD < \caption{%
+{%DIFAUXCMD
+\DIFdelFL{Ringkasan Uji Statistik pada Data Uji}}
+%DIFAUXCMD
+%DIFDELCMD < \renewcommand{\arraystretch}{0.92}
+%DIFDELCMD < \label{tab:uji}
+%DIFDELCMD < \centering
+%DIFDELCMD < \footnotesize
+%DIFDELCMD < \setlength{\tabcolsep}{3.5pt}
+%DIFDELCMD < \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccccccc@{}}
+%DIFDELCMD < \hline
+%DIFDELCMD <  & & & & \multicolumn{3}{c}{A lebih baik daripada B} & & \multicolumn{2}{c}{A setara dengan B} \\
+%DIFDELCMD < \cline{5-7} \cline{9-10}
+%DIFDELCMD < Aspek & Perbandingan (A vs B) & Cakupan & Selisih & Jumlah & $p_{\mathrm{Holm}}$ & Batas bawah CI & & Jumlah & $p_{\mathrm{Holm}}$ \\
+%DIFDELCMD < \hline
+%DIFDELCMD < Pembekuan layer & Level semua vs level 6 & kedua model, ketiga input & $-$0,03 -- 0,16 & 2 dari 6 & 0,039 & 0,01 & & 6 dari 6 & 0,019 \\
+%DIFDELCMD <  & Level semua vs level 3 & kedua model, ketiga input & 0,25 -- 0,64 & 6 dari 6 & 0,039 & 0,12 & & 0 dari 6 & -- \\
+%DIFDELCMD <  & Level semua vs level 0 & kedua model, ketiga input & 8,13 -- 14,21 & 6 dari 6 & $<$0,001 & 7,85 & & 0 dari 6 & -- \\
+%DIFDELCMD < \hline
+%DIFDELCMD < Parent comment & Early vs comment saja & level semua, 6, 3 & 0,70 -- 1,40 & 6 dari 6 & $<$0,001 & 0,55 & & tidak diuji & -- \\
+%DIFDELCMD <  & Late vs comment saja & level semua, 6, 3 & 0,81 -- 1,02 & 6 dari 6 & $<$0,001 & 0,67 & & tidak diuji & -- \\
+%DIFDELCMD <  & Early, late vs comment saja & level 0 & $-$3,62 -- 0,35 & 1 dari 4 & $<$0,001 & 0,18 & & tidak diuji & -- \\
+%DIFDELCMD < \hline
+%DIFDELCMD < Strategi fusion & Early vs late & RoBERTa, level semua, 6, 3 & 0,28 -- 0,52 & 3 dari 3 & 0,017 & 0,15 & & tidak diuji & -- \\
+%DIFDELCMD <  & Early vs late & DistilBERT, level semua, 6 & $-$0,03 -- 0,03 & 0 dari 2 & -- & -- & & 2 dari 2 & 0,001 \\
+%DIFDELCMD <  & Late vs early & DistilBERT level 3; level 0 & 0,32 -- 3,47 & 3 dari 3 & 0,007 & 0,18 & & tidak diuji & -- \\
+%DIFDELCMD < \hline
+%DIFDELCMD < Model & RoBERTa vs DistilBERT & ketiga input, level 6, 3 & 1,43 -- 2,07 & 6 dari 6 & $<$0,001 & 1,25 & & tidak diuji & -- \\
+%DIFDELCMD <  & RoBERTa vs DistilBERT & early fusion, level 0 & 0,44 & 1 dari 1 & 0,001 & 0,15 & & tidak diuji & -- \\
+%DIFDELCMD <  & DistilBERT vs RoBERTa & comment saja dan late, level 0 & 0,63 -- 1,13 & 2 dari 2 & $<$0,001 & 0,36 & & tidak diuji & -- \\
+%DIFDELCMD < \hline
+%DIFDELCMD < \end{tabular*}
+%DIFDELCMD < 
+
+%DIFDELCMD < \vspace{3pt}
+%DIFDELCMD < %%%
+\parbox{\textwidth}{%DIFDELCMD < \footnotesize %%%
+\DIFdelFL{Selisih dalam poin macro-F1. Kolom $p_{\mathrm{Holm}}$ dan batas bawah CI menampilkan kasus terlemah. Pembekuan dan parent comment diuji satu arah, sedangkan fusion dan model dua arah.}}
+%DIFAUXCMD
+%DIFDELCMD < \end{table*}
+%DIFDELCMD < 
+
+%DIFDELCMD < %%%
+\DIFdelend Pembekuan menghemat biaya training. Pada RoBERTa, level 6 memangkas waktu training per epoch 35--40\% dan memori training 47--48\%, sedangkan level 3 memangkas 48--55\% dan 67--70\%. Pada DistilBERT, penghematan level 6 kecil \DIFaddbegin \DIFadd{karena hanya embedding yang dibekukan}\DIFaddend , sedangkan level 3 menghemat \DIFaddbegin \DIFadd{waktu }\DIFaddend 34--40\% dan \DIFaddbegin \DIFadd{memori }\DIFaddend 46--48\%. Latensi hampir tidak berubah\DIFdelbegin \DIFdel{karena semua layer tetap dijalankan saat inferensi}\DIFdelend , dengan selisih paling besar 10\%\DIFaddbegin \DIFadd{, karena semua layer tetap dijalankan saat inferensi}\DIFaddend .
+
+\subsection{Kontribusi Parent Comment}
+\label{sec:parent}
+\DIFdelbegin \DIFdel{Saat }\DIFdelend \DIFaddbegin \DIFadd{Selama }\DIFaddend encoder ikut dilatih, parent comment selalu menaikkan macro-F1\DIFdelbegin \DIFdel{, dan keduabelas }\DIFdelend \DIFaddbegin \DIFadd{. Kedua belas }\DIFaddend perbandingan pada level semua, 6, dan 3 dinyatakan lebih baik\DIFdelbegin \DIFdel{dengan kenaikan }\DIFdelend \DIFaddbegin \DIFadd{, dan kenaikannya muncul }\DIFaddend di kelima seed. \DIFdelbegin \DIFdel{Dengan early fusion,kenaikannya 1,30 sampai 1,}\DIFdelend \DIFaddbegin \DIFadd{Kenaikannya 0,70--1,}\DIFaddend 40 poin \DIFdelbegin \DIFdel{pada RoBERTa }\DIFdelend \DIFaddbegin \DIFadd{dengan early fusion }\DIFaddend dan 0,\DIFdelbegin \DIFdel{70 sampai 0,84 poin pada DistilBERT, sedangkan }\DIFdelend \DIFaddbegin \DIFadd{81--1,02 poin }\DIFaddend dengan late fusion\DIFdelbegin \DIFdel{0,81 sampai 1,02 poin}\DIFdelend . Pada level 0, hanya RoBERTa dengan late fusion yang masih naik\DIFdelbegin \DIFdel{, sedangkan tiga }\DIFdelend \DIFaddbegin \DIFadd{. Tiga }\DIFaddend perbandingan lainnya belum bisa disimpulkan karena skornya justru lebih rendah di kelima seed. Kenaikan ini jauh lebih kecil daripada \DIFdelbegin \DIFdel{6,8 dan }\DIFdelend \DIFaddbegin \DIFadd{kenaikan F1 }\DIFaddend 7,1 \DIFdelbegin \DIFdel{poin F1 pada SARC menurut }\DIFdelend \DIFaddbegin \DIFadd{dan 6,8 poin pada SARC yang dilaporkan }\DIFaddend Dubey dkk.\ \cite{dubey2026efficient}, \cite{dubey2025unpacking}, \DIFdelbegin \DIFdel{yang memakai pengaturan }\DIFdelend \DIFaddbegin \DIFadd{tetapi studi tersebut memakai pengaturan yang }\DIFaddend berbeda.
+
+\subsection{Early Fusion dan Late Fusion}
+\label{sec:fusion}
+Pada RoBERTa dengan encoder yang ikut dilatih, early fusion lebih baik daripada late fusion\DIFdelbegin \DIFdel{dengan selisih 0,28 sampai 0,52 poin}\DIFdelend . Pada DistilBERT level semua dan 6, kedua strategi setara dengan selisih hanya 0,03 poin\DIFdelbegin \DIFdel{, sehingga }\DIFdelend \DIFaddbegin \DIFadd{. Sesuai aturan yang ditetapkan sebelumnya, }\DIFaddend early fusion dipilih \DIFdelbegin \DIFdel{sebagai yang terbaik }\DIFdelend \DIFaddbegin \DIFadd{pada kedua konfigurasi ini }\DIFaddend karena waktu training per epoch dan latensinya lebih rendah. Late fusion \DIFaddbegin \DIFadd{hanya }\DIFaddend lebih baik pada DistilBERT level 3 \DIFdelbegin \DIFdel{dengan selisih 0,32 poin }\DIFdelend dan pada level 0 kedua model\DIFdelbegin \DIFdel{dengan selisih 2,40 dan 3,47 poin}\DIFdelend . Jadi, early fusion menjadi strategi terbaik pada lima dari delapan konfigurasi, termasuk konfigurasi dengan skor tertinggi pada kedua model.
+\DIFaddbegin 
+
+\DIFaddend Late fusion juga lebih mahal karena encoder dijalankan dua kali. Waktu training per epoch-nya 1,\DIFdelbegin \DIFdel{63 sampai 1}\DIFdelend \DIFaddbegin \DIFadd{63--1}\DIFaddend ,94 kali early fusion, latensinya 1,\DIFdelbegin \DIFdel{75 sampai 2}\DIFdelend \DIFaddbegin \DIFadd{75--2}\DIFaddend ,07 kali, dan memori training-nya sampai 1,67 kali, padahal jumlah parameternya hanya bertambah \DIFdelbegin \DIFdel{2 sampai 3\%. Perbandingan ini menilai }\DIFdelend \DIFaddbegin \DIFadd{2--3\%. Yang dibandingkan adalah }\DIFaddend dua rancangan secara utuh, sehingga keunggulan early fusion belum \DIFdelbegin \DIFdel{bisa }\DIFdelend \DIFaddbegin \DIFadd{dapat }\DIFaddend dikaitkan dengan satu mekanisme tertentu.
+
+\subsection{Trade-off Performa dan Biaya}
+\label{sec:tradeoff}
+\DIFdelbegin \DIFdel{Pada }\DIFdelend \DIFaddbegin \DIFadd{Dengan }\DIFaddend jumlah parameter dilatih yang sama, RoBERTa lebih baik daripada DistilBERT pada level 6 dan 3 untuk ketiga input\DIFdelbegin \DIFdel{dengan selisih 1, 43 sampai 2}\DIFdelend , \DIFdelbegin \DIFdel{07 poin, }\DIFdelend sedangkan pada level 0 hasilnya bercampur. Saat semua layer dilatih, DistilBERT mempertahankan 97,\DIFdelbegin \DIFdel{4 sampai 98}\DIFdelend \DIFaddbegin \DIFadd{4--98}\DIFaddend ,0\% macro-F1 RoBERTa\DIFdelbegin \DIFdel{, mirip dengan angka }\DIFdelend \DIFaddbegin \DIFadd{. Angka ini mirip dengan }\DIFaddend 97\% \DIFdelbegin \DIFdel{terhadap BERT yang dilaporkan }\DIFdelend \DIFaddbegin \DIFadd{kemampuan BERT yang dipertahankan DistilBERT menurut }\DIFaddend Sanh dkk.\ \cite{sanh2019distilbert}. Sebaliknya, waktu dan memori training RoBERTa 1,\DIFdelbegin \DIFdel{93 sampai 1}\DIFdelend \DIFaddbegin \DIFadd{93--1}\DIFaddend ,96 kali DistilBERT, latensinya 1,\DIFdelbegin \DIFdel{97 sampai 2}\DIFdelend \DIFaddbegin \DIFadd{97--2}\DIFaddend ,04 kali, dan jumlah parameternya 1,\DIFdelbegin \DIFdel{88 sampai 1}\DIFdelend \DIFaddbegin \DIFadd{88--1}\DIFaddend ,89 kali.
+
+Dengan perangkat dan cara pengukuran \DIFdelbegin \DIFdel{ini}\DIFdelend \DIFaddbegin \DIFadd{yang dipakai}\DIFaddend , RoBERTa early fusion level 6 \DIFdelbegin \DIFdel{sesuai bila akurasi diutamakankarena }\DIFdelend \DIFaddbegin \DIFadd{cocok jika akurasi diutamakan, karena skornya }\DIFaddend setara dengan level semua tetapi waktu training-nya 40\% lebih singkat\DIFdelbegin \DIFdel{, sedangkan }\DIFdelend \DIFaddbegin \DIFadd{. Sebaliknya, }\DIFaddend DistilBERT early fusion \DIFdelbegin \DIFdel{sesuai bila }\DIFdelend \DIFaddbegin \DIFadd{cocok jika }\DIFaddend latensi dan memori inferensi terbatas.
+
+\subsection{Tabel Lengkap Validasi (Nested Grid)}
+\label{sec:tabel_lengkap}
+
+Lampiran ini menyajikan hasil lengkap validasi macro-F1 untuk semua 48 kombinasi model, input, level pembekuan, dan learning rate dengan format nested grid (Option 1). Setiap sub-tabel menunjukkan satu model dan satu jenis input, dengan level pembekuan sebagai baris dan learning rate sebagai kolom. Angka menunjukkan macro-F1 rata-rata ± simpangan baku dari tiga seed tuning (42, 43, 44).
+
+\begin{table*}[t]
+\centering
+\caption{RoBERTa -- Input: Comment Saja}
+\footnotesize
+\begin{tabular}{l|cc|cc|cc|cc}
+\hline
+\textbf{Level Pembekuan} & \multicolumn{2}{c|}{$2 \times 10^{-5}$} & \multicolumn{2}{c|}{$3 \times 10^{-5}$} & \multicolumn{2}{c|}{$1 \times 10^{-4}$} & \multicolumn{2}{c}{$1 \times 10^{-3}$} \\
+\hline
+Semua layer & \multicolumn{2}{c|}{78.31 ± 0.03} & \multicolumn{2}{c|}{78.13 ± 0.06} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+6 layer + emb & \multicolumn{2}{c|}{78.13 ± 0.04} & \multicolumn{2}{c|}{78.21 ± 0.09} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+9 layer + emb & \multicolumn{2}{c|}{77.58 ± 0.03} & \multicolumn{2}{c|}{77.79 ± 0.05} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+12 layer + emb & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{66.88 ± 0.04} & \multicolumn{2}{c}{67.42 ± 0.01} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{RoBERTa -- Input: Early Fusion}
+\footnotesize
+\begin{tabular}{l|cc|cc|cc|cc}
+\hline
+\textbf{Level Pembekuan} & \multicolumn{2}{c|}{$2 \times 10^{-5}$} & \multicolumn{2}{c|}{$3 \times 10^{-5}$} & \multicolumn{2}{c|}{$1 \times 10^{-4}$} & \multicolumn{2}{c}{$1 \times 10^{-3}$} \\
+\hline
+Semua layer & \multicolumn{2}{c|}{79.53 ± 0.10} & \multicolumn{2}{c|}{79.30 ± 0.09} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+6 layer + emb & \multicolumn{2}{c|}{79.38 ± 0.02} & \multicolumn{2}{c|}{79.46 ± 0.09} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+9 layer + emb & \multicolumn{2}{c|}{78.62 ± 0.01} & \multicolumn{2}{c|}{78.84 ± 0.06} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+12 layer + emb & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{65.26 ± 0.01} & \multicolumn{2}{c}{65.50 ± 0.04} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{RoBERTa -- Input: Late Fusion}
+\footnotesize
+\begin{tabular}{l|cc|cc|cc|cc}
+\hline
+\textbf{Level Pembekuan} & \multicolumn{2}{c|}{$2 \times 10^{-5}$} & \multicolumn{2}{c|}{$3 \times 10^{-5}$} & \multicolumn{2}{c|}{$1 \times 10^{-4}$} & \multicolumn{2}{c}{$1 \times 10^{-3}$} \\
+\hline
+Semua layer & \multicolumn{2}{c|}{79.25 ± 0.05} & \multicolumn{2}{c|}{78.90 ± 0.01} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+6 layer + emb & \multicolumn{2}{c|}{79.11 ± 0.04} & \multicolumn{2}{c|}{79.10 ± 0.02} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+9 layer + emb & \multicolumn{2}{c|}{78.51 ± 0.03} & \multicolumn{2}{c|}{78.69 ± 0.04} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+12 layer + emb & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{67.77 ± 0.09} & \multicolumn{2}{c}{67.94 ± 0.02} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{DistilBERT -- Input: Comment Saja}
+\footnotesize
+\begin{tabular}{l|cc|cc|cc|cc}
+\hline
+\textbf{Level Pembekuan} & \multicolumn{2}{c|}{$2 \times 10^{-5}$} & \multicolumn{2}{c|}{$3 \times 10^{-5}$} & \multicolumn{2}{c|}{$1 \times 10^{-4}$} & \multicolumn{2}{c}{$1 \times 10^{-3}$} \\
+\hline
+Semua layer & \multicolumn{2}{c|}{76.78 ± 0.14} & \multicolumn{2}{c|}{76.66 ± 0.05} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+Emb beku & \multicolumn{2}{c|}{76.76 ± 0.11} & \multicolumn{2}{c|}{76.73 ± 0.14} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+3 layer + emb & \multicolumn{2}{c|}{76.19 ± 0.01} & \multicolumn{2}{c|}{76.34 ± 0.11} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+6 layer + emb & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{68.48 ± 0.01} & \multicolumn{2}{c}{68.65 ± 0.04} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{DistilBERT -- Input: Early Fusion}
+\footnotesize
+\begin{tabular}{l|cc|cc|cc|cc}
+\hline
+\textbf{Level Pembekuan} & \multicolumn{2}{c|}{$2 \times 10^{-5}$} & \multicolumn{2}{c|}{$3 \times 10^{-5}$} & \multicolumn{2}{c|}{$1 \times 10^{-4}$} & \multicolumn{2}{c}{$1 \times 10^{-3}$} \\
+\hline
+Semua layer & \multicolumn{2}{c|}{77.63 ± 0.04} & \multicolumn{2}{c|}{77.51 ± 0.04} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+Emb beku & \multicolumn{2}{c|}{77.59 ± 0.07} & \multicolumn{2}{c|}{77.54 ± 0.11} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+3 layer + emb & \multicolumn{2}{c|}{76.76 ± 0.08} & \multicolumn{2}{c|}{76.94 ± 0.06} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+6 layer + emb & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{64.72 ± 0.05} & \multicolumn{2}{c}{64.73 ± 0.11} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{DistilBERT -- Input: Late Fusion}
+\footnotesize
+\begin{tabular}{l|cc|cc|cc|cc}
+\hline
+\textbf{Level Pembekuan} & \multicolumn{2}{c|}{$2 \times 10^{-5}$} & \multicolumn{2}{c|}{$3 \times 10^{-5}$} & \multicolumn{2}{c|}{$1 \times 10^{-4}$} & \multicolumn{2}{c}{$1 \times 10^{-3}$} \\
+\hline
+Semua layer & \multicolumn{2}{c|}{77.62 ± 0.09} & \multicolumn{2}{c|}{77.56 ± 0.04} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+Emb beku & \multicolumn{2}{c|}{77.59 ± 0.07} & \multicolumn{2}{c|}{77.57 ± 0.01} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+3 layer + emb & \multicolumn{2}{c|}{77.13 ± 0.15} & \multicolumn{2}{c|}{77.27 ± 0.12} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c}{---} \\
+6 layer + emb & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{---} & \multicolumn{2}{c|}{68.51 ± 0.01} & \multicolumn{2}{c}{68.16 ± 0.12} \\
+\hline
+\end{tabular}
+\end{table*}
+
+\subsubsection{Option 2: Linear Table (Semua Data)}
+
+Alternatif penyajian data dalam satu tabel panjang untuk kemudahan perbandingan horizontal. Baris menunjukkan kombinasi model, input, dan level; kolom menunjukkan keempat kandidat learning rate.
+
+\begin{table*}[p]
+\centering
+\caption{Tabel Linear: Hasil Validasi Macro-F1 Semua Kombinasi (24 Konfigurasi × 2 Learning Rate)}
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lllcccc}
+\hline
+\textbf{Model} & \textbf{Input} & \textbf{Level} & \multicolumn{4}{c}{\textbf{Macro-F1}} \\
+\cline{4-7}
+ & & & $2 \times 10^{-5}$ & $3 \times 10^{-5}$ & $1 \times 10^{-4}$ & $1 \times 10^{-3}$ \\
+\hline
+\multirow{12}{*}{RoBERTa} & \multirow{4}{*}{Comment} & Semua & 78.31 ± 0.03 & 78.13 ± 0.06 & --- & --- \\
+ & & 6 layer & 78.13 ± 0.04 & 78.21 ± 0.09 & --- & --- \\
+ & & 3 layer & 77.58 ± 0.03 & 77.79 ± 0.05 & --- & --- \\
+ & & 0 (head) & --- & --- & 66.88 ± 0.04 & 67.42 ± 0.01 \\
+ & \multirow{4}{*}{Early} & Semua & 79.53 ± 0.10 & 79.30 ± 0.09 & --- & --- \\
+ & & 6 layer & 79.38 ± 0.02 & 79.46 ± 0.09 & --- & --- \\
+ & & 3 layer & 78.62 ± 0.01 & 78.84 ± 0.06 & --- & --- \\
+ & & 0 (head) & --- & --- & 65.26 ± 0.01 & 65.50 ± 0.04 \\
+ & \multirow{4}{*}{Late} & Semua & 79.25 ± 0.05 & 78.90 ± 0.01 & --- & --- \\
+ & & 6 layer & 79.11 ± 0.04 & 79.10 ± 0.02 & --- & --- \\
+ & & 3 layer & 78.51 ± 0.03 & 78.69 ± 0.04 & --- & --- \\
+ & & 0 (head) & --- & --- & 67.77 ± 0.09 & 67.94 ± 0.02 \\
+\hline
+\multirow{12}{*}{DistilBERT} & \multirow{4}{*}{Comment} & Semua & 76.78 ± 0.14 & 76.66 ± 0.05 & --- & --- \\
+ & & 6 layer & 76.76 ± 0.11 & 76.73 ± 0.14 & --- & --- \\
+ & & 3 layer & 76.19 ± 0.01 & 76.34 ± 0.11 & --- & --- \\
+ & & 0 (head) & --- & --- & 68.48 ± 0.01 & 68.65 ± 0.04 \\
+ & \multirow{4}{*}{Early} & Semua & 77.63 ± 0.04 & 77.51 ± 0.04 & --- & --- \\
+ & & 6 layer & 77.59 ± 0.07 & 77.54 ± 0.11 & --- & --- \\
+ & & 3 layer & 76.76 ± 0.08 & 76.94 ± 0.06 & --- & --- \\
+ & & 0 (head) & --- & --- & 64.72 ± 0.05 & 64.73 ± 0.11 \\
+ & \multirow{4}{*}{Late} & Semua & 77.62 ± 0.09 & 77.56 ± 0.04 & --- & --- \\
+ & & 6 layer & 77.59 ± 0.07 & 77.57 ± 0.01 & --- & --- \\
+ & & 3 layer & 77.13 ± 0.15 & 77.27 ± 0.12 & --- & --- \\
+ & & 0 (head) & --- & --- & 68.51 ± 0.01 & 68.16 ± 0.12 \\
+\hline
+\end{tabular}
+\label{tab:option2_linear}
+\end{table*}
+
+\subsubsection{Option 3: Raw Data (Semua 5 Seeds Individual)}
+
+Penyajian data mentah dengan semua 5 seed ditampilkan secara terpisah untuk transparansi penuh. Setiap baris menunjukkan satu konfigurasi (model + input + level), dengan kolom menampilkan macro-F1 validasi individual seed 42--46, serta mean dan simpangan bakunya.
+
+\begin{table*}[p]
+\centering
+\caption{Tabel Raw Data: Macro-F1 Validasi Semua 5 Seed per Konfigurasi (\%)}
+\footnotesize
+\renewcommand{\arraystretch}{0.85}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lllccccccc}
+\hline
+\textbf{Model} & \textbf{Input} & \textbf{Level} & \textbf{S42} & \textbf{S43} & \textbf{S44} & \textbf{S45} & \textbf{S46} & \textbf{Mean ± Std} \\
+\hline
+RoBERTa & Comment & Semua & 78.35 & 78.29 & 78.29 & 78.40 & 78.39 & 78.34 ± 0.05 \\
+RoBERTa & Comment & 6 & 78.14 & 78.17 & 78.31 & 78.23 & 78.22 & 78.22 ± 0.07 \\
+RoBERTa & Comment & 3 & 77.77 & 77.75 & 77.84 & 77.78 & 77.81 & 77.79 ± 0.04 \\
+RoBERTa & Comment & 0 (head) & 67.41 & 67.44 & 67.42 & 67.46 & 67.39 & 67.42 ± 0.03 \\
+RoBERTa & Early & Semua & 79.46 & 79.64 & 79.48 & 79.52 & 79.50 & 79.52 ± 0.07 \\
+RoBERTa & Early & 6 & 79.36 & 79.47 & 79.54 & 79.56 & 79.52 & 79.49 ± 0.08 \\
+RoBERTa & Early & 3 & 78.80 & 78.82 & 78.91 & 78.86 & 78.91 & 78.86 ± 0.05 \\
+RoBERTa & Early & 0 (head) & 65.50 & 65.45 & 65.54 & 65.48 & 65.30 & 65.45 ± 0.09 \\
+RoBERTa & Late & Semua & 79.28 & 79.27 & 79.20 & 79.07 & 79.22 & 79.21 ± 0.09 \\
+RoBERTa & Late & 6 & 79.06 & 79.12 & 79.15 & 79.04 & 79.05 & 79.08 ± 0.05 \\
+RoBERTa & Late & 3 & 78.68 & 78.74 & 78.65 & 78.66 & 78.71 & 78.69 ± 0.04 \\
+RoBERTa & Late & 0 (head) & 67.95 & 67.94 & 67.91 & 67.90 & 67.84 & 67.91 ± 0.04 \\
+\hline
+DistilBERT & Comment & Semua & 76.84 & 76.62 & 76.87 & 76.77 & 76.80 & 76.78 ± 0.10 \\
+DistilBERT & Comment & 6 & 76.84 & 76.64 & 76.81 & 76.71 & 76.81 & 76.76 ± 0.09 \\
+DistilBERT & Comment & 3 & 76.28 & 76.28 & 76.47 & 76.25 & 76.35 & 76.33 ± 0.09 \\
+DistilBERT & Comment & 0 (head) & 68.68 & 68.60 & 68.65 & 68.63 & 68.56 & 68.63 ± 0.05 \\
+DistilBERT & Early & Semua & 77.64 & 77.59 & 77.66 & 77.49 & 77.59 & 77.59 ± 0.07 \\
+DistilBERT & Early & 6 & 77.59 & 77.53 & 77.66 & 77.55 & 77.54 & 77.57 ± 0.05 \\
+DistilBERT & Early & 3 & 76.95 & 77.01 & 76.88 & 76.88 & 77.03 & 76.95 ± 0.07 \\
+DistilBERT & Early & 0 (head) & 64.75 & 64.61 & 64.83 & 64.77 & 64.73 & 64.74 ± 0.08 \\
+DistilBERT & Late & Semua & 77.65 & 77.68 & 77.52 & 77.51 & 77.47 & 77.57 ± 0.10 \\
+DistilBERT & Late & 6 & 77.61 & 77.65 & 77.51 & 77.61 & 77.64 & 77.61 ± 0.05 \\
+DistilBERT & Late & 3 & 77.39 & 77.26 & 77.15 & 77.24 & 77.21 & 77.25 ± 0.09 \\
+DistilBERT & Late & 0 (head) & 68.51 & 68.52 & 68.51 & 68.50 & 68.51 & 68.51 ± 0.01 \\
+\hline
+\end{tabular}
+\label{tab:option3_raw}
+\end{table*}
+
+\textit{Catatan:} S42--S46 menunjukkan macro-F1 validasi individual seed 42 sampai 46. Data ini menunjukkan stabilitas model: variasi antar seed biasanya kecil (0,01--0,10 poin), menunjukkan hasil yang konsisten.
+
+\subsubsection{Tabel Mentah Data Uji: 2 Model, 3 Seed, Level Pembekuan, dan Learning Rate}
+
+Tabel~\ref{tab:mentah_roberta} dan Tabel~\ref{tab:mentah_distilbert} menyajikan skor data uji setiap run fase tuning (seed 42, 43, dan 44) untuk kedua kandidat learning rate, yaitu 2 model $\times$ 3 input $\times$ 4 level $\times$ 2 learning rate $\times$ 3 seed = 144 run. Setiap run dinilai pada 99.973 data uji tanpa training ulang, karena prediksi data uji sudah disimpan dari model epoch terbaik saat training. Learning rate tetap dipilih dari data validasi.
+
+\begin{table*}[p]
+\caption{Skor Data Uji Setiap Run RoBERTa dengan Seed 42, 43, dan 44 (\%)}
+\label{tab:mentah_roberta}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lllcccccccc}
+\hline
+Input & Level & LR & Seed & Accuracy & Precision & Recall & F1 & Macro-F1 & Rata-rata Macro-F1 & Dipilih \\
+\hline
+Comment saja & semua & $2 \times 10^{-5}$ & 42 & 78,08 & 79,12 & 76,77 & 77,93 & 78,08 & 78,09 & $\checkmark$ \\
+ &  &  & 43 & 78,06 & 77,81 & 78,98 & 78,39 & 78,06 &  &  \\
+ &  &  & 44 & 78,13 & 78,00 & 78,83 & 78,41 & 78,12 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 77,88 & 77,50 & 79,06 & 78,27 & 77,87 & 77,91 &  \\
+ &  &  & 43 & 77,88 & 77,59 & 78,90 & 78,24 & 77,88 &  &  \\
+ &  &  & 44 & 77,98 & 77,89 & 78,63 & 78,26 & 77,98 &  &  \\
+\cline{2-11}
+ & 6 & $2 \times 10^{-5}$ & 42 & 78,03 & 78,80 & 77,15 & 77,97 & 78,02 & 77,99 &  \\
+ &  &  & 43 & 77,93 & 78,36 & 77,65 & 78,00 & 77,93 &  &  \\
+ &  &  & 44 & 78,01 & 78,91 & 76,92 & 77,90 & 78,01 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 77,86 & 78,31 & 77,54 & 77,92 & 77,86 & 77,92 & $\checkmark$ \\
+ &  &  & 43 & 77,92 & 78,20 & 77,90 & 78,05 & 77,92 &  &  \\
+ &  &  & 44 & 77,98 & 78,95 & 76,77 & 77,84 & 77,98 &  &  \\
+\cline{2-11}
+ & 3 & $2 \times 10^{-5}$ & 42 & 77,23 & 78,07 & 76,22 & 77,13 & 77,23 & 77,27 &  \\
+ &  &  & 43 & 77,22 & 77,88 & 76,53 & 77,20 & 77,22 &  &  \\
+ &  &  & 44 & 77,35 & 78,51 & 75,81 & 77,14 & 77,35 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 77,36 & 77,99 & 76,72 & 77,35 & 77,36 & 77,44 & $\checkmark$ \\
+ &  &  & 43 & 77,44 & 77,98 & 76,96 & 77,47 & 77,44 &  &  \\
+ &  &  & 44 & 77,53 & 78,47 & 76,38 & 77,41 & 77,53 &  &  \\
+\cline{2-11}
+ & 0 & $10^{-4}$ & 42 & 66,83 & 68,75 & 62,66 & 65,56 & 66,79 & 66,74 &  \\
+ &  &  & 43 & 66,80 & 68,85 & 62,28 & 65,40 & 66,74 &  &  \\
+ &  &  & 44 & 66,68 & 67,10 & 66,46 & 66,78 & 66,68 &  &  \\
+ &  & $10^{-3}$ & 42 & 67,30 & 69,65 & 62,21 & 65,72 & 67,23 & 67,21 & $\checkmark$ \\
+ &  &  & 43 & 67,29 & 69,53 & 62,47 & 65,81 & 67,23 &  &  \\
+ &  &  & 44 & 67,23 & 69,48 & 62,35 & 65,72 & 67,16 &  &  \\
+\hline
+Early fusion & semua & $2 \times 10^{-5}$ & 42 & 79,32 & 78,34 & 81,49 & 79,88 & 79,30 & 79,42 & $\checkmark$ \\
+ &  &  & 43 & 79,54 & 78,67 & 81,48 & 80,05 & 79,52 &  &  \\
+ &  &  & 44 & 79,45 & 78,42 & 81,69 & 80,02 & 79,43 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 79,05 & 77,90 & 81,57 & 79,69 & 79,03 & 79,18 &  \\
+ &  &  & 43 & 79,25 & 78,30 & 81,36 & 79,80 & 79,23 &  &  \\
+ &  &  & 44 & 79,30 & 78,61 & 80,93 & 79,76 & 79,29 &  &  \\
+\cline{2-11}
+ & 6 & $2 \times 10^{-5}$ & 42 & 79,42 & 79,39 & 79,92 & 79,65 & 79,42 & 79,37 &  \\
+ &  &  & 43 & 79,30 & 79,19 & 79,93 & 79,56 & 79,30 &  &  \\
+ &  &  & 44 & 79,39 & 79,60 & 79,45 & 79,53 & 79,38 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 79,23 & 79,01 & 80,05 & 79,53 & 79,23 & 79,35 & $\checkmark$ \\
+ &  &  & 43 & 79,38 & 79,33 & 79,90 & 79,61 & 79,38 &  &  \\
+ &  &  & 44 & 79,44 & 79,51 & 79,75 & 79,63 & 79,44 &  &  \\
+\cline{2-11}
+ & 3 & $2 \times 10^{-5}$ & 42 & 78,57 & 78,54 & 79,10 & 78,82 & 78,57 & 78,53 &  \\
+ &  &  & 43 & 78,52 & 78,82 & 78,46 & 78,64 & 78,52 &  &  \\
+ &  &  & 44 & 78,51 & 78,77 & 78,52 & 78,64 & 78,51 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 78,71 & 78,69 & 79,20 & 78,94 & 78,71 & 78,73 & $\checkmark$ \\
+ &  &  & 43 & 78,87 & 79,08 & 78,94 & 79,01 & 78,87 &  &  \\
+ &  &  & 44 & 78,61 & 78,81 & 78,73 & 78,77 & 78,61 &  &  \\
+\cline{2-11}
+ & 0 & $10^{-4}$ & 42 & 65,08 & 66,41 & 62,14 & 64,20 & 65,06 & 65,04 &  \\
+ &  &  & 43 & 65,03 & 66,15 & 62,68 & 64,37 & 65,02 &  &  \\
+ &  &  & 44 & 65,08 & 66,55 & 61,72 & 64,05 & 65,05 &  &  \\
+ &  & $10^{-3}$ & 42 & 65,28 & 67,08 & 61,09 & 63,94 & 65,23 & 65,20 & $\checkmark$ \\
+ &  &  & 43 & 65,20 & 67,00 & 60,96 & 63,84 & 65,15 &  &  \\
+ &  &  & 44 & 65,26 & 67,01 & 61,18 & 63,96 & 65,22 &  &  \\
+\hline
+Late fusion & semua & $2 \times 10^{-5}$ & 42 & 78,92 & 78,21 & 80,64 & 79,41 & 78,91 & 78,94 & $\checkmark$ \\
+ &  &  & 43 & 78,97 & 78,29 & 80,62 & 79,44 & 78,96 &  &  \\
+ &  &  & 44 & 78,96 & 78,63 & 79,99 & 79,31 & 78,96 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 78,72 & 77,70 & 81,03 & 79,33 & 78,70 & 78,73 &  \\
+ &  &  & 43 & 78,78 & 77,96 & 80,70 & 79,31 & 78,77 &  &  \\
+ &  &  & 44 & 78,74 & 78,25 & 80,06 & 79,14 & 78,73 &  &  \\
+\cline{2-11}
+ & 6 & $2 \times 10^{-5}$ & 42 & 78,75 & 78,37 & 79,86 & 79,11 & 78,74 & 78,82 & $\checkmark$ \\
+ &  &  & 43 & 78,88 & 79,09 & 78,97 & 79,03 & 78,88 &  &  \\
+ &  &  & 44 & 78,83 & 79,09 & 78,83 & 78,96 & 78,83 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 78,78 & 78,51 & 79,71 & 79,10 & 78,77 & 78,83 &  \\
+ &  &  & 43 & 78,90 & 78,93 & 79,30 & 79,12 & 78,90 &  &  \\
+ &  &  & 44 & 78,81 & 78,92 & 79,05 & 78,99 & 78,80 &  &  \\
+\cline{2-11}
+ & 3 & $2 \times 10^{-5}$ & 42 & 78,28 & 78,55 & 78,28 & 78,42 & 78,28 & 78,28 &  \\
+ &  &  & 43 & 78,26 & 78,75 & 77,87 & 78,31 & 78,26 &  &  \\
+ &  &  & 44 & 78,30 & 78,96 & 77,63 & 78,29 & 78,30 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 78,48 & 78,57 & 78,76 & 78,67 & 78,47 & 78,47 & $\checkmark$ \\
+ &  &  & 43 & 78,45 & 78,73 & 78,43 & 78,58 & 78,45 &  &  \\
+ &  &  & 44 & 78,49 & 78,98 & 78,09 & 78,53 & 78,49 &  &  \\
+\cline{2-11}
+ & 0 & $10^{-4}$ & 42 & 67,40 & 68,00 & 66,71 & 67,35 & 67,40 & 67,46 &  \\
+ &  &  & 43 & 67,50 & 68,27 & 66,34 & 67,29 & 67,50 &  &  \\
+ &  &  & 44 & 67,48 & 68,61 & 65,39 & 66,96 & 67,48 &  &  \\
+ &  & $10^{-3}$ & 42 & 67,60 & 68,54 & 66,00 & 67,25 & 67,60 & 67,59 & $\checkmark$ \\
+ &  &  & 43 & 67,57 & 68,12 & 67,00 & 67,55 & 67,57 &  &  \\
+ &  &  & 44 & 67,66 & 69,58 & 63,63 & 66,47 & 67,62 &  &  \\
+\hline
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize Level: jumlah layer teratas yang dilatih (0: hanya head). LR: kandidat learning rate. Precision, recall, dan F1 untuk kelas sarkas. Rata-rata macro-F1: rata-rata ketiga seed pada LR tersebut. $\checkmark$: learning rate terpilih berdasarkan rata-rata macro-F1 validasi seed 42, 43, dan 44.}
+\end{table*}
+
+\begin{table*}[p]
+\caption{Skor Data Uji Setiap Run DistilBERT dengan Seed 42, 43, dan 44 (\%)}
+\label{tab:mentah_distilbert}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lllcccccccc}
+\hline
+Input & Level & LR & Seed & Accuracy & Precision & Recall & F1 & Macro-F1 & Rata-rata Macro-F1 & Dipilih \\
+\hline
+Comment saja & semua & $2 \times 10^{-5}$ & 42 & 76,49 & 78,08 & 74,17 & 76,08 & 76,49 & 76,48 & $\checkmark$ \\
+ &  &  & 43 & 76,42 & 76,74 & 76,36 & 76,55 & 76,42 &  &  \\
+ &  &  & 44 & 76,53 & 77,29 & 75,66 & 76,47 & 76,53 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 76,52 & 77,86 & 74,61 & 76,20 & 76,51 & 76,40 &  \\
+ &  &  & 43 & 76,27 & 76,45 & 76,46 & 76,45 & 76,27 &  &  \\
+ &  &  & 44 & 76,42 & 76,95 & 75,94 & 76,45 & 76,42 &  &  \\
+\cline{2-11}
+ & 6 & $2 \times 10^{-5}$ & 42 & 76,38 & 78,04 & 73,93 & 75,93 & 76,37 & 76,43 & $\checkmark$ \\
+ &  &  & 43 & 76,41 & 76,88 & 76,06 & 76,47 & 76,41 &  &  \\
+ &  &  & 44 & 76,51 & 77,48 & 75,26 & 76,36 & 76,51 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 76,60 & 78,16 & 74,33 & 76,19 & 76,59 & 76,44 &  \\
+ &  &  & 43 & 76,31 & 76,27 & 76,91 & 76,59 & 76,30 &  &  \\
+ &  &  & 44 & 76,43 & 77,49 & 75,01 & 76,23 & 76,43 &  &  \\
+\cline{2-11}
+ & 3 & $2 \times 10^{-5}$ & 42 & 75,87 & 76,91 & 74,48 & 75,68 & 75,87 & 75,86 &  \\
+ &  &  & 43 & 75,81 & 76,58 & 74,92 & 75,74 & 75,81 &  &  \\
+ &  &  & 44 & 75,90 & 76,94 & 74,52 & 75,71 & 75,90 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 75,89 & 77,94 & 72,75 & 75,25 & 75,87 & 75,98 & $\checkmark$ \\
+ &  &  & 43 & 75,99 & 76,66 & 75,27 & 75,96 & 75,99 &  &  \\
+ &  &  & 44 & 76,08 & 77,03 & 74,86 & 75,93 & 76,08 &  &  \\
+\cline{2-11}
+ & 0 & $10^{-4}$ & 42 & 68,17 & 70,02 & 64,42 & 67,10 & 68,14 & 68,16 &  \\
+ &  &  & 43 & 68,19 & 69,59 & 65,47 & 67,47 & 68,17 &  &  \\
+ &  &  & 44 & 68,20 & 70,16 & 64,19 & 67,04 & 68,16 &  &  \\
+ &  & $10^{-3}$ & 42 & 68,41 & 70,33 & 64,52 & 67,30 & 68,37 & 68,35 & $\checkmark$ \\
+ &  &  & 43 & 68,29 & 69,86 & 65,22 & 67,46 & 68,27 &  &  \\
+ &  &  & 44 & 68,45 & 70,53 & 64,22 & 67,23 & 68,40 &  &  \\
+\hline
+Early fusion & semua & $2 \times 10^{-5}$ & 42 & 77,32 & 78,46 & 75,80 & 77,11 & 77,32 & 77,33 & $\checkmark$ \\
+ &  &  & 43 & 77,50 & 78,98 & 75,43 & 77,17 & 77,50 &  &  \\
+ &  &  & 44 & 77,18 & 77,45 & 77,19 & 77,32 & 77,18 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 77,40 & 78,32 & 76,26 & 77,28 & 77,40 & 77,35 &  \\
+ &  &  & 43 & 77,47 & 78,75 & 75,71 & 77,20 & 77,46 &  &  \\
+ &  &  & 44 & 77,19 & 77,36 & 77,39 & 77,38 & 77,19 &  &  \\
+\cline{2-11}
+ & 6 & $2 \times 10^{-5}$ & 42 & 77,27 & 77,27 & 77,76 & 77,51 & 77,26 & 77,33 & $\checkmark$ \\
+ &  &  & 43 & 77,40 & 78,39 & 76,13 & 77,25 & 77,40 &  &  \\
+ &  &  & 44 & 77,35 & 77,27 & 77,99 & 77,63 & 77,34 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 77,30 & 79,05 & 74,78 & 76,85 & 77,30 & 77,30 &  \\
+ &  &  & 43 & 77,47 & 78,41 & 76,30 & 77,34 & 77,47 &  &  \\
+ &  &  & 44 & 77,12 & 76,98 & 77,89 & 77,43 & 77,12 &  &  \\
+\cline{2-11}
+ & 3 & $2 \times 10^{-5}$ & 42 & 76,49 & 77,02 & 76,03 & 76,52 & 76,49 & 76,51 &  \\
+ &  &  & 43 & 76,59 & 77,12 & 76,14 & 76,63 & 76,59 &  &  \\
+ &  &  & 44 & 76,44 & 77,02 & 75,87 & 76,44 & 76,44 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 76,70 & 77,09 & 76,50 & 76,79 & 76,70 & 76,74 & $\checkmark$ \\
+ &  &  & 43 & 76,84 & 77,25 & 76,58 & 76,92 & 76,84 &  &  \\
+ &  &  & 44 & 76,70 & 77,16 & 76,35 & 76,75 & 76,70 &  &  \\
+\cline{2-11}
+ & 0 & $10^{-4}$ & 42 & 64,75 & 66,26 & 61,22 & 63,64 & 64,71 & 64,71 &  \\
+ &  &  & 43 & 64,71 & 66,37 & 60,74 & 63,43 & 64,67 &  &  \\
+ &  &  & 44 & 64,78 & 66,26 & 61,34 & 63,70 & 64,75 &  &  \\
+ &  & $10^{-3}$ & 42 & 64,76 & 66,43 & 60,77 & 63,47 & 64,71 & 64,73 & $\checkmark$ \\
+ &  &  & 43 & 64,75 & 66,68 & 60,05 & 63,19 & 64,68 &  &  \\
+ &  &  & 44 & 64,82 & 66,37 & 61,20 & 63,68 & 64,79 &  &  \\
+\hline
+Late fusion & semua & $2 \times 10^{-5}$ & 42 & 77,28 & 79,31 & 74,30 & 76,72 & 77,27 & 77,35 & $\checkmark$ \\
+ &  &  & 43 & 77,44 & 79,18 & 74,94 & 77,00 & 77,43 &  &  \\
+ &  &  & 44 & 77,36 & 77,69 & 77,25 & 77,47 & 77,36 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 77,29 & 79,28 & 74,39 & 76,75 & 77,28 & 77,27 &  \\
+ &  &  & 43 & 77,30 & 79,61 & 73,88 & 76,64 & 77,29 &  &  \\
+ &  &  & 44 & 77,24 & 77,33 & 77,57 & 77,45 & 77,24 &  &  \\
+\cline{2-11}
+ & 6 & $2 \times 10^{-5}$ & 42 & 77,20 & 79,38 & 73,97 & 76,58 & 77,19 & 77,28 & $\checkmark$ \\
+ &  &  & 43 & 77,39 & 79,15 & 74,84 & 76,93 & 77,38 &  &  \\
+ &  &  & 44 & 77,27 & 77,29 & 77,74 & 77,51 & 77,27 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 77,35 & 79,36 & 74,39 & 76,79 & 77,33 & 77,33 &  \\
+ &  &  & 43 & 77,36 & 79,06 & 74,91 & 76,93 & 77,35 &  &  \\
+ &  &  & 44 & 77,30 & 77,54 & 77,34 & 77,44 & 77,30 &  &  \\
+\cline{2-11}
+ & 3 & $2 \times 10^{-5}$ & 42 & 76,82 & 77,64 & 75,85 & 76,73 & 76,82 & 76,83 &  \\
+ &  &  & 43 & 76,84 & 77,50 & 76,15 & 76,82 & 76,84 &  &  \\
+ &  &  & 44 & 76,81 & 77,32 & 76,38 & 76,85 & 76,81 &  &  \\
+ &  & $3 \times 10^{-5}$ & 42 & 77,01 & 77,69 & 76,27 & 76,98 & 77,01 & 77,02 & $\checkmark$ \\
+ &  &  & 43 & 77,01 & 77,54 & 76,55 & 77,04 & 77,01 &  &  \\
+ &  &  & 44 & 77,04 & 77,59 & 76,53 & 77,06 & 77,04 &  &  \\
+\cline{2-11}
+ & 0 & $10^{-4}$ & 42 & 68,26 & 69,90 & 64,99 & 67,36 & 68,23 & 68,19 & $\checkmark$ \\
+ &  &  & 43 & 68,22 & 69,64 & 65,46 & 67,49 & 68,20 &  &  \\
+ &  &  & 44 & 68,16 & 69,36 & 65,94 & 67,61 & 68,15 &  &  \\
+ &  & $10^{-3}$ & 42 & 67,95 & 69,96 & 63,78 & 66,73 & 67,91 & 67,84 &  \\
+ &  &  & 43 & 67,88 & 70,86 & 61,57 & 65,89 & 67,77 &  &  \\
+ &  &  & 44 & 67,91 & 70,02 & 63,50 & 66,60 & 67,86 &  &  \\
+\hline
+\end{tabular}
+
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize Level: jumlah layer teratas yang dilatih (0: hanya head). LR: kandidat learning rate. Precision, recall, dan F1 untuk kelas sarkas. Rata-rata macro-F1: rata-rata ketiga seed pada LR tersebut. $\checkmark$: learning rate terpilih berdasarkan rata-rata macro-F1 validasi seed 42, 43, dan 44.}
+\end{table*}
+
+
+\subsubsection{Versi Ringkas A dan B: Rata-rata Seed 42, 43, dan 44}
+
+Kedua tabel berikut meringkas Tabel~\ref{tab:mentah_roberta} dan Tabel~\ref{tab:mentah_distilbert}. Tabel~\ref{tab:lr_ringkas} (versi A) hanya memuat macro-F1 kedua kandidat learning rate, sedangkan Tabel~\ref{tab:lr_lengkap} (versi B) memuat kelima metrik untuk 24 konfigurasi $\times$ 2 learning rate.
+
+\begin{table*}[t]
+\caption{Macro-F1 Data Uji untuk Kedua Kandidat Learning Rate (Rata-rata Seed 42, 43, dan 44, \%)}
+\label{tab:lr_ringkas}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
+\hline
+ & & \multicolumn{2}{c}{RoBERTa} & \multicolumn{2}{c}{DistilBERT} \\
+\cline{3-4} \cline{5-6}
+Input & Level & LR kecil & LR besar & LR kecil & LR besar \\
+\hline
+Comment saja & semua & \textbf{78,09} $\pm$ 0,03 & 77,91 $\pm$ 0,06 & \textbf{76,48} $\pm$ 0,06 & 76,40 $\pm$ 0,13 \\
+ & 6 & 77,99 $\pm$ 0,05 & \textbf{77,92} $\pm$ 0,06 & \textbf{76,43} $\pm$ 0,07 & 76,44 $\pm$ 0,14 \\
+ & 3 & 77,27 $\pm$ 0,07 & \textbf{77,44} $\pm$ 0,09 & 75,86 $\pm$ 0,05 & \textbf{75,98} $\pm$ 0,10 \\
+ & 0 & 66,74 $\pm$ 0,06 & \textbf{67,21} $\pm$ 0,04 & 68,16 $\pm$ 0,02 & \textbf{68,35} $\pm$ 0,07 \\
+\hline
+Early fusion & semua & \textbf{79,42} $\pm$ 0,11 & 79,18 $\pm$ 0,13 & \textbf{77,33} $\pm$ 0,16 & 77,35 $\pm$ 0,14 \\
+ & 6 & 79,37 $\pm$ 0,06 & \textbf{79,35} $\pm$ 0,11 & \textbf{77,33} $\pm$ 0,07 & 77,30 $\pm$ 0,18 \\
+ & 3 & 78,53 $\pm$ 0,03 & \textbf{78,73} $\pm$ 0,13 & 76,51 $\pm$ 0,08 & \textbf{76,74} $\pm$ 0,08 \\
+ & 0 & 65,04 $\pm$ 0,02 & \textbf{65,20} $\pm$ 0,05 & 64,71 $\pm$ 0,04 & \textbf{64,73} $\pm$ 0,05 \\
+\hline
+Late fusion & semua & \textbf{78,94} $\pm$ 0,03 & 78,73 $\pm$ 0,03 & \textbf{77,35} $\pm$ 0,08 & 77,27 $\pm$ 0,03 \\
+ & 6 & \textbf{78,82} $\pm$ 0,07 & 78,83 $\pm$ 0,07 & \textbf{77,28} $\pm$ 0,10 & 77,33 $\pm$ 0,03 \\
+ & 3 & 78,28 $\pm$ 0,02 & \textbf{78,47} $\pm$ 0,02 & 76,83 $\pm$ 0,02 & \textbf{77,02} $\pm$ 0,02 \\
+ & 0 & 67,46 $\pm$ 0,05 & \textbf{67,59} $\pm$ 0,02 & \textbf{68,19} $\pm$ 0,04 & 67,84 $\pm$ 0,07 \\
+\hline
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize LR kecil dan LR besar: $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ untuk level semua, 6, dan 3; $10^{-4}$ dan $10^{-3}$ untuk level 0. Level: jumlah layer teratas yang dilatih (0: hanya head). Angka setelah $\pm$ adalah simpangan baku. Cetak tebal: learning rate terpilih berdasarkan rata-rata macro-F1 validasi.}
+\end{table*}
+
+\begin{table*}[p]
+\caption{Skor Data Uji Setiap Konfigurasi dan Kandidat Learning Rate (Rata-rata Seed 42, 43, dan 44, \%)}
+\label{tab:lr_lengkap}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllcccccc@{}}
+\hline
+Model & Input & Level & LR & Accuracy & Precision & Recall & F1 & Macro-F1 & Dipilih \\
+\hline
+RoBERTa & Comment saja & semua & $2 \times 10^{-5}$ & 78,09 $\pm$ 0,03 & 78,31 $\pm$ 0,71 & 78,20 $\pm$ 1,23 & 78,24 $\pm$ 0,27 & 78,09 $\pm$ 0,03 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 77,91 $\pm$ 0,06 & 77,66 $\pm$ 0,20 & 78,86 $\pm$ 0,22 & 78,25 $\pm$ 0,02 & 77,91 $\pm$ 0,06 &  \\
+ &  & 6 & $2 \times 10^{-5}$ & 77,99 $\pm$ 0,05 & 78,69 $\pm$ 0,29 & 77,24 $\pm$ 0,37 & 77,96 $\pm$ 0,05 & 77,99 $\pm$ 0,05 &  \\
+ &  &  & $3 \times 10^{-5}$ & 77,92 $\pm$ 0,06 & 78,49 $\pm$ 0,40 & 77,40 $\pm$ 0,58 & 77,94 $\pm$ 0,11 & 77,92 $\pm$ 0,06 & $\checkmark$ \\
+ &  & 3 & $2 \times 10^{-5}$ & 77,27 $\pm$ 0,07 & 78,16 $\pm$ 0,32 & 76,19 $\pm$ 0,36 & 77,16 $\pm$ 0,04 & 77,27 $\pm$ 0,07 &  \\
+ &  &  & $3 \times 10^{-5}$ & 77,44 $\pm$ 0,09 & 78,14 $\pm$ 0,28 & 76,69 $\pm$ 0,29 & 77,41 $\pm$ 0,06 & 77,44 $\pm$ 0,09 & $\checkmark$ \\
+ &  & 0 & $10^{-4}$ & 66,77 $\pm$ 0,08 & 68,23 $\pm$ 0,99 & 63,80 $\pm$ 2,31 & 65,92 $\pm$ 0,75 & 66,74 $\pm$ 0,06 &  \\
+ &  &  & $10^{-3}$ & 67,27 $\pm$ 0,04 & 69,55 $\pm$ 0,09 & 62,34 $\pm$ 0,13 & 65,75 $\pm$ 0,05 & 67,21 $\pm$ 0,04 & $\checkmark$ \\
+\cline{2-10}
+ & Early fusion & semua & $2 \times 10^{-5}$ & 79,43 $\pm$ 0,11 & 78,48 $\pm$ 0,17 & 81,55 $\pm$ 0,12 & 79,99 $\pm$ 0,09 & 79,42 $\pm$ 0,11 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 79,20 $\pm$ 0,13 & 78,27 $\pm$ 0,36 & 81,29 $\pm$ 0,33 & 79,75 $\pm$ 0,06 & 79,18 $\pm$ 0,13 &  \\
+ &  & 6 & $2 \times 10^{-5}$ & 79,37 $\pm$ 0,06 & 79,39 $\pm$ 0,21 & 79,77 $\pm$ 0,27 & 79,58 $\pm$ 0,06 & 79,37 $\pm$ 0,06 &  \\
+ &  &  & $3 \times 10^{-5}$ & 79,35 $\pm$ 0,11 & 79,28 $\pm$ 0,25 & 79,90 $\pm$ 0,15 & 79,59 $\pm$ 0,05 & 79,35 $\pm$ 0,11 & $\checkmark$ \\
+ &  & 3 & $2 \times 10^{-5}$ & 78,54 $\pm$ 0,03 & 78,71 $\pm$ 0,15 & 78,69 $\pm$ 0,35 & 78,70 $\pm$ 0,10 & 78,53 $\pm$ 0,03 &  \\
+ &  &  & $3 \times 10^{-5}$ & 78,73 $\pm$ 0,13 & 78,86 $\pm$ 0,20 & 78,96 $\pm$ 0,23 & 78,91 $\pm$ 0,13 & 78,73 $\pm$ 0,13 & $\checkmark$ \\
+ &  & 0 & $10^{-4}$ & 65,06 $\pm$ 0,03 & 66,37 $\pm$ 0,20 & 62,18 $\pm$ 0,48 & 64,21 $\pm$ 0,16 & 65,04 $\pm$ 0,02 &  \\
+ &  &  & $10^{-3}$ & 65,25 $\pm$ 0,05 & 67,03 $\pm$ 0,04 & 61,08 $\pm$ 0,11 & 63,91 $\pm$ 0,07 & 65,20 $\pm$ 0,05 & $\checkmark$ \\
+\cline{2-10}
+ & Late fusion & semua & $2 \times 10^{-5}$ & 78,95 $\pm$ 0,03 & 78,38 $\pm$ 0,22 & 80,42 $\pm$ 0,37 & 79,38 $\pm$ 0,07 & 78,94 $\pm$ 0,03 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 78,75 $\pm$ 0,03 & 77,97 $\pm$ 0,28 & 80,60 $\pm$ 0,50 & 79,26 $\pm$ 0,10 & 78,73 $\pm$ 0,03 &  \\
+ &  & 6 & $2 \times 10^{-5}$ & 78,82 $\pm$ 0,07 & 78,85 $\pm$ 0,42 & 79,22 $\pm$ 0,56 & 79,03 $\pm$ 0,07 & 78,82 $\pm$ 0,07 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 78,83 $\pm$ 0,07 & 78,79 $\pm$ 0,24 & 79,35 $\pm$ 0,33 & 79,07 $\pm$ 0,07 & 78,83 $\pm$ 0,07 &  \\
+ &  & 3 & $2 \times 10^{-5}$ & 78,28 $\pm$ 0,02 & 78,75 $\pm$ 0,20 & 77,93 $\pm$ 0,33 & 78,34 $\pm$ 0,07 & 78,28 $\pm$ 0,02 &  \\
+ &  &  & $3 \times 10^{-5}$ & 78,47 $\pm$ 0,02 & 78,76 $\pm$ 0,21 & 78,43 $\pm$ 0,34 & 78,59 $\pm$ 0,07 & 78,47 $\pm$ 0,02 & $\checkmark$ \\
+ &  & 0 & $10^{-4}$ & 67,46 $\pm$ 0,05 & 68,29 $\pm$ 0,31 & 66,15 $\pm$ 0,68 & 67,20 $\pm$ 0,21 & 67,46 $\pm$ 0,05 &  \\
+ &  &  & $10^{-3}$ & 67,61 $\pm$ 0,04 & 68,75 $\pm$ 0,75 & 65,54 $\pm$ 1,73 & 67,09 $\pm$ 0,56 & 67,59 $\pm$ 0,02 & $\checkmark$ \\
+\hline
+DistilBERT & Comment saja & semua & $2 \times 10^{-5}$ & 76,48 $\pm$ 0,06 & 77,37 $\pm$ 0,68 & 75,40 $\pm$ 1,12 & 76,36 $\pm$ 0,25 & 76,48 $\pm$ 0,06 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 76,40 $\pm$ 0,13 & 77,09 $\pm$ 0,72 & 75,67 $\pm$ 0,95 & 76,37 $\pm$ 0,14 & 76,40 $\pm$ 0,13 &  \\
+ &  & 6 & $2 \times 10^{-5}$ & 76,43 $\pm$ 0,07 & 77,47 $\pm$ 0,58 & 75,09 $\pm$ 1,08 & 76,25 $\pm$ 0,28 & 76,43 $\pm$ 0,07 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 76,44 $\pm$ 0,15 & 77,31 $\pm$ 0,96 & 75,42 $\pm$ 1,34 & 76,34 $\pm$ 0,22 & 76,44 $\pm$ 0,14 &  \\
+ &  & 3 & $2 \times 10^{-5}$ & 75,86 $\pm$ 0,05 & 76,81 $\pm$ 0,20 & 74,64 $\pm$ 0,24 & 75,71 $\pm$ 0,03 & 75,86 $\pm$ 0,05 &  \\
+ &  &  & $3 \times 10^{-5}$ & 75,99 $\pm$ 0,10 & 77,21 $\pm$ 0,66 & 74,29 $\pm$ 1,35 & 75,71 $\pm$ 0,40 & 75,98 $\pm$ 0,10 & $\checkmark$ \\
+ &  & 0 & $10^{-4}$ & 68,19 $\pm$ 0,01 & 69,93 $\pm$ 0,30 & 64,69 $\pm$ 0,69 & 67,21 $\pm$ 0,23 & 68,16 $\pm$ 0,02 &  \\
+ &  &  & $10^{-3}$ & 68,38 $\pm$ 0,08 & 70,24 $\pm$ 0,35 & 64,65 $\pm$ 0,51 & 67,33 $\pm$ 0,12 & 68,35 $\pm$ 0,07 & $\checkmark$ \\
+\cline{2-10}
+ & Early fusion & semua & $2 \times 10^{-5}$ & 77,34 $\pm$ 0,16 & 78,30 $\pm$ 0,78 & 76,14 $\pm$ 0,93 & 77,20 $\pm$ 0,11 & 77,33 $\pm$ 0,16 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 77,35 $\pm$ 0,14 & 78,15 $\pm$ 0,71 & 76,45 $\pm$ 0,86 & 77,28 $\pm$ 0,09 & 77,35 $\pm$ 0,14 &  \\
+ &  & 6 & $2 \times 10^{-5}$ & 77,34 $\pm$ 0,07 & 77,64 $\pm$ 0,65 & 77,29 $\pm$ 1,01 & 77,46 $\pm$ 0,19 & 77,33 $\pm$ 0,07 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 77,30 $\pm$ 0,17 & 78,15 $\pm$ 1,06 & 76,32 $\pm$ 1,56 & 77,21 $\pm$ 0,31 & 77,30 $\pm$ 0,18 &  \\
+ &  & 3 & $2 \times 10^{-5}$ & 76,51 $\pm$ 0,08 & 77,05 $\pm$ 0,06 & 76,01 $\pm$ 0,14 & 76,53 $\pm$ 0,09 & 76,51 $\pm$ 0,08 &  \\
+ &  &  & $3 \times 10^{-5}$ & 76,74 $\pm$ 0,08 & 77,17 $\pm$ 0,08 & 76,47 $\pm$ 0,12 & 76,82 $\pm$ 0,08 & 76,74 $\pm$ 0,08 & $\checkmark$ \\
+ &  & 0 & $10^{-4}$ & 64,74 $\pm$ 0,04 & 66,30 $\pm$ 0,07 & 61,10 $\pm$ 0,32 & 63,59 $\pm$ 0,14 & 64,71 $\pm$ 0,04 &  \\
+ &  &  & $10^{-3}$ & 64,78 $\pm$ 0,04 & 66,49 $\pm$ 0,16 & 60,67 $\pm$ 0,58 & 63,45 $\pm$ 0,24 & 64,73 $\pm$ 0,05 & $\checkmark$ \\
+\cline{2-10}
+ & Late fusion & semua & $2 \times 10^{-5}$ & 77,36 $\pm$ 0,08 & 78,73 $\pm$ 0,90 & 75,50 $\pm$ 1,55 & 77,06 $\pm$ 0,38 & 77,35 $\pm$ 0,08 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 77,28 $\pm$ 0,03 & 78,74 $\pm$ 1,23 & 75,28 $\pm$ 2,00 & 76,95 $\pm$ 0,44 & 77,27 $\pm$ 0,03 &  \\
+ &  & 6 & $2 \times 10^{-5}$ & 77,29 $\pm$ 0,09 & 78,61 $\pm$ 1,15 & 75,52 $\pm$ 1,97 & 77,01 $\pm$ 0,47 & 77,28 $\pm$ 0,10 & $\checkmark$ \\
+ &  &  & $3 \times 10^{-5}$ & 77,33 $\pm$ 0,03 & 78,66 $\pm$ 0,97 & 75,55 $\pm$ 1,58 & 77,06 $\pm$ 0,34 & 77,33 $\pm$ 0,03 &  \\
+ &  & 3 & $2 \times 10^{-5}$ & 76,83 $\pm$ 0,02 & 77,49 $\pm$ 0,16 & 76,13 $\pm$ 0,27 & 76,80 $\pm$ 0,06 & 76,83 $\pm$ 0,02 &  \\
+ &  &  & $3 \times 10^{-5}$ & 77,02 $\pm$ 0,02 & 77,61 $\pm$ 0,08 & 76,45 $\pm$ 0,16 & 77,03 $\pm$ 0,04 & 77,02 $\pm$ 0,02 & $\checkmark$ \\
+ &  & 0 & $10^{-4}$ & 68,21 $\pm$ 0,05 & 69,63 $\pm$ 0,27 & 65,47 $\pm$ 0,47 & 67,48 $\pm$ 0,13 & 68,19 $\pm$ 0,04 & $\checkmark$ \\
+ &  &  & $10^{-3}$ & 67,91 $\pm$ 0,04 & 70,28 $\pm$ 0,50 & 62,95 $\pm$ 1,20 & 66,41 $\pm$ 0,45 & 67,84 $\pm$ 0,07 &  \\
+\hline
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize Level: jumlah layer teratas yang dilatih (0: hanya head). LR: kandidat learning rate. Precision, recall, dan F1 untuk kelas sarkas. Angka setelah $\pm$ adalah simpangan baku ketiga seed. $\checkmark$: learning rate terpilih berdasarkan rata-rata macro-F1 validasi seed 42, 43, dan 44.}
+\end{table*}
+
+
+\subsubsection{Versi C: Format Option 2 dengan Data Uji}
+
+Tabel~\ref{tab:option2_uji} memakai bentuk yang sama dengan Tabel~\ref{tab:option2_linear}, tetapi angkanya berasal dari data uji, yaitu rata-rata seed 42, 43, dan 44.
+
+\begin{table*}[p]
+\centering
+\caption{Macro-F1 Data Uji Semua Kombinasi (24 Konfigurasi × 2 Learning Rate, Rata-rata Seed 42, 43, dan 44)}
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccc@{}}
+\hline
+\textbf{Model} & \textbf{Input} & \textbf{Level} & \multicolumn{4}{c}{\textbf{Macro-F1}} \\
+\cline{4-7}
+ & & & $2 \times 10^{-5}$ & $3 \times 10^{-5}$ & $1 \times 10^{-4}$ & $1 \times 10^{-3}$ \\
+\hline
+\multirow{12}{*}{RoBERTa} & \multirow{4}{*}{Comment} & Semua & 78,09 ± 0,03 & 77,91 ± 0,06 & --- & --- \\
+ &  & 6 layer & 77,99 ± 0,05 & 77,92 ± 0,06 & --- & --- \\
+ &  & 3 layer & 77,27 ± 0,07 & 77,44 ± 0,09 & --- & --- \\
+ &  & 0 (head) & --- & --- & 66,74 ± 0,06 & 67,21 ± 0,04 \\
+ & \multirow{4}{*}{Early} & Semua & 79,42 ± 0,11 & 79,18 ± 0,13 & --- & --- \\
+ &  & 6 layer & 79,37 ± 0,06 & 79,35 ± 0,11 & --- & --- \\
+ &  & 3 layer & 78,53 ± 0,03 & 78,73 ± 0,13 & --- & --- \\
+ &  & 0 (head) & --- & --- & 65,04 ± 0,02 & 65,20 ± 0,05 \\
+ & \multirow{4}{*}{Late} & Semua & 78,94 ± 0,03 & 78,73 ± 0,03 & --- & --- \\
+ &  & 6 layer & 78,82 ± 0,07 & 78,83 ± 0,07 & --- & --- \\
+ &  & 3 layer & 78,28 ± 0,02 & 78,47 ± 0,02 & --- & --- \\
+ &  & 0 (head) & --- & --- & 67,46 ± 0,05 & 67,59 ± 0,02 \\
+\hline
+\multirow{12}{*}{DistilBERT} & \multirow{4}{*}{Comment} & Semua & 76,48 ± 0,06 & 76,40 ± 0,13 & --- & --- \\
+ &  & 6 layer & 76,43 ± 0,07 & 76,44 ± 0,14 & --- & --- \\
+ &  & 3 layer & 75,86 ± 0,05 & 75,98 ± 0,10 & --- & --- \\
+ &  & 0 (head) & --- & --- & 68,16 ± 0,02 & 68,35 ± 0,07 \\
+ & \multirow{4}{*}{Early} & Semua & 77,33 ± 0,16 & 77,35 ± 0,14 & --- & --- \\
+ &  & 6 layer & 77,33 ± 0,07 & 77,30 ± 0,18 & --- & --- \\
+ &  & 3 layer & 76,51 ± 0,08 & 76,74 ± 0,08 & --- & --- \\
+ &  & 0 (head) & --- & --- & 64,71 ± 0,04 & 64,73 ± 0,05 \\
+ & \multirow{4}{*}{Late} & Semua & 77,35 ± 0,08 & 77,27 ± 0,03 & --- & --- \\
+ &  & 6 layer & 77,28 ± 0,10 & 77,33 ± 0,03 & --- & --- \\
+ &  & 3 layer & 76,83 ± 0,02 & 77,02 ± 0,02 & --- & --- \\
+ &  & 0 (head) & --- & --- & 68,19 ± 0,04 & 67,84 ± 0,07 \\
+\hline
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize Rata-rata $\pm$ simpangan baku macro-F1 data uji dari seed 42, 43, dan 44. Level: jumlah layer teratas yang dilatih (0: hanya head). Kandidat learning rate $2 \times 10^{-5}$ dan $3 \times 10^{-5}$ untuk level semua, 6, dan 3, serta $10^{-4}$ dan $10^{-3}$ untuk level 0.}
+\label{tab:option2_uji}
+\end{table*}
+
+
+\subsection{Usulan Susunan Hasil Tiga Seed: Data Mentah, lalu Uji Statistik per Pertanyaan Penelitian}
+\label{sec:r3}
+
+Hasil disajikan dalam dua tahap. Tahap pertama adalah data mentah setelah training, yaitu skor data uji setiap run dengan seed 42, 43, dan 44 pada learning rate terpilih. Tahap kedua adalah uji statistik yang memakai data mentah tersebut untuk menjawab setiap pertanyaan penelitian.
+
+\subsubsection{Data Mentah Setelah Training}
+Tabel~\ref{tab:r3_mentah} memuat macro-F1 data uji ke-72 run (24 konfigurasi $\times$ 3 seed), dan Tabel~\ref{tab:r3_rata} memuat rata-rata kelima metrik. Simpangan baku macro-F1 antarseed hanya 0,02--0,16 poin. Macro-F1 tertinggi dicapai RoBERTa early fusion dengan semua layer dilatih (79,42) dan DistilBERT late fusion dengan semua layer dilatih (77,35).
+
+\begin{table*}[t]
+\caption{Data Mentah: Macro-F1 Data Uji Setiap Run Seed 42, 43, dan 44 (\%)}
+\label{tab:r3_mentah}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccc@{}}
+\hline
+ & & \multicolumn{3}{c}{RoBERTa} & \multicolumn{3}{c}{DistilBERT} \\
+\cline{3-5} \cline{6-8}
+Input & Level & Seed 42 & Seed 43 & Seed 44 & Seed 42 & Seed 43 & Seed 44 \\
+\hline
+Comment saja & semua & 78,08 & 78,06 & 78,12 & 76,49 & 76,42 & 76,53 \\
+ & 6 & 77,86 & 77,92 & 77,98 & 76,37 & 76,41 & 76,51 \\
+ & 3 & 77,36 & 77,44 & 77,53 & 75,87 & 75,99 & 76,08 \\
+ & 0 & 67,23 & 67,23 & 67,16 & 68,37 & 68,27 & 68,40 \\
+\hline
+Early fusion & semua & 79,30 & 79,52 & 79,43 & 77,32 & 77,50 & 77,18 \\
+ & 6 & 79,23 & 79,38 & 79,44 & 77,26 & 77,40 & 77,34 \\
+ & 3 & 78,71 & 78,87 & 78,61 & 76,70 & 76,84 & 76,70 \\
+ & 0 & 65,23 & 65,15 & 65,22 & 64,71 & 64,68 & 64,79 \\
+\hline
+Late fusion & semua & 78,91 & 78,96 & 78,96 & 77,27 & 77,43 & 77,36 \\
+ & 6 & 78,74 & 78,88 & 78,83 & 77,19 & 77,38 & 77,27 \\
+ & 3 & 78,47 & 78,45 & 78,49 & 77,01 & 77,01 & 77,04 \\
+ & 0 & 67,60 & 67,57 & 67,62 & 68,23 & 68,20 & 68,15 \\
+\hline
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize Setiap angka berasal dari satu run dengan learning rate terpilih, dinilai pada 99.973 data uji. Level: jumlah layer teratas yang dilatih (0: hanya head). Angka-angka ini dipasangkan per seed pada uji statistik.}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Rata-rata Skor Data Uji Seed 42, 43, dan 44 (\%)}
+\label{tab:r3_rata}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccccccc@{}}
+\hline
+ & & \multicolumn{5}{c}{RoBERTa} & & \multicolumn{5}{c}{DistilBERT} \\
+\cline{3-7} \cline{9-13}
+Input & Level & Accuracy & Precision & Recall & F1 & Macro-F1 & & Accuracy & Precision & Recall & F1 & Macro-F1 \\
+\hline
+Comment saja & semua & 78,09 & 78,31 & 78,20 & 78,24 & 78,09 $\pm$ 0,03 &  & 76,48 & 77,37 & 75,40 & 76,36 & 76,48 $\pm$ 0,06 \\
+ & 6 & 77,92 & 78,49 & 77,40 & 77,94 & 77,92 $\pm$ 0,06 &  & 76,43 & 77,47 & 75,09 & 76,25 & 76,43 $\pm$ 0,07 \\
+ & 3 & 77,44 & 78,14 & 76,69 & 77,41 & 77,44 $\pm$ 0,09 &  & 75,99 & 77,21 & 74,29 & 75,71 & 75,98 $\pm$ 0,10 \\
+ & 0 & 67,27 & 69,55 & 62,34 & 65,75 & 67,21 $\pm$ 0,04 &  & 68,38 & 70,24 & 64,65 & 67,33 & 68,35 $\pm$ 0,07 \\
+\hline
+Early fusion & semua & 79,43 & 78,48 & 81,55 & 79,99 & 79,42 $\pm$ 0,11 &  & 77,34 & 78,30 & 76,14 & 77,20 & 77,33 $\pm$ 0,16 \\
+ & 6 & 79,35 & 79,28 & 79,90 & 79,59 & 79,35 $\pm$ 0,11 &  & 77,34 & 77,64 & 77,29 & 77,46 & 77,33 $\pm$ 0,07 \\
+ & 3 & 78,73 & 78,86 & 78,96 & 78,91 & 78,73 $\pm$ 0,13 &  & 76,74 & 77,17 & 76,47 & 76,82 & 76,74 $\pm$ 0,08 \\
+ & 0 & 65,25 & 67,03 & 61,08 & 63,91 & 65,20 $\pm$ 0,05 &  & 64,78 & 66,49 & 60,67 & 63,45 & 64,73 $\pm$ 0,05 \\
+\hline
+Late fusion & semua & 78,95 & 78,38 & 80,42 & 79,38 & 78,94 $\pm$ 0,03 &  & 77,36 & 78,73 & 75,50 & 77,06 & 77,35 $\pm$ 0,08 \\
+ & 6 & 78,82 & 78,85 & 79,22 & 79,03 & 78,82 $\pm$ 0,07 &  & 77,29 & 78,61 & 75,52 & 77,01 & 77,28 $\pm$ 0,10 \\
+ & 3 & 78,47 & 78,76 & 78,43 & 78,59 & 78,47 $\pm$ 0,02 &  & 77,02 & 77,61 & 76,45 & 77,03 & 77,02 $\pm$ 0,02 \\
+ & 0 & 67,61 & 68,75 & 65,54 & 67,09 & 67,59 $\pm$ 0,02 &  & 68,21 & 69,63 & 65,47 & 67,48 & 68,19 $\pm$ 0,04 \\
+\hline
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize Rata-rata seed 42, 43, dan 44; angka setelah $\pm$ adalah simpangan baku macro-F1. Precision, recall, dan F1 untuk kelas sarkas.}
+\end{table*}
+
+\subsubsection{Uji Statistik}
+Setiap perbandingan memakai paired t-test pada macro-F1 yang dipasangkan per seed ($n = 3$) dengan koreksi Holm per pertanyaan penelitian, dikonfirmasi dengan CI 95\% bootstrap berkelompok pada data uji. Konfigurasi A dinyatakan lebih baik daripada B jika $p_{\mathrm{Holm}} < 0{,}05$ dan CI bootstrap tidak mencakup nol, serta setara jika TOST dengan batas $\pm 0{,}5$ poin memberi $p_{\mathrm{Holm}} < 0{,}05$. Hasil lainnya belum dapat disimpulkan. Uji Wilcoxon dilaporkan sebagai pendukung, tetapi dengan tiga pasangan nilai $p$ terkecilnya 0,125, sehingga tidak dapat mencapai 0,05.
+
+\textbf{RQ1 (pembekuan layer).} H0: macro-F1 semua layer sama dengan level beku; H1: semua layer lebih tinggi. Friedman test atas keempat level memberi $p$ 0,029--0,042 sebelum koreksi, tetapi 0,176 setelah koreksi Holm, karena dengan tiga seed $p$ terkecilnya 0,029. Uji per pasangan pada Tabel~\ref{tab:r3_rq1} menunjukkan bahwa semua layer lebih baik daripada level 0 pada 6 dari 6 perbandingan dengan selisih 8,13--14,22 poin, dan lebih baik daripada level 3 pada 4 dari 6 perbandingan dengan selisih 0,33--0,69 poin. Selisih semua layer dan level 6 hanya 0,00--0,17 poin, dan kesetaraan keduanya terbukti pada 3 dari 6 perbandingan. Jadi, jumlah layer yang dibekukan berpengaruh terhadap performa, terutama ketika hanya head yang dilatih, sedangkan melatih 6 layer teratas memberi skor yang hampir sama dengan semua layer.
+
+\begin{table*}[t]
+\caption{Uji RQ1: Semua Layer (A) vs Level Beku (B), Seed 42, 43, dan 44}
+\label{tab:r3_rq1}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccccccl@{}}
+\hline
+Model & Input & Level B & Rata-rata A & Rata-rata B & Selisih & CI bootstrap 95\% & $p_{\mathrm{Holm}}$ t-test & $p_{\mathrm{Holm}}$ TOST & $p$ Wilcoxon & Keputusan \\
+\hline
+RoBERTa & Comment saja & 6 layer & 78,09 & 77,92 & 0,17 & [0,04; 0,31] & 0,068 & 0,053 & 0,125 & belum dapat disimpulkan \\
+RoBERTa & Comment saja & 3 layer & 78,09 & 77,44 & 0,65 & [0,48; 0,81] & 0,023 & 1,000 & 0,125 & lebih baik \\
+RoBERTa & Comment saja & hanya head & 78,09 & 67,21 & 10,88 & [10,55; 11,20] & $<$0,001 & 1,000 & 0,125 & lebih baik \\
+RoBERTa & Early fusion & 6 layer & 79,42 & 79,35 & 0,07 & [-0,07; 0,22] & 0,383 & 0,076 & 0,250 & belum dapat disimpulkan \\
+RoBERTa & Early fusion & 3 layer & 79,42 & 78,73 & 0,69 & [0,53; 0,85] & 0,042 & 1,000 & 0,125 & lebih baik \\
+RoBERTa & Early fusion & hanya head & 79,42 & 65,20 & 14,22 & [13,88; 14,54] & $<$0,001 & 1,000 & 0,125 & lebih baik \\
+RoBERTa & Late fusion & 6 layer & 78,94 & 78,82 & 0,13 & [-0,02; 0,28] & 0,079 & 0,039 & 0,125 & setara \\
+RoBERTa & Late fusion & 3 layer & 78,94 & 78,47 & 0,47 & [0,32; 0,62] & 0,012 & 1,000 & 0,125 & lebih baik \\
+RoBERTa & Late fusion & hanya head & 78,94 & 67,59 & 11,35 & [11,03; 11,67] & $<$0,001 & 1,000 & 0,125 & lebih baik \\
+DistilBERT & Comment saja & 6 layer & 76,48 & 76,43 & 0,05 & [-0,02; 0,13] & 0,383 & 0,041 & 0,125 & setara \\
+DistilBERT & Comment saja & 3 layer & 76,48 & 75,98 & 0,50 & [0,36; 0,64] & 0,050 & 1,000 & 0,125 & belum dapat disimpulkan \\
+DistilBERT & Comment saja & hanya head & 76,48 & 68,35 & 8,13 & [7,84; 8,45] & $<$0,001 & 1,000 & 0,125 & lebih baik \\
+DistilBERT & Early fusion & 6 layer & 77,33 & 77,33 & 0,00 & [-0,10; 0,09] & 0,499 & 0,163 & 0,625 & belum dapat disimpulkan \\
+DistilBERT & Early fusion & 3 layer & 77,33 & 76,74 & 0,59 & [0,44; 0,75] & 0,040 & 1,000 & 0,125 & lebih baik \\
+DistilBERT & Early fusion & hanya head & 77,33 & 64,73 & 12,61 & [12,28; 12,93] & $<$0,001 & 1,000 & 0,125 & lebih baik \\
+DistilBERT & Late fusion & 6 layer & 77,35 & 77,28 & 0,07 & [-0,01; 0,16] & 0,057 & 0,005 & 0,125 & setara \\
+DistilBERT & Late fusion & 3 layer & 77,35 & 77,02 & 0,33 & [0,19; 0,48] & 0,059 & 0,441 & 0,125 & belum dapat disimpulkan \\
+DistilBERT & Late fusion & hanya head & 77,35 & 68,19 & 9,16 & [8,87; 9,47] & $<$0,001 & 1,000 & 0,125 & lebih baik \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\textbf{RQ2 (parent comment).} H0: macro-F1 dengan parent comment sama dengan comment saja; H1: dengan parent comment lebih tinggi. Pada Tabel~\ref{tab:r3_rq2}, kedua belas perbandingan dengan encoder yang ikut dilatih dinyatakan lebih baik, dengan kenaikan 0,76--1,43 poin untuk early fusion dan 0,85--1,04 poin untuk late fusion. Pada level 0, hanya 1 dari 4 perbandingan yang lebih baik. Jadi, parent comment meningkatkan performa selama encoder ikut dilatih.
+
+\begin{table*}[t]
+\caption{Uji RQ2: Dengan Parent Comment (A) vs Comment Saja (B), Seed 42, 43, dan 44}
+\label{tab:r3_rq2}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccccccl@{}}
+\hline
+Model & Level & Input A & Rata-rata A & Rata-rata B & Selisih & CI bootstrap 95\% & $p_{\mathrm{Holm}}$ t-test & $p$ Wilcoxon & Keputusan \\
+\hline
+RoBERTa & semua layer & Early fusion & 79,42 & 78,09 & 1,33 & [1,16; 1,50] & 0,015 & 0,125 & lebih baik \\
+RoBERTa & semua layer & Late fusion & 78,94 & 78,09 & 0,86 & [0,71; 1,00] & 0,006 & 0,125 & lebih baik \\
+RoBERTa & 6 layer & Early fusion & 79,35 & 77,92 & 1,43 & [1,25; 1,61] & 0,004 & 0,125 & lebih baik \\
+RoBERTa & 6 layer & Late fusion & 78,82 & 77,92 & 0,90 & [0,75; 1,05] & 0,008 & 0,125 & lebih baik \\
+RoBERTa & 3 layer & Early fusion & 78,73 & 77,44 & 1,29 & [1,13; 1,45] & 0,026 & 0,125 & lebih baik \\
+RoBERTa & 3 layer & Late fusion & 78,47 & 77,44 & 1,03 & [0,88; 1,19] & 0,014 & 0,125 & lebih baik \\
+RoBERTa & hanya head & Early fusion & 65,20 & 67,21 & -2,01 & [-2,30; -1,73] & 1,000 & 1,000 & belum dapat disimpulkan \\
+RoBERTa & hanya head & Late fusion & 67,59 & 67,21 & 0,39 & [0,21; 0,57] & 0,026 & 0,125 & lebih baik \\
+DistilBERT & semua layer & Early fusion & 77,33 & 76,48 & 0,85 & [0,70; 1,00] & 0,041 & 0,125 & lebih baik \\
+DistilBERT & semua layer & Late fusion & 77,35 & 76,48 & 0,87 & [0,72; 1,02] & 0,026 & 0,125 & lebih baik \\
+DistilBERT & 6 layer & Early fusion & 77,33 & 76,43 & 0,90 & [0,74; 1,06] & 0,015 & 0,125 & lebih baik \\
+DistilBERT & 6 layer & Late fusion & 77,28 & 76,43 & 0,85 & [0,70; 0,98] & 0,024 & 0,125 & lebih baik \\
+DistilBERT & 3 layer & Early fusion & 76,74 & 75,98 & 0,76 & [0,58; 0,93] & 0,026 & 0,125 & lebih baik \\
+DistilBERT & 3 layer & Late fusion & 77,02 & 75,98 & 1,04 & [0,88; 1,20] & 0,015 & 0,125 & lebih baik \\
+DistilBERT & hanya head & Early fusion & 64,73 & 68,35 & -3,62 & [-3,97; -3,31] & 1,000 & 1,000 & belum dapat disimpulkan \\
+DistilBERT & hanya head & Late fusion & 68,19 & 68,35 & -0,15 & [-0,36; 0,06] & 1,000 & 1,000 & belum dapat disimpulkan \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\textbf{RQ3 (early vs late fusion).} H0: macro-F1 early fusion sama dengan late fusion; H1: keduanya berbeda. Tabel~\ref{tab:r3_rq3} menunjukkan early fusion lebih baik pada 1 perbandingan, late fusion lebih baik pada 2 perbandingan di level 0, keduanya setara pada 1 perbandingan, dan 4 perbandingan belum dapat disimpulkan. Late fusion juga lebih mahal: waktu training per epoch-nya 1,62--1,93 kali early fusion dan latensinya 1,75--2,03 kali. Jadi, tidak ada strategi yang unggul secara konsisten; saat encoder ikut dilatih, early fusion lebih layak dipilih karena biayanya lebih rendah, sedangkan saat hanya head yang dilatih, late fusion lebih baik.
+
+\begin{table*}[t]
+\caption{Uji RQ3: Early Fusion (A) vs Late Fusion (B), Seed 42, 43, dan 44}
+\label{tab:r3_rq3}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccccl@{}}
+\hline
+Model & Level & Rata-rata A & Rata-rata B & Selisih & CI bootstrap 95\% & $p_{\mathrm{Holm}}$ t-test & $p_{\mathrm{Holm}}$ TOST & $p$ Wilcoxon & Keputusan \\
+\hline
+RoBERTa & semua layer & 79,42 & 78,94 & 0,47 & [0,33; 0,61] & 0,055 & 0,332 & 0,250 & belum dapat disimpulkan \\
+RoBERTa & 6 layer & 79,35 & 78,82 & 0,53 & [0,38; 0,68] & 0,031 & -- & 0,250 & early lebih baik \\
+RoBERTa & 3 layer & 78,73 & 78,47 & 0,26 & [0,13; 0,39] & 0,263 & 0,103 & 0,250 & belum dapat disimpulkan \\
+RoBERTa & hanya head & 65,20 & 67,59 & -2,40 & [-2,67; -2,15] & $<$0,001 & -- & 0,250 & late lebih baik \\
+DistilBERT & semua layer & 77,33 & 77,35 & -0,02 & [-0,15; 0,11] & 0,843 & 0,051 & 1,000 & belum dapat disimpulkan \\
+DistilBERT & 6 layer & 77,33 & 77,28 & 0,06 & [-0,07; 0,19] & 0,263 & 0,004 & 0,250 & setara \\
+DistilBERT & 3 layer & 76,74 & 77,02 & -0,27 & [-0,42; -0,12] & 0,133 & 0,072 & 0,250 & belum dapat disimpulkan \\
+DistilBERT & hanya head & 64,73 & 68,19 & -3,47 & [-3,75; -3,19] & 0,002 & -- & 0,250 & late lebih baik \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\textbf{RQ4 (trade-off RoBERTa dan DistilBERT).} H0: macro-F1 RoBERTa sama dengan DistilBERT pada jumlah parameter dilatih yang sama; H1: keduanya berbeda. Pada Tabel~\ref{tab:r3_rq4}, RoBERTa lebih baik pada 6 dari 6 perbandingan di level 6 dan 3 dengan selisih 1,45--2,01 poin, sedangkan pada level 0 hasilnya bercampur. Saat semua layer dilatih, DistilBERT mempertahankan 97,4--98,0\% macro-F1 RoBERTa, sementara waktu training RoBERTa 1,95--1,97 kali dan latensinya 1,99--2,03 kali DistilBERT. Jadi, RoBERTa sesuai jika akurasi diutamakan, sedangkan DistilBERT sesuai jika sumber daya komputasi terbatas.
+
+\begin{table*}[t]
+\caption{Uji RQ4: RoBERTa (A) vs DistilBERT (B) pada Parameter Dilatih yang Sama, Seed 42, 43, dan 44}
+\label{tab:r3_rq4}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccl@{}}
+\hline
+Input & Level & Rata-rata A & Rata-rata B & Selisih & CI bootstrap 95\% & $p_{\mathrm{Holm}}$ t-test & $p$ Wilcoxon & Keputusan \\
+\hline
+Comment saja & 6 layer & 77,92 & 76,43 & 1,49 & [1,30; 1,67] & $<$0,001 & 0,250 & RoBERTa lebih baik \\
+Comment saja & 3 layer & 77,44 & 75,98 & 1,46 & [1,26; 1,64] & $<$0,001 & 0,250 & RoBERTa lebih baik \\
+Comment saja & hanya head & 67,21 & 68,35 & -1,14 & [-1,42; -0,87] & 0,008 & 0,250 & DistilBERT lebih baik \\
+Early fusion & 6 layer & 79,35 & 77,33 & 2,01 & [1,82; 2,19] & 0,002 & 0,250 & RoBERTa lebih baik \\
+Early fusion & 3 layer & 78,73 & 76,74 & 1,98 & [1,79; 2,18] & 0,002 & 0,250 & RoBERTa lebih baik \\
+Early fusion & hanya head & 65,20 & 64,73 & 0,47 & [0,17; 0,74] & 0,008 & 0,250 & RoBERTa lebih baik \\
+Late fusion & 6 layer & 78,82 & 77,28 & 1,54 & [1,36; 1,71] & $<$0,001 & 0,250 & RoBERTa lebih baik \\
+Late fusion & 3 layer & 78,47 & 77,02 & 1,45 & [1,28; 1,63] & $<$0,001 & 0,250 & RoBERTa lebih baik \\
+Late fusion & hanya head & 67,59 & 68,19 & -0,60 & [-0,90; -0,32] & 0,008 & 0,250 & DistilBERT lebih baik \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\subsection{Usulan Versi Ringkas untuk Paper: Tabel II dan Tabel IV Tiga Seed}
+\label{sec:ringkas}
+
+Versi ringkas ini memakai ruang yang hampir sama dengan Tabel~\ref{tab:hasil} dan Tabel~\ref{tab:uji} yang sekarang. Urutannya tetap: data mentah setelah training (Tabel~\ref{tab:ringkas_mentah}), lalu uji statistik per pertanyaan penelitian (Tabel~\ref{tab:ringkas_uji}), lalu jawaban di setiap subbab Hasil.
+
+\textit{Usulan kalimat H0/H1 untuk subbab Evaluasi:} H0 pada setiap uji adalah tidak ada perbedaan macro-F1 antara dua konfigurasi, sedangkan H1 mengikuti tanda pada kolom Perbandingan Tabel~\ref{tab:ringkas_uji}.
+
+\begin{table*}[t]
+\caption{Skor Data Uji Ke-24 Konfigurasi dengan Macro-F1 per Seed (\%)}
+\label{tab:ringkas_mentah}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccccccccccc@{}}
+\hline
+ & & \multicolumn{7}{c}{RoBERTa} & & \multicolumn{7}{c}{DistilBERT} \\
+\cline{3-9} \cline{11-17}
+ & & & & & & \multicolumn{3}{c}{Macro-F1} & & & & & & \multicolumn{3}{c}{Macro-F1} \\
+\cline{7-9} \cline{15-17}
+Input & Level & Acc. & Prec. & Rec. & F1 & s42 & s43 & s44 & & Acc. & Prec. & Rec. & F1 & s42 & s43 & s44 \\
+\hline
+Comment saja & semua & 78,09 & 78,31 & 78,20 & 78,24 & 78,08 & 78,06 & 78,12 &  & 76,48 & 77,37 & 75,40 & 76,36 & 76,49 & 76,42 & 76,53 \\
+ & 6 & 77,92 & 78,49 & 77,40 & 77,94 & 77,86 & 77,92 & 77,98 &  & 76,43 & 77,47 & 75,09 & 76,25 & 76,37 & 76,41 & 76,51 \\
+ & 3 & 77,44 & 78,14 & 76,69 & 77,41 & 77,36 & 77,44 & 77,53 &  & 75,99 & 77,21 & 74,29 & 75,71 & 75,87 & 75,99 & 76,08 \\
+ & 0 & 67,27 & 69,55 & 62,34 & 65,75 & 67,23 & 67,23 & 67,16 &  & 68,38 & 70,24 & 64,65 & 67,33 & 68,37 & 68,27 & 68,40 \\
+\hline
+Early fusion & semua & 79,43 & 78,48 & 81,55 & 79,99 & 79,30 & 79,52 & 79,43 &  & 77,34 & 78,30 & 76,14 & 77,20 & 77,32 & 77,50 & 77,18 \\
+ & 6 & 79,35 & 79,28 & 79,90 & 79,59 & 79,23 & 79,38 & 79,44 &  & 77,34 & 77,64 & 77,29 & 77,46 & 77,26 & 77,40 & 77,34 \\
+ & 3 & 78,73 & 78,86 & 78,96 & 78,91 & 78,71 & 78,87 & 78,61 &  & 76,74 & 77,17 & 76,47 & 76,82 & 76,70 & 76,84 & 76,70 \\
+ & 0 & 65,25 & 67,03 & 61,08 & 63,91 & 65,23 & 65,15 & 65,22 &  & 64,78 & 66,49 & 60,67 & 63,45 & 64,71 & 64,68 & 64,79 \\
+\hline
+Late fusion & semua & 78,95 & 78,38 & 80,42 & 79,38 & 78,91 & 78,96 & 78,96 &  & 77,36 & 78,73 & 75,50 & 77,06 & 77,27 & 77,43 & 77,36 \\
+ & 6 & 78,82 & 78,85 & 79,22 & 79,03 & 78,74 & 78,88 & 78,83 &  & 77,29 & 78,61 & 75,52 & 77,01 & 77,19 & 77,38 & 77,27 \\
+ & 3 & 78,47 & 78,76 & 78,43 & 78,59 & 78,47 & 78,45 & 78,49 &  & 77,02 & 77,61 & 76,45 & 77,03 & 77,01 & 77,01 & 77,04 \\
+ & 0 & 67,61 & 68,75 & 65,54 & 67,09 & 67,60 & 67,57 & 67,62 &  & 68,21 & 69,63 & 65,47 & 67,48 & 68,23 & 68,20 & 68,15 \\
+\hline
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize Accuracy (Acc.), precision (Prec.), recall (Rec.), dan F1 kelas sarkas adalah rata-rata seed 42, 43, dan 44. Macro-F1 ditampilkan per seed (s42, s43, s44) karena angka inilah yang dipasangkan pada uji statistik. Level: jumlah layer teratas yang dilatih (0: hanya head).}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Ringkasan Uji Statistik pada Data Uji (Seed 42, 43, dan 44)}
+\label{tab:ringkas_uji}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{0.95}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllccccccccc@{}}
+\hline
+ & & & \multicolumn{2}{c}{Selisih (poin)} & & \multicolumn{3}{c}{A lebih baik daripada B} & & \multicolumn{2}{c}{A setara dengan B} \\
+\cline{4-5} \cline{7-9} \cline{11-12}
+Aspek & Perbandingan (A vs B) & Cakupan & Min & Maks & & Jumlah & $p_{\mathrm{Holm}}$ & Batas bawah CI & & Jumlah & $p_{\mathrm{Holm}}$ \\
+\hline
+Pembekuan layer & Semua $>$ level 6 & 2 model, 3 input & 0,00 & 0,17 &  & 0/6 & -- & -- &  & 3/6 & 0,041 \\
+ & Semua $>$ level 3 & 2 model, 3 input & 0,33 & 0,69 &  & 4/6 & 0,042 & 0,32 &  & 0/6 & -- \\
+ & Semua $>$ level 0 & 2 model, 3 input & 8,13 & 14,22 &  & 6/6 & $<$0,001 & 7,84 &  & 0/6 & -- \\
+\hline
+Parent comment & Early $>$ comment saja & 2 model, level semua/6/3 & 0,76 & 1,43 &  & 6/6 & 0,041 & 0,58 &  & 0/6 & -- \\
+ & Late $>$ comment saja & 2 model, level semua/6/3 & 0,85 & 1,04 &  & 6/6 & 0,026 & 0,70 &  & 0/6 & -- \\
+ & Early, late $>$ comment saja & 2 model, level 0 & $-$3,62 & 0,39 &  & 1/4 & 0,026 & 0,21 &  & 0/4 & -- \\
+\hline
+Strategi fusion & Early $\neq$ late & RoBERTa, level semua/6/3 & 0,26 & 0,53 &  & 1/3 & 0,031 & 0,38 &  & 0/3 & -- \\
+ & Early $\neq$ late & DistilBERT, level semua/6 & $-$0,02 & 0,06 &  & 0/2 & -- & -- &  & 1/2 & 0,006 \\
+ & Late $\neq$ early & DistilBERT, level 3 & \multicolumn{2}{c}{0,27} &  & 0/1 & -- & -- &  & 0/1 & -- \\
+ & Late $\neq$ early & 2 model, level 0 & 2,40 & 3,47 &  & 2/2 & 0,002 & 2,15 &  & 0/2 & -- \\
+\hline
+Model & RoBERTa $\neq$ DistilBERT & 3 input, level 6/3 & 1,45 & 2,01 &  & 6/6 & 0,002 & 1,26 &  & 0/6 & -- \\
+ & RoBERTa $\neq$ DistilBERT & early fusion, level 0 & \multicolumn{2}{c}{0,47} &  & 1/1 & 0,008 & 0,17 &  & 0/1 & -- \\
+ & DistilBERT $\neq$ RoBERTa & comment saja, late, level 0 & 0,60 & 1,14 &  & 2/2 & 0,008 & 0,32 &  & 0/2 & -- \\
+\hline
+\end{tabular*}
+
+\vspace{3pt}
+\parbox{\textwidth}{\footnotesize H0 setiap uji: tidak ada perbedaan macro-F1. H1 mengikuti tanda pada kolom Perbandingan: $>$ diuji satu arah dan $\neq$ diuji dua arah. Selisih adalah macro-F1 A dikurangi B. Jumlah menunjukkan banyak perbandingan yang memenuhi aturan dari seluruh perbandingan pada baris tersebut. Kolom $p_{\mathrm{Holm}}$ dan batas bawah CI menampilkan kasus terlemah. Tanda -- berarti tidak ada perbandingan yang memenuhi.}
+\end{table*}
+
+
+\subsection{Usulan Skenario Final: Tabel Seluruh Eksperimen, lalu Uji Hipotesis per Pertanyaan Penelitian}
+\label{sec:final}
+
+Hasil disusun dalam empat langkah: seluruh eksperimen fase 1 ditampilkan pada data uji, learning rate setiap konfigurasi ditetapkan dari data validasi, hipotesis diuji pada konfigurasi tersebut, lalu setiap pertanyaan penelitian dijawab.
+
+\subsubsection{Langkah 1: Tabel Seluruh Eksperimen}
+Seluruh eksperimen fase 1 terdiri atas 2 model $\times$ 3 input $\times$ 4 level pembekuan $\times$ 2 kandidat learning rate $\times$ 3 seed = 144 run, dan setiap run dinilai pada 99.973 data uji. Ada dua pilihan penyajian. \textit{Opsi A}: satu baris per run (144 baris), yaitu Tabel~\ref{tab:mentah_roberta} dan Tabel~\ref{tab:mentah_distilbert}, sekitar dua halaman. \textit{Opsi B}: satu baris per konfigurasi dan learning rate dengan macro-F1 ketiga seed berdampingan (48 baris), yaitu Tabel~\ref{tab:final_besar}, sekitar satu halaman. Kedua opsi memuat seluruh 144 run.
+
+\begin{table*}[p]
+\caption{Hasil Seluruh Eksperimen Fase 1 pada Data Uji (\%)}
+\label{tab:final_besar}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllllccccccc@{}}
+\hline
+ & & Layer teratas & Learning & Dipakai & \multicolumn{4}{c}{Rata-rata seed 42, 43, 44 (kelas sarkas)} & \multicolumn{3}{c}{Macro-F1 setiap seed} \\
+\cline{6-9} \cline{10-12}
+Model & Input & yang dilatih & rate & untuk uji & Accuracy & Precision & Recall & F1 & Seed 42 & Seed 43 & Seed 44 \\
+\hline
+RoBERTa & Comment saja & semua & $2 \times 10^{-5}$ & ya & 78,09 & 78,31 & 78,20 & 78,24 & 78,08 & 78,06 & 78,12 \\
+ &  &  & $3 \times 10^{-5}$ &  & 77,91 & 77,66 & 78,86 & 78,25 & 77,87 & 77,88 & 77,98 \\
+ &  & 6 & $2 \times 10^{-5}$ &  & 77,99 & 78,69 & 77,24 & 77,96 & 78,02 & 77,93 & 78,01 \\
+ &  &  & $3 \times 10^{-5}$ & ya & 77,92 & 78,49 & 77,40 & 77,94 & 77,86 & 77,92 & 77,98 \\
+ &  & 3 & $2 \times 10^{-5}$ &  & 77,27 & 78,16 & 76,19 & 77,16 & 77,23 & 77,22 & 77,35 \\
+ &  &  & $3 \times 10^{-5}$ & ya & 77,44 & 78,14 & 76,69 & 77,41 & 77,36 & 77,44 & 77,53 \\
+ &  & 0 (hanya head) & $10^{-4}$ &  & 66,77 & 68,23 & 63,80 & 65,92 & 66,79 & 66,74 & 66,68 \\
+ &  &  & $10^{-3}$ & ya & 67,27 & 69,55 & 62,34 & 65,75 & 67,23 & 67,23 & 67,16 \\
+\cline{2-12}
+ & Early fusion & semua & $2 \times 10^{-5}$ & ya & 79,43 & 78,48 & 81,55 & 79,99 & 79,30 & 79,52 & 79,43 \\
+ &  &  & $3 \times 10^{-5}$ &  & 79,20 & 78,27 & 81,29 & 79,75 & 79,03 & 79,23 & 79,29 \\
+ &  & 6 & $2 \times 10^{-5}$ &  & 79,37 & 79,39 & 79,77 & 79,58 & 79,42 & 79,30 & 79,38 \\
+ &  &  & $3 \times 10^{-5}$ & ya & 79,35 & 79,28 & 79,90 & 79,59 & 79,23 & 79,38 & 79,44 \\
+ &  & 3 & $2 \times 10^{-5}$ &  & 78,54 & 78,71 & 78,69 & 78,70 & 78,57 & 78,52 & 78,51 \\
+ &  &  & $3 \times 10^{-5}$ & ya & 78,73 & 78,86 & 78,96 & 78,91 & 78,71 & 78,87 & 78,61 \\
+ &  & 0 (hanya head) & $10^{-4}$ &  & 65,06 & 66,37 & 62,18 & 64,21 & 65,06 & 65,02 & 65,05 \\
+ &  &  & $10^{-3}$ & ya & 65,25 & 67,03 & 61,08 & 63,91 & 65,23 & 65,15 & 65,22 \\
+\cline{2-12}
+ & Late fusion & semua & $2 \times 10^{-5}$ & ya & 78,95 & 78,38 & 80,42 & 79,38 & 78,91 & 78,96 & 78,96 \\
+ &  &  & $3 \times 10^{-5}$ &  & 78,75 & 77,97 & 80,60 & 79,26 & 78,70 & 78,77 & 78,73 \\
+ &  & 6 & $2 \times 10^{-5}$ & ya & 78,82 & 78,85 & 79,22 & 79,03 & 78,74 & 78,88 & 78,83 \\
+ &  &  & $3 \times 10^{-5}$ &  & 78,83 & 78,79 & 79,35 & 79,07 & 78,77 & 78,90 & 78,80 \\
+ &  & 3 & $2 \times 10^{-5}$ &  & 78,28 & 78,75 & 77,93 & 78,34 & 78,28 & 78,26 & 78,30 \\
+ &  &  & $3 \times 10^{-5}$ & ya & 78,47 & 78,76 & 78,43 & 78,59 & 78,47 & 78,45 & 78,49 \\
+ &  & 0 (hanya head) & $10^{-4}$ &  & 67,46 & 68,29 & 66,15 & 67,20 & 67,40 & 67,50 & 67,48 \\
+ &  &  & $10^{-3}$ & ya & 67,61 & 68,75 & 65,54 & 67,09 & 67,60 & 67,57 & 67,62 \\
+\hline
+DistilBERT & Comment saja & semua & $2 \times 10^{-5}$ & ya & 76,48 & 77,37 & 75,40 & 76,36 & 76,49 & 76,42 & 76,53 \\
+ &  &  & $3 \times 10^{-5}$ &  & 76,40 & 77,09 & 75,67 & 76,37 & 76,51 & 76,27 & 76,42 \\
+ &  & 6 & $2 \times 10^{-5}$ & ya & 76,43 & 77,47 & 75,09 & 76,25 & 76,37 & 76,41 & 76,51 \\
+ &  &  & $3 \times 10^{-5}$ &  & 76,44 & 77,31 & 75,42 & 76,34 & 76,59 & 76,30 & 76,43 \\
+ &  & 3 & $2 \times 10^{-5}$ &  & 75,86 & 76,81 & 74,64 & 75,71 & 75,87 & 75,81 & 75,90 \\
+ &  &  & $3 \times 10^{-5}$ & ya & 75,99 & 77,21 & 74,29 & 75,71 & 75,87 & 75,99 & 76,08 \\
+ &  & 0 (hanya head) & $10^{-4}$ &  & 68,19 & 69,93 & 64,69 & 67,21 & 68,14 & 68,17 & 68,16 \\
+ &  &  & $10^{-3}$ & ya & 68,38 & 70,24 & 64,65 & 67,33 & 68,37 & 68,27 & 68,40 \\
+\cline{2-12}
+ & Early fusion & semua & $2 \times 10^{-5}$ & ya & 77,34 & 78,30 & 76,14 & 77,20 & 77,32 & 77,50 & 77,18 \\
+ &  &  & $3 \times 10^{-5}$ &  & 77,35 & 78,15 & 76,45 & 77,28 & 77,40 & 77,46 & 77,19 \\
+ &  & 6 & $2 \times 10^{-5}$ & ya & 77,34 & 77,64 & 77,29 & 77,46 & 77,26 & 77,40 & 77,34 \\
+ &  &  & $3 \times 10^{-5}$ &  & 77,30 & 78,15 & 76,32 & 77,21 & 77,30 & 77,47 & 77,12 \\
+ &  & 3 & $2 \times 10^{-5}$ &  & 76,51 & 77,05 & 76,01 & 76,53 & 76,49 & 76,59 & 76,44 \\
+ &  &  & $3 \times 10^{-5}$ & ya & 76,74 & 77,17 & 76,47 & 76,82 & 76,70 & 76,84 & 76,70 \\
+ &  & 0 (hanya head) & $10^{-4}$ &  & 64,74 & 66,30 & 61,10 & 63,59 & 64,71 & 64,67 & 64,75 \\
+ &  &  & $10^{-3}$ & ya & 64,78 & 66,49 & 60,67 & 63,45 & 64,71 & 64,68 & 64,79 \\
+\cline{2-12}
+ & Late fusion & semua & $2 \times 10^{-5}$ & ya & 77,36 & 78,73 & 75,50 & 77,06 & 77,27 & 77,43 & 77,36 \\
+ &  &  & $3 \times 10^{-5}$ &  & 77,28 & 78,74 & 75,28 & 76,95 & 77,28 & 77,29 & 77,24 \\
+ &  & 6 & $2 \times 10^{-5}$ & ya & 77,29 & 78,61 & 75,52 & 77,01 & 77,19 & 77,38 & 77,27 \\
+ &  &  & $3 \times 10^{-5}$ &  & 77,33 & 78,66 & 75,55 & 77,06 & 77,33 & 77,35 & 77,30 \\
+ &  & 3 & $2 \times 10^{-5}$ &  & 76,83 & 77,49 & 76,13 & 76,80 & 76,82 & 76,84 & 76,81 \\
+ &  &  & $3 \times 10^{-5}$ & ya & 77,02 & 77,61 & 76,45 & 77,03 & 77,01 & 77,01 & 77,04 \\
+ &  & 0 (hanya head) & $10^{-4}$ & ya & 68,21 & 69,63 & 65,47 & 67,48 & 68,23 & 68,20 & 68,15 \\
+ &  &  & $10^{-3}$ &  & 67,91 & 70,28 & 62,95 & 66,41 & 67,91 & 67,77 & 67,86 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\subsubsection{Langkah 2: Penetapan Learning Rate}
+Learning rate merupakan pengaturan training, bukan faktor yang diteliti, sehingga tidak diuji sebagai hipotesis. Untuk setiap konfigurasi, learning rate dengan rata-rata macro-F1 validasi tertinggi dari ketiga seed ditetapkan dan dipakai pada uji statistik (kolom ``Dipakai untuk uji'' pada Tabel~\ref{tab:final_besar}). Pada 18 dari 24 konfigurasi, learning rate tersebut juga memberi rata-rata macro-F1 data uji yang lebih tinggi, dengan selisih median 0,15 poin.
+
+\subsubsection{Langkah 3: Hipotesis dan Uji Statistik}
+Hipotesis penelitian disusun dari keempat pertanyaan penelitian:
+\begin{itemize}
+\item H1: melatih semua layer menghasilkan macro-F1 lebih tinggi daripada membekukan sebagian layer.
+\item H2: penambahan parent comment meningkatkan macro-F1.
+\item H3: macro-F1 early fusion berbeda dengan late fusion.
+\item H4: macro-F1 RoBERTa berbeda dengan DistilBERT pada jumlah parameter dilatih yang sama.
+\end{itemize}
+H0 pada setiap uji adalah tidak ada perbedaan macro-F1. Bahan uji adalah macro-F1 data uji per seed pada learning rate terpilih, yaitu 24 konfigurasi $\times$ 3 seed. Selisih dua konfigurasi diuji dengan paired t-test yang dipasangkan per seed ($n = 3$), satu arah untuk H1 dan H2 serta dua arah untuk H3 dan H4, dengan koreksi Holm untuk setiap hipotesis. Hasilnya dikonfirmasi dengan CI 95\% bootstrap berkelompok pada data uji. H0 ditolak jika $p_{\mathrm{Holm}} < 0{,}05$ dan CI tidak mencakup nol. Kesetaraan setiap perbandingan juga diuji dengan TOST pada batas $\pm 0{,}5$ poin, dengan koreksi Holm untuk setiap hipotesis. Uji Wilcoxon dilaporkan sebagai pendukung, tetapi dengan tiga pasangan nilai $p$ terkecilnya 0,125. Pada H1, keempat level juga diuji sekaligus dengan Friedman test, yang memberi $p$ 0,029--0,042 sebelum koreksi dan 0,176 setelah koreksi Holm. Rekap keputusan ada pada Tabel~\ref{tab:final_hipotesis}, sedangkan rincian setiap uji ada pada Tabel~\ref{tab:ringkas_uji}.
+
+\begin{table*}[t]
+\caption{Rekap Uji Hipotesis (Seed 42, 43, dan 44)}
+\label{tab:final_hipotesis}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
+\hline
+Hipotesis & Perbandingan & Uji & Berbeda & Setara & Belum \\
+\hline
+H1 & Semua $>$ level 6 & 6 & 0 & 3 & 3 \\
+ & Semua $>$ level 3 & 6 & 4 & 0 & 2 \\
+ & Semua $>$ level 0 & 6 & 6 & 0 & 0 \\
+H2 & Parent $>$ comment saja, level semua/6/3 & 12 & 12 & 0 & 0 \\
+ & Parent $\neq$ comment saja, level 0$^\dagger$ & 4 & 1 naik / 2 turun & 0 & 1 \\
+H3 & Early $\neq$ late, level semua/6/3 & 6 & 1 early & 1 & 4 \\
+ & Early $\neq$ late, level 0 & 2 & 2 late & 0 & 0 \\
+H4 & RoBERTa $\neq$ DistilBERT, level 6/3 & 6 & 6 RoBERTa & 0 & 0 \\
+ & RoBERTa $\neq$ DistilBERT, level 0 & 3 & 2 DistilBERT / 1 RoBERTa & 0 & 0 \\
+ & RoBERTa $\neq$ DistilBERT, semua layer$^\dagger$ & 3 & 3 RoBERTa & 0 & 0 \\
+\hline
+\end{tabular*}
+
+\vspace{2pt}
+\parbox{\textwidth}{\footnotesize Berbeda: H0 ditolak ($p_{\mathrm{Holm}} < 0{,}05$ dan CI bootstrap tidak mencakup nol), dengan arah pemenang untuk uji dua arah. Setara: TOST $\pm 0{,}5$ poin lolos. Belum: belum dapat disimpulkan. Rincian setiap uji ada pada Tabel~\ref{tab:ringkas_uji}. $^\dagger$Uji tambahan dengan koreksi Holm sendiri: arah naik dari uji utama digabung dengan arah turun untuk parent comment di level 0, serta RoBERTa vs DistilBERT pada level semua layer, yang jumlah parameter dilatihnya berbeda.}
+\end{table*}
+
+\subsubsection{Langkah 4: Jawaban Pertanyaan Penelitian}
+\textbf{RQ1.} H1 diterima sebagian. Melatih semua layer lebih baik daripada hanya melatih head pada 6 dari 6 perbandingan dengan selisih 8,13--14,22 poin, dan lebih baik daripada level 3 pada 4 dari 6 perbandingan dengan selisih 0,33--0,69 poin. Selisih semua layer dan level 6 hanya 0,00--0,17 poin, dan kesetaraan keduanya terbukti pada 3 dari 6 perbandingan. Jadi, jumlah layer yang dibekukan berpengaruh terhadap performa, sedangkan melatih 6 layer teratas memberi skor yang hampir sama dengan semua layer.
+
+\textbf{RQ2.} H2 diterima selama encoder ikut dilatih: kedua belas perbandingan menunjukkan kenaikan, yaitu 0,76--1,43 poin dengan early fusion dan 0,85--1,04 poin dengan late fusion. Pada level 0, uji tambahan dua arah menunjukkan bahwa parent comment menaikkan macro-F1 pada 1 perbandingan, tetapi justru menurunkannya pada early fusion kedua model, yaitu 2,01 poin pada RoBERTa dan 3,62 poin pada DistilBERT. Jadi, parent comment meningkatkan performa selama encoder ikut dilatih, sedangkan saat hanya head yang dilatih, menggabungkan parent comment dalam satu input justru menurunkan performa.
+
+\textbf{RQ3.} H3 belum dapat diterima secara umum. Early fusion lebih baik pada 1 perbandingan, late fusion lebih baik pada 2 perbandingan di level 0, keduanya setara pada 1 perbandingan, dan 4 perbandingan belum dapat disimpulkan. Karena late fusion memerlukan waktu training 1,62--1,93 kali dan latensi 1,75--2,03 kali early fusion, early fusion lebih layak dipilih saat encoder ikut dilatih.
+
+\textbf{RQ4.} H4 diterima pada level 6 dan 3: RoBERTa lebih baik pada 6 dari 6 perbandingan dengan selisih 1,45--2,01 poin, sedangkan pada level 0 hasilnya bercampur. Uji tambahan pada level semua layer juga menunjukkan RoBERTa lebih baik pada 3 dari 3 perbandingan dengan selisih 1,59--2,08 poin. Saat semua layer dilatih, DistilBERT mempertahankan 97,4--98,0\% macro-F1 RoBERTa, sementara waktu training RoBERTa 1,95--1,97 kali dan latensinya 1,99--2,03 kali DistilBERT. Jadi, RoBERTa sesuai jika akurasi diutamakan, sedangkan DistilBERT sesuai jika sumber daya komputasi terbatas.
+
+\subsection{Usulan Tabel Jawaban Hipotesis dengan Bahasa Sederhana}
+\label{sec:awam}
+
+Tabel~\ref{tab:awam} adalah versi sederhana dari Tabel~\ref{tab:final_hipotesis}: hipotesis ditulis sebagai kalimat, hasil memakai kata sehari-hari, dan kolom terakhir langsung memberi jawaban.
+
+\begin{table*}[t]
+\caption{Ringkasan Jawaban Hipotesis}
+\label{tab:awam}
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\hline
+\textbf{Hipotesis} & \textbf{Yang dibandingkan} (satu pasangan = model dan input yang sama) & \textbf{Hasil uji pada data uji, seed 42, 43, dan 44} & \textbf{Kesimpulan} \\
+\hline
+\textbf{H1}: melatih semua layer menghasilkan performa lebih tinggi daripada membekukan sebagian layer & Semua layer vs hanya head (6 pasangan) & Semua layer terbukti lebih tinggi pada 6 dari 6 pasangan, dengan selisih 8,13--14,22 poin. & Terbukti \\
+ & Semua layer vs 3 layer (6 pasangan) & Semua layer terbukti lebih tinggi pada 4 dari 6 pasangan (selisih 0,33--0,69 poin); 2 pasangan belum dapat disimpulkan. & Terbukti sebagian \\
+ & Semua layer vs 6 layer (6 pasangan) & Selisih hanya 0,00--0,17 poin; terbukti setara (selisih di bawah 0,5 poin) pada 3 dari 6 pasangan, 3 pasangan belum dapat disimpulkan. & Tidak terbukti: 6 layer hampir sama dengan semua layer \\
+\hline
+\textbf{H2}: menambahkan parent comment menaikkan performa & Encoder ikut dilatih, yaitu level semua, 6, dan 3 (12 pasangan) & Performa terbukti naik pada 12 dari 12 pasangan, sebesar 0,76--1,43 poin. & Terbukti \\
+ & Hanya head yang dilatih, yaitu level 0 (4 pasangan) & Terbukti naik pada 1 pasangan (RoBERTa late fusion, 0,39 poin) dan terbukti turun pada 2 pasangan early fusion (RoBERTa 2,01 poin, DistilBERT 3,62 poin); 1 pasangan belum dapat disimpulkan. & Bergantung cara input: early fusion justru menurunkan \\
+\hline
+\textbf{H3}: early fusion dan late fusion memberi performa yang berbeda & Encoder ikut dilatih, yaitu level semua, 6, dan 3 (6 pasangan) & Early fusion terbukti lebih tinggi pada 1 pasangan (RoBERTa 6 layer, 0,53 poin), terbukti setara pada 1 pasangan (DistilBERT 6 layer), dan 4 pasangan belum dapat disimpulkan. & Tidak terbukti berbeda; early fusion lebih murah (late fusion 1,62--1,93 kali lebih lama dilatih) \\
+ & Hanya head yang dilatih, yaitu level 0 (2 pasangan) & Late fusion terbukti lebih tinggi pada 2 dari 2 pasangan, sebesar 2,40--3,47 poin. & Terbukti: late fusion lebih baik \\
+\hline
+\textbf{H4}: RoBERTa dan DistilBERT memberi performa yang berbeda & Level semua, 6, dan 3 (9 pasangan) & RoBERTa terbukti lebih tinggi pada 9 dari 9 pasangan, sebesar 1,45--2,08 poin. & Terbukti: RoBERTa lebih baik \\
+ & Hanya head yang dilatih, yaitu level 0 (3 pasangan) & DistilBERT terbukti lebih tinggi pada 2 pasangan (comment saja dan late fusion), RoBERTa terbukti lebih tinggi pada 1 pasangan (early fusion). & Bergantung cara input \\
+\hline
+\end{tabular}
+\end{table*}
+
+Tabel~\ref{tab:bukti} memuat bukti statistik untuk setiap baris Tabel~\ref{tab:awam}, yaitu uji yang dipakai dan nilai yang mendasari setiap kesimpulan.
+
+\begin{table*}[t]
+\caption{Bukti Statistik Jawaban Hipotesis}
+\label{tab:bukti}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.062\textwidth}>{\raggedright\arraybackslash}p{0.198\textwidth}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\centering\arraybackslash}p{0.15\textwidth}>{\centering\arraybackslash}p{0.13\textwidth}>{\centering\arraybackslash}p{0.13\textwidth}>{\centering\arraybackslash}p{0.13\textwidth}@{}}
+\hline
+ & & & \multicolumn{4}{c}{Nilai terkecil sampai terbesar dari semua pasangan pada baris tersebut} \\
+\cline{4-7}
+\textbf{Hipotesis} & \textbf{Yang dibandingkan} & \textbf{Arah uji} & \textbf{Paired t-test (uji utama)}: $p$ setelah koreksi Holm; berbeda jika $< 0{,}05$ & \textbf{Wilcoxon (uji pendukung)}: $p$; dengan 3 seed paling kecil 0,125 (satu arah) atau 0,250 (dua arah) & \textbf{Selisih macro-F1 (poin), CI bootstrap 95\%}: berbeda jika tidak memuat 0 & \textbf{TOST (uji kesetaraan)}: $p$ setelah koreksi Holm; setara jika $< 0{,}05$ \\
+\hline
+\textbf{H1} & Semua layer vs hanya head (6 pasangan) & satu arah & $<$0,001 & 0,125 & [7,84; 14,54] & 1,000 \\
+ & Semua layer vs 3 layer (6 pasangan) & satu arah & 0,012--0,059 & 0,125 & [0,19; 0,85] & 0,441--1,000 \\
+ & Semua layer vs 6 layer (6 pasangan) & satu arah & 0,057--0,499 & 0,125--0,625 & [$-$0,10; 0,31] & 0,005--0,163 \\
+ & Keempat level sekaligus (6 kombinasi model dan input) & Friedman test & 0,029--0,042; setelah Holm 0,176 & Kendall's $W$ 0,91--1,00 & tidak berlaku & tidak berlaku \\
+\hline
+\textbf{H2} & Encoder ikut dilatih (12 pasangan) & satu arah & 0,004--0,041 & 0,125 & [0,58; 1,61] & 1,000 \\
+ & Hanya head yang dilatih (4 pasangan); arah turun adalah uji tambahan & dua arah & naik: 0,026--1,000; turun: $<$0,001--0,996 & naik: 0,125--1,000; turun: 0,125--1,000 & [$-$3,97; 0,57] & 0,189--1,000 \\
+\hline
+\textbf{H3} & Early vs late, encoder ikut dilatih (6 pasangan) & dua arah & 0,031--0,843 & 0,250--1,000 & [$-$0,42; 0,68] & 0,006--1,000 \\
+ & Late vs early, hanya head yang dilatih (2 pasangan) & dua arah & $<$0,001--0,002 & 0,250 & [2,15; 3,75] & 1,000 \\
+\hline
+\textbf{H4} & RoBERTa vs DistilBERT, level semua, 6, dan 3 (9 pasangan); level semua adalah uji tambahan & dua arah & $<$0,001--0,002 & 0,250 & [1,26; 2,26] & 1,000 \\
+ & RoBERTa vs DistilBERT, hanya head yang dilatih (3 pasangan) & dua arah & 0,008 & 0,250 & [$-$1,42; 0,74] & 1,000 \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+
+
+\subsection{Usulan Versi Muat 5,5 Halaman: Tabel Eksperimen 24 Baris dan Satu Tabel Uji Hipotesis}
+\label{sec:muat}
+
+Tabel~\ref{tab:muat_eksperimen} memuat seluruh 144 run (macro-F1 setiap seed untuk kedua kandidat learning rate) dalam 24 baris, dan Tabel~\ref{tab:muat_hipotesis} menggabungkan jawaban hipotesis dengan bukti statistiknya.
+
+\begin{table*}[t]
+\caption{Hasil Seluruh Eksperimen pada Data Uji (\%)}
+\label{tab:muat_eksperimen}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.9}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccccccccccc@{}}
+\hline
+ & & Layer & Kandidat & & \multicolumn{3}{c}{Macro-F1, LR kecil} & \multicolumn{3}{c}{Macro-F1, LR besar} & \multicolumn{4}{c}{LR dipakai: rata-rata 3 seed} \\
+\cline{6-8} \cline{9-11} \cline{12-15}
+Model & Input & dilatih & LR (kecil / besar) & LR dipakai & seed 42 & seed 43 & seed 44 & seed 42 & seed 43 & seed 44 & Acc. & Prec. & Rec. & F1 \\
+\hline
+RoBERTa & Comment saja & semua & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 78,08 & 78,06 & 78,12 & 77,87 & 77,88 & 77,98 & 78,09 & 78,31 & 78,20 & 78,24 \\
+ &  & 6 & $2$ / $3{\times}10^{-5}$ & $3{\times}10^{-5}$ & 78,02 & 77,93 & 78,01 & 77,86 & 77,92 & 77,98 & 77,92 & 78,49 & 77,40 & 77,94 \\
+ &  & 3 & $2$ / $3{\times}10^{-5}$ & $3{\times}10^{-5}$ & 77,23 & 77,22 & 77,35 & 77,36 & 77,44 & 77,53 & 77,44 & 78,14 & 76,69 & 77,41 \\
+ &  & 0 (head) & $10^{-4}$ / $10^{-3}$ & $10^{-3}$ & 66,79 & 66,74 & 66,68 & 67,23 & 67,23 & 67,16 & 67,27 & 69,55 & 62,34 & 65,75 \\
+\cline{2-15}
+ & Early fusion & semua & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 79,30 & 79,52 & 79,43 & 79,03 & 79,23 & 79,29 & 79,43 & 78,48 & 81,55 & 79,99 \\
+ &  & 6 & $2$ / $3{\times}10^{-5}$ & $3{\times}10^{-5}$ & 79,42 & 79,30 & 79,38 & 79,23 & 79,38 & 79,44 & 79,35 & 79,28 & 79,90 & 79,59 \\
+ &  & 3 & $2$ / $3{\times}10^{-5}$ & $3{\times}10^{-5}$ & 78,57 & 78,52 & 78,51 & 78,71 & 78,87 & 78,61 & 78,73 & 78,86 & 78,96 & 78,91 \\
+ &  & 0 (head) & $10^{-4}$ / $10^{-3}$ & $10^{-3}$ & 65,06 & 65,02 & 65,05 & 65,23 & 65,15 & 65,22 & 65,25 & 67,03 & 61,08 & 63,91 \\
+\cline{2-15}
+ & Late fusion & semua & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 78,91 & 78,96 & 78,96 & 78,70 & 78,77 & 78,73 & 78,95 & 78,38 & 80,42 & 79,38 \\
+ &  & 6 & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 78,74 & 78,88 & 78,83 & 78,77 & 78,90 & 78,80 & 78,82 & 78,85 & 79,22 & 79,03 \\
+ &  & 3 & $2$ / $3{\times}10^{-5}$ & $3{\times}10^{-5}$ & 78,28 & 78,26 & 78,30 & 78,47 & 78,45 & 78,49 & 78,47 & 78,76 & 78,43 & 78,59 \\
+ &  & 0 (head) & $10^{-4}$ / $10^{-3}$ & $10^{-3}$ & 67,40 & 67,50 & 67,48 & 67,60 & 67,57 & 67,62 & 67,61 & 68,75 & 65,54 & 67,09 \\
+\hline
+DistilBERT & Comment saja & semua & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 76,49 & 76,42 & 76,53 & 76,51 & 76,27 & 76,42 & 76,48 & 77,37 & 75,40 & 76,36 \\
+ &  & 6 & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 76,37 & 76,41 & 76,51 & 76,59 & 76,30 & 76,43 & 76,43 & 77,47 & 75,09 & 76,25 \\
+ &  & 3 & $2$ / $3{\times}10^{-5}$ & $3{\times}10^{-5}$ & 75,87 & 75,81 & 75,90 & 75,87 & 75,99 & 76,08 & 75,99 & 77,21 & 74,29 & 75,71 \\
+ &  & 0 (head) & $10^{-4}$ / $10^{-3}$ & $10^{-3}$ & 68,14 & 68,17 & 68,16 & 68,37 & 68,27 & 68,40 & 68,38 & 70,24 & 64,65 & 67,33 \\
+\cline{2-15}
+ & Early fusion & semua & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 77,32 & 77,50 & 77,18 & 77,40 & 77,46 & 77,19 & 77,34 & 78,30 & 76,14 & 77,20 \\
+ &  & 6 & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 77,26 & 77,40 & 77,34 & 77,30 & 77,47 & 77,12 & 77,34 & 77,64 & 77,29 & 77,46 \\
+ &  & 3 & $2$ / $3{\times}10^{-5}$ & $3{\times}10^{-5}$ & 76,49 & 76,59 & 76,44 & 76,70 & 76,84 & 76,70 & 76,74 & 77,17 & 76,47 & 76,82 \\
+ &  & 0 (head) & $10^{-4}$ / $10^{-3}$ & $10^{-3}$ & 64,71 & 64,67 & 64,75 & 64,71 & 64,68 & 64,79 & 64,78 & 66,49 & 60,67 & 63,45 \\
+\cline{2-15}
+ & Late fusion & semua & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 77,27 & 77,43 & 77,36 & 77,28 & 77,29 & 77,24 & 77,36 & 78,73 & 75,50 & 77,06 \\
+ &  & 6 & $2$ / $3{\times}10^{-5}$ & $2{\times}10^{-5}$ & 77,19 & 77,38 & 77,27 & 77,33 & 77,35 & 77,30 & 77,29 & 78,61 & 75,52 & 77,01 \\
+ &  & 3 & $2$ / $3{\times}10^{-5}$ & $3{\times}10^{-5}$ & 76,82 & 76,84 & 76,81 & 77,01 & 77,01 & 77,04 & 77,02 & 77,61 & 76,45 & 77,03 \\
+ &  & 0 (head) & $10^{-4}$ / $10^{-3}$ & $10^{-4}$ & 68,23 & 68,20 & 68,15 & 67,91 & 67,77 & 67,86 & 68,21 & 69,63 & 65,47 & 67,48 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Hasil Uji Hipotesis pada Data Uji (Seed 42, 43, dan 44)}
+\label{tab:muat_hipotesis}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\centering\arraybackslash}p{0.05\textwidth}>{\centering\arraybackslash}p{0.125\textwidth}>{\centering\arraybackslash}p{0.115\textwidth}>{\centering\arraybackslash}p{0.1\textwidth}>{\centering\arraybackslash}p{0.08\textwidth}>{\raggedright\arraybackslash}p{0.19\textwidth}@{}}
+\hline
+\textbf{Hipotesis} & \textbf{Yang dibandingkan} (pasangan = model dan input sama) & \textbf{Arah uji} & \textbf{Paired t-test}: $p$ Holm (berbeda jika $<$0,05) & \textbf{Wilcoxon}: $p$ (minimum 0,125 / 0,250 untuk 3 seed) & \textbf{Selisih (poin), CI bootstrap 95\%} & \textbf{TOST}: $p$ Holm (setara jika $<$0,05) & \textbf{Kesimpulan} \\
+\hline
+\textbf{H1}: semua layer lebih tinggi daripada layer dibekukan & vs hanya head (6 pasangan) & satu arah & $<$0,001 & 0,125 & [7,84; 14,54] & 1,000 & Terbukti: lebih tinggi pada 6 dari 6 \\
+ & vs 3 layer (6 pasangan) & satu arah & 0,012--0,059 & 0,125 & [0,19; 0,85] & 0,441--1,000 & Terbukti sebagian: lebih tinggi pada 4 dari 6 \\
+ & vs 6 layer (6 pasangan) & satu arah & 0,057--0,499 & 0,125--0,625 & [$-$0,10; 0,31] & 0,005--0,163 & Tidak terbukti; setara pada 3 dari 6 \\
+ & Keempat level sekaligus (Friedman, 6 kombinasi) & -- & 0,029--0,042; Holm 0,176 & $W$ = 0,91--1,00 & -- & -- & Tidak signifikan setelah koreksi Holm \\
+\hline
+\textbf{H2}: parent comment menaikkan performa & Encoder ikut dilatih (12 pasangan) & satu arah & 0,004--0,041 & 0,125 & [0,58; 1,61] & 1,000 & Terbukti: naik pada 12 dari 12 \\
+ & Hanya head dilatih (4 pasangan) & dua arah & \shortstack{naik: 0,026--1,000\\turun: $<$0,001--0,996} & \shortstack{naik: 0,125--1,000\\turun: 0,125--1,000} & [$-$3,97; 0,57] & 0,189--1,000 & Bergantung input: naik 1, turun 2 (early fusion) \\
+\hline
+\textbf{H3}: early dan late fusion berbeda & Encoder ikut dilatih (6 pasangan) & dua arah & 0,031--0,843 & 0,250--1,000 & [$-$0,42; 0,68] & 0,006--1,000 & Tidak terbukti: berbeda 1, setara 1 dari 6 \\
+ & Hanya head dilatih (2 pasangan, late $-$ early) & dua arah & $<$0,001--0,002 & 0,250 & [2,15; 3,75] & 1,000 & Terbukti: late lebih tinggi pada 2 dari 2 \\
+\hline
+\textbf{H4}: RoBERTa dan DistilBERT berbeda & Level semua, 6, 3 (9 pasangan) & dua arah & $<$0,001--0,002 & 0,250 & [1,26; 2,26] & 1,000 & Terbukti: RoBERTa lebih tinggi pada 9 dari 9 \\
+ & Hanya head dilatih (3 pasangan) & dua arah & 0,008 & 0,250 & [$-$1,42; 0,74] & 1,000 & Bergantung input: DistilBERT 2, RoBERTa 1 \\
+\hline
+\end{tabular}
+\end{table*}
+
+
+\subsection{Usulan: Alasan Learning Rate Level 0 (Data Mentah, lalu Uji Statistik)}
+\label{sec:lr0}
+
+Pada level 0, encoder dibekukan sehingga hanya head berbobot awal acak yang dilatih. Dengan sedikit parameter, head belajar lebih lambat, sehingga kandidat learning rate-nya dibuat lebih besar ($10^{-4}$ dan $10^{-3}$), seperti BitFit (Ben Zaken dkk., 2022) yang memakai $10^{-4}$ sampai $10^{-3}$ karena learning rate yang lebih kecil terlalu lama konvergen. Tabel~\ref{tab:lr_epoch} menunjukkan data mentahnya: makin sedikit layer yang dilatih, makin lambat macro-F1 validasi berhenti naik. Tabel~\ref{tab:lr_naik} menguji kenaikan dari epoch 2 ke epoch 3: pada semua layer kenaikannya sudah datar ($-$0,02 sampai 0,00 poin), sedangkan pada level 0 masih naik 0,36 sampai 1,05 poin walaupun learning rate-nya 5 sampai 50 kali lebih besar daripada $2{\times}10^{-5}$. Tabel~\ref{tab:lr_level0} menunjukkan $10^{-3}$ tidak pernah lebih rendah secara nyata daripada $10^{-4}$; $10^{-3}$ lebih tinggi pada 2 dari 6 konfigurasi di data validasi dan 2 dari 6 di data uji.
+
+\begin{table}[t]
+\caption{Macro-F1 Validasi per Epoch, Rata-rata 18 Run per Baris (\%)}
+\label{tab:lr_epoch}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccc}
+\hline
+Layer teratas yang dilatih & Learning rate & Epoch 1 & Epoch 2 & Epoch 3 \\
+\hline
+semua & $2{\times}10^{-5}$ & 77,10 & 78,05 & 78,05 \\
+ & $3{\times}10^{-5}$ & 76,85 & 77,85 & 77,82 \\
+6 & $2{\times}10^{-5}$ & 76,90 & 77,91 & 78,06 \\
+ & $3{\times}10^{-5}$ & 76,90 & 77,92 & 78,03 \\
+3 & $2{\times}10^{-5}$ & 75,97 & 77,15 & 77,47 \\
+ & $3{\times}10^{-5}$ & 76,18 & 77,38 & 77,65 \\
+0 (hanya head) & $10^{-4}$ & 65,51 & 66,57 & 66,93 \\
+ & $10^{-3}$ & 64,20 & 66,02 & 67,07 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Uji Kenaikan Macro-F1 Validasi dari Epoch 2 ke Epoch 3}
+\label{tab:lr_naik}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llcccl}
+\hline
+Layer dilatih & LR & Naik (poin) & Run naik & $p$ Holm & Keputusan \\
+\hline
+semua & $2{\times}10^{-5}$ & 0,00 & 8 dari 18 & 0,987 & sudah datar \\
+ & $3{\times}10^{-5}$ & $-$0,02 & 9 dari 18 & 0,987 & sudah datar \\
+6 & $2{\times}10^{-5}$ & 0,15 & 11 dari 18 & 0,036 & masih naik \\
+ & $3{\times}10^{-5}$ & 0,11 & 9 dari 18 & 0,236 & sudah datar \\
+3 & $2{\times}10^{-5}$ & 0,32 & 18 dari 18 & $<$0,001 & masih naik \\
+ & $3{\times}10^{-5}$ & 0,27 & 17 dari 18 & $<$0,001 & masih naik \\
+0 (head) & $10^{-4}$ & 0,36 & 16 dari 18 & 0,002 & masih naik \\
+ & $10^{-3}$ & 1,05 & 18 dari 18 & $<$0,001 & masih naik \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Uji Learning Rate $10^{-3}$ vs $10^{-4}$ pada Level 0}
+\label{tab:lr_level0}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccc}
+\hline
+ & & \multicolumn{2}{c}{Data validasi} & \multicolumn{2}{c}{Data uji} \\
+\cline{3-4} \cline{5-6}
+Model & Input & Selisih & $p$ Holm & Selisih & $p$ Holm \\
+\hline
+RoBERTa & Comment saja & 0,55 & 0,017 & 0,47 & 0,007 \\
+ & Early fusion & 0,24 & 0,059 & 0,15 & 0,039 \\
+ & Late fusion & 0,16 & 0,163 & 0,14 & 0,158 \\
+DistilBERT & Comment saja & 0,17 & 0,042 & 0,19 & 0,158 \\
+ & Early fusion & 0,01 & 0,895 & 0,02 & 0,223 \\
+ & Late fusion & $-$0,35 & 0,118 & $-$0,35 & 0,059 \\
+\hline
+\end{tabular}
+\end{table}
+
+
+\subsection{Usulan Tabel II Baru: Skor Data Uji yang Dipakai pada Uji Statistik (5 Seed)}
+\label{sec:t2semua}
+
+Tabel~\ref{tab:hasil_uji} memakai format Tabel~\ref{tab:hasil}, ditambah kolom learning rate yang dipakai setiap model. Isinya adalah skor data uji yang menjadi bahan uji statistik, yaitu rata-rata seed 42--46 pada learning rate terpilih.
+
+\begin{table*}[t]
+\caption{Skor Data Uji Ke-24 Konfigurasi, Rata-rata Seed 42--46 (\%)}
+\label{tab:hasil_uji}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccccccccccc@{}}
+\hline
+ & & \multicolumn{6}{c}{RoBERTa} & \multicolumn{6}{c}{DistilBERT} \\
+\cline{3-8} \cline{9-14}
+Input & Level & Learning rate & Accuracy & Precision & Recall & F1 & Macro-F1 & Learning rate & Accuracy & Precision & Recall & F1 & Macro-F1 \\
+\hline
+Comment saja & semua & $2{\times}10^{-5}$ & 78,08 & 78,16 & 78,42 & 78,29 & 78,08 $\pm$ 0,03 & $2{\times}10^{-5}$ & 76,49 & 77,69 & 74,87 & 76,24 & 76,48 $\pm$ 0,06 \\
+ & 6 & $3{\times}10^{-5}$ & 77,95 & 78,55 & 77,37 & 77,95 & 77,95 $\pm$ 0,06 & $2{\times}10^{-5}$ & 76,46 & 77,70 & 74,78 & 76,20 & 76,46 $\pm$ 0,10 \\
+ & 3 & $3{\times}10^{-5}$ & 77,44 & 78,27 & 76,47 & 77,36 & 77,44 $\pm$ 0,06 & $3{\times}10^{-5}$ & 76,02 & 77,02 & 74,71 & 75,84 & 76,01 $\pm$ 0,09 \\
+ & 0 & $10^{-3}$ & 67,28 & 69,35 & 62,85 & 65,93 & 67,22 $\pm$ 0,05 & $10^{-3}$ & 68,38 & 70,19 & 64,76 & 67,37 & 68,35 $\pm$ 0,06 \\
+\hline
+Early fusion & semua & $2{\times}10^{-5}$ & 79,40 & 78,46 & 81,49 & 79,94 & 79,38 $\pm$ 0,12 & $2{\times}10^{-5}$ & 77,32 & 77,97 & 76,68 & 77,31 & 77,32 $\pm$ 0,13 \\
+ & 6 & $3{\times}10^{-5}$ & 79,35 & 79,32 & 79,85 & 79,58 & 79,35 $\pm$ 0,08 & $2{\times}10^{-5}$ & 77,28 & 77,52 & 77,36 & 77,44 & 77,28 $\pm$ 0,09 \\
+ & 3 & $3{\times}10^{-5}$ & 78,74 & 78,91 & 78,90 & 78,90 & 78,74 $\pm$ 0,09 & $3{\times}10^{-5}$ & 76,72 & 77,11 & 76,51 & 76,81 & 76,72 $\pm$ 0,07 \\
+ & 0 & $10^{-3}$ & 65,24 & 67,19 & 60,63 & 63,73 & 65,17 $\pm$ 0,11 & $10^{-3}$ & 64,78 & 66,46 & 60,77 & 63,49 & 64,73 $\pm$ 0,04 \\
+\hline
+Late fusion & semua & $2{\times}10^{-5}$ & 78,99 & 78,44 & 80,43 & 79,42 & 78,99 $\pm$ 0,07 & $2{\times}10^{-5}$ & 77,29 & 77,97 & 76,64 & 77,27 & 77,29 $\pm$ 0,11 \\
+ & 6 & $2{\times}10^{-5}$ & 78,83 & 78,98 & 79,04 & 79,00 & 78,83 $\pm$ 0,05 & $2{\times}10^{-5}$ & 77,32 & 78,15 & 76,38 & 77,23 & 77,31 $\pm$ 0,10 \\
+ & 3 & $3{\times}10^{-5}$ & 78,46 & 78,79 & 78,35 & 78,57 & 78,46 $\pm$ 0,04 & $3{\times}10^{-5}$ & 77,04 & 77,62 & 76,49 & 77,05 & 77,04 $\pm$ 0,04 \\
+ & 0 & $10^{-3}$ & 67,60 & 69,02 & 64,84 & 66,84 & 67,57 $\pm$ 0,04 & $10^{-4}$ & 68,22 & 69,67 & 65,42 & 67,48 & 68,20 $\pm$ 0,03 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\subsection{Usulan: Training Tambahan Level 0 dengan $2{\times}10^{-5}$ dan $3{\times}10^{-5}$ (Notebook 10)}
+\label{sec:headtambahan}
+
+\textit{Contoh kalimat untuk Metode (setelah paragraf kandidat learning rate):} Untuk memastikan kandidat yang lebih besar tidak merugikan level 0, level ini juga dilatih dengan $2{\times}10^{-5}$ dan $3{\times}10^{-5}$ menggunakan seed 42, 43, dan 44 (36 run). Training tambahan ini dijalankan setelah skor data uji dihitung, sehingga hanya dinilai pada data validasi dan tidak mengubah pilihan learning rate. Pada keenam konfigurasi, macro-F1 validasinya 0,66--1,59 poin lebih rendah daripada learning rate yang dipakai ($p_{\mathrm{Holm}} < 0{,}01$), sehingga pilihan learning rate tetap sama walaupun keempat kandidat dibandingkan.
+
+\textit{Contoh kalimat pengganti di Keterbatasan:} Pada level 0, skor validasi masih naik 0,43--2,59 poin dari epoch 2 ke epoch 3, dan kandidat learning rate terbesar terpilih pada 11 dari 12 konfigurasi level 3 dan 0, sehingga penurunan skor pada kedua level ini mungkin sebagian disebabkan oleh anggaran training. Learning rate $2{\times}10^{-5}$ dan $3{\times}10^{-5}$ untuk level 0 baru dicoba setelah skor data uji dihitung dan hanya dinilai pada data validasi.
+
+\textit{Data mentah dan uji:} Tabel~\ref{tab:head_mentah} memuat skor validasi ke-72 run level 0 (6 konfigurasi $\times$ 4 learning rate $\times$ 3 seed). Pada semua konfigurasi, $2{\times}10^{-5}$ lebih rendah daripada $3{\times}10^{-5}$, dan keduanya lebih rendah daripada $10^{-4}$ maupun $10^{-3}$. Kenaikan macro-F1 validasi dari epoch 2 ke epoch 3 rata-rata hanya 0,17 poin untuk $2{\times}10^{-5}$ dan 0,19 poin untuk $3{\times}10^{-5}$, jauh lebih kecil daripada selisihnya terhadap learning rate yang dipakai, sehingga selisih tersebut kemungkinan kecil tertutup oleh tambahan epoch. Tabel~\ref{tab:head_uji} menguji selisih itu dengan paired t-test satu arah per seed (H1: learning rate yang dipakai lebih tinggi) dan koreksi Holm atas 12 perbandingan. Kedua belas perbandingan signifikan dan searah di ketiga seed. Wilcoxon bernilai 0,125 pada semuanya, yaitu nilai terkecil yang mungkin dengan tiga pasangan. Bootstrap tidak dipakai karena prediksi per data validasi tidak disimpan.
+
+\begin{table*}[t]
+\caption{Skor validasi level 0 (hanya head) untuk keempat learning rate, rata-rata seed 42--44 (\%); cetak tebal: learning rate yang dipakai}
+\label{tab:head_mentah}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llccccccccccc@{}}
+\hline
+ & & \multicolumn{5}{c}{RoBERTa} & & \multicolumn{5}{c}{DistilBERT} \\
+\cline{3-7} \cline{9-13}
+Input & Learning rate & Accuracy & Precision & Recall & F1 & Macro-F1 & & Accuracy & Precision & Recall & F1 & Macro-F1 \\
+\hline
+Comment saja & $2{\times}10^{-5}$ & 66,24 & 68,02 & 62,16 & 64,95 & 66,19 $\pm$ 0,05 &  & 67,08 & 68,58 & 63,82 & 66,12 & 67,06 $\pm$ 0,05 \\
+ & $3{\times}10^{-5}$ & 66,53 & 68,22 & 62,74 & 65,35 & 66,48 $\pm$ 0,05 &  & 67,57 & 69,06 & 64,42 & 66,66 & 67,55 $\pm$ 0,03 \\
+ & $10^{-4}$ & 66,91 & 68,31 & 63,97 & 66,04 & 66,88 $\pm$ 0,04 &  & 68,51 & 70,12 & 65,20 & 67,57 & 68,48 $\pm$ 0,01 \\
+ & $10^{-3}$ & 67,49 & 69,75 & 62,51 & 65,93 & \textbf{67,42} $\pm$ 0,01 &  & 68,68 & 70,40 & 65,14 & 67,67 & \textbf{68,65} $\pm$ 0,04 \\
+\hline
+Early fusion & $2{\times}10^{-5}$ & 64,53 & 66,24 & 60,21 & 63,07 & 64,47 $\pm$ 0,03 &  & 63,74 & 64,92 & 60,81 & 62,80 & 63,72 $\pm$ 0,08 \\
+ & $3{\times}10^{-5}$ & 64,82 & 66,13 & 61,69 & 63,84 & 64,80 $\pm$ 0,04 &  & 64,09 & 65,42 & 60,78 & 63,01 & 64,07 $\pm$ 0,08 \\
+ & $10^{-4}$ & 65,28 & 66,58 & 62,27 & 64,35 & 65,26 $\pm$ 0,01 &  & 64,75 & 66,21 & 61,18 & 63,60 & 64,72 $\pm$ 0,05 \\
+ & $10^{-3}$ & 65,55 & 67,30 & 61,33 & 64,18 & \textbf{65,50} $\pm$ 0,04 &  & 64,78 & 66,42 & 60,70 & 63,43 & \textbf{64,73} $\pm$ 0,11 \\
+\hline
+Late fusion & $2{\times}10^{-5}$ & 66,72 & 68,34 & 63,12 & 65,62 & 66,69 $\pm$ 0,03 &  & 67,38 & 68,18 & 65,96 & 67,05 & 67,37 $\pm$ 0,04 \\
+ & $3{\times}10^{-5}$ & 67,18 & 68,46 & 64,53 & 66,43 & 67,17 $\pm$ 0,02 &  & 67,80 & 68,91 & 65,62 & 67,22 & 67,79 $\pm$ 0,02 \\
+ & $10^{-4}$ & 67,78 & 68,56 & 66,43 & 67,48 & 67,77 $\pm$ 0,09 &  & 68,53 & 69,90 & 65,81 & 67,79 & \textbf{68,51} $\pm$ 0,01 \\
+ & $10^{-3}$ & 67,95 & 69,05 & 65,85 & 67,40 & \textbf{67,94} $\pm$ 0,02 &  & 68,23 & 70,48 & 63,45 & 66,77 & 68,16 $\pm$ 0,12 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[t]
+\caption{Uji learning rate yang dipakai pada level 0 terhadap $2{\times}10^{-5}$ dan $3{\times}10^{-5}$ di data validasi (seed 42--44, satu arah)}
+\label{tab:head_uji}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllcccccccc@{}}
+\hline
+ & & & \multicolumn{4}{c}{Dipakai vs $2{\times}10^{-5}$} & \multicolumn{4}{c}{Dipakai vs $3{\times}10^{-5}$} \\
+\cline{4-7} \cline{8-11}
+Model & Input & LR dipakai & Selisih & $p$ t-test (Holm) & $p$ Wilcoxon & Seed searah & Selisih & $p$ t-test (Holm) & $p$ Wilcoxon & Seed searah \\
+\hline
+RoBERTa & Comment saja & $10^{-3}$ & 1,23 & 0,002 & 0,125 & 3/3 & 0,94 & 0,002 & 0,125 & 3/3 \\
+ & Early fusion & $10^{-3}$ & 1,03 & $<$0,001 & 0,125 & 3/3 & 0,70 & $<$0,001 & 0,125 & 3/3 \\
+ & Late fusion & $10^{-3}$ & 1,25 & $<$0,001 & 0,125 & 3/3 & 0,76 & 0,002 & 0,125 & 3/3 \\
+\hline
+DistilBERT & Comment saja & $10^{-3}$ & 1,59 & $<$0,001 & 0,125 & 3/3 & 1,10 & 0,002 & 0,125 & 3/3 \\
+ & Early fusion & $10^{-3}$ & 1,01 & 0,003 & 0,125 & 3/3 & 0,66 & 0,005 & 0,125 & 3/3 \\
+ & Late fusion & $10^{-4}$ & 1,15 & 0,002 & 0,125 & 3/3 & 0,72 & $<$0,001 & 0,125 & 3/3 \\
+\hline
+\end{tabular*}
+\end{table*}
+
+\subsection{Keterbatasan}
+\label{sec:keterbatasan}
+\DIFdelbegin \DIFdel{Anggaran training tiga epochmembatasi hasil, karena }\DIFdelend \DIFaddbegin \DIFadd{Training dibatasi tiga epoch, dan }\DIFaddend 91 dari 120 run mencapai macro-F1 validasi terbaik pada epoch terakhir. Pada level 0, skor validasi masih naik 0,\DIFdelbegin \DIFdel{43 sampai 2}\DIFdelend \DIFaddbegin \DIFadd{43--2}\DIFaddend ,59 poin dari epoch 2 ke epoch 3, dan kandidat learning rate terbesar terpilih pada 11 dari 12 konfigurasi level 3 dan level 0. Jadi, penurunan \DIFaddbegin \DIFadd{skor }\DIFaddend pada kedua level ini mungkin sebagian \DIFdelbegin \DIFdel{berasal dari anggaran training }\DIFdelend \DIFaddbegin \DIFadd{disebabkan oleh anggaran training dan rentang learning rate tersebut}\DIFaddend . RoBERTa dengan encoder yang dilatih juga masih naik 0,\DIFdelbegin \DIFdel{14 sampai 0}\DIFdelend \DIFaddbegin \DIFadd{14--0}\DIFaddend ,37 poin, sedangkan DistilBERT berkisar $-0{,}34$ sampai 0,26 poin, sehingga selisih kedua model bisa berubah \DIFdelbegin \DIFdel{bila }\DIFdelend \DIFaddbegin \DIFadd{jika }\DIFaddend training diperpanjang. Hasil ini hanya berlaku untuk SARC versi seimbang\DIFdelbegin \DIFdel{, sehingga }\DIFdelend \DIFaddbegin \DIFadd{. Pada data dengan proporsi sarkas yang lebih kecil, }\DIFaddend precision dan ambang 0,5 bisa berubah\DIFdelbegin \DIFdel{pada data dengan proporsi sarkas lebih kecil, dan pengaruh }\DIFdelend \DIFaddbegin \DIFadd{. Pengaruh }\DIFaddend akun penulis yang sama \DIFdelbegin \DIFdel{serta }\DIFdelend \DIFaddbegin \DIFadd{dan }\DIFaddend teks yang berganti peran antarbagian data \DIFaddbegin \DIFadd{juga }\DIFaddend belum diuji. \DIFdelbegin \DIFdel{Biaya juga }\DIFdelend \DIFaddbegin \DIFadd{Terakhir, biaya }\DIFaddend diukur pada satu GPU dengan presisi BF16 tanpa tokenisasi, sehingga angkanya bisa berbeda pada perangkat lain.
+
+\section{Kesimpulan}
+\label{sec:kesimpulan}
+Pada anggaran training tiga epoch, jumlah layer yang dibekukan berpengaruh terhadap macro-F1, tetapi melatih 6 layer teratas sudah setara dengan melatih semua layer\DIFdelbegin \DIFdel{dan }\DIFdelend \DIFaddbegin \DIFadd{. Cara ini }\DIFaddend memangkas waktu training RoBERTa 35--40\% dengan latensi yang hampir sama. Parent comment menaikkan macro-F1 0,\DIFdelbegin \DIFdel{70 sampai 1}\DIFdelend \DIFaddbegin \DIFadd{70--1}\DIFaddend ,40 poin selama encoder ikut dilatih\DIFdelbegin \DIFdel{, dan early }\DIFdelend \DIFaddbegin \DIFadd{. Early }\DIFaddend fusion menjadi strategi terbaik pada lima dari delapan konfigurasi \DIFdelbegin \DIFdel{dengan biaya }\DIFdelend \DIFaddbegin \DIFadd{dan biayanya }\DIFaddend lebih rendah daripada late fusion. DistilBERT mempertahankan 97,\DIFdelbegin \DIFdel{4 sampai 98}\DIFdelend \DIFaddbegin \DIFadd{4--98}\DIFaddend ,0\% macro-F1 RoBERTa dengan biaya sekitar separuhnya. Pada perangkat yang dipakai, RoBERTa early fusion level 6 \DIFdelbegin \DIFdel{sesuai bila }\DIFdelend \DIFaddbegin \DIFadd{cocok jika }\DIFaddend akurasi diutamakan, sedangkan DistilBERT early fusion \DIFdelbegin \DIFdel{sesuai bila }\DIFdelend \DIFaddbegin \DIFadd{cocok jika }\DIFaddend sumber daya inferensi terbatas. Penelitian selanjutnya dapat memperpanjang training dan memakai data dengan proporsi kelas alami.
+
+% Menyeimbangkan dua kolom daftar pustaka di halaman terakhir (mekanisme bawaan IEEEtran)
+\IEEEtriggeratref{10}
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

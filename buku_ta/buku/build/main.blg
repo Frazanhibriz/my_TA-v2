@@ -1,0 +1,69 @@
+This is BibTeX, Version 0.99e (TeX Live 2026)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+A level-1 auxiliary file: bagian/00-sampul.aux
+A level-1 auxiliary file: bagian/00-pengesahan.aux
+A level-1 auxiliary file: bagian/00-orisinalitas.aux
+A level-1 auxiliary file: bagian/00-abstrak.aux
+A level-1 auxiliary file: bagian/00-abstract.aux
+A level-1 auxiliary file: bagian/00-kata-pengantar.aux
+A level-1 auxiliary file: bagian/00-ucapan-terima-kasih.aux
+A level-1 auxiliary file: bagian/01-pendahuluan.aux
+A level-1 auxiliary file: bagian/02-tinjauan-pustaka.aux
+A level-1 auxiliary file: bagian/03-perancangan-sistem.aux
+A level-1 auxiliary file: bagian/04-hasil-dan-analisis.aux
+A level-1 auxiliary file: bagian/05-kesimpulan-dan-saran.aux
+The style file: IEEEtran.bst
+A level-1 auxiliary file: bagian/06-lampiran.aux
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Database file #1: referensi.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+
+Done.
+You've used 29 entries,
+            4087 wiz_defined-function locations,
+            993 strings with 14133 characters,
+and the built_in function-call counts, 24068 in all, are:
+= -- 1867
+> -- 731
+< -- 176
++ -- 384
+- -- 144
+* -- 1160
+:= -- 3424
+add.period$ -- 58
+call.type$ -- 29
+change.case$ -- 29
+chr.to.int$ -- 390
+cite$ -- 29
+duplicate$ -- 1743
+empty$ -- 1938
+format.name$ -- 170
+if$ -- 5666
+int.to.chr$ -- 0
+int.to.str$ -- 29
+missing$ -- 340
+newline$ -- 110
+num.names$ -- 29
+pop$ -- 829
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 1868
+stack$ -- 0
+substring$ -- 991
+swap$ -- 1418
+text.length$ -- 46
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 29
+warning$ -- 0
+while$ -- 102
+width$ -- 31
+write$ -- 300

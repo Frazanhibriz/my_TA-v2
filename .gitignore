@@ -18,6 +18,9 @@ __pycache__/
 # Distribution / packaging
 dist/
 build/
+!IEEE_Conference/**/build/
+!proposal/build/
+!buku_ta/buku/build/
 *.egg-info/
 *.egg
 
@@ -76,3 +79,9 @@ data/tokenized_full/
 data/split_v2/
 data/tokenized_v2/
 data/training_v2/*/checkpoints/
+
+# Folder build LaTeX (hasil compile PDF) sengaja ikut di-commit, termasuk file sampingannya
+!IEEE_Conference/**/build/**
+!proposal/build/**
+!buku_ta/buku/build/**
+**/build/**/.DS_Store

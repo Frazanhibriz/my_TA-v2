@@ -1,0 +1,70 @@
+\babel@toc {bahasa}{}\relax 
+\contentsline {chapter}{LEMBAR PENGESAHAN}{ii}{chapter*.1}%
+\contentsline {chapter}{LEMBAR ORISINALITAS}{iii}{chapter*.2}%
+\contentsline {chapter}{ABSTRAK}{iv}{chapter*.3}%
+\contentsline {chapter}{ABSTRACT}{v}{chapter*.4}%
+\contentsline {chapter}{KATA PENGANTAR}{vi}{chapter*.5}%
+\contentsline {chapter}{UCAPAN TERIMA KASIH}{vii}{chapter*.6}%
+\contentsline {chapter}{DAFTAR ISI}{viii}{section*.7}%
+\contentsline {chapter}{DAFTAR GAMBAR}{xi}{section*.9}%
+\contentsline {chapter}{DAFTAR TABEL}{xii}{section*.11}%
+\contentsline {chapter}{\numberline {1}PENDAHULUAN}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Latar Belakang}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Rumusan Masalah}{2}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Tujuan dan Manfaat}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Batasan Masalah}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Metode Penelitian}{4}{section.1.5}%
+\contentsline {chapter}{\numberline {2}TINJAUAN PUSTAKA}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Sarkasme dan Deteksi Sarkasme}{6}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Transformer, BERT, RoBERTa, dan DistilBERT}{7}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Konteks Percakapan: Early Fusion dan Late Fusion}{10}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Fine-tuning Efisien: Pembekuan Layer dan Model Ringkas}{12}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Pengukuran Performa, Biaya, dan Uji Statistik}{13}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Ukuran Performa}{13}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Ukuran Biaya Komputasi}{14}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Uji Statistik Perbandingan Model}{15}{subsection.2.5.3}%
+\contentsline {section}{\numberline {2.6}Penelitian Terkait dan Posisi Penelitian}{16}{section.2.6}%
+\contentsline {chapter}{\numberline {3}METODOLOGI}{19}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Gambaran Umum Sistem}{19}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Dataset SARC dan Eksplorasi Data}{21}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Sumber dan Kualitas Data}{21}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Karakteristik Teks}{25}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Hubungan Comment dan Parent Comment}{28}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}Persiapan Data: Prapemrosesan, Pembagian, dan Tokenisasi}{32}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Prapemrosesan Data}{32}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Pembagian Data}{35}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Tokenisasi}{39}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}Model, Strategi Input, dan Pembekuan Layer}{41}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Model}{41}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Strategi Input}{43}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Pembekuan Layer}{44}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Pengaturan Training dan Rancangan Pengujian}{46}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Pengaturan Training}{46}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Pemilihan Learning Rate dan Seed}{48}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Eksperimen Awal}{52}{subsection.3.5.3}%
+\contentsline {subsection}{\numberline {3.5.4}Rancangan Pengujian}{52}{subsection.3.5.4}%
+\contentsline {chapter}{\numberline {4}HASIL PERCOBAAN DAN ANALISIS}{56}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Skenario Percobaan}{56}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Hasil Percobaan}{58}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Skor Data Uji}{58}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Biaya Komputasi}{60}{subsection.4.2.2}%
+\contentsline {section}{\numberline {4.3}Analisis}{62}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Pengaruh Pembekuan Layer}{63}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Pengaruh Parent Comment}{67}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Early Fusion dan Late Fusion}{72}{subsection.4.3.3}%
+\contentsline {subsection}{\numberline {4.3.4}Performa dan Biaya RoBERTa dan DistilBERT}{75}{subsection.4.3.4}%
+\contentsline {subsection}{\numberline {4.3.5}Keandalan Hasil}{78}{subsection.4.3.5}%
+\contentsline {subsection}{\numberline {4.3.6}Analisis Eksploratif}{82}{subsection.4.3.6}%
+\contentsline {chapter}{\numberline {5}KESIMPULAN DAN SARAN}{86}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Kesimpulan}{86}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Saran}{88}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Saran untuk Menjelaskan Penyebab}{88}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Saran untuk Memperluas Cakupan}{89}{subsection.5.2.2}%
+\contentsline {chapter}{DAFTAR PUSTAKA}{90}{section*.91}%
+\contentsline {chapter}{LAMPIRAN}{94}{chapter*.93}%
+\contentsline {section}{Lampiran A. Skor Setiap Run}{94}{section*.94}%
+\contentsline {section}{Lampiran B. Biaya Komputasi Setiap Run}{97}{section*.95}%
+\contentsline {section}{Lampiran C. Skor Run Pembanding}{100}{section*.96}%
+\contentsline {section}{Lampiran D. Analisis Tambahan Setelah Skor Data Uji Dilihat}{102}{section*.97}%
+\contentsline {section}{Lampiran E. Hasil Uji Statistik Lengkap}{104}{section*.98}%
+\contentsline {section}{Lampiran F. Rincian Hitungan Tabel Kata Penanda dan Aturan Sederhana}{108}{section*.99}%

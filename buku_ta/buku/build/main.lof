@@ -1,0 +1,29 @@
+\babel@toc {bahasa}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Susunan encoder transformer}}{8}{figure.caption.14}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Alur penelitian dari data mentah sampai hasil.}}{19}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Proporsi sarkas dan bukan sarkas di setiap tahap persiapan data.}}{24}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Sebaran panjang comment}}{26}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Persentase sarkas pada 15 subreddit terbesar}}{26}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Hubungan comment dan parent comment}}{29}{figure.caption.27}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Persentase sarkas menurut sentimen}}{30}{figure.caption.28}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Jumlah balasan setiap parent comment}}{31}{figure.caption.29}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Contoh pengelompokan comment dan parent comment}}{36}{figure.caption.34}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Alur pembagian data.}}{37}{figure.caption.35}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Bagian-bagian model}}{42}{figure.caption.43}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Alur tiga strategi input}}{43}{figure.caption.44}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Bagian model yang dilatih dan dibekukan}}{45}{figure.caption.45}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Perubahan learning rate selama training, untuk nilai terpilih $2 \times 10^{-5}$.}}{47}{figure.caption.49}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Macro-F1 validasi setiap epoch}}{48}{figure.caption.50}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Alur dua fase training}}{50}{figure.caption.52}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Macro-F1 data uji setiap konfigurasi}}{59}{figure.caption.62}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Biaya komputasi setiap konfigurasi}}{62}{figure.caption.65}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Selisih macro-F1 level semua dengan level 6 dan 3}}{65}{figure.caption.67}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Selisih macro-F1 dengan dan tanpa parent comment}}{69}{figure.caption.72}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Selisih macro-F1 early fusion dan late fusion}}{73}{figure.caption.76}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Selisih macro-F1 RoBERTa dan DistilBERT}}{77}{figure.caption.80}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Kenaikan karena parent comment per subkelompok}}{83}{figure.caption.88}%
+\addvspace {10\p@ }
